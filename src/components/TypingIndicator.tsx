@@ -1,0 +1,25 @@
+import { BrandMark } from './BrandMark';
+
+export interface TypingIndicatorProps {
+  /** Screen-reader label announcing assistant activity. */
+  label?: string;
+}
+
+/**
+ * Accessible animated typing indicator shown while waiting for the assistant reply.
+ */
+export function TypingIndicator({ label = 'ApnaChit Assistant is replying' }: TypingIndicatorProps) {
+  return (
+    <div className="flex items-start gap-3" role="status" aria-live="polite" aria-label={label}>
+      <div className="mt-0.5 shrink-0" aria-hidden="true">
+        <BrandMark size={30} />
+      </div>
+      <div className="rounded-xl rounded-tl-xs bg-surface-muted border border-slate-200 px-4 py-3.5 inline-flex items-center gap-1.5">
+        <span className="typing-dot h-2 w-2 rounded-full bg-slate-500" aria-hidden="true" />
+        <span className="typing-dot h-2 w-2 rounded-full bg-slate-500" aria-hidden="true" />
+        <span className="typing-dot h-2 w-2 rounded-full bg-slate-500" aria-hidden="true" />
+        <span className="sr-only">{label}</span>
+      </div>
+    </div>
+  );
+}

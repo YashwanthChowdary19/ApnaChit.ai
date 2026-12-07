@@ -1,0 +1,79 @@
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { getButtonClassName } from '../components/Button';
+import { Card } from '../components/Card';
+import { GoogleSignInButton } from '../components/GoogleSignInButton';
+
+export interface ComingSoonPageProps {
+  /** Page heading. */
+  title: string;
+  /** Short honest note describing what is coming. */
+  description: string;
+  /** Optionally display the GoogleSignInButton preview on auth routes. */
+  showGoogleAuth?: boolean;
+}
+
+/**
+ * Clean placeholder page for upcoming routes (/about, /contact, /signin, /signup).
+ */
+export function ComingSoonPage({
+  title,
+  description,
+  showGoogleAuth = false,
+}: ComingSoonPageProps) {
+  return (
+    <section
+      aria-labelledby="coming-soon-heading"
+      className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24"
+    >
+      <Card padding="lg" className="text-center">
+        <div
+          className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 border border-brand-100"
+          aria-hidden="true"
+        >
+          <Clock className="h-5 w-5" />
+        </div>
+
+        <p className="text-sm font-semibold text-accent-700">Coming soon</p>
+        <h1
+          id="coming-soon-heading"
+          className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950"
+        >
+          {title}
+        </h1>
+        <p className="mt-3 mx-auto max-w-md text-sm sm:text-base text-slate-600 leading-relaxed">
+          {description}
+        </p>
+
+        {showGoogleAuth && (
+          <div className="mt-7 flex justify-center">
+            <GoogleSignInButton size="md" />
+          </div>
+        )}
+
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <Link
+            to="/"
+            className={getButtonClassName({
+              variant: 'secondary',
+              size: 'md',
+            })}
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Back to Home</span>
+          </Link>
+          <Link
+            to="/assistant"
+            className={getButtonClassName({
+              variant: 'primary',
+              size: 'md',
+            })}
+          >
+            <span>Open Chit Fund Assistant</span>
+            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </Link>
+        </div>
+      </Card>
+    </section>
+  );
+}

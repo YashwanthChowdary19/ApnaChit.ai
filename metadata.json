@@ -1,0 +1,6 @@
+{
+  "name": "ApnaChit",
+  "description": "Manage and learn about chit funds and rotating savings groups in India with transparent records and the ApnaChit Assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

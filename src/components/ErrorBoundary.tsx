@@ -1,0 +1,86 @@
+import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { AlertCircle, RefreshCw } from 'lucide-react';
+import { Button } from './Button';
+
+interface ErrorBoundaryProps {
+  children: ReactNode;
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+  errorMessage: string;
+}
+
+/**
+ * Top-level React error boundary for graceful recovery from unexpected runtime or Firestore errors.
+ */
+export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  constructor(props: ErrorBoundaryProps) {
+    super(props);
+    this.state = {
+      hasError: false,
+      errorMessage: '',
+    };
+  }
+
+  static getDerivedStateFromError(error: Error): ErrorBoundaryState {
+    let message = 'An unexpected error occurred while rendering ApnaChit.';
+    try {
+      const parsed = JSON.parse(error.message) as { error?: string };
+      if (parsed && typeof parsed.error === 'string') {
+        message = parsed.error;
+      }
+    } catch {
+      if (error.message) {
+        message = error.message;
+      }
+    }
+
+    return {
+      hasError: true,
+      errorMessage: message,
+    };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error('ApnaChit ErrorBoundary caught:', error, info);
+  }
+
+  handleReload = () => {
+    window.location.reload();
+  };
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="min-h-screen flex items-center justify-center bg-surface-subtle px-4 py-12">
+          <div
+            role="alert"
+            className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-card"
+          >
+            <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-700 border border-red-100">
+              <AlertCircle className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <h1 className="font-display text-xl font-bold text-slate-950">
+              Something went wrong
+            </h1>
+            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              {this.state.errorMessage}
+            </p>
+            <div className="mt-6">
+              <Button
+                variant="primary"
+                onClick={this.handleReload}
+                leftIcon={<RefreshCw className="h-4 w-4" />}
+              >
+                Reload page
+              </Button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return this.props.children;
+  }
+}

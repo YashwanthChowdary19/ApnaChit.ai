@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  /* Primary Deep Navy Scale (#0B3B8C primary) */
+  --color-brand-50: #eef4ff;
+  --color-brand-100: #dbe7fe;
+  --color-brand-200: #bfd5fe;
+  --color-brand-300: #93b8fd;
+  --color-brand-400: #6092fa;
+  --color-brand-500: #3b6df6;
+  --color-brand-600: #1d4ed8;
+  --color-brand-700: #0b3b8c;
+  --color-brand-800: #092f72;
+  --color-brand-900: #072459;
+  --color-brand-950: #04163a;
+
+  /* Accent Emerald Scale (#059669 accent) */
+  --color-accent-50: #ecfdf5;
+  --color-accent-100: #d1fae5;
+  --color-accent-200: #a7f3d0;
+  --color-accent-300: #6ee7b7;
+  --color-accent-400: #34d399;
+  --color-accent-500: #10b981;
+  --color-accent-600: #059669;
+  --color-accent-700: #047857;
+  --color-accent-800: #065f46;
+  --color-accent-900: #064e3b;
+
+  /* Neutral Surfaces */
+  --color-surface-canvas: #ffffff;
+  --color-surface-subtle: #f8fafc;
+  --color-surface-muted: #f1f5f9;
+  --color-surface-border: #e2e8f0;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing Tokens */
+  --spacing-nav-height: 4.25rem;
+  --spacing-section-sm: 3.5rem;
+  --spacing-section-md: 5rem;
+  --spacing-section-lg: 6.5rem;
+  --spacing-card-pad: 1.5rem;
+  --spacing-card-pad-lg: 2rem;
+
+  /* Elevation Shadows */
+  --shadow-card: 0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 6px 16px -4px rgba(11, 59, 140, 0.08), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #0f172a;
+    background-color: var(--color-surface-canvas);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Typing indicator dots */
+@keyframes apnachit-typing-bounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: apnachit-typing-bounce 1.2s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+/* Subtle hero orbit ring motion (compositor-only) */
+@keyframes apnachit-slow-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-orbit-slow {
+  transform-origin: center;
+  animation: apnachit-slow-rotate 60s linear infinite;
+}
