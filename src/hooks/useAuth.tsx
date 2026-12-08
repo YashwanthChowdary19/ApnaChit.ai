@@ -8,10 +8,15 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  createUserWithEmailAndPassword,
   GoogleAuthProvider,
   onAuthStateChanged,
+  sendEmailVerification,
+  sendPasswordResetEmail,
+  signInWithEmailAndPassword,
   signInWithPopup,
   signOut as firebaseSignOut,
+  updateProfile,
   type User,
 } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
@@ -45,6 +50,16 @@ export interface AuthContextValue {
   hasGmailAccess: boolean;
   signIn: () => Promise<{ user: User; role: Role } | null>;
   signInWithGoogle: () => Promise<{ user: User; role: Role } | null>;
+  signInWithEmail: (
+    email: string,
+    password: string
+  ) => Promise<{ user: User; role: Role } | null>;
+  signUpWithEmail: (params: {
+    fullName: string;
+    email: string;
+    password: string;
+  }) => Promise<{ user: User; role: Role } | null>;
+  sendPasswordReset: (email: string) => Promise<boolean>;
   connectGmail: () => Promise<string | null>;
   clearGmailAccessToken: () => void;
   signOut: () => Promise<void>;
@@ -66,15 +81,29 @@ function mapFirebaseAuthError(error: unknown): string {
     case 'auth/popup-blocked':
       return 'Your browser blocked the Google sign-in popup. Please allow popups for this site and try again.';
     case 'auth/network-request-failed':
-      return 'Network error while connecting to Google sign-in. Please check your connection and retry.';
+      return 'Network error while connecting to authentication. Please check your connection and retry.';
     case 'auth/unauthorized-domain':
-      return 'This domain is not authorized for Google sign-in yet. Please check your Firebase Auth authorized domains.';
+      return 'This domain is not authorized for sign-in yet. Please check your Firebase Auth authorized domains.';
     case 'auth/operation-not-allowed':
-      return 'Google sign-in is not enabled in the Firebase project settings.';
+      return 'This sign-in method is not enabled yet in Firebase Console. Please enable Email/Password under Authentication > Sign-in method.';
+    case 'auth/invalid-credential':
+    case 'auth/wrong-password':
+    case 'auth/user-not-found':
+      return 'Invalid email or password. Please check your details and try again.';
+    case 'auth/invalid-email':
+      return 'Please enter a valid email address.';
+    case 'auth/email-already-in-use':
+      return 'An account with this email already exists. Try signing in instead.';
+    case 'auth/weak-password':
+      return 'Password is too weak. Please choose a password with at least 6 characters.';
+    case 'auth/too-many-requests':
+      return 'Too many unsuccessful attempts. Please wait a few minutes before trying again.';
+    case 'auth/user-disabled':
+      return 'This account has been disabled. Please contact ApnaChit support.';
     default:
       return error instanceof Error
         ? error.message
-        : 'Unable to complete Google sign-in right now. Please try again.';
+        : 'Unable to complete authentication right now. Please try again.';
   }
 }
 
@@ -182,6 +211,100 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [updateGmailToken]);
 
+  const signInWithEmail = useCallback(
+    async (
+      email: string,
+      password: string
+    ): Promise<{ user: User; role: Role } | null> => {
+      setAuthError(null);
+      setIsSigningIn(true);
+      try {
+        const credential = await signInWithEmailAndPassword(
+          auth,
+          email.trim(),
+          password
+        );
+        const resolvedRole = await syncUserProfile(credential.user, true);
+        return { user: credential.user, role: resolvedRole };
+      } catch (error) {
+        const friendly = mapFirebaseAuthError(error);
+        if (friendly) {
+          setAuthError(friendly);
+        }
+        return null;
+      } finally {
+        setIsSigningIn(false);
+      }
+    },
+    []
+  );
+
+  const signUpWithEmail = useCallback(
+    async (params: {
+      fullName: string;
+      email: string;
+      password: string;
+    }): Promise<{ user: User; role: Role } | null> => {
+      setAuthError(null);
+      setIsSigningIn(true);
+      try {
+        const trimmedName = params.fullName.trim();
+        const credential = await createUserWithEmailAndPassword(
+          auth,
+          params.email.trim(),
+          params.password
+        );
+
+        if (trimmedName) {
+          try {
+            await updateProfile(credential.user, { displayName: trimmedName });
+          } catch (profileErr) {
+            console.error('Failed to update Firebase Auth displayName:', profileErr);
+          }
+        }
+
+        const resolvedRole = await syncUserProfile(
+          credential.user,
+          true,
+          trimmedName || undefined
+        );
+
+        // Send verification email in the background without blocking onboarding
+        void sendEmailVerification(credential.user).catch((verifyErr) => {
+          console.error('Failed to send verification email:', verifyErr);
+        });
+
+        return { user: credential.user, role: resolvedRole };
+      } catch (error) {
+        const friendly = mapFirebaseAuthError(error);
+        if (friendly) {
+          setAuthError(friendly);
+        }
+        return null;
+      } finally {
+        setIsSigningIn(false);
+      }
+    },
+    []
+  );
+
+  const sendPasswordReset = useCallback(async (email: string): Promise<boolean> => {
+    setAuthError(null);
+    setIsSigningIn(true);
+    try {
+      await sendPasswordResetEmail(auth, email.trim());
+      return true;
+    } catch (error) {
+      const friendly = mapFirebaseAuthError(error);
+      if (friendly) {
+        setAuthError(friendly);
+      }
+      return false;
+    } finally {
+      setIsSigningIn(false);
+    }
+  }, []);
+
   const connectGmail = useCallback(async (): Promise<string | null> => {
     setAuthError(null);
     setIsSigningIn(true);
@@ -236,6 +359,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       hasGmailAccess: Boolean(gmailAccessToken),
       signIn: signInWithGoogle,
       signInWithGoogle,
+      signInWithEmail,
+      signUpWithEmail,
+      sendPasswordReset,
       connectGmail,
       clearGmailAccessToken,
       signOut,
@@ -254,6 +380,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       authError,
       gmailAccessToken,
       signInWithGoogle,
+      signInWithEmail,
+      signUpWithEmail,
+      sendPasswordReset,
       connectGmail,
       clearGmailAccessToken,
       signOut,

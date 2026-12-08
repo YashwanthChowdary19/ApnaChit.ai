@@ -108,7 +108,7 @@ export interface UseChatStorageResult {
  */
 export function useChatStorage(): UseChatStorageResult {
   const { user, authReady } = useAuth();
-  const uid = user?.emailVerified ? user.uid : null;
+  const uid = user?.email ? user.uid : null;
   const isSignedIn = Boolean(uid);
 
   const [sessions, setSessions] = useState<ChatSession[]>(() => loadSessionsFromStorage());

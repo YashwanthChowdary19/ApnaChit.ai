@@ -214,9 +214,10 @@ export function getDashboardPathForRole(role: Role): string {
  */
 export async function syncUserProfile(
   user: User,
-  forceUpdateLoginTimestamp = false
+  forceUpdateLoginTimestamp = false,
+  overrideDisplayName?: string
 ): Promise<Role> {
-  if (!user.uid || !user.email || !user.emailVerified) {
+  if (!user.uid || !user.email) {
     return 'member';
   }
 
@@ -225,8 +226,10 @@ export async function syncUserProfile(
 
   const fallbackName = user.email.split('@')[0] || 'ApnaChit Member';
   const displayName =
-    truncateText(user.displayName || fallbackName, MAX_DISPLAY_NAME_LEN) ||
-    'ApnaChit Member';
+    truncateText(
+      overrideDisplayName || user.displayName || fallbackName,
+      MAX_DISPLAY_NAME_LEN
+    ) || 'ApnaChit Member';
   const email = truncateText(user.email, MAX_EMAIL_LEN);
   const photoURL = truncateText(user.photoURL ?? '', MAX_PHOTO_URL_LEN);
 
