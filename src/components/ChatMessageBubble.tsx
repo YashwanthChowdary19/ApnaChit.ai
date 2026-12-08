@@ -55,6 +55,7 @@ export function ChatMessageBubble({ message, onRetry }: ChatMessageBubbleProps) 
               message.errorMessage ??
               'Unable to get a response from the assistant. Please try again.'
             }
+            details={message.errorDetails}
             onRetry={onRetry}
             retryLabel="Retry"
             className="w-full"

@@ -24,16 +24,7 @@ import type { ChatMessage, ChatSession } from '../types/api';
 import type { Role } from '../types/dashboard';
 
 const app = initializeApp(firebaseConfig);
-const configuredDatabaseId =
-  'firestoreDatabaseId' in firebaseConfig &&
-  typeof (firebaseConfig as { firestoreDatabaseId?: unknown }).firestoreDatabaseId === 'string' &&
-  (firebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId
-    ? (firebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId
-    : undefined;
-
-export const db = configuredDatabaseId
-  ? getFirestore(app, configuredDatabaseId)
-  : getFirestore(app);
+export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 export const functions = getFunctions(app, 'us-central1');
 

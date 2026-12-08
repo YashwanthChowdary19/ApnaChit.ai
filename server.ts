@@ -11,7 +11,11 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
-const GEMINI_FLASH_MODEL = 'gemini-4-hydrogen';
+const GEMINI_MODELS = [
+  'gemini-4-hydrogen',
+  'gemini-3.1-flash-lite',
+  'gemini-3.5-flash-lite',
+] as const;
 
 const APNA_CHIT_SYSTEM_INSTRUCTION =
   "You are ApnaChit Assistant, a helpful, accurate, and friendly guide for chit funds in India. Help users understand how chit funds work (subscription, auction/bid, discount, dividend, foreman commission, payout order), perform calculations step by step, and manage groups. Use ₹ and Indian number formatting. Show formulas and assumptions clearly. Keep answers concise and well structured. You are not a licensed financial or legal advisor. For legal or regulatory questions, mention the Chit Funds Act, 1982 and recommend verifying with a registered foreman or a professional. If you don't know something, say so.";
@@ -83,12 +87,167 @@ function validateChatMessages(body: unknown): {
 
 function toGeminiContents(messages: IncomingChatMessage[]): Content[] {
   const firstUserIndex = messages.findIndex((m) => m.role === 'user');
-  const trimmed = firstUserIndex >= 0 ? messages.slice(firstUserIndex) : messages;
+  if (firstUserIndex < 0) return [];
 
-  return trimmed.map((msg) => ({
-    role: msg.role === 'assistant' ? 'model' : 'user',
-    parts: [{ text: msg.content }],
-  }));
+  const trimmed = messages.slice(firstUserIndex);
+  const merged: Content[] = [];
+
+  for (const msg of trimmed) {
+    const role = msg.role === 'assistant' ? 'model' : 'user';
+    const prev = merged[merged.length - 1];
+    const prevText = prev?.parts?.[0]?.text;
+    if (prev && prev.role === role && typeof prevText === 'string') {
+      prev.parts = [{ text: `${prevText}\n\n${msg.content}` }];
+    } else {
+      merged.push({
+        role,
+        parts: [{ text: msg.content }],
+      });
+    }
+  }
+
+  return merged;
+}
+
+function scrubSecretText(text: string): string {
+  let clean = text;
+  const key = process.env.GEMINI_API_KEY?.trim();
+  if (key) {
+    clean = clean.split(key).join('[redacted]');
+  }
+  clean = clean.replace(/AIza[0-9A-Za-z_-]{10,}/g, '[redacted]');
+  clean = clean.replace(/([?&]key=)[^&\s]+/gi, '$1[redacted]');
+  return clean.trim();
+}
+
+function parseGeminiServerError(error: unknown): {
+  status: number;
+  message: string;
+  details: string;
+} {
+  let status: number | undefined;
+  let rawMessage = '';
+
+  if (error && typeof error === 'object') {
+    const errObj = error as {
+      status?: unknown;
+      statusCode?: unknown;
+      code?: unknown;
+      message?: unknown;
+      error?: { code?: unknown; message?: unknown };
+    };
+    const candidate =
+      typeof errObj.status === 'number'
+        ? errObj.status
+        : typeof errObj.statusCode === 'number'
+          ? errObj.statusCode
+          : typeof errObj.code === 'number'
+            ? errObj.code
+            : typeof errObj.error?.code === 'number'
+              ? errObj.error.code
+              : undefined;
+    if (candidate && candidate >= 400 && candidate < 600) {
+      status = candidate;
+    }
+    if (typeof errObj.error?.message === 'string' && errObj.error.message.trim()) {
+      rawMessage = errObj.error.message.trim();
+    } else if (typeof errObj.message === 'string' && errObj.message.trim()) {
+      rawMessage = errObj.message.trim();
+    }
+  } else if (typeof error === 'string') {
+    rawMessage = error.trim();
+  }
+
+  // @google/genai can nest JSON strings inside error.message; unwrap cleanly
+  for (let depth = 0; depth < 3 && rawMessage.startsWith('{'); depth += 1) {
+    try {
+      const parsed = JSON.parse(rawMessage) as {
+        error?: { code?: unknown; message?: unknown };
+        message?: unknown;
+      };
+      if (!status && typeof parsed.error?.code === 'number') {
+        status = parsed.error.code;
+      }
+      const nextMsg =
+        typeof parsed.error?.message === 'string' && parsed.error.message.trim()
+          ? parsed.error.message.trim()
+          : typeof parsed.message === 'string' && parsed.message.trim()
+            ? parsed.message.trim()
+            : '';
+      if (nextMsg && nextMsg !== rawMessage) {
+        rawMessage = nextMsg;
+      } else {
+        break;
+      }
+    } catch {
+      break;
+    }
+  }
+
+  if (!status && rawMessage) {
+    const match = rawMessage.match(/\b(400|401|403|404|429|500|502|503|504)\b/);
+    if (match) status = Number(match[1]);
+  }
+
+  const upper = rawMessage.toUpperCase();
+  if (!status) {
+    if (upper.includes('NOT_FOUND')) status = 404;
+    else if (upper.includes('RESOURCE_EXHAUSTED') || upper.includes('RATE LIMIT')) status = 429;
+    else if (upper.includes('API_KEY_INVALID') || upper.includes('PERMISSION_DENIED')) status = 403;
+    else if (upper.includes('UNAUTHENTICATED')) status = 401;
+    else if (upper.includes('INVALID_ARGUMENT')) status = 400;
+    else status = 502;
+  }
+
+  let message: string;
+  if (status === 400) {
+    message = 'The request was invalid';
+  } else if (status === 401 || status === 403) {
+    message = 'The Gemini API key is missing, invalid or restricted';
+  } else if (status === 404) {
+    message = 'The AI model is unavailable';
+  } else if (status === 429) {
+    message = 'Too many requests or quota reached. Please wait and retry';
+  } else if (status >= 500 && status < 600) {
+    message = 'The AI service is temporarily unavailable';
+  } else {
+    message = 'Unable to generate a response right now. Please try again.';
+  }
+
+  const safeRaw = scrubSecretText(rawMessage || 'Upstream AI error');
+  return {
+    status,
+    message,
+    details: `${status} — ${safeRaw}`,
+  };
+}
+
+/**
+ * Nginx in front of the app intercepts HTTP 403, 502, 503, and 504 with HTML pages.
+ * Map those wire statuses to non-intercepted JSON statuses while preserving the exact
+ * upstream status code inside the JSON payload.
+ */
+function toNonInterceptedHttpStatus(upstreamStatus: number): number {
+  if (upstreamStatus === 403) return 401;
+  if (upstreamStatus === 502 || upstreamStatus === 503 || upstreamStatus === 504) {
+    return 500;
+  }
+  return upstreamStatus >= 400 && upstreamStatus < 600 ? upstreamStatus : 500;
+}
+
+function sleepWithAbort(ms: number, signal: AbortSignal): Promise<void> {
+  if (signal.aborted) return Promise.resolve();
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      signal.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
 }
 
 async function startServer() {
@@ -109,15 +268,19 @@ async function startServer() {
   app.post('/api/chat', async (req: Request, res: Response) => {
     const validation = validateChatMessages(req.body);
     if (validation.error || !validation.messages) {
-      res.status(400).json({ error: validation.error ?? 'Invalid request payload.' });
+      res.status(400).json({
+        error: 'The request was invalid',
+        details: `400 — ${validation.error ?? 'Invalid request payload.'}`,
+      });
       return;
     }
 
     const ai = createGeminiClient();
     if (!ai) {
-      res.status(503).json({
-        error:
-          'Gemini API key is not configured yet. Please check your key in Settings > Secrets.',
+      res.status(500).json({
+        error: 'Gemini API key is not configured',
+        details: '503 — GEMINI_API_KEY is not configured in Settings > Secrets',
+        status: 503,
       });
       return;
     }
@@ -131,40 +294,131 @@ async function startServer() {
       }
     });
 
-    try {
-      const contents = toGeminiContents(validation.messages);
-      const stream = await ai.models.generateContentStream({
-        model: GEMINI_FLASH_MODEL,
-        contents,
-        config: {
-          systemInstruction: APNA_CHIT_SYSTEM_INSTRUCTION,
-          abortSignal: upstreamAbort.signal,
-        },
+    const contents = toGeminiContents(validation.messages);
+    if (contents.length === 0) {
+      res.status(400).json({
+        error: 'The request was invalid',
+        details: '400 — No valid user messages to send',
       });
+      return;
+    }
 
-      res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
-      res.setHeader('Cache-Control', 'no-cache, no-transform');
-      res.setHeader('Connection', 'keep-alive');
-      res.setHeader('X-Accel-Buffering', 'no');
-      res.flushHeaders?.();
+    let emittedAnyText = false;
 
-      let emittedAnyText = false;
-      for await (const chunk of stream) {
-        if (clientDisconnected) {
+    const ensureSseHeaders = () => {
+      if (!res.headersSent) {
+        res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+        res.setHeader('Cache-Control', 'no-cache, no-transform');
+        res.setHeader('Connection', 'keep-alive');
+        res.setHeader('X-Accel-Buffering', 'no');
+        res.flushHeaders?.();
+      }
+    };
+
+    try {
+      let lastError: unknown = null;
+
+      for (const model of GEMINI_MODELS) {
+        if (clientDisconnected || upstreamAbort.signal.aborted) {
           break;
         }
-        const text = chunk.text;
-        if (typeof text === 'string' && text.length > 0) {
-          emittedAnyText = true;
-          res.write(`data: ${JSON.stringify({ delta: text })}\n\n`);
+
+        try {
+          const stream = await ai.models.generateContentStream({
+            model,
+            contents,
+            config: {
+              systemInstruction: APNA_CHIT_SYSTEM_INSTRUCTION,
+              abortSignal: upstreamAbort.signal,
+            },
+          });
+
+          ensureSseHeaders();
+
+          for await (const chunk of stream) {
+            if (clientDisconnected) {
+              break;
+            }
+            const text = chunk.text;
+            if (typeof text === 'string' && text.length > 0) {
+              emittedAnyText = true;
+              res.write(`data: ${JSON.stringify({ delta: text })}\n\n`);
+            }
+          }
+
+          if (emittedAnyText || clientDisconnected) {
+            lastError = null;
+            break;
+          }
+        } catch (streamError) {
+          if (clientDisconnected || upstreamAbort.signal.aborted) {
+            if (!res.writableEnded) res.end();
+            return;
+          }
+          if (emittedAnyText) {
+            throw streamError;
+          }
+
+          lastError = streamError;
+          const mappedStreamErr = parseGeminiServerError(streamError);
+
+          // On 404 / 429 / 503 (e.g. model unavailable or experiencing high demand),
+          // wait briefly and try the next fallback model rather than hammering the same one.
+          if (
+            mappedStreamErr.status === 404 ||
+            mappedStreamErr.status === 429 ||
+            mappedStreamErr.status === 503
+          ) {
+            console.warn(
+              `Gemini model "${model}" returned ${mappedStreamErr.status}; trying fallback model if available.`
+            );
+            if (mappedStreamErr.status === 503 || mappedStreamErr.status === 429) {
+              await sleepWithAbort(500, upstreamAbort.signal);
+            }
+            continue;
+          }
+
+          // For other pre-token streaming failures, retry once with non-streaming generateContent on this model.
+          try {
+            const fallbackResponse = await ai.models.generateContent({
+              model,
+              contents,
+              config: {
+                systemInstruction: APNA_CHIT_SYSTEM_INSTRUCTION,
+                abortSignal: upstreamAbort.signal,
+              },
+            });
+
+            const fullText = fallbackResponse.text ?? '';
+            if (fullText.trim()) {
+              ensureSseHeaders();
+              emittedAnyText = true;
+              res.write(`data: ${JSON.stringify({ delta: fullText })}\n\n`);
+              lastError = null;
+              break;
+            }
+          } catch (nonStreamError) {
+            if (clientDisconnected || upstreamAbort.signal.aborted) {
+              if (!res.writableEnded) res.end();
+              return;
+            }
+            lastError = nonStreamError;
+            continue;
+          }
         }
       }
 
+      if (!emittedAnyText && lastError) {
+        throw lastError;
+      }
+
       if (!clientDisconnected) {
+        ensureSseHeaders();
         if (!emittedAnyText) {
           res.write(
             `data: ${JSON.stringify({
-              error: 'No response was generated. Please try rephrasing your question.',
+              error: 'Unable to generate a response right now. Please try again.',
+              details: 'The AI model returned an empty response.',
             })}\n\n`
           );
         }
@@ -179,35 +433,23 @@ async function startServer() {
         return;
       }
 
-      const status =
-        typeof (error as { status?: unknown })?.status === 'number'
-          ? (error as { status: number }).status
-          : 502;
-      const rawMessage = error instanceof Error ? error.message : 'Upstream AI error';
-      const upper = rawMessage.toUpperCase();
-
-      let userMessage = 'Unable to generate a response right now. Please try again.';
-      if (status === 429 || upper.includes('RESOURCE_EXHAUSTED') || upper.includes('RATE LIMIT')) {
-        userMessage =
-          'Rate limit reached. Please wait a moment and retry your message.';
-      } else if (
-        status === 401 ||
-        status === 403 ||
-        upper.includes('API_KEY_INVALID') ||
-        upper.includes('PERMISSION_DENIED')
-      ) {
-        userMessage =
-          'The Gemini API key could not be verified. Please check your key in Settings > Secrets.';
-      }
-
-      console.error('Gemini /api/chat error:', rawMessage);
+      const mapped = parseGeminiServerError(error);
+      console.error('Gemini /api/chat error:', error);
 
       if (!res.headersSent) {
-        res.status(status >= 400 && status < 600 ? status : 502).json({
-          error: userMessage,
+        res.status(toNonInterceptedHttpStatus(mapped.status)).json({
+          error: mapped.message,
+          details: mapped.details,
+          status: mapped.status,
         });
       } else if (!res.writableEnded) {
-        res.write(`data: ${JSON.stringify({ error: userMessage })}\n\n`);
+        res.write(
+          `data: ${JSON.stringify({
+            error: mapped.message,
+            details: mapped.details,
+            status: mapped.status,
+          })}\n\n`
+        );
         res.write('data: [DONE]\n\n');
         res.end();
       }

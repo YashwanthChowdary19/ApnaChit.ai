@@ -246,17 +246,13 @@ export function useChatStorage(): UseChatStorageResult {
       message: Pick<ChatMessage, 'id' | 'role' | 'content'>;
     }): Promise<void> => {
       if (!uid) return;
-      try {
-        await saveMessageToFirestore({
-          userId: uid,
-          chatId: params.chatId,
-          title: params.title,
-          isNewChat: params.isNewChat,
-          message: params.message,
-        });
-      } catch (err) {
-        console.error('Cloud chat sync error:', err);
-      }
+      await saveMessageToFirestore({
+        userId: uid,
+        chatId: params.chatId,
+        title: params.title,
+        isNewChat: params.isNewChat,
+        message: params.message,
+      });
     },
     [uid]
   );

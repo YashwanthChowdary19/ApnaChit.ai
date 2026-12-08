@@ -44,6 +44,7 @@ export interface ChatMessage {
   timestamp: string;
   status?: 'sending' | 'streaming' | 'sent' | 'error';
   errorMessage?: string;
+  errorDetails?: string;
 }
 
 export interface ChatSession {

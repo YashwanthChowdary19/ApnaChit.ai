@@ -17,18 +17,14 @@ import { ChatInput } from '../components/ChatInput';
 import { ChatMessageBubble } from '../components/ChatMessageBubble';
 import { EmptyState } from '../components/EmptyState';
 import { ErrorState } from '../components/ErrorState';
+import { useToast } from '../components/Toast';
 import { TypingIndicator } from '../components/TypingIndicator';
 import { deriveSessionTitle, useChatStorage } from '../hooks/useChatStorage';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { sanitizeFirestoreId } from '../lib/firebase';
-import { streamGeminiChat } from '../lib/gemini';
+import { GeminiChatError, streamGeminiChat } from '../lib/gemini';
 import { formatSessionDate } from '../lib/format';
-import {
-  ApiClientError,
-  type ChatMessage,
-  type ChatRequestMessage,
-  type ChatSession,
-} from '../types/api';
+import type { ChatMessage, ChatSession } from '../types/api';
 
 const STARTER_PROMPTS = [
   'How does a chit fund auction work?',
@@ -47,11 +43,12 @@ function createId(): string {
 
 /**
  * Full-height Chit Fund Assistant chat interface (/assistant).
- * Streams responses from Gemini Flash via the server-side /api/chat endpoint,
+ * Streams responses from Gemini via the server-side /api/chat endpoint,
  * persists signed-in chats in Firestore (open, rename, delete + empty state),
  * and offers guest-to-account migration after sign-in.
  */
 export function AssistantPage() {
+  const { showToast } = useToast();
   const {
     sessions,
     activeSessionId,
@@ -123,7 +120,13 @@ export function AssistantPage() {
   }, [mobileDrawerOpen]);
 
   const executeChatRequest = useCallback(
-    async (baseSession: ChatSession, requestHistory: ChatRequestMessage[]) => {
+    async (
+      baseSession: ChatSession,
+      options?: {
+        pendingUserMessage?: ChatMessage;
+        isNewChat?: boolean;
+      }
+    ) => {
       abortControllerRef.current?.abort();
       const controller = new AbortController();
       abortControllerRef.current = controller;
@@ -135,8 +138,11 @@ export function AssistantPage() {
       const assistantMessageId = createId();
       const assistantTimestamp = new Date().toISOString();
 
+      let completedAssistantMsg: ChatMessage | null = null;
+      let stopped = false;
+
       try {
-        const result = await streamGeminiChat(requestHistory, {
+        const result = await streamGeminiChat(baseSession.messages, {
           signal: controller.signal,
           onChunk: (accumulatedText) => {
             if (!accumulatedText) return;
@@ -158,13 +164,15 @@ export function AssistantPage() {
           },
         });
 
+        stopped = result.stopped;
+
         if (result.stopped && !result.text.trim()) {
           upsertSession(baseSession);
           setLiveAnnouncement('Generation stopped.');
           return;
         }
 
-        const completedAssistantMsg: ChatMessage = {
+        completedAssistantMsg = {
           id: assistantMessageId,
           role: 'assistant',
           content: result.text,
@@ -178,18 +186,11 @@ export function AssistantPage() {
           messages: [...baseSession.messages, completedAssistantMsg],
         });
 
-        void persistMessageToCloud({
-          chatId: baseSession.id,
-          title: baseSession.title,
-          isNewChat: false,
-          message: completedAssistantMsg,
-        });
-
         setLiveAnnouncement(
-          result.stopped ? 'Generation stopped.' : 'ApnaChit Assistant replied.'
+          stopped ? 'Generation stopped.' : 'ApnaChit Assistant replied.'
         );
       } catch (err: unknown) {
-        if (err instanceof ApiClientError && err.code === 'ABORTED') {
+        if (err instanceof GeminiChatError && err.aborted) {
           upsertSession(baseSession);
           setLiveAnnouncement('Generation stopped.');
           return;
@@ -198,7 +199,8 @@ export function AssistantPage() {
         const errorMessage =
           err instanceof Error
             ? err.message
-            : 'Unable to reach Gemini right now. Please try again.';
+            : 'Unable to generate a response right now. Please try again.';
+        const errorDetails = err instanceof GeminiChatError ? err.details : undefined;
 
         const failedAssistantMsg: ChatMessage = {
           id: assistantMessageId,
@@ -207,6 +209,7 @@ export function AssistantPage() {
           timestamp: new Date().toISOString(),
           status: 'error',
           errorMessage,
+          errorDetails,
         };
 
         upsertSession({
@@ -222,8 +225,38 @@ export function AssistantPage() {
         setIsLoading(false);
         setIsAwaitingFirstToken(false);
       }
+
+      // Save to Firestore strictly in its own try/catch after the reply completes.
+      // A save error must only show a small toast and never "Response failed".
+      if (completedAssistantMsg) {
+        try {
+          let chatCreated = !(options?.isNewChat ?? false);
+          if (options?.pendingUserMessage) {
+            await persistMessageToCloud({
+              chatId: baseSession.id,
+              title: baseSession.title,
+              isNewChat: !chatCreated,
+              message: options.pendingUserMessage,
+            });
+            chatCreated = true;
+          }
+
+          await persistMessageToCloud({
+            chatId: baseSession.id,
+            title: baseSession.title,
+            isNewChat: !chatCreated,
+            message: completedAssistantMsg,
+          });
+        } catch (saveErr) {
+          console.error('[ApnaChit Assistant] Failed to save chat to Firestore:', saveErr);
+          showToast({
+            variant: 'error',
+            title: "Couldn't save this chat",
+          });
+        }
+      }
     },
-    [upsertSession, persistMessageToCloud]
+    [upsertSession, persistMessageToCloud, showToast]
   );
 
   const handleSendText = useCallback(
@@ -264,22 +297,12 @@ export function AssistantPage() {
       setInputValue('');
       upsertSession(nextSession);
 
-      // Save user message immediately to Firestore when signed in
-      await persistMessageToCloud({
-        chatId: nextSession.id,
-        title: nextSession.title,
+      await executeChatRequest(nextSession, {
+        pendingUserMessage: userMessage,
         isNewChat,
-        message: userMessage,
       });
-
-      const requestHistory: ChatRequestMessage[] = nextSession.messages.map((msg) => ({
-        role: msg.role,
-        content: msg.content,
-      }));
-
-      await executeChatRequest(nextSession, requestHistory);
     },
-    [activeSession, isLoading, upsertSession, persistMessageToCloud, executeChatRequest]
+    [activeSession, isLoading, upsertSession, executeChatRequest]
   );
 
   const handleRetryMessage = useCallback(
@@ -300,12 +323,13 @@ export function AssistantPage() {
 
       upsertSession(cleanedSession);
 
-      const requestHistory: ChatRequestMessage[] = messagesWithoutFailed.map((msg) => ({
-        role: msg.role,
-        content: msg.content,
-      }));
+      const lastMessage = messagesWithoutFailed[messagesWithoutFailed.length - 1];
+      const isNewChat = messagesWithoutFailed.length === 1;
 
-      await executeChatRequest(cleanedSession, requestHistory);
+      await executeChatRequest(cleanedSession, {
+        pendingUserMessage: lastMessage?.role === 'user' ? lastMessage : undefined,
+        isNewChat,
+      });
     },
     [activeSession, isLoading, upsertSession, executeChatRequest]
   );

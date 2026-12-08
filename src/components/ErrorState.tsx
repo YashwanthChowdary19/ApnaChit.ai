@@ -6,6 +6,8 @@ export interface ErrorStateProps {
   title?: string;
   /** User-facing explanation of what failed. */
   message: string;
+  /** Optional small diagnostic details line (never contains secrets). */
+  details?: string;
   /** Callback invoked when the user clicks Retry. */
   onRetry?: () => void;
   /** Label for the retry action button. */
@@ -21,6 +23,7 @@ export interface ErrorStateProps {
 export function ErrorState({
   title = 'Unable to load data',
   message,
+  details,
   onRetry,
   retryLabel = 'Retry',
   compact = false,
@@ -40,8 +43,15 @@ export function ErrorState({
         <div className="flex items-start gap-2.5 min-w-0">
           <AlertCircle className="h-4 w-4 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="min-w-0">
-            <span className="font-semibold text-red-950">{title}: </span>
-            <span className="text-red-800">{message}</span>
+            <div>
+              <span className="font-semibold text-red-950">{title}: </span>
+              <span className="text-red-800">{message}</span>
+            </div>
+            {details && (
+              <p className="mt-1 text-xs text-red-700/85 break-words font-mono">
+                Details: {details}
+              </p>
+            )}
           </div>
         </div>
         {onRetry && (
