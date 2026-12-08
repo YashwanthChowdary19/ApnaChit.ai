@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Calculator, Gavel, Plus } from 'lucide-react';
 import { Button, getButtonClassName } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -18,10 +19,12 @@ import {
   subscribeGroupAuctions,
   subscribeGroupMembers,
 } from '../../lib/dashboardApi';
-import { formatDate, formatIndianCurrency } from '../../lib/format';
+import { formatDate, formatIndianCurrency, useFormatSettings } from '../../lib/format';
 import type { Auction, Membership } from '../../types/dashboard';
 
 export function OrganizerAuctionsPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
   const { requireKyc } = useKycGuard();
   const { showToast } = useToast();
   const { groups, loading: groupsLoading, error: groupsError } = useOrganizerGroups();
@@ -255,10 +258,10 @@ export function OrganizerAuctionsPage() {
         {/* Record Auction Form */}
         <Card padding="lg" className="lg:col-span-7">
           <h2 className="font-display text-base font-semibold text-slate-950">
-            Record monthly auction
+            {t('dashboard:organizer.auctions.heading')}
           </h2>
           <p className="mt-0.5 text-xs text-slate-500">
-            Select the group, winning subscriber, and winning discount or bid amount.
+            {t('dashboard:organizer.auctions.subtitle')}
           </p>
 
           <form onSubmit={(e) => void handleRecordAuction(e)} className="mt-5 space-y-4">
@@ -392,7 +395,7 @@ export function OrganizerAuctionsPage() {
                 disabled={activeMembers.length === 0}
                 leftIcon={<Gavel className="h-4 w-4" />}
               >
-                Save auction result
+                {t('dashboard:organizer.auctions.recordAuction')}
               </Button>
             </div>
           </form>

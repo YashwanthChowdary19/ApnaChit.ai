@@ -1,4 +1,6 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import {
   Briefcase,
   Compass,
@@ -19,126 +21,149 @@ import {
 } from '../../components/DashboardLayout';
 import { useAuth } from '../../hooks/useAuth';
 
-function getMemberRouteMeta(pathname: string): {
+function getMemberRouteMeta(
+  pathname: string,
+  t: TFunction<['dashboard', 'common']>
+): {
   title: string;
   breadcrumbs: BreadcrumbItem[];
 } {
+  const memberLabel = t('common:status.member');
   if (pathname === '/member' || pathname === '/member/') {
     return {
-      title: 'Overview',
-      breadcrumbs: [{ label: 'Member' }, { label: 'Overview' }],
+      title: t('dashboard:nav.overview'),
+      breadcrumbs: [{ label: memberLabel }, { label: t('dashboard:nav.overview') }],
     };
   }
   if (pathname.startsWith('/member/groups/')) {
     return {
-      title: 'Group Details',
+      title: t('dashboard:nav.groupDetails'),
       breadcrumbs: [
-        { label: 'Member', to: '/member' },
-        { label: 'My Groups', to: '/member/groups' },
-        { label: 'Details' },
+        { label: memberLabel, to: '/member' },
+        { label: t('dashboard:nav.myGroups'), to: '/member/groups' },
+        { label: t('dashboard:nav.details') },
       ],
     };
   }
   if (pathname.startsWith('/member/groups')) {
     return {
-      title: 'My Groups',
-      breadcrumbs: [{ label: 'Member', to: '/member' }, { label: 'My Groups' }],
+      title: t('dashboard:nav.myGroups'),
+      breadcrumbs: [
+        { label: memberLabel, to: '/member' },
+        { label: t('dashboard:nav.myGroups') },
+      ],
     };
   }
   if (pathname.startsWith('/member/browse')) {
     return {
-      title: 'Browse Groups',
-      breadcrumbs: [{ label: 'Member', to: '/member' }, { label: 'Browse Groups' }],
+      title: t('dashboard:nav.browseGroups'),
+      breadcrumbs: [
+        { label: memberLabel, to: '/member' },
+        { label: t('dashboard:nav.browseGroups') },
+      ],
     };
   }
   if (pathname.startsWith('/member/payments')) {
     return {
-      title: 'Payments',
-      breadcrumbs: [{ label: 'Member', to: '/member' }, { label: 'Payments' }],
+      title: t('dashboard:nav.payments'),
+      breadcrumbs: [
+        { label: memberLabel, to: '/member' },
+        { label: t('dashboard:nav.payments') },
+      ],
     };
   }
   if (pathname.startsWith('/member/payouts')) {
     return {
-      title: 'Payouts',
-      breadcrumbs: [{ label: 'Member', to: '/member' }, { label: 'Payouts' }],
+      title: t('dashboard:nav.payouts'),
+      breadcrumbs: [
+        { label: memberLabel, to: '/member' },
+        { label: t('dashboard:nav.payouts') },
+      ],
     };
   }
   if (pathname.startsWith('/member/gmail')) {
     return {
-      title: 'Gmail',
-      breadcrumbs: [{ label: 'Member', to: '/member' }, { label: 'Gmail' }],
+      title: t('dashboard:nav.gmail'),
+      breadcrumbs: [
+        { label: memberLabel, to: '/member' },
+        { label: t('dashboard:nav.gmail') },
+      ],
     };
   }
   if (pathname.startsWith('/member/profile')) {
     return {
-      title: 'Profile',
-      breadcrumbs: [{ label: 'Member', to: '/member' }, { label: 'Profile' }],
+      title: t('dashboard:nav.profile'),
+      breadcrumbs: [
+        { label: memberLabel, to: '/member' },
+        { label: t('dashboard:nav.profile') },
+      ],
     };
   }
   return {
-    title: 'Member Dashboard',
-    breadcrumbs: [{ label: 'Member', to: '/member' }],
+    title: t('dashboard:workspaces.memberDashboard'),
+    breadcrumbs: [{ label: memberLabel, to: '/member' }],
   };
 }
 
 export function MemberLayout() {
+  const { t } = useTranslation(['dashboard', 'common']);
   const { role } = useAuth();
   const location = useLocation();
 
-  const meta = getMemberRouteMeta(location.pathname);
+  const meta = getMemberRouteMeta(location.pathname, t);
 
   const navItems: DashboardNavItem[] = [
     {
       to: '/member',
-      label: 'Overview',
+      label: t('dashboard:nav.overview'),
       icon: <LayoutDashboard className="h-4 w-4" />,
       end: true,
     },
     {
       to: '/member/groups',
-      label: 'My Groups',
+      label: t('dashboard:nav.myGroups'),
       icon: <Users className="h-4 w-4" />,
     },
     {
       to: '/member/browse',
-      label: 'Browse Groups',
+      label: t('dashboard:nav.browseGroups'),
       icon: <Compass className="h-4 w-4" />,
     },
     {
       to: '/member/payments',
-      label: 'Payments',
+      label: t('dashboard:nav.payments'),
       icon: <CreditCard className="h-4 w-4" />,
     },
     {
       to: '/member/payouts',
-      label: 'Payouts',
+      label: t('dashboard:nav.payouts'),
       icon: <Wallet className="h-4 w-4" />,
     },
     {
       to: '/kyc',
-      label: 'KYC Verification',
+      label: t('dashboard:nav.kycVerification'),
       icon: <ShieldCheck className="h-4 w-4" />,
     },
     {
       to: '/member/gmail',
-      label: 'Gmail',
+      label: t('dashboard:nav.gmail'),
       icon: <Mail className="h-4 w-4" />,
     },
     {
       to: '/member/profile',
-      label: 'Profile',
+      label: t('dashboard:nav.profile'),
       icon: <UserCircle className="h-4 w-4" />,
     },
     {
       to: '/assistant',
-      label: 'Chit Fund Assistant',
+      label: t('common:nav.chitFundAssistant'),
       icon: <MessageSquareText className="h-4 w-4" />,
     },
   ];
 
   return (
     <DashboardLayout
-      workspaceLabel="Member Portal"
+      workspaceLabel={t('dashboard:workspaces.memberPortal')}
       pageTitle={meta.title}
       breadcrumbs={meta.breadcrumbs}
       navItems={navItems}
@@ -153,7 +178,7 @@ export function MemberLayout() {
             })}
           >
             <Briefcase className="h-4 w-4 text-brand-700" aria-hidden="true" />
-            <span>Become an organizer</span>
+            <span>{t('dashboard:nav.becomeOrganizer')}</span>
           </Link>
         ) : undefined
       }

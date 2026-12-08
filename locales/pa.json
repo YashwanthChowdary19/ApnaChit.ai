@@ -1,0 +1,784 @@
+{
+  "common": {
+    "brandName": "ApnaChit",
+    "appTitle": "ApnaChit — ਤੁਹਾਡਾ ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ",
+    "skipToContent": "ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ",
+    "skipToMain": "ਮੁੱਖ ਸਮੱਗਰੀ 'ਤੇ ਜਾਓ",
+    "nav": {
+      "primary": "ਮੁੱਖ ਨੈਵੀਗੇਸ਼ਨ",
+      "mobile": "ਮੋਬਾਈਲ ਨੈਵੀਗੇਸ਼ਨ",
+      "home": "ਹੋਮ",
+      "assistant": "ਸਹਾਇਕ",
+      "about": "ਸਾਡੇ ਬਾਰੇ",
+      "contact": "ਸੰਪਰਕ",
+      "signIn": "ਸਾਈਨ ਇਨ",
+      "signOut": "ਸਾਈਨ ਆਉਟ",
+      "getStarted": "ਸ਼ੁਰੂ ਕਰੋ",
+      "dashboard": "ਡੈਸ਼ਬੋਰਡ",
+      "myDashboard": "ਮੇਰਾ ਡੈਸ਼ਬੋਰਡ",
+      "publicHomepage": "ਜਨਤਕ ਹੋਮਪੇਜ",
+      "account": "ਖਾਤਾ",
+      "openAccountMenu": "ਖਾਤਾ ਮੀਨੂ ਖੋਲ੍ਹੋ",
+      "openMenu": "ਨੈਵੀਗੇਸ਼ਨ ਮੀਨੂ ਖੋਲ੍ਹੋ",
+      "closeMenu": "ਨੈਵੀਗੇਸ਼ਨ ਮੀਨੂ ਬੰਦ ਕਰੋ",
+      "openSidebar": "ਨੈਵੀਗੇਸ਼ਨ ਸਾਈਡਬਾਰ ਖੋਲ੍ਹੋ",
+      "closeSidebar": "ਸਾਈਡਬਾਰ ਨੈਵੀਗੇਸ਼ਨ ਬੰਦ ਕਰੋ",
+      "breadcrumb": "ਬ੍ਰੈੱਡਕ੍ਰੰਬ",
+      "switchView": "ਦ੍ਰਿਸ਼ ਬਦਲੋ",
+      "chitFundAssistant": "ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ",
+      "openAssistant": "ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ ਖੋਲ੍ਹੋ"
+    },
+    "footer": {
+      "tagline": "ਭਾਰਤ ਵਿੱਚ ਰੋਟੇਟਿੰਗ ਸੇਵਿੰਗਜ਼ ਗਰੁੱਪਾਂ (ਚਿੱਟ ਫੰਡਾਂ) ਨੂੰ ਸਮਝਣ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਲਈ ਸੰਰਚਿਤ ਸਾਧਨ ਅਤੇ ਸਪੱਸ਼ਟ ਮਾਰਗਦਰਸ਼ਨ।",
+      "platformHeading": "ਪਲੇਟਫਾਰਮ",
+      "accountHeading": "ਖਾਤਾ",
+      "languageHeading": "ਭਾਸ਼ਾ",
+      "createAccount": "ਖਾਤਾ ਬਣਾਓ",
+      "disclaimer": "ਬੇਦਾਅਵਾ: ApnaChit ਇੱਕ ਜਾਣਕਾਰੀ ਅਤੇ ਰਿਕਾਰਡ-ਕੀਪਿੰਗ ਸਹਾਇਕ ਹੈ ਅਤੇ ਇਹ ਕੋਈ ਲਾਇਸੈਂਸਸ਼ੁਦਾ ਵਿੱਤੀ, ਨਿਵੇਸ਼, ਟੈਕਸ, ਜਾਂ ਕਾਨੂੰਨੀ ਸਲਾਹਕਾਰ ਨਹੀਂ ਹੈ। ਵਿੱਤੀ ਵਚਨਬੱਧਤਾਵਾਂ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਹਮੇਸ਼ਾਂ ਲਾਗੂ ਕਾਨੂੰਨਾਂ ਅਧੀਨ ਚਿੱਟ ਫੰਡ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ ਅਤੇ ਅਧਿਕਾਰਤ ਸ਼ਰਤਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ।",
+      "copyright": "© {{year}} ApnaChit",
+      "social": {
+        "website": "ApnaChit ਵੈੱਬਸਾਈਟ",
+        "linkedin": "LinkedIn 'ਤੇ ApnaChit",
+        "share": "ApnaChit ਸਾਂਝਾ ਕਰੋ",
+        "email": "ApnaChit ਨੂੰ ਈਮੇਲ ਕਰੋ"
+      }
+    },
+    "language": {
+      "changeLanguage": "ਭਾਸ਼ਾ ਬਦਲੋ",
+      "selectLanguage": "ਭਾਸ਼ਾ ਚੁਣੋ",
+      "searchPlaceholder": "ਭਾਸ਼ਾ ਖੋਜੋ…",
+      "noResults": "ਕੋਈ ਮੇਲ ਖਾਂਦੀ ਭਾਸ਼ਾ ਨਹੀਂ ਮਿਲੀ।",
+      "machineNotice": "ਇਹ ਭਾਸ਼ਾ ਸਵੈਚਲਿਤ ਤੌਰ 'ਤੇ ਅਨੁਵਾਦ ਕੀਤੀ ਗਈ ਹੈ ਅਤੇ ਇਸ ਵਿੱਚ ਗਲਤੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ।",
+      "currentLanguage": "ਮੌਜੂਦਾ ਭਾਸ਼ਾ: {{name}}",
+      "updatedToast": "ਭਾਸ਼ਾ {{name}} ਵਿੱਚ ਬਦਲ ਦਿੱਤੀ ਗਈ",
+      "saveFailed": "ਤੁਹਾਡੇ ਖਾਤੇ ਨਾਲ ਭਾਸ਼ਾ ਤਰਜੀਹ ਸਿੰਕ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ।"
+    },
+    "actions": {
+      "save": "ਸੇਵ ਕਰੋ",
+      "saving": "ਸੇਵ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",
+      "cancel": "ਰੱਦ ਕਰੋ",
+      "close": "ਬੰਦ ਕਰੋ",
+      "confirm": "ਪੁਸ਼ਟੀ ਕਰੋ",
+      "retry": "ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+      "dismiss": "ਖਾਰਜ ਕਰੋ",
+      "refresh": "ਰਿਫ੍ਰੈਸ਼ ਕਰੋ",
+      "back": "ਪਿੱਛੇ",
+      "next": "ਅੱਗੇ",
+      "previous": "ਪਿਛਲਾ",
+      "continue": "ਜਾਰੀ ਰੱਖੋ",
+      "submit": "ਜਮ੍ਹਾਂ ਕਰੋ",
+      "edit": "ਸੋਧੋ",
+      "delete": "ਮਿਟਾਓ",
+      "remove": "ਹਟਾਓ",
+      "view": "ਦੇਖੋ",
+      "viewDetails": "ਵੇਰਵੇ ਦੇਖੋ",
+      "open": "ਖੋਲ੍ਹੋ",
+      "approve": "ਮਨਜ਼ੂਰ ਕਰੋ",
+      "reject": "ਅਸਵੀਕਾਰ ਕਰੋ",
+      "exportCsv": "CSV ਨਿਰਯਾਤ ਕਰੋ",
+      "reloadPage": "ਪੰਨਾ ਰੀਲੋਡ ਕਰੋ",
+      "search": "ਖੋਜੋ",
+      "filter": "ਫਿਲਟਰ ਕਰੋ",
+      "all": "ਸਾਰੇ",
+      "clear": "ਸਾਫ਼ ਕਰੋ",
+      "apply": "ਲਾਗੂ ਕਰੋ",
+      "create": "ਬਣਾਓ",
+      "update": "ਅੱਪਡੇਟ ਕਰੋ",
+      "download": "ਡਾਊਨਲੋਡ ਕਰੋ"
+    },
+    "status": {
+      "admin": "ਐਡਮਿਨ",
+      "organizer": "ਆਰਗੇਨਾਈਜ਼ਰ",
+      "member": "ਮੈਂਬਰ",
+      "draft": "ਡਰਾਫਟ",
+      "open": "ਖੁੱਲ੍ਹਾ",
+      "running": "ਚੱਲ ਰਿਹਾ",
+      "completed": "ਪੂਰਾ ਹੋਇਆ",
+      "suspended": "ਮੁਅੱਤਲ",
+      "pending": "ਬਕਾਇਆ",
+      "active": "ਸਰਗਰਮ",
+      "approved": "ਮਨਜ਼ੂਰ",
+      "rejected": "ਅਸਵੀਕਾਰ",
+      "removed": "ਹਟਾਇਆ ਗਿਆ",
+      "paid": "ਭੁਗਤਾਨ ਹੋਇਆ",
+      "partial": "ਅੰਸ਼ਕ",
+      "overdue": "ਮਿਆਦ ਪੁੱਗੀ",
+      "processing": "ਪ੍ਰਕਿਰਿਆ ਅਧੀਨ",
+      "new": "ਨਵਾਂ",
+      "inProgress": "ਪ੍ਰਗਤੀ ਅਧੀਨ",
+      "resolved": "ਹੱਲ ਹੋਇਆ",
+      "notSubmitted": "ਜਮ੍ਹਾਂ ਨਹੀਂ ਕੀਤਾ",
+      "needsMoreInfo": "ਹੋਰ ਜਾਣਕਾਰੀ ਲੋੜੀਂਦੀ ਹੈ",
+      "disabled": "ਅਸਮਰੱਥ",
+      "sent": "ਭੇਜਿਆ ਗਿਆ",
+      "failed": "ਅਸਫਲ",
+      "unknown": "ਅਣਜਾਣ"
+    },
+    "table": {
+      "searchPlaceholder": "ਰਿਕਾਰਡ ਖੋਜੋ…",
+      "noRecords": "ਕੋਈ ਰਿਕਾਰਡ ਨਹੀਂ ਮਿਲਿਆ",
+      "noMatchingRecords": "ਕੋਈ ਮੇਲ ਖਾਂਦਾ ਰਿਕਾਰਡ ਨਹੀਂ ਮਿਲਿਆ।",
+      "showingRange": "{{total}} ਵਿੱਚੋਂ {{start}}–{{end}} ਦਿਖਾਇਆ ਜਾ ਰਿਹਾ ਹੈ",
+      "pageOf": "ਪੰਨਾ {{page}} / {{totalPages}}"
+    },
+    "units": {
+      "months_one": "{{count}} ਮਹੀਨਾ",
+      "months_other": "{{count}} ਮਹੀਨੇ",
+      "members_one": "{{count}} ਮੈਂਬਰ",
+      "members_other": "{{count}} ਮੈਂਬਰ",
+      "monthNumber": "ਮਹੀਨਾ {{month}}",
+      "seconds": "{{count}} ਸਕਿੰਟ",
+      "perMonth": "/ ਮਹੀਨਾ",
+      "percent": "{{value}}%"
+    },
+    "memberFallback": "ApnaChit ਮੈਂਬਰ",
+    "userFallback": "ApnaChit ਵਰਤੋਂਕਾਰ",
+    "foremanFallback": "ਫੋਰਮੈਨ",
+    "notAvailable": "—",
+    "detailsPrefix": "ਵੇਰਵੇ:"
+  },
+  "home": {
+    "eyebrow": "ਰੋਟੇਟਿੰਗ ਸੇਵਿੰਗਜ਼ ਗਰੁੱਪਾਂ ਲਈ ਸਪੱਸ਼ਟਤਾ",
+    "heroTitle": "ApnaChit: ਤੁਹਾਡਾ ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ",
+    "heroSubtitle": "ਜਾਣੋ ਕਿ ਭਾਰਤੀ ਚਿੱਟ ਫੰਡ ਕਿਵੇਂ ਕੰਮ ਕਰਦੇ ਹਨ, ਨਿਲਾਮੀ ਬੋਲੀਆਂ ਅਤੇ ਮਹੀਨਾਵਾਰ ਲਾਭਾਂਸ਼ (ਡਿਵੀਡੈਂਡ) ਦੀ ਗਣਨਾ ਸਮਝੋ, ਅਤੇ ਹਰੇਕ ਮੈਂਬਰ ਲਈ ਬੱਚਤ ਗਰੁੱਪ ਦੇ ਰਿਕਾਰਡ ਸਪੱਸ਼ਟ ਰੱਖੋ।",
+    "chatWithAssistant": "ਸਹਾਇਕ ਨਾਲ ਗੱਲਬਾਤ ਕਰੋ",
+    "openDashboard": "ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ",
+    "statsHeading": "ਪਲੇਟਫਾਰਮ ਅੰਕੜੇ",
+    "stats": {
+      "activeGroups": "ਸਰਗਰਮ ਗਰੁੱਪ",
+      "totalSaved": "ਕੁੱਲ ਬੱਚਤ (₹)",
+      "members": "ਮੈਂਬਰ",
+      "payoutsCompleted": "ਪੂਰੇ ਹੋਏ ਭੁਗਤਾਨ",
+      "unavailable": "ਲਾਈਵ ਪਲੇਟਫਾਰਮ ਅੰਕੜੇ ਫਿਲਹਾਲ ਉਪਲਬਧ ਨਹੀਂ ਹਨ ({{error}})"
+    },
+    "features": {
+      "eyebrow": "ਮੁੱਖ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ",
+      "title": "ਚਿੱਟ ਫੰਡ ਪ੍ਰਣਾਲੀ ਲਈ ਬਣਾਏ ਗਏ ਵਿਹਾਰਕ ਸਾਧਨ",
+      "subtitle": "ਨਿਲਾਮੀ, ਲਾਭਾਂਸ਼, ਸਮਾਂ-ਸਾਰਣੀ ਅਤੇ ਗਰੁੱਪ ਰਿਕਾਰਡ-ਕੀਪਿੰਗ ਤੋਂ ਅੰਦਾਜ਼ੇ ਹਟਾਉਣ ਲਈ ਤਿਆਰ ਕੀਤਾ ਗਿਆ।",
+      "groupManagement": {
+        "title": "ਗਰੁੱਪ ਪ੍ਰਬੰਧਨ",
+        "description": "ਮੈਂਬਰ ਸੂਚੀਆਂ, ਚਿੱਟ ਪੂਲ ਮੁੱਲ, ਮਿਆਦ ਅਤੇ ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤ ਨਿਯਮਾਂ ਨੂੰ ਇੱਕ ਸਪੱਸ਼ਟ ਵਰਕਸਪੇਸ ਵਿੱਚ ਵਿਵਸਥਿਤ ਕਰੋ।"
+      },
+      "auctionCalculator": {
+        "title": "ਨਿਲਾਮੀ ਅਤੇ ਬੋਲੀ ਕੈਲਕੁਲੇਟਰ",
+        "description": "ਬੋਲੀ ਲਗਾਉਣ ਜਾਂ ਦਰਜ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਰਿਵਰਸ-ਨਿਲਾਮੀ ਛੋਟ, ਫੋਰਮੈਨ ਕਮਿਸ਼ਨ ਅਤੇ ਸ਼ੁੱਧ ਇਨਾਮੀ ਰਕਮ ਦਾ ਅੰਦਾਜ਼ਾ ਲਗਾਓ।"
+      },
+      "payoutSchedule": {
+        "title": "ਭੁਗਤਾਨ ਸਮਾਂ-ਸਾਰਣੀ ਟਰੈਕਿੰਗ",
+        "description": "ਆਪਣੇ ਚਿੱਟ ਗਰੁੱਪ ਦੀ ਪੂਰੀ ਮਿਆਦ ਦੌਰਾਨ ਡਰਾਅ ਦੀਆਂ ਤਾਰੀਖਾਂ, ਇਨਾਮ ਜੇਤੂਆਂ ਅਤੇ ਬਾਕੀ ਕਿਸ਼ਤਾਂ ਦੇ ਚੱਕਰਾਂ ਦੀ ਨਿਗਰਾਨੀ ਕਰੋ।"
+      },
+      "dividendCalc": {
+        "title": "ਕਰਜ਼ਾ ਅਤੇ ਲਾਭਾਂਸ਼ ਗਣਨਾ",
+        "description": "ਪ੍ਰਤੀ ਮੈਂਬਰ ਮਹੀਨਾਵਾਰ ਲਾਭਾਂਸ਼ ਵੰਡ ਨੂੰ ਸਮਝੋ ਅਤੇ ਬੱਚਤ ਰਿਟਰਨ ਨਾਲ ਉਧਾਰ ਲਾਗਤ ਦੀ ਤੁਲਨਾ ਕਰੋ।"
+      },
+      "aiAssistant": {
+        "title": "AI ਸਹਾਇਕ",
+        "description": "ਜਦੋਂ ਵੀ ਤੁਹਾਨੂੰ ਸਪੱਸ਼ਟਤਾ ਦੀ ਲੋੜ ਹੋਵੇ, ਚਿੱਟ ਫੰਡ ਨਿਯਮਾਂ, ਨਿਲਾਮੀ ਬੋਲੀ, ਲਾਭਾਂਸ਼ ਗਣਿਤ ਅਤੇ ਜੋਖਮਾਂ ਬਾਰੇ ਸਧਾਰਨ ਭਾਸ਼ਾ ਵਿੱਚ ਸਵਾਲ ਪੁੱਛੋ।"
+      },
+      "transparentRecords": {
+        "title": "ਸੁਰੱਖਿਅਤ ਅਤੇ ਪਾਰਦਰਸ਼ੀ ਰਿਕਾਰਡ",
+        "description": "ਕਿਸ਼ਤਾਂ, ਜਿੱਤਣ ਵਾਲੀਆਂ ਬੋਲੀਆਂ ਅਤੇ ਭੁਗਤਾਨਾਂ ਦਾ ਇੱਕਸਾਰ ਖਾਤਾ ਰੱਖੋ ਤਾਂ ਜੋ ਹਰ ਮੈਂਬਰ ਇੱਕੋ ਅੰਕੜੇ ਦੇਖ ਸਕੇ।"
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ",
+      "title": "ਪਹਿਲੇ ਸਵਾਲ ਤੋਂ ਅੰਤਿਮ ਭੁਗਤਾਨ ਤੱਕ ਸਪੱਸ਼ਟ ਪ੍ਰਕਿਰਿਆ",
+      "subtitle": "ਭਾਵੇਂ ਤੁਸੀਂ ਪਹਿਲੀ ਵਾਰ ਚਿੱਟ ਫੰਡ ਸਮਝ ਰਹੇ ਹੋ ਜਾਂ ਕਿਸੇ ਗਰੁੱਪ ਦਾ ਸੰਚਾਲਨ ਕਰ ਰਹੇ ਹੋ, ApnaChit ਹਰ ਕਦਮ ਨੂੰ ਪਾਰਦਰਸ਼ੀ ਰੱਖਦਾ ਹੈ।",
+      "step1": {
+        "title": "ਪ੍ਰਣਾਲੀ ਨੂੰ ਸਮਝੋ",
+        "description": "ਸ਼ਾਮਲ ਹੋਣ ਤੋਂ ਪਹਿਲਾਂ ਨਿਲਾਮੀ, ਫੋਰਮੈਨ ਕਮਿਸ਼ਨ, ਲਾਭਾਂਸ਼ ਵੰਡ ਅਤੇ ਮੁੱਖ ਜੋਖਮਾਂ ਨੂੰ ਸਮਝਣ ਲਈ ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ ਨਾਲ ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ।"
+      },
+      "step2": {
+        "title": "ਆਪਣੇ ਗਰੁੱਪ ਦੀ ਬਣਤਰ ਬਣਾਓ",
+        "description": "ਚਿੱਟ ਮੁੱਲ, ਮੈਂਬਰਾਂ ਦੀ ਗਿਣਤੀ, ਮਿਆਦ ਅਤੇ ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤ ਸਮਾਂ-ਸਾਰਣੀ ਦਰਜ ਕਰੋ ਤਾਂ ਜੋ ਪਹਿਲੇ ਚੱਕਰ ਤੋਂ ਹੀ ਹਰ ਨਿਯਮ ਸਪੱਸ਼ਟ ਹੋਵੇ।"
+      },
+      "step3": {
+        "title": "ਹਰ ਚੱਕਰ ਨੂੰ ਪਾਰਦਰਸ਼ੀ ਢੰਗ ਨਾਲ ਟਰੈਕ ਕਰੋ",
+        "description": "ਜਿੱਤਣ ਵਾਲੀਆਂ ਨਿਲਾਮੀ ਬੋਲੀਆਂ ਦਰਜ ਕਰੋ, ਮਹੀਨਾਵਾਰ ਮੈਂਬਰ ਲਾਭਾਂਸ਼ ਦੀ ਗਣਨਾ ਕਰੋ ਅਤੇ ਅੰਤਿਮ ਨਿਪਟਾਰੇ ਤੱਕ ਭੁਗਤਾਨ ਸਮਾਂ-ਸਾਰਣੀ ਵਿਵਸਥਿਤ ਰੱਖੋ।"
+      }
+    },
+    "cta": {
+      "title": "ਕੀ ਚਿੱਟ ਫੰਡ ਨਿਲਾਮੀ ਜਾਂ ਲਾਭਾਂਸ਼ ਬਾਰੇ ਕੋਈ ਸਵਾਲ ਹੈ?",
+      "subtitle": "ਗਣਨਾਵਾਂ ਸਮਝਣ, ਆਮ ਜੋਖਮਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰਨ ਜਾਂ ਰੋਟੇਟਿੰਗ ਸੇਵਿੰਗਜ਼ ਗਰੁੱਪ ਸਮਾਂ-ਸਾਰਣੀ ਬਣਾਉਣ ਲਈ ApnaChit ਸਹਾਇਕ ਖੋਲ੍ਹੋ।"
+    },
+    "illustration": {
+      "ariaLabel": "ApnaChit ਚਿੱਟ ਫੰਡ ਚੱਕਰ ਸੰਖੇਪ ਚਿੱਤਰ",
+      "badge": "ਚਿੱਟ ਚੱਕਰ ਖਾਤਾ",
+      "poolLabel": "ਚਿੱਟ ਪੂਲ",
+      "dividendLabel": "ਲਾਭਾਂਸ਼ ਵੰਡ",
+      "payoutLabel": "ਸ਼ੁੱਧ ਭੁਗਤਾਨ",
+      "transparentNote": "ਪਾਰਦਰਸ਼ੀ ਮਹੀਨਾਵਾਰ ਨਿਪਟਾਰਾ"
+    }
+  },
+  "assistant": {
+    "title": "ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ",
+    "historyHeading": "ਪਿਛਲੀਆਂ ਗੱਲਬਾਤਾਂ",
+    "mobileHistoryHeading": "ApnaChit ਇਤਿਹਾਸ",
+    "newChat": "ਨਵੀਂ ਗੱਲਬਾਤ",
+    "startNewChat": "ਨਵੀਂ ਗੱਲਬਾਤ ਸ਼ੁਰੂ ਕਰੋ",
+    "hideSidebar": "ਪਿਛਲੀਆਂ ਗੱਲਬਾਤਾਂ ਸਾਈਡਬਾਰ ਲੁਕਾਓ",
+    "showSidebar": "ਪਿਛਲੀਆਂ ਗੱਲਬਾਤਾਂ ਸਾਈਡਬਾਰ ਦਿਖਾਓ",
+    "openPastChats": "ਪਿਛਲੀਆਂ ਗੱਲਬਾਤਾਂ ਖੋਲ੍ਹੋ",
+    "closePastChats": "ਪਿਛਲੀਆਂ ਗੱਲਬਾਤਾਂ ਸਾਈਡਬਾਰ ਬੰਦ ਕਰੋ",
+    "savedHistoryLabel": "ਸੇਵ ਕੀਤਾ ਗੱਲਬਾਤ ਇਤਿਹਾਸ",
+    "loadingChats": "ਸੇਵ ਕੀਤੀਆਂ ਗੱਲਬਾਤਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ",
+    "loadingConversation": "ਗੱਲਬਾਤ ਲੋਡ ਹੋ ਰਹੀ ਹੈ",
+    "noSavedChatsTitle": "ਅਜੇ ਕੋਈ ਸੇਵ ਕੀਤੀ ਗੱਲਬਾਤ ਨਹੀਂ",
+    "noSavedChatsDesc": "ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ ਨਾਲ ਸ਼ੁਰੂ ਕੀਤੀਆਂ ਗੱਲਬਾਤਾਂ ਇੱਥੇ ਆਪਣੇ ਆਪ ਦਿਖਾਈ ਦੇਣਗੀਆਂ।",
+    "welcomeTitle": "ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ ਵਿੱਚ ਤੁਹਾਡਾ ਸੁਆਗਤ ਹੈ",
+    "welcomeDescription": "ਭਾਰਤੀ ਚਿੱਟ ਫੰਡਾਂ, ਨਿਲਾਮੀ ਛੋਟ, ਲਾਭਾਂਸ਼ ਗਣਨਾ, ਮੈਂਬਰ ਜ਼ਿੰਮੇਵਾਰੀਆਂ ਜਾਂ ਨਵਾਂ ਬੱਚਤ ਗਰੁੱਪ ਸ਼ੁਰੂ ਕਰਨ ਬਾਰੇ ਸਵਾਲ ਪੁੱਛੋ।",
+    "starters": {
+      "auction": "ਚਿੱਟ ਫੰਡ ਨਿਲਾਮੀ ਕਿਵੇਂ ਕੰਮ ਕਰਦੀ ਹੈ?",
+      "dividend": "ਚਿੱਟ ਲਈ ਲਾਭਾਂਸ਼ (ਡਿਵੀਡੈਂਡ) ਦੀ ਗਣਨਾ ਕਰੋ",
+      "risks": "ਚਿੱਟ ਗਰੁੱਪ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਦੇ ਕੀ ਜੋਖਮ ਹਨ?",
+      "setup": "ਨਵਾਂ ਗਰੁੱਪ ਸੈੱਟਅੱਪ ਕਰਨ ਵਿੱਚ ਮੇਰੀ ਮਦਦ ਕਰੋ"
+    },
+    "inputPlaceholder": "ਚਿੱਟ ਫੰਡ ਨਿਲਾਮੀ, ਲਾਭਾਂਸ਼, ਸਮਾਂ-ਸਾਰਣੀ ਜਾਂ ਗਰੁੱਪ ਸੈੱਟਅੱਪ ਬਾਰੇ ਪੁੱਛੋ…",
+    "inputAriaLabel": "ApnaChit ਸਹਾਇਕ ਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ",
+    "sendAriaLabel": "ਸੁਨੇਹਾ ਭੇਜੋ",
+    "stopGenerating": "ਜਵਾਬ ਰੋਕੋ",
+    "disclaimer": "AI ਗਲਤੀਆਂ ਕਰ ਸਕਦਾ ਹੈ। ਮਹੱਤਵਪੂਰਨ ਵਿੱਤੀ ਵੇਰਵਿਆਂ ਦੀ ਪੁਸ਼ਟੀ ਜ਼ਰੂਰ ਕਰੋ।",
+    "youLabel": "ਤੁਸੀਂ",
+    "assistantLabel": "ApnaChit ਸਹਾਇਕ",
+    "yourMessageAria": "ਤੁਹਾਡਾ ਸੁਨੇਹਾ",
+    "assistantResponseAria": "ਸਹਾਇਕ ਦਾ ਜਵਾਬ",
+    "chatMessagesAria": "ਗੱਲਬਾਤ ਸੁਨੇਹੇ",
+    "typingLabel": "ApnaChit ਸਹਾਇਕ ਸੋਚ ਰਿਹਾ ਹੈ…",
+    "responseFailed": "ਜਵਾਬ ਅਸਫਲ ਰਿਹਾ",
+    "fallbackError": "ਇਸ ਵੇਲੇ ਜਵਾਬ ਤਿਆਰ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "saveErrorToast": "ਇਹ ਗੱਲਬਾਤ ਸੇਵ ਨਹੀਂ ਕੀਤੀ ਜਾ ਸਕੀ",
+    "renameInputAria": "ਗੱਲਬਾਤ ਦਾ ਨਾਮ ਬਦਲੋ",
+    "saveChatTitleAria": "ਗੱਲਬਾਤ ਦਾ ਸਿਰਲੇਖ ਸੇਵ ਕਰੋ",
+    "cancelRenameAria": "ਨਾਮ ਬਦਲਣਾ ਰੱਦ ਕਰੋ",
+    "renameConversationAria": "ਗੱਲਬਾਤ {{title}} ਦਾ ਨਾਮ ਬਦਲੋ",
+    "deleteConversationAria": "ਗੱਲਬਾਤ {{title}} ਮਿਟਾਓ",
+    "guestImport": {
+      "prompt_one": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ {{count}} ਮਹਿਮਾਨ ਗੱਲਬਾਤ ਸੇਵ ਹੈ। ਕੀ ਇਸਨੂੰ ਆਪਣੇ ApnaChit ਖਾਤੇ ਵਿੱਚ ਸੇਵ ਕਰਨਾ ਹੈ?",
+      "prompt_other": "ਇਸ ਡਿਵਾਈਸ 'ਤੇ {{count}} ਮਹਿਮਾਨ ਗੱਲਬਾਤਾਂ ਸੇਵ ਹਨ। ਕੀ ਇਹਨਾਂ ਨੂੰ ਆਪਣੇ ApnaChit ਖਾਤੇ ਵਿੱਚ ਸੇਵ ਕਰਨਾ ਹੈ?",
+      "saveToAccount": "ਖਾਤੇ ਵਿੱਚ ਸੇਵ ਕਰੋ",
+      "importFailed": "ਆਯਾਤ ਅਸਫਲ ਰਿਹਾ"
+    },
+    "live": {
+      "waiting": "ApnaChit ਸਹਾਇਕ ਦੇ ਜਵਾਬ ਦੀ ਉਡੀਕ ਹੈ।",
+      "stopped": "ਜਵਾਬ ਤਿਆਰ ਕਰਨਾ ਰੋਕਿਆ ਗਿਆ।",
+      "replied": "ApnaChit ਸਹਾਇਕ ਨੇ ਜਵਾਬ ਦਿੱਤਾ।",
+      "errorPrefix": "ਗਲਤੀ: {{message}}"
+    }
+  },
+  "auth": {
+    "signInTitle": "ApnaChit ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ",
+    "signUpTitle": "ਆਪਣਾ ApnaChit ਖਾਤਾ ਬਣਾਓ",
+    "resetTitle": "ਆਪਣਾ ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਕਰੋ",
+    "signInSubtitle": "ਆਪਣੇ ApnaChit ਡੈਸ਼ਬੋਰਡ ਅਤੇ ਸੇਵ ਕੀਤੀਆਂ ਗੱਲਬਾਤਾਂ ਤੱਕ ਪਹੁੰਚ ਲਈ ਈਮੇਲ ਅਤੇ ਪਾਸਵਰਡ ਜਾਂ Google ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ।",
+    "signUpSubtitle": "ਆਪਣੇ ਡੈਸ਼ਬੋਰਡ ਤੱਕ ਪਹੁੰਚ ਅਤੇ ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ ਗੱਲਬਾਤਾਂ ਸਿੰਕ ਕਰਨ ਲਈ ਈਮੇਲ ਅਤੇ ਪਾਸਵਰਡ ਜਾਂ Google ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਅੱਪ ਕਰੋ।",
+    "resetSubtitle": "ਆਪਣੇ ਖਾਤੇ ਦੀ ਈਮੇਲ ਦਰਜ ਕਰੋ ਅਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ Firebase ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜਾਂਗੇ।",
+    "continueWithGoogle": "Google ਨਾਲ ਜਾਰੀ ਰੱਖੋ",
+    "signingIn": "ਸਾਈਨ ਇਨ ਹੋ ਰਿਹਾ ਹੈ…",
+    "orContinueWith": "ਜਾਂ ਇਸ ਨਾਲ ਜਾਰੀ ਰੱਖੋ",
+    "fullNameLabel": "ਪੂਰਾ ਨਾਮ",
+    "fullNamePlaceholder": "ਆਪਣਾ ਪੂਰਾ ਨਾਮ ਦਰਜ ਕਰੋ",
+    "emailLabel": "ਈਮੇਲ ਪਤਾ",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "ਪਾਸਵਰਡ",
+    "passwordPlaceholderSignIn": "ਆਪਣਾ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ",
+    "passwordPlaceholderSignUp": "ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰ",
+    "passwordHint": "ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦੀ ਵਰਤੋਂ ਕਰੋ।",
+    "confirmPasswordLabel": "ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ",
+    "confirmPasswordPlaceholder": "ਆਪਣਾ ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਦਰਜ ਕਰੋ",
+    "showPassword": "ਪਾਸਵਰਡ ਦਿਖਾਓ",
+    "hidePassword": "ਪਾਸਵਰਡ ਲੁਕਾਓ",
+    "showConfirmPassword": "ਪੁਸ਼ਟੀ ਪਾਸਵਰਡ ਦਿਖਾਓ",
+    "hideConfirmPassword": "ਪੁਸ਼ਟੀ ਪਾਸਵਰਡ ਲੁਕਾਓ",
+    "forgotPassword": "ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?",
+    "sendResetLink": "ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜੋ",
+    "backToSignIn": "ਸਾਈਨ ਇਨ 'ਤੇ ਵਾਪਸ ਜਾਓ",
+    "createAccountBtn": "ਖਾਤਾ ਬਣਾਓ",
+    "signInBtn": "ਸਾਈਨ ਇਨ",
+    "alreadyHaveAccount": "ਕੀ ਪਹਿਲਾਂ ਹੀ ਖਾਤਾ ਹੈ?",
+    "newToApnaChit": "ਕੀ ApnaChit 'ਤੇ ਨਵੇਂ ਹੋ?",
+    "createAnAccount": "ਇੱਕ ਖਾਤਾ ਬਣਾਓ",
+    "signedInWithGoogle": "Google ਨਾਲ ਸਾਈਨ ਇਨ ਕੀਤਾ",
+    "signedInWithEmail": "ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ ਕੀਤਾ",
+    "syncedDescription": "ਤੁਹਾਡਾ ਡੈਸ਼ਬੋਰਡ ਅਤੇ ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ ਗੱਲਬਾਤਾਂ ਤੁਹਾਡੇ ਖਾਤੇ ਨਾਲ ਸੁਰੱਖਿਅਤ ਢੰਗ ਨਾਲ ਸਿੰਕ ਹਨ।",
+    "openMyDashboard": "ਮੇਰਾ ਡੈਸ਼ਬੋਰਡ ਖੋਲ੍ਹੋ",
+    "openAssistant": "ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ ਖੋਲ੍ਹੋ",
+    "securityNotice": "ਪ੍ਰਮਾਣੀਕਰਨ Firebase Authentication ਦੁਆਰਾ ਸੁਰੱਖਿਅਤ ਹੈ। ਪਾਸਵਰਡ ਕਦੇ ਵੀ ਡੇਟਾਬੇਸ ਵਿੱਚ ਸਟੋਰ ਨਹੀਂ ਕੀਤੇ ਜਾਂਦੇ, ਅਤੇ ਤੁਹਾਡੀ ਪ੍ਰੋਫਾਈਲ ਤੇ ਗੱਲਬਾਤ ਇਤਿਹਾਸ ਤੁਹਾਡੇ ਖਾਤੇ ਤੱਕ ਨਿੱਜੀ ਰਹਿੰਦੇ ਹਨ।",
+    "resetSentNotice": "ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਲਿੰਕ {{email}} 'ਤੇ ਭੇਜ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਆਪਣਾ ਇਨਬਾਕਸ ਅਤੇ ਸਪੈਮ ਫੋਲਡਰ ਚੈੱਕ ਕਰੋ।",
+    "signInFailed": "ਸਾਈਨ ਇਨ ਅਸਫਲ ਰਿਹਾ",
+    "signUpFailed": "ਸਾਈਨ ਅੱਪ ਅਸਫਲ ਰਿਹਾ",
+    "resetFailed": "ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਅਸਫਲ ਰਿਹਾ",
+    "validation": {
+      "nameRequired": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਪੂਰਾ ਨਾਮ ਦਰਜ ਕਰੋ।",
+      "nameMinLength": "ਪੂਰਾ ਨਾਮ ਘੱਟੋ-ਘੱਟ 2 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+      "emailRequired": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।",
+      "emailInvalid": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।",
+      "passwordRequired": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਪਾਸਵਰਡ ਦਰਜ ਕਰੋ।",
+      "passwordMinLength": "ਪਾਸਵਰਡ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਦਾ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+      "confirmPasswordRequired": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਪਾਸਵਰਡ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।",
+      "passwordsMismatch": "ਪਾਸਵਰਡ ਮੇਲ ਨਹੀਂ ਖਾਂਦੇ।"
+    },
+    "firebaseErrors": {
+      "popupBlocked": "ਤੁਹਾਡੇ ਬ੍ਰਾਊਜ਼ਰ ਨੇ Google ਸਾਈਨ-ਇਨ ਪੌਪਅੱਪ ਬਲੌਕ ਕਰ ਦਿੱਤਾ। ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਸਾਈਟ ਲਈ ਪੌਪਅੱਪ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "networkFailed": "ਪ੍ਰਮਾਣੀਕਰਨ ਨਾਲ ਜੁੜਦੇ ਸਮੇਂ ਨੈੱਟਵਰਕ ਗਲਤੀ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "unauthorizedDomain": "ਇਹ ਡੋਮੇਨ ਅਜੇ ਸਾਈਨ-ਇਨ ਲਈ ਅਧਿਕਾਰਤ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ Firebase Auth ਅਧਿਕਾਰਤ ਡੋਮੇਨਾਂ ਦੀ ਜਾਂਚ ਕਰੋ।",
+      "operationNotAllowed": "ਇਹ ਸਾਈਨ-ਇਨ ਵਿਧੀ ਅਜੇ Firebase Console ਵਿੱਚ ਸਮਰੱਥ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ Authentication > Sign-in method ਅਧੀਨ Email/Password ਸਮਰੱਥ ਕਰੋ।",
+      "invalidCredential": "ਅਵੈਧ ਈਮੇਲ ਜਾਂ ਪਾਸਵਰਡ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਵੇਰਵੇ ਚੈੱਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "invalidEmail": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।",
+      "emailInUse": "ਇਸ ਈਮੇਲ ਵਾਲਾ ਖਾਤਾ ਪਹਿਲਾਂ ਹੀ ਮੌਜੂਦ ਹੈ। ਇਸ ਦੀ ਬਜਾਏ ਸਾਈਨ ਇਨ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+      "weakPassword": "ਪਾਸਵਰਡ ਬਹੁਤ ਕਮਜ਼ੋਰ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਘੱਟੋ-ਘੱਟ 6 ਅੱਖਰਾਂ ਵਾਲਾ ਪਾਸਵਰਡ ਚੁਣੋ।",
+      "tooManyRequests": "ਬਹੁਤ ਜ਼ਿਆਦਾ ਅਸਫਲ ਕੋਸ਼ਿਸ਼ਾਂ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਕੁਝ ਮਿੰਟ ਉਡੀਕ ਕਰੋ।",
+      "userDisabled": "ਇਹ ਖਾਤਾ ਅਸਮਰੱਥ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ApnaChit ਸਹਾਇਤਾ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
+      "generic": "ਇਸ ਵੇਲੇ ਪ੍ਰਮਾਣੀਕਰਨ ਪੂਰਾ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+    },
+    "disabled": {
+      "title": "ਖਾਤਾ ਅਸਮਰੱਥ ਹੈ",
+      "description": "ਤੁਹਾਡਾ ApnaChit ਖਾਤਾ ਇੱਕ ਪ੍ਰਸ਼ਾਸਕ ਦੁਆਰਾ ਅਸਮਰੱਥ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਜੇਕਰ ਤੁਹਾਨੂੰ ਲੱਗਦਾ ਹੈ ਕਿ ਇਹ ਗਲਤੀ ਹੈ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਸਹਾਇਤਾ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।"
+    },
+    "notAuthorized": {
+      "title": "ਪਹੁੰਚ ਸੀਮਤ ਹੈ",
+      "descriptionWithLabel": "ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਖਾਤਾ ਭੂਮਿਕਾ ਨਾਲ ਤੁਹਾਨੂੰ {{label}} ਦੇਖਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।",
+      "descriptionGeneric": "ਤੁਹਾਡੀ ਮੌਜੂਦਾ ਖਾਤਾ ਭੂਮਿਕਾ ਨਾਲ ਤੁਹਾਨੂੰ ਇਹ ਭਾਗ ਦੇਖਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।",
+      "goToMyDashboard": "ਮੇਰੇ ਡੈਸ਼ਬੋਰਡ 'ਤੇ ਜਾਓ",
+      "backToHome": "ਹੋਮਪੇਜ 'ਤੇ ਵਾਪਸ ਜਾਓ"
+    }
+  },
+  "contact": {
+    "eyebrow": "ਸੰਪਰਕ",
+    "title": "ApnaChit ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
+    "subtitle": "ਕੀ ਚਿੱਟ ਫੰਡ ਪ੍ਰਬੰਧਨ ਬਾਰੇ ਕੋਈ ਸਵਾਲ, ਸਹਾਇਕ ਬਾਰੇ ਫੀਡਬੈਕ ਜਾਂ ਭਾਈਵਾਲੀ ਦੀ ਪੁੱਛਗਿੱਛ ਹੈ? ਸਾਨੂੰ ਸੁਨੇਹਾ ਭੇਜੋ ਅਤੇ ਅਸੀਂ ਜਲਦੀ ਸਮੀਖਿਆ ਕਰਾਂਗੇ।",
+    "form": {
+      "nameLabel": "ਨਾਮ",
+      "namePlaceholder": "ਤੁਹਾਡਾ ਪੂਰਾ ਨਾਮ",
+      "emailLabel": "ਈਮੇਲ",
+      "emailPlaceholder": "you@example.com",
+      "subjectLabel": "ਵਿਸ਼ਾ",
+      "messageLabel": "ਸੁਨੇਹਾ",
+      "messagePlaceholder": "ਆਪਣੀ ਪੁੱਛਗਿੱਛ, ਸਹਾਇਤਾ ਬੇਨਤੀ ਜਾਂ ਫੀਡਬੈਕ ਦੇ ਵੇਰਵੇ ਸਾਂਝੇ ਕਰੋ…",
+      "privacyHint": "ਕਿਰਪਾ ਕਰਕੇ ਸੰਵੇਦਨਸ਼ੀਲ ਬੈਂਕ ਪਾਸਵਰਡ, OTP ਜਾਂ PAN ਨੰਬਰ ਸਾਂਝੇ ਕਰਨ ਤੋਂ ਬਚੋ।",
+      "cooldownNotice": "ਕੂਲਡਾਊਨ ਸਰਗਰਮ ਹੈ: ਤੁਸੀਂ {{seconds}} ਸਕਿੰਟਾਂ ਵਿੱਚ ਇੱਕ ਹੋਰ ਸੁਨੇਹਾ ਭੇਜ ਸਕਦੇ ਹੋ।",
+      "waitButton": "{{seconds}} ਸਕਿੰਟ ਉਡੀਕ ਕਰੋ",
+      "sendButton": "ਸੁਨੇਹਾ ਭੇਜੋ",
+      "submissionFailed": "ਜਮ੍ਹਾਂ ਕਰਨਾ ਅਸਫਲ ਰਿਹਾ",
+      "deliveryError": "ਅਸੀਂ ਇਸ ਵੇਲੇ ਤੁਹਾਡਾ ਸੁਨੇਹਾ ਨਹੀਂ ਭੇਜ ਸਕੇ। ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+    },
+    "subjects": {
+      "General enquiry": "ਆਮ ਪੁੱਛਗਿੱਛ",
+      "Support": "ਸਹਾਇਤਾ",
+      "Partnership": "ਭਾਈਵਾਲੀ",
+      "Feedback": "ਫੀਡਬੈਕ",
+      "Other": "ਹੋਰ"
+    },
+    "validation": {
+      "nameRequired": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਨਾਮ ਦਰਜ ਕਰੋ।",
+      "nameMax": "ਨਾਮ {{max}} ਅੱਖਰਾਂ ਜਾਂ ਇਸ ਤੋਂ ਘੱਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।",
+      "emailRequired": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।",
+      "emailInvalid": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਈਮੇਲ ਪਤਾ ਦਰਜ ਕਰੋ।",
+      "subjectInvalid": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ ਵਿਸ਼ਾ ਚੁਣੋ।",
+      "messageRequired": "ਕਿਰਪਾ ਕਰਕੇ ਆਪਣਾ ਸੁਨੇਹਾ ਦਰਜ ਕਰੋ।",
+      "messageMax": "ਸੁਨੇਹਾ {{max}} ਅੱਖਰਾਂ ਜਾਂ ਇਸ ਤੋਂ ਘੱਟ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ।"
+    },
+    "success": {
+      "toastTitle": "ਸੁਨੇਹਾ ਭੇਜਿਆ ਗਿਆ",
+      "toastDescription": "ਪੁਸ਼ਟੀ ਈਮੇਲ {{email}} 'ਤੇ ਭੇਜ ਦਿੱਤੀ ਗਈ ਹੈ।",
+      "heading": "ਸੁਨੇਹਾ ਪ੍ਰਾਪਤ ਹੋਇਆ",
+      "body": "{{subject}} ਸੰਬੰਧੀ ApnaChit ਨਾਲ ਸੰਪਰਕ ਕਰਨ ਲਈ ਧੰਨਵਾਦ। ਤੁਹਾਡੀ ਪੁੱਛਗਿੱਛ ਦਰਜ ਕਰ ਲਈ ਗਈ ਹੈ।",
+      "confirmationSent": "ਪੁਸ਼ਟੀ ਈਮੇਲ {{email}} 'ਤੇ ਭੇਜ ਦਿੱਤੀ ਗਈ ਹੈ।",
+      "sendAnother": "ਇੱਕ ਹੋਰ ਸੁਨੇਹਾ ਭੇਜੋ",
+      "sendAnotherCountdown": "ਇੱਕ ਹੋਰ ਸੁਨੇਹਾ ਭੇਜੋ ({{seconds}} ਸਕਿੰਟ)"
+    },
+    "infoPanel": {
+      "ariaLabel": "ਸਿੱਧੀ ਸੰਪਰਕ ਜਾਣਕਾਰੀ",
+      "heading": "ਸੰਪਰਕ ਜਾਣਕਾਰੀ",
+      "address": "ਪਤਾ",
+      "phone": "ਫ਼ੋਨ",
+      "email": "ਈਮੇਲ",
+      "workingHours": "ਕੰਮ ਦੇ ਘੰਟੇ",
+      "connect": "ਜੁੜੋ",
+      "notPublished": "ਸਿੱਧੇ ਫ਼ੋਨ, ਈਮੇਲ ਅਤੇ ਦਫ਼ਤਰ ਦੇ ਵੇਰਵੇ ਅਜੇ ਪ੍ਰਕਾਸ਼ਿਤ ਨਹੀਂ ਕੀਤੇ ਗਏ ਹਨ। ਆਪਣੀ ਪੁੱਛਗਿੱਛ ਸਿੱਧੇ ਭੇਜਣ ਲਈ ਇਸ ਪੰਨੇ 'ਤੇ ਫਾਰਮ ਦੀ ਵਰਤੋਂ ਕਰੋ।"
+    }
+  },
+  "about": {
+    "title": "ApnaChit ਬਾਰੇ",
+    "description": "ਸਾਡੇ ਮਿਸ਼ਨ, ਕਾਰਜਪ੍ਰਣਾਲੀ ਅਤੇ ApnaChit ਪਾਰਦਰਸ਼ੀ ਰੋਟੇਟਿੰਗ ਸੇਵਿੰਗਜ਼ ਰਿਕਾਰਡਾਂ ਦਾ ਸਮਰਥਨ ਕਿਵੇਂ ਕਰਦਾ ਹੈ, ਇਸ ਬਾਰੇ ਵੇਰਵੇ ਜਲਦੀ ਹੀ ਇੱਥੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕੀਤੇ ਜਾਣਗੇ।",
+    "notFoundTitle": "ਪੰਨਾ ਨਹੀਂ ਮਿਲਿਆ",
+    "notFoundDescription": "ਤੁਹਾਡੇ ਦੁਆਰਾ ਬੇਨਤੀ ਕੀਤਾ ਪੰਨਾ ਮੌਜੂਦ ਨਹੀਂ ਹੈ। ਹੋਮਪੇਜ 'ਤੇ ਵਾਪਸ ਜਾਓ ਜਾਂ ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ ਖੋਲ੍ਹੋ।",
+    "dashboardNotFoundDescription": "ਤੁਹਾਡੇ ਦੁਆਰਾ ਬੇਨਤੀ ਕੀਤਾ ਡੈਸ਼ਬੋਰਡ ਭਾਗ ਮੌਜੂਦ ਨਹੀਂ ਹੈ।",
+    "backToLabel": "{{label}} 'ਤੇ ਵਾਪਸ ਜਾਓ",
+    "returnHome": "ਹੋਮ 'ਤੇ ਵਾਪਸ ਜਾਓ",
+    "openAssistant": "ਸਹਾਇਕ ਖੋਲ੍ਹੋ"
+  },
+  "kyc": {
+    "title": "KYC ਪੁਸ਼ਟੀਕਰਨ",
+    "subtitle": "ਚਿੱਟ ਫੰਡ ਗਰੁੱਪ ਮੈਂਬਰਸ਼ਿਪ, ਭੁਗਤਾਨ, ਇਨਾਮੀ ਰਕਮ ਅਤੇ ਆਰਗੇਨਾਈਜ਼ਰ ਟੂਲਾਂ ਨੂੰ ਅਨਲੌਕ ਕਰਨ ਲਈ ਪਛਾਣ ਅਤੇ ਬੈਂਕ ਪੁਸ਼ਟੀਕਰਨ ਪੂਰਾ ਕਰੋ।",
+    "banner": {
+      "regionLabel": "KYC ਪੁਸ਼ਟੀਕਰਨ ਬੈਨਰ",
+      "pendingTitle": "KYC ਪੁਸ਼ਟੀਕਰਨ ਸਮੀਖਿਆ ਅਧੀਨ ਹੈ",
+      "needsMoreInfoTitle": "ਕਾਰਵਾਈ ਲੋੜੀਂਦੀ: ਹੋਰ KYC ਜਾਣਕਾਰੀ ਮੰਗੀ ਗਈ",
+      "rejectedTitle": "KYC ਪੁਸ਼ਟੀਕਰਨ ਮਨਜ਼ੂਰ ਨਹੀਂ ਹੋਇਆ",
+      "defaultTitle": "ਪੁਸ਼ਟੀਕਰਨ ਪੂਰਾ ਕਰੋ",
+      "pendingDesc": "ਤੁਹਾਡੇ KYC ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸਮੀਖਿਆ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ। ਮਨਜ਼ੂਰੀ ਮਿਲਣ 'ਤੇ ਗਰੁੱਪਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣਾ, ਭੁਗਤਾਨ ਅਤੇ ਗਰੁੱਪ ਕਾਰਵਾਈਆਂ ਅਨਲੌਕ ਹੋ ਜਾਣਗੀਆਂ।",
+      "needsMoreInfoDesc": "ਪ੍ਰਸ਼ਾਸਕ ਨੇ ਵਾਧੂ ਜਾਣਕਾਰੀ ਜਾਂ ਦਸਤਾਵੇਜ਼ ਦੁਬਾਰਾ ਅੱਪਲੋਡ ਕਰਨ ਦੀ ਬੇਨਤੀ ਕੀਤੀ ਹੈ। ਪੂਰੀ ਪਹੁੰਚ ਲਈ ਆਪਣੀ KYC ਅੱਪਡੇਟ ਕਰੋ।",
+      "rejectedDesc": "ਕਿਰਪਾ ਕਰਕੇ ਪ੍ਰਸ਼ਾਸਕ ਦੀ ਟਿੱਪਣੀ ਦੇਖੋ ਅਤੇ ਆਪਣੀ KYC ਪੁਸ਼ਟੀਕਰਨ ਦੁਬਾਰਾ ਜਮ੍ਹਾਂ ਕਰੋ।",
+      "defaultDesc": "ਗਰੁੱਪਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ, ਭੁਗਤਾਨ ਕਰਨ, ਇਨਾਮੀ ਰਕਮ ਪ੍ਰਾਪਤ ਕਰਨ ਜਾਂ ਚਿੱਟ ਗਰੁੱਪਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਲਾਜ਼ਮੀ KYC ਪੁਸ਼ਟੀਕਰਨ ਪੂਰਾ ਕਰੋ।",
+      "viewStatus": "ਸਥਿਤੀ ਦੇਖੋ",
+      "viewKycStatus": "KYC ਸਥਿਤੀ ਦੇਖੋ",
+      "updateKyc": "KYC ਅੱਪਡੇਟ ਕਰੋ",
+      "updateKycDocs": "KYC ਦਸਤਾਵੇਜ਼ ਅੱਪਡੇਟ ਕਰੋ",
+      "resubmitKyc": "KYC ਦੁਬਾਰਾ ਜਮ੍ਹਾਂ ਕਰੋ",
+      "completeVerification": "ਪੁਸ਼ਟੀਕਰਨ ਪੂਰਾ ਕਰੋ"
+    },
+    "gate": {
+      "heading": "KYC ਪੁਸ਼ਟੀਕਰਨ ਲੋੜੀਂਦਾ ਹੈ",
+      "pendingMsg": "ਤੁਹਾਡਾ KYC ਪੁਸ਼ਟੀਕਰਨ ਫਿਲਹਾਲ ਸਮੀਖਿਆ ਅਧੀਨ ਹੈ। ਪ੍ਰਸ਼ਾਸਕ ਦੁਆਰਾ ਦਸਤਾਵੇਜ਼ ਮਨਜ਼ੂਰ ਹੋਣ ਤੋਂ ਬਾਅਦ ਤੁਸੀਂ {{action}} ਕਰ ਸਕੋਗੇ।",
+      "needsMoreInfoMsg": "ਪ੍ਰਸ਼ਾਸਕ ਨੇ ਵਾਧੂ KYC ਜਾਣਕਾਰੀ ਜਾਂ ਸਪੱਸ਼ਟ ਦਸਤਾਵੇਜ਼ ਅੱਪਲੋਡ ਮੰਗੇ ਹਨ। {{action}} ਤੋਂ ਪਹਿਲਾਂ ਆਪਣੀ KYC ਅੱਪਡੇਟ ਕਰੋ।",
+      "rejectedMsg": "ਤੁਹਾਡੀ ਪਿਛਲੀ KYC ਅਰਜ਼ੀ ਮਨਜ਼ੂਰ ਨਹੀਂ ਹੋਈ ਸੀ। ਕਿਰਪਾ ਕਰਕੇ ਟਿੱਪਣੀ ਦੇਖੋ ਅਤੇ {{action}} ਲਈ ਆਪਣੀ KYC ਦੁਬਾਰਾ ਜਮ੍ਹਾਂ ਕਰੋ।",
+      "defaultMsg": "{{action}} ਤੋਂ ਪਹਿਲਾਂ ਲਾਜ਼ਮੀ KYC ਪੁਸ਼ਟੀਕਰਨ ਪੂਰਾ ਕਰੋ।"
+    },
+    "steps": {
+      "personal": "ਨਿੱਜੀ ਵੇਰਵੇ",
+      "identity": "ਪਛਾਣ ਸਬੂਤ",
+      "bank": "ਬੈਂਕ ਵੇਰਵੇ",
+      "roleDetails": "ਭੂਮਿਕਾ ਅਤੇ ਨਾਮਜ਼ਦ",
+      "documents": "ਦਸਤਾਵੇਜ਼ ਅੱਪਲੋਡ ਕਰੋ",
+      "review": "ਸਮੀਖਿਆ ਅਤੇ ਜਮ੍ਹਾਂ"
+    },
+    "fields": {
+      "applyingAs": "ਵਜੋਂ ਅਰਜ਼ੀ ਦੇ ਰਹੇ ਹੋ",
+      "memberRole": "ਚਿੱਟ ਫੰਡ ਮੈਂਬਰ",
+      "organizerRole": "ਚਿੱਟ ਫੰਡ ਆਰਗੇਨਾਈਜ਼ਰ (ਫੋਰਮੈਨ)",
+      "fullName": "ਪੂਰਾ ਕਾਨੂੰਨੀ ਨਾਮ",
+      "dateOfBirth": "ਜਨਮ ਮਿਤੀ",
+      "phone": "ਮੋਬਾਈਲ ਨੰਬਰ",
+      "address": "ਰਿਹਾਇਸ਼ੀ ਪਤਾ",
+      "city": "ਸ਼ਹਿਰ",
+      "state": "ਰਾਜ",
+      "pincode": "ਪਿੰਨ ਕੋਡ",
+      "aadhaarNumber": "Aadhaar ਨੰਬਰ (12 ਅੰਕ)",
+      "panNumber": "PAN ਨੰਬਰ (10 ਅੱਖਰ)",
+      "bankHolderName": "ਖਾਤਾ ਧਾਰਕ ਦਾ ਨਾਮ",
+      "bankName": "ਬੈਂਕ ਦਾ ਨਾਮ",
+      "bankAccountNumber": "ਬੈਂਕ ਖਾਤਾ ਨੰਬਰ",
+      "bankIfsc": "IFSC ਕੋਡ",
+      "firmName": "ਚਿੱਟ ਫੰਡ / ਫਰਮ ਦਾ ਨਾਮ",
+      "registrationNumber": "ਚਿੱਟ ਫੰਡ ਐਕਟ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਨੰਬਰ",
+      "gstNumber": "GSTIN (ਵਿਕਲਪਿਕ)",
+      "officeAddress": "ਰਜਿਸਟਰਡ ਦਫ਼ਤਰ ਦਾ ਪਤਾ",
+      "yearsOfExperience": "ਤਜਰਬੇ ਦੇ ਸਾਲ",
+      "occupation": "ਕਿੱਤਾ",
+      "incomeRange": "ਸਾਲਾਨਾ ਆਮਦਨ ਸੀਮਾ",
+      "nomineeName": "ਨਾਮਜ਼ਦ ਵਿਅਕਤੀ ਦਾ ਪੂਰਾ ਨਾਮ",
+      "nomineeRelationship": "ਨਾਮਜ਼ਦ ਨਾਲ ਰਿਸ਼ਤਾ",
+      "nomineePhone": "ਨਾਮਜ਼ਦ ਦਾ ਫ਼ੋਨ ਨੰਬਰ",
+      "references": "ਚਰਿੱਤਰ / ਵਪਾਰਕ ਹਵਾਲੇ"
+    },
+    "docs": {
+      "aadhaarPdf": "Aadhaar ਕਾਰਡ (PDF)",
+      "panPdf": "PAN ਕਾਰਡ (PDF)",
+      "selfiePhoto": "ਪਾਸਪੋਰਟ ਫੋਟੋ / ਸੈਲਫੀ (JPG/PNG)",
+      "addressProofPdf": "ਪਤੇ ਦਾ ਸਬੂਤ (PDF)",
+      "bankProofPdf": "ਬੈਂਕ ਸਟੇਟਮੈਂਟ / ਰੱਦ ਕੀਤਾ ਚੈੱਕ (PDF)",
+      "registrationCertPdf": "ਚਿੱਟ ਫੰਡ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਸਰਟੀਫਿਕੇਟ (PDF)"
+    },
+    "statusCards": {
+      "approvedTitle": "KYC ਮਨਜ਼ੂਰ",
+      "approvedDesc": "ਤੁਹਾਡੀ ਪਛਾਣ ਅਤੇ ਬੈਂਕ ਵੇਰਵਿਆਂ ਦੀ ਪੁਸ਼ਟੀ ਹੋ ਗਈ ਹੈ। ਹੁਣ ਤੁਹਾਡੇ ਕੋਲ ApnaChit ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਤੱਕ ਪੂਰੀ ਪਹੁੰਚ ਹੈ।",
+      "submittedOn": "{{date}} ਨੂੰ ਜਮ੍ਹਾਂ ਕੀਤਾ ਗਿਆ",
+      "reviewedOn": "{{date}} ਨੂੰ ਸਮੀਖਿਆ ਕੀਤੀ ਗਈ",
+      "adminNotes": "ਪ੍ਰਸ਼ਾਸਕ ਦੀ ਟਿੱਪਣੀ",
+      "requestedDocs": "ਦੁਬਾਰਾ ਅੱਪਲੋਡ ਲਈ ਮੰਗੇ ਗਏ ਦਸਤਾਵੇਜ਼",
+      "submitKyc": "KYC ਪੁਸ਼ਟੀਕਰਨ ਜਮ੍ਹਾਂ ਕਰੋ",
+      "resubmitBtn": "KYC ਪੁਸ਼ਟੀਕਰਨ ਦੁਬਾਰਾ ਜਮ੍ਹਾਂ ਕਰੋ",
+      "submittedToastTitle": "KYC ਜਮ੍ਹਾਂ ਹੋ ਗਈ",
+      "submittedToastDesc": "ਤੁਹਾਡੀ KYC ਅਰਜ਼ੀ ਪ੍ਰਸ਼ਾਸਕ ਦੀ ਸਮੀਖਿਆ ਲਈ ਭੇਜ ਦਿੱਤੀ ਗਈ ਹੈ।"
+    },
+    "becomeOrganizer": {
+      "title": "ਚਿੱਟ ਫੰਡ ਆਰਗੇਨਾਈਜ਼ਰ ਬਣੋ",
+      "subtitle": "ਚਿੱਟ ਗਰੁੱਪ ਬਣਾਉਣ, ਮੈਂਬਰਾਂ ਨੂੰ ਸ਼ਾਮਲ ਕਰਨ, ਮਹੀਨਾਵਾਰ ਉਗਰਾਹੀ ਟਰੈਕ ਕਰਨ ਅਤੇ ਨਿਲਾਮੀ ਕਰਵਾਉਣ ਲਈ ਫੋਰਮੈਨ ਪਹੁੰਚ ਲਈ ਅਰਜ਼ੀ ਦਿਓ।",
+      "submitBtn": "ਆਰਗੇਨਾਈਜ਼ਰ ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਕਰੋ",
+      "submittedToastTitle": "ਅਰਜ਼ੀ ਜਮ੍ਹਾਂ ਹੋ ਗਈ",
+      "submittedToastDesc": "ਤੁਹਾਡੀ ਆਰਗੇਨਾਈਜ਼ਰ ਬੇਨਤੀ ਹੁਣ ਪ੍ਰਸ਼ਾਸਕ ਦੀ ਸਮੀਖਿਆ ਅਧੀਨ ਹੈ।"
+    }
+  },
+  "dashboard": {
+    "workspaces": {
+      "memberPortal": "ਮੈਂਬਰ ਪੋਰਟਲ",
+      "memberDashboard": "ਮੈਂਬਰ ਡੈਸ਼ਬੋਰਡ",
+      "memberOverview": "ਮੈਂਬਰ ਸੰਖੇਪ",
+      "organizerWorkspace": "ਆਰਗੇਨਾਈਜ਼ਰ ਵਰਕਸਪੇਸ",
+      "organizerDashboard": "ਆਰਗੇਨਾਈਜ਼ਰ ਡੈਸ਼ਬੋਰਡ",
+      "organizerOverview": "ਆਰਗੇਨਾਈਜ਼ਰ ਸੰਖੇਪ",
+      "adminConsole": "ਐਡਮਿਨ ਕੰਸੋਲ",
+      "adminOverview": "ਐਡਮਿਨ ਸੰਖੇਪ",
+      "kycVerification": "KYC ਪੁਸ਼ਟੀਕਰਨ",
+      "organizerApplication": "ਆਰਗੇਨਾਈਜ਼ਰ ਅਰਜ਼ੀ"
+    },
+    "nav": {
+      "overview": "ਸੰਖੇਪ",
+      "platformOverview": "ਪਲੇਟਫਾਰਮ ਸੰਖੇਪ",
+      "myGroups": "ਮੇਰੇ ਗਰੁੱਪ",
+      "browseGroups": "ਗਰੁੱਪ ਬ੍ਰਾਊਜ਼ ਕਰੋ",
+      "groupDetails": "ਗਰੁੱਪ ਵੇਰਵੇ",
+      "manageGroup": "ਗਰੁੱਪ ਪ੍ਰਬੰਧਨ",
+      "details": "ਵੇਰਵੇ",
+      "payments": "ਭੁਗਤਾਨ",
+      "payouts": "ਇਨਾਮੀ ਭੁਗਤਾਨ",
+      "joinRequests": "ਸ਼ਾਮਲ ਹੋਣ ਦੀਆਂ ਬੇਨਤੀਆਂ",
+      "collections": "ਉਗਰਾਹੀ",
+      "auctions": "ਨਿਲਾਮੀ",
+      "gmail": "Gmail",
+      "profile": "ਪ੍ਰੋਫਾਈਲ",
+      "kycVerification": "KYC ਪੁਸ਼ਟੀਕਰਨ",
+      "users": "ਵਰਤੋਂਕਾਰ",
+      "organizerRequests": "ਆਰਗੇਨਾਈਜ਼ਰ ਬੇਨਤੀਆਂ",
+      "groups": "ਗਰੁੱਪ",
+      "allGroups": "ਸਾਰੇ ਗਰੁੱਪ",
+      "contactMessages": "ਸੰਪਰਕ ਸੁਨੇਹੇ",
+      "emailLogs": "ਈਮੇਲ ਲੌਗ",
+      "assistantActivity": "ਸਹਾਇਕ ਗਤੀਵਿਧੀ",
+      "siteStats": "ਸਾਈਟ ਅੰਕੜੇ",
+      "becomeOrganizer": "ਆਰਗੇਨਾਈਜ਼ਰ ਬਣੋ"
+    },
+    "member": {
+      "overview": {
+        "activeGroups": "ਸਰਗਰਮ ਗਰੁੱਪ",
+        "totalContributed": "ਕੁੱਲ ਯੋਗਦਾਨ",
+        "upcomingDue": "ਆਉਣ ਵਾਲੀ ਕਿਸ਼ਤ",
+        "payoutsReceived": "ਪ੍ਰਾਪਤ ਇਨਾਮੀ ਭੁਗਤਾਨ",
+        "myGroupsHeading": "ਮੇਰੇ ਚਿੱਟ ਗਰੁੱਪ",
+        "recentPaymentsHeading": "ਹਾਲੀਆ ਕਿਸ਼ਤਾਂ",
+        "noGroupsTitle": "ਤੁਸੀਂ ਅਜੇ ਕਿਸੇ ਚਿੱਟ ਗਰੁੱਪ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ ਹੋਏ",
+        "noGroupsDesc": "KYC ਪੁਸ਼ਟੀ ਹੋਣ ਤੋਂ ਬਾਅਦ ਮੈਂਬਰਸ਼ਿਪ ਲਈ ਖੁੱਲ੍ਹੇ ਚਿੱਟ ਗਰੁੱਪ ਬ੍ਰਾਊਜ਼ ਕਰੋ।",
+        "browseGroupsCta": "ਖੁੱਲ੍ਹੇ ਗਰੁੱਪ ਬ੍ਰਾਊਜ਼ ਕਰੋ",
+        "nextDue": "ਅਗਲੀ ਮਿਤੀ: {{date}}"
+      },
+      "myGroups": {
+        "heading": "ਮੇਰੇ ਚਿੱਟ ਗਰੁੱਪ",
+        "subtitle": "ਆਪਣੀਆਂ ਸਰਗਰਮ ਮੈਂਬਰਸ਼ਿਪਾਂ, ਬਕਾਇਆ ਸ਼ਾਮਲ ਹੋਣ ਦੀਆਂ ਬੇਨਤੀਆਂ ਅਤੇ ਮਹੀਨਾਵਾਰ ਸਮਾਂ-ਸਾਰਣੀਆਂ ਟਰੈਕ ਕਰੋ।",
+        "tabs": {
+          "all": "ਸਾਰੇ",
+          "active": "ਸਰਗਰਮ",
+          "pending": "ਬਕਾਇਆ"
+        },
+        "emptyTitle": "ਇਸ ਦ੍ਰਿਸ਼ ਵਿੱਚ ਕੋਈ ਗਰੁੱਪ ਨਹੀਂ",
+        "emptyDesc": "ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਬੇਨਤੀ ਭੇਜਣ ਲਈ ਖੁੱਲ੍ਹੇ ਚਿੱਟ ਗਰੁੱਪਾਂ ਦੀ ਪੜਚੋਲ ਕਰੋ।",
+        "foremanLabel": "ਫੋਰਮੈਨ: {{name}}",
+        "chitValue": "ਚਿੱਟ ਮੁੱਲ",
+        "monthlySubscription": "ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤ",
+        "duration": "ਮਿਆਦ",
+        "startDate": "ਸ਼ੁਰੂਆਤ ਮਿਤੀ",
+        "openGroup": "ਗਰੁੱਪ ਖੋਲ੍ਹੋ"
+      },
+      "browse": {
+        "heading": "ਖੁੱਲ੍ਹੇ ਚਿੱਟ ਗਰੁੱਪ ਬ੍ਰਾਊਜ਼ ਕਰੋ",
+        "subtitle": "ਗਰੁੱਪ ਪੂਲ ਮੁੱਲ, ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤਾਂ, ਫੋਰਮੈਨ ਕਮਿਸ਼ਨ ਦੀ ਸਮੀਖਿਆ ਕਰੋ ਅਤੇ ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਬੇਨਤੀ ਕਰੋ।",
+        "searchPlaceholder": "ਗਰੁੱਪ ਨਾਮ ਜਾਂ ਫੋਰਮੈਨ ਦੁਆਰਾ ਖੋਜੋ…",
+        "requestToJoin": "ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਬੇਨਤੀ ਕਰੋ",
+        "requestSent": "ਬੇਨਤੀ ਬਕਾਇਆ",
+        "alreadyMember": "ਸਰਗਰਮ ਮੈਂਬਰ",
+        "requestSuccessTitle": "ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਬੇਨਤੀ ਜਮ੍ਹਾਂ ਹੋਈ",
+        "requestSuccessDesc": "ਫੋਰਮੈਨ {{name}} ਲਈ ਤੁਹਾਡੀ ਮੈਂਬਰਸ਼ਿਪ ਬੇਨਤੀ ਦੀ ਸਮੀਖਿਆ ਕਰੇਗਾ।",
+        "kycAction": "ਚਿੱਟ ਗਰੁੱਪ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋਣ ਦੀ ਬੇਨਤੀ ਕਰਨ",
+        "emptyTitle": "ਇਸ ਵੇਲੇ ਕੋਈ ਖੁੱਲ੍ਹੇ ਗਰੁੱਪ ਨਹੀਂ",
+        "emptyDesc": "ਜਲਦੀ ਦੁਬਾਰਾ ਚੈੱਕ ਕਰੋ ਜਾਂ ਆਪਣੇ ਫੋਰਮੈਨ ਨੂੰ ਨਵਾਂ ਚਿੱਟ ਗਰੁੱਪ ਖੋਲ੍ਹਣ ਲਈ ਕਹੋ।"
+      },
+      "payments": {
+        "heading": "ਮੇਰੀਆਂ ਕਿਸ਼ਤ ਅਦਾਇਗੀਆਂ",
+        "subtitle": "ਸਾਰੇ ਗਰੁੱਪਾਂ ਵਿੱਚ ਆਪਣੀਆਂ ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤ ਬਕਾਇਆ ਰਕਮਾਂ, ਭੁਗਤਾਨ ਵਿਧੀਆਂ ਅਤੇ ਰਸੀਦਾਂ ਦੇਖੋ।",
+        "totalPaid": "ਕੁੱਲ ਭੁਗਤਾਨ",
+        "pendingAmount": "ਬਕਾਇਆ / ਮਿਆਦ ਪੁੱਗੀ",
+        "paidCount": "ਅਦਾ ਕੀਤੀਆਂ ਕਿਸ਼ਤਾਂ",
+        "emptyTitle": "ਅਜੇ ਕੋਈ ਕਿਸ਼ਤ ਰਿਕਾਰਡ ਨਹੀਂ",
+        "emptyDesc": "ਤੁਹਾਡੇ ਗਰੁੱਪ ਫੋਰਮੈਨ ਦੁਆਰਾ ਦਰਜ ਕੀਤੀਆਂ ਕਿਸ਼ਤਾਂ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੀਆਂ।"
+      },
+      "payouts": {
+        "heading": "ਮੇਰੇ ਇਨਾਮੀ ਭੁਗਤਾਨ",
+        "subtitle": "ਨਿਲਾਮੀ ਜਿੱਤਾਂ, ਇਨਾਮੀ ਵੰਡਾਂ ਅਤੇ ਭੁਗਤਾਨ ਨਿਪਟਾਰੇ ਦੀਆਂ ਤਾਰੀਖਾਂ ਟਰੈਕ ਕਰੋ।",
+        "totalReceived": "ਕੁੱਲ ਪ੍ਰਾਪਤ ਇਨਾਮੀ ਭੁਗਤਾਨ",
+        "pendingPayouts": "ਬਕਾਇਆ / ਪ੍ਰਕਿਰਿਆ ਅਧੀਨ",
+        "emptyTitle": "ਅਜੇ ਕੋਈ ਭੁਗਤਾਨ ਦਰਜ ਨਹੀਂ",
+        "emptyDesc": "ਜਦੋਂ ਤੁਸੀਂ ਮਹੀਨਾਵਾਰ ਚਿੱਟ ਨਿਲਾਮੀ ਜਿੱਤੋਗੇ, ਤਾਂ ਤੁਹਾਡੀ ਭੁਗਤਾਨ ਸਥਿਤੀ ਇੱਥੇ ਦਿਖਾਈ ਦੇਵੇਗੀ।"
+      },
+      "profile": {
+        "heading": "ਮੈਂਬਰ ਪ੍ਰੋਫਾਈਲ ਵੇਰਵੇ",
+        "subtitle": "ਆਪਣੇ ApnaChit ਡੇਟਾਬੇਸ ਪ੍ਰੋਫਾਈਲ ਵਿੱਚ ਆਪਣੇ ਨਿੱਜੀ, ਪਤੇ ਅਤੇ ਨਾਮਜ਼ਦ ਰਿਕਾਰਡਾਂ ਨੂੰ ਸੰਭਾਲੋ।",
+        "personalSection": "ਨਿੱਜੀ ਅਤੇ ਸੰਪਰਕ ਵੇਰਵੇ",
+        "addressSection": "ਰਿਹਾਇਸ਼ੀ ਪਤਾ",
+        "nomineeSection": "ਨਾਮਜ਼ਦ ਵੇਰਵੇ",
+        "fullNameLabel": "ਪੂਰਾ ਨਾਮ",
+        "fullNamePlaceholder": "ਤੁਹਾਡਾ ਪੂਰਾ ਨਾਮ",
+        "phoneLabel": "ਫ਼ੋਨ ਨੰਬਰ",
+        "phoneHint": "ਕਿਸ਼ਤ ਯਾਦ-ਦਹਾਨੀਆਂ ਲਈ ਗਰੁੱਪ ਫੋਰਮੈਨ ਦੁਆਰਾ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ।",
+        "dobLabel": "ਜਨਮ ਮਿਤੀ",
+        "occupationLabel": "ਕਿੱਤਾ",
+        "occupationPlaceholder": "ਉਦਾ. ਸਾਫਟਵੇਅਰ ਇੰਜੀਨੀਅਰ, ਵਪਾਰੀ",
+        "emailLabel": "ਈਮੇਲ ਪਤਾ",
+        "emailHint": "ਸਿਰਫ਼-ਪੜ੍ਹਨ ਵਾਲੀ ਖਾਤਾ ਈਮੇਲ",
+        "roleLabel": "ਖਾਤਾ ਭੂਮਿਕਾ",
+        "roleHint": "ਭੂਮਿਕਾਵਾਂ ਸਿਰਫ਼ ਪ੍ਰਸ਼ਾਸਕ ਦੁਆਰਾ ਅੱਪਡੇਟ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ",
+        "streetLabel": "ਗਲੀ / ਮਕਾਨ ਪਤਾ",
+        "streetPlaceholder": "ਫਲੈਟ / ਮਕਾਨ ਨੰ., ਗਲੀ, ਇਲਾਕਾ",
+        "cityLabel": "ਸ਼ਹਿਰ",
+        "stateLabel": "ਰਾਜ",
+        "pincodeLabel": "ਪਿੰਨ ਕੋਡ",
+        "nomineeNameLabel": "ਨਾਮਜ਼ਦ ਦਾ ਪੂਰਾ ਨਾਮ",
+        "nomineeNamePlaceholder": "ਨਾਮਜ਼ਦ ਦਾ ਨਾਮ",
+        "nomineeRelLabel": "ਰਿਸ਼ਤਾ",
+        "nomineeRelPlaceholder": "ਜੀਵਨ ਸਾਥੀ, ਮਾਤਾ-ਪਿਤਾ, ਭੈਣ-ਭਰਾ",
+        "nomineePhoneLabel": "ਨਾਮਜ਼ਦ ਦਾ ਫ਼ੋਨ",
+        "memberSince": "{{date}} ਤੋਂ ਮੈਂਬਰ",
+        "saveToDatabase": "ਡੇਟਾਬੇਸ ਵਿੱਚ ਸੇਵ ਕਰੋ",
+        "savedTitle": "ਪ੍ਰੋਫਾਈਲ ਡੇਟਾਬੇਸ ਵਿੱਚ ਸੇਵ ਹੋ ਗਈ",
+        "savedDesc": "ਤੁਹਾਡੇ ਮੈਂਬਰ ਪ੍ਰੋਫਾਈਲ ਵੇਰਵੇ ApnaChit ਵਿੱਚ ਅੱਪਡੇਟ ਹੋ ਗਏ ਹਨ।",
+        "updateFailed": "ਅੱਪਡੇਟ ਅਸਫਲ ਰਿਹਾ",
+        "nameRequiredTitle": "ਪੂਰਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ",
+        "nameRequiredDesc": "ਕਿਰਪਾ ਕਰਕੇ ਸੇਵ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਆਪਣਾ ਪੂਰਾ ਨਾਮ ਦਰਜ ਕਰੋ।",
+        "invalidPinTitle": "ਅਵੈਧ ਪਿੰਨ ਕੋਡ",
+        "invalidPinDesc": "ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਵੈਧ 6-ਅੰਕਾਂ ਵਾਲਾ ਭਾਰਤੀ ਪਿੰਨ ਕੋਡ ਦਰਜ ਕਰੋ ਜਾਂ ਇਸਨੂੰ ਖਾਲੀ ਛੱਡੋ।",
+        "displayPrefsHeading": "ਭਾਸ਼ਾ ਅਤੇ ਅੰਕ ਪ੍ਰਦਰਸ਼ਨ",
+        "nativeNumeralsLabel": "ਮੂਲ ਲਿਪੀ ਦੇ ਅੰਕ ਵਰਤੋ",
+        "nativeNumeralsDesc": "ਮਿਆਰੀ ਲਾਤੀਨੀ ਅੰਕਾਂ (0–9) ਦੀ ਬਜਾਏ ਆਪਣੀ ਚੁਣੀ ਭਾਰਤੀ ਭਾਸ਼ਾ ਦੇ ਮੂਲ ਅੰਕਾਂ ਵਿੱਚ ਮੁਦਰਾ, ਸੰਖਿਆਵਾਂ ਅਤੇ ਤਾਰੀਖਾਂ ਦਿਖਾਓ। ਉਦਾਹਰਨ: {{sample}}।",
+        "nativeNumeralsEnabled": "ਮੂਲ ਅੰਕ ਸਮਰੱਥ ਕੀਤੇ ਗਏ",
+        "nativeNumeralsDisabled": "ਮਿਆਰੀ ਅੰਕ (0–9) ਸਮਰੱਥ ਕੀਤੇ ਗਏ",
+        "emailNotifHeading": "ਈਮੇਲ ਸੂਚਨਾਵਾਂ",
+        "emailNotifDesc": "{{email}} 'ਤੇ ਕਿਸ਼ਤ ਭੁਗਤਾਨ ਰਸੀਦਾਂ ਅਤੇ ਆਉਣ ਵਾਲੀਆਂ ਜਾਂ ਮਿਆਦ ਪੁੱਗੀਆਂ ਮਿਤੀਆਂ ਦੀਆਂ ਯਾਦ-ਦਹਾਨੀਆਂ ਪ੍ਰਾਪਤ ਕਰੋ। ਜ਼ਰੂਰੀ ਖਾਤਾ, KYC ਪੁਸ਼ਟੀਕਰਨ ਅਤੇ ਸੁਰੱਖਿਆ ਈਮੇਲਾਂ ਹਮੇਸ਼ਾ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
+        "emailNotifToggleSr": "ਈਮੇਲ ਸੂਚਨਾਵਾਂ ਟੌਗਲ ਕਰੋ",
+        "emailNotifEnabledTitle": "ਈਮੇਲ ਸੂਚਨਾਵਾਂ ਸਮਰੱਥ ਕੀਤੀਆਂ ਗਈਆਂ",
+        "emailNotifEnabledDesc": "ਤੁਹਾਨੂੰ ਈਮੇਲ ਰਾਹੀਂ ਕਿਸ਼ਤ ਭੁਗਤਾਨ ਰਸੀਦਾਂ ਅਤੇ ਮਿਤੀ ਯਾਦ-ਦਹਾਨੀਆਂ ਮਿਲਣਗੀਆਂ।",
+        "emailNotifPausedTitle": "ਵਿਕਲਪਿਕ ਈਮੇਲ ਸੂਚਨਾਵਾਂ ਰੋਕੀਆਂ ਗਈਆਂ",
+        "emailNotifPausedDesc": "ਭੁਗਤਾਨ ਰਸੀਦਾਂ ਅਤੇ ਯਾਦ-ਦਹਾਨੀਆਂ ਰੋਕੀਆਂ ਗਈਆਂ ਹਨ। ਜ਼ਰੂਰੀ ਖਾਤਾ ਅਤੇ KYC ਈਮੇਲਾਂ ਅਜੇ ਵੀ ਭੇਜੀਆਂ ਜਾਣਗੀਆਂ।",
+        "prefUpdateFailed": "ਤਰਜੀਹ ਅੱਪਡੇਟ ਅਸਫਲ ਰਹੀ",
+        "becomeOrganizerHeading": "ਆਰਗੇਨਾਈਜ਼ਰ ਬਣੋ",
+        "becomeOrganizerDesc": "ਚਿੱਟ ਗਰੁੱਪ ਬਣਾਉਣ, ਮੈਂਬਰਾਂ ਨੂੰ ਮਨਜ਼ੂਰੀ ਦੇਣ, ਉਗਰਾਹੀ ਟਰੈਕ ਕਰਨ, ਮਹੀਨਾਵਾਰ ਨਿਲਾਮੀ ਦਰਜ ਕਰਨ ਅਤੇ ਖਾਤੇ ਨਿਰਯਾਤ ਕਰਨ ਲਈ ਆਰਗੇਨਾਈਜ਼ਰ (ਫੋਰਮੈਨ) ਪਹੁੰਚ ਦੀ ਬੇਨਤੀ ਕਰੋ।",
+        "pendingReviewTitle": "ਅਰਜ਼ੀ ਸਮੀਖਿਆ ਅਧੀਨ",
+        "pendingReviewDesc": "{{businessName}} ਲਈ {{date}} ਨੂੰ ਜਮ੍ਹਾਂ ਕੀਤੀ ਗਈ।",
+        "applyOrganizerCta": "ਆਰਗੇਨਾਈਜ਼ਰ ਬਣਨ ਲਈ ਅਰਜ਼ੀ ਦਿਓ"
+      }
+    },
+    "organizer": {
+      "overview": {
+        "totalGroups": "ਪ੍ਰਬੰਧਿਤ ਗਰੁੱਪ",
+        "activeMembers": "ਸਰਗਰਮ ਮੈਂਬਰ",
+        "pendingRequests": "ਬਕਾਇਆ ਸ਼ਾਮਲ ਬੇਨਤੀਆਂ",
+        "totalCollected": "ਕੁੱਲ ਉਗਰਾਹੀ",
+        "createGroup": "ਨਵਾਂ ਗਰੁੱਪ ਬਣਾਓ"
+      },
+      "groups": {
+        "heading": "ਮੇਰੇ ਚਿੱਟ ਗਰੁੱਪ",
+        "createGroup": "ਗਰੁੱਪ ਬਣਾਓ",
+        "editGroup": "ਗਰੁੱਪ ਸੋਧੋ",
+        "groupName": "ਗਰੁੱਪ ਦਾ ਨਾਮ",
+        "chitValue": "ਚਿੱਟ ਮੁੱਲ (₹)",
+        "totalMembers": "ਕੁੱਲ ਮੈਂਬਰ",
+        "durationMonths": "ਮਿਆਦ (ਮਹੀਨੇ)",
+        "monthlySubscription": "ਮਹੀਨਾਵਾਰ ਕਿਸ਼ਤ (₹)",
+        "commissionPercent": "ਫੋਰਮੈਨ ਕਮਿਸ਼ਨ (%)",
+        "startDate": "ਸ਼ੁਰੂਆਤ ਮਿਤੀ",
+        "status": "ਸਥਿਤੀ",
+        "emptyTitle": "ਅਜੇ ਕੋਈ ਚਿੱਟ ਗਰੁੱਪ ਨਹੀਂ ਬਣਾਇਆ ਗਿਆ",
+        "emptyDesc": "ਮੈਂਬਰਾਂ ਨੂੰ ਸ਼ਾਮਲ ਕਰਨ ਅਤੇ ਮਹੀਨਾਵਾਰ ਨਿਲਾਮੀ ਟਰੈਕ ਕਰਨ ਲਈ ਆਪਣਾ ਪਹਿਲਾ ਚਿੱਟ ਗਰੁੱਪ ਬਣਾਓ।"
+      },
+      "requests": {
+        "heading": "ਮੈਂਬਰ ਸ਼ਾਮਲ ਹੋਣ ਦੀਆਂ ਬੇਨਤੀਆਂ",
+        "subtitle": "ਆਪਣੇ ਚਿੱਟ ਗਰੁੱਪਾਂ ਵਿੱਚ ਮੈਂਬਰਸ਼ਿਪ ਅਰਜ਼ੀਆਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ ਅਤੇ ਮਨਜ਼ੂਰ ਜਾਂ ਅਸਵੀਕਾਰ ਕਰੋ।",
+        "emptyTitle": "ਕੋਈ ਬਕਾਇਆ ਸ਼ਾਮਲ ਬੇਨਤੀ ਨਹੀਂ",
+        "emptyDesc": "ਨਵੀਆਂ ਮੈਂਬਰ ਅਰਜ਼ੀਆਂ ਇੱਥੇ ਆਪਣੇ ਆਪ ਦਿਖਾਈ ਦੇਣਗੀਆਂ।"
+      },
+      "collections": {
+        "heading": "ਮਹੀਨਾਵਾਰ ਉਗਰਾਹੀ",
+        "subtitle": "ਮਹੀਨਾਵਾਰ ਮੈਂਬਰ ਕਿਸ਼ਤ ਭੁਗਤਾਨ ਦਰਜ ਕਰੋ ਅਤੇ ਮੇਲ ਕਰੋ।",
+        "recordInstallment": "ਭੁਗਤਾਨ ਦਰਜ ਕਰੋ"
+      },
+      "auctions": {
+        "heading": "ਚਿੱਟ ਨਿਲਾਮੀ",
+        "subtitle": "ਮਹੀਨਾਵਾਰ ਰਿਵਰਸ-ਨਿਲਾਮੀ ਬੋਲੀਆਂ ਦਰਜ ਕਰੋ, ਫੋਰਮੈਨ ਕਮਿਸ਼ਨ, ਪ੍ਰਤੀ ਮੈਂਬਰ ਲਾਭਾਂਸ਼ ਅਤੇ ਸ਼ੁੱਧ ਭੁਗਤਾਨ ਦੀ ਗਣਨਾ ਕਰੋ।",
+        "recordAuction": "ਨਿਲਾਮੀ ਦਰਜ ਕਰੋ",
+        "winner": "ਜੇਤੂ ਮੈਂਬਰ",
+        "bidAmount": "ਬੋਲੀ / ਛੋਟ ਰਕਮ (₹)",
+        "dividendPerMember": "ਲਾਭਾਂਸ਼ / ਮੈਂਬਰ",
+        "netPayout": "ਸ਼ੁੱਧ ਇਨਾਮੀ ਭੁਗਤਾਨ"
+      },
+      "payouts": {
+        "heading": "ਇਨਾਮੀ ਭੁਗਤਾਨ",
+        "subtitle": "ਮਹੀਨਾਵਾਰ ਨਿਲਾਮੀ ਜੇਤੂਆਂ ਲਈ ਇਨਾਮੀ ਰਕਮ ਵੰਡ ਨੂੰ ਟਰੈਕ ਅਤੇ ਨਿਸ਼ਾਨਬੱਧ ਕਰੋ।",
+        "recordPayout": "ਭੁਗਤਾਨ ਦਰਜ ਕਰੋ"
+      }
+    },
+    "admin": {
+      "overview": {
+        "totalUsers": "ਕੁੱਲ ਵਰਤੋਂਕਾਰ",
+        "pendingKyc": "ਬਕਾਇਆ KYC ਸਮੀਖਿਆਵਾਂ",
+        "pendingOrganizers": "ਆਰਗੇਨਾਈਜ਼ਰ ਬੇਨਤੀਆਂ",
+        "totalGroups": "ਕੁੱਲ ਚਿੱਟ ਗਰੁੱਪ",
+        "contactEnquiries": "ਖੁੱਲ੍ਹੀਆਂ ਪੁੱਛਗਿੱਛਾਂ"
+      },
+      "users": {
+        "heading": "ਪਲੇਟਫਾਰਮ ਵਰਤੋਂਕਾਰ",
+        "subtitle": "ਮੈਂਬਰ ਖਾਤਿਆਂ, ਭੂਮਿਕਾਵਾਂ, KYC ਸਥਿਤੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ ਅਤੇ Google Sheets ਨਾਲ ਡਾਇਰੈਕਟਰੀ ਰਿਕਾਰਡ ਸਿੰਕ ਕਰੋ।"
+      },
+      "kyc": {
+        "heading": "KYC ਪੁਸ਼ਟੀਕਰਨ ਕਤਾਰ",
+        "subtitle": "ਜਮ੍ਹਾਂ ਕੀਤੇ ਪਛਾਣ ਸਬੂਤਾਂ, ਬੈਂਕ ਵੇਰਵਿਆਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ ਅਤੇ ਮਨਜ਼ੂਰ, ਅਸਵੀਕਾਰ ਜਾਂ ਵਾਧੂ ਅੱਪਲੋਡ ਦੀ ਬੇਨਤੀ ਕਰੋ।"
+      },
+      "organizerRequests": {
+        "heading": "ਆਰਗੇਨਾਈਜ਼ਰ ਅਰਜ਼ੀਆਂ",
+        "subtitle": "ਫੋਰਮੈਨ ਅਧਿਕਾਰਾਂ ਲਈ ਅਰਜ਼ੀ ਦੇਣ ਵਾਲੇ ਪ੍ਰਮਾਣਿਤ ਮੈਂਬਰਾਂ ਨੂੰ ਮਨਜ਼ੂਰ ਜਾਂ ਅਸਵੀਕਾਰ ਕਰੋ।"
+      },
+      "groups": {
+        "heading": "ਸਾਰੇ ਚਿੱਟ ਗਰੁੱਪ",
+        "subtitle": "ਪਲੇਟਫਾਰਮ 'ਤੇ ਸਾਰੇ ਚਿੱਟ ਗਰੁੱਪਾਂ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ ਲੋੜ ਪੈਣ 'ਤੇ ਗੈਰ-ਅਨੁਕੂਲ ਗਰੁੱਪਾਂ ਨੂੰ ਮੁਅੱਤਲ ਕਰੋ।"
+      },
+      "contact": {
+        "heading": "ਸੰਪਰਕ ਪੁੱਛਗਿੱਛਾਂ",
+        "subtitle": "ਆਉਣ ਵਾਲੀਆਂ ਸਹਾਇਤਾ, ਭਾਈਵਾਲੀ ਅਤੇ ਫੀਡਬੈਕ ਬੇਨਤੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ।"
+      },
+      "emails": {
+        "heading": "ਟ੍ਰਾਂਜੈਕਸ਼ਨਲ ਈਮੇਲ ਲੌਗ",
+        "subtitle": "ਡਿਲਿਵਰੀ ਸਥਿਤੀ ਦੀ ਜਾਂਚ ਕਰੋ ਅਤੇ Cloud Functions ਦੁਆਰਾ ਭੇਜੀਆਂ ਅਸਫਲ ਸੂਚਨਾਵਾਂ ਦੀ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+      },
+      "assistant": {
+        "heading": "ਸਹਾਇਕ ਗਤੀਵਿਧੀ",
+        "subtitle": "ਵਰਤੋਂਕਾਰਾਂ ਵਿੱਚ ਸੇਵ ਕੀਤੇ ਚਿੱਟ ਫੰਡ ਸਹਾਇਕ ਸੈਸ਼ਨਾਂ ਦੀ ਸੰਖੇਪ ਜਾਣਕਾਰੀ।"
+      },
+      "stats": {
+        "heading": "ਜਨਤਕ ਹੋਮਪੇਜ ਅੰਕੜੇ",
+        "subtitle": "ApnaChit ਹੋਮਪੇਜ 'ਤੇ ਪ੍ਰਦਰਸ਼ਿਤ ਲਾਈਵ ਕੁੱਲ ਅੰਕੜੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ।",
+        "autoCompute": "Firestore ਤੋਂ ਸਵੈ-ਗਣਨਾ ਕਰੋ",
+        "saveStats": "ਅੰਕੜੇ ਪ੍ਰਕਾਸ਼ਿਤ ਕਰੋ"
+      }
+    },
+    "sheets": {
+      "memberTitle": "Google Sheets ਪ੍ਰੋਫਾਈਲ ਸਿੰਕ",
+      "memberSubtitle": "ਆਪਣੀ ਮੈਂਬਰ ਪ੍ਰੋਫਾਈਲ ਦੀ ਲਾਈਵ ਕਾਪੀ ਸਿੱਧੇ ਆਪਣੀ Google Sheet ਵਿੱਚ ਸੇਵ ਕਰੋ।",
+      "adminTitle": "Google Sheets ਮੈਂਬਰ ਡਾਇਰੈਕਟਰੀ ਸਿੰਕ",
+      "adminSubtitle": "ਸਾਰੇ ਮੈਂਬਰ ਪ੍ਰੋਫਾਈਲ ਰਿਕਾਰਡਾਂ ਨੂੰ ਆਪਣੀ Google Drive ਵਿੱਚ ਇੱਕ Google Sheet 'ਤੇ ਨਿਰਯਾਤ ਅਤੇ ਸਿੰਕ ਕਰੋ।",
+      "connectButton": "Google Sheets ਕਨੈਕਟ ਕਰੋ",
+      "reconnectButton": "Google ਦੁਬਾਰਾ ਕਨੈਕਟ ਕਰੋ",
+      "createAndSync": "Google Sheet ਬਣਾਓ ਅਤੇ ਸਿੰਕ ਕਰੋ",
+      "syncNow": "Google Sheet ਨਾਲ ਸਿੰਕ ਕਰੋ",
+      "openSheet": "Google Sheet ਖੋਲ੍ਹੋ",
+      "lastSynced": "ਆਖਰੀ ਸਿੰਕ {{date}}"
+    },
+    "gmail": {
+      "heading": "Gmail ਵਰਕਸਪੇਸ",
+      "subtitle": "ਆਪਣੇ ਕਨੈਕਟ ਕੀਤੇ Google ਖਾਤੇ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ApnaChit-ਸੰਬੰਧੀ ਪੱਤਰ-ਵਿਹਾਰ ਪੜ੍ਹੋ ਅਤੇ ਭੇਜੋ।",
+      "connectButton": "Gmail ਕਨੈਕਟ ਕਰੋ",
+      "composeButton": "ਈਮੇਲ ਲਿਖੋ",
+      "inbox": "ਇਨਬਾਕਸ",
+      "sent": "ਭੇਜੇ ਗਏ"
+    }
+  },
+  "errors": {
+    "genericTitle": "ਡੇਟਾ ਲੋਡ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਿਆ",
+    "boundaryTitle": "ਕੁਝ ਗਲਤ ਹੋ ਗਿਆ",
+    "boundaryDefault": "ApnaChit ਨੂੰ ਲੋਡ ਕਰਦੇ ਸਮੇਂ ਇੱਕ ਅਣਉਮੀਦ ਗਲਤੀ ਹੋਈ।",
+    "gemini": {
+      "notConfigured": "Gemini API ਕੁੰਜੀ ਕੌਂਫਿਗਰ ਨਹੀਂ ਹੈ",
+      "badRequest": "ਬੇਨਤੀ ਅਵੈਧ ਸੀ",
+      "unauthorized": "Gemini API ਕੁੰਜੀ ਗੁੰਮ, ਅਵੈਧ ਜਾਂ ਪ੍ਰਤਿਬੰਧਿਤ ਹੈ",
+      "notFound": "AI ਮਾਡਲ ਉਪਲਬਧ ਨਹੀਂ ਹੈ",
+      "rateLimited": "ਬਹੁਤ ਜ਼ਿਆਦਾ ਬੇਨਤੀਆਂ ਜਾਂ ਕੋਟਾ ਪੂਰਾ ਹੋ ਗਿਆ। ਕਿਰਪਾ ਕਰਕੇ ਉਡੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
+      "serverError": "AI ਸੇਵਾ ਅਸਥਾਈ ਤੌਰ 'ਤੇ ਅਣਉਪਲਬਧ ਹੈ",
+      "networkError": "ਨੈੱਟਵਰਕ ਗਲਤੀ"
+    }
+  }
+}

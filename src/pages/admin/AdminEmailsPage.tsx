@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AlertCircle, Eye, RotateCw } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { DataTable, type DataTableColumn } from '../../components/DataTable';
@@ -8,7 +9,7 @@ import { Modal } from '../../components/Modal';
 import { StatusBadge } from '../../components/StatusBadge';
 import { useToast } from '../../components/Toast';
 import { adminResendFailedEmail, subscribeEmailLogs } from '../../lib/dashboardApi';
-import { formatDateTime } from '../../lib/format';
+import { formatDateTime, formatNumber, useFormatSettings } from '../../lib/format';
 import type { EmailLogRecord, EmailLogStatus } from '../../types/dashboard';
 
 const TEMPLATE_LABELS: Record<string, string> = {
@@ -31,11 +32,14 @@ const TEMPLATE_LABELS: Record<string, string> = {
   payout_recorded: 'Payout recorded',
 };
 
-function formatTemplateLabel(templateId: string): string {
-  return TEMPLATE_LABELS[templateId] || templateId || '—';
+function formatTemplateLabel(templateId: string, fallback: string): string {
+  return TEMPLATE_LABELS[templateId] || templateId || fallback;
 }
 
 export function AdminEmailsPage() {
+  const { t } = useTranslation(['dashboard', 'contact', 'common', 'errors']);
+  useFormatSettings();
+
   const { showToast } = useToast();
   const [logs, setLogs] = useState<EmailLogRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -72,8 +76,8 @@ export function AdminEmailsPage() {
       await adminResendFailedEmail(log.id);
       showToast({
         variant: 'success',
-        title: 'Email resent',
-        description: `Successfully resent "${formatTemplateLabel(log.templateId)}" to ${log.to}.`,
+        title: t('common:status.sent'),
+        description: `${formatTemplateLabel(log.templateId, t('common:notAvailable'))} → ${log.to}`,
       });
       if (selectedLog?.id === log.id) {
         setSelectedLog(null);
@@ -81,11 +85,8 @@ export function AdminEmailsPage() {
     } catch (err) {
       showToast({
         variant: 'error',
-        title: 'Resend failed',
-        description:
-          err instanceof Error
-            ? err.message
-            : 'Unable to resend this email. Verify Cloud Functions and SMTP secrets are deployed.',
+        title: t('common:status.failed'),
+        description: err instanceof Error ? err.message : t('errors:genericTitle'),
       });
     } finally {
       setResendingId(null);
@@ -95,11 +96,13 @@ export function AdminEmailsPage() {
   const columns: DataTableColumn<EmailLogRecord>[] = [
     {
       key: 'to',
-      header: 'Recipient',
+      header: t('contact:form.emailLabel'),
       sortValue: (row) => row.to,
       render: (row) => (
         <div className="min-w-0">
-          <p className="font-medium text-slate-950 truncate">{row.to || '—'}</p>
+          <p className="font-medium text-slate-950 truncate">
+            {row.to || t('common:notAvailable')}
+          </p>
           {row.userId && (
             <p className="text-xs text-slate-500 font-mono truncate">UID: {row.userId}</p>
           )}
@@ -108,11 +111,13 @@ export function AdminEmailsPage() {
     },
     {
       key: 'template',
-      header: 'Template',
+      header: t('contact:form.subjectLabel'),
       sortValue: (row) => row.templateId,
       render: (row) => (
         <div className="max-w-xs">
-          <p className="font-medium text-slate-900">{formatTemplateLabel(row.templateId)}</p>
+          <p className="font-medium text-slate-900">
+            {formatTemplateLabel(row.templateId, t('common:notAvailable'))}
+          </p>
           {row.subject && (
             <p className="text-xs text-slate-500 truncate mt-0.5">{row.subject}</p>
           )}
@@ -121,7 +126,7 @@ export function AdminEmailsPage() {
     },
     {
       key: 'status',
-      header: 'Status',
+      header: t('dashboard:organizer.groups.status'),
       sortValue: (row) => row.status,
       render: (row) => (
         <div className="space-y-1">
@@ -136,7 +141,7 @@ export function AdminEmailsPage() {
     },
     {
       key: 'date',
-      header: 'Date',
+      header: t('dashboard:organizer.groups.startDate'),
       sortValue: (row) => row.sentAt || row.createdAt,
       render: (row) => (
         <span className="font-mono tabular-nums text-xs text-slate-600 whitespace-nowrap">
@@ -146,10 +151,10 @@ export function AdminEmailsPage() {
     },
     {
       key: 'actions',
-      header: 'Actions',
+      header: '',
       align: 'right',
       render: (row) => (
-        <div className="inline-flex items-center gap-2">
+        <div className="inline-flex flex-wrap items-center justify-end gap-2">
           {row.status === 'failed' && (
             <Button
               variant="secondary"
@@ -159,17 +164,17 @@ export function AdminEmailsPage() {
               leftIcon={<RotateCw className="h-3.5 w-3.5" />}
               onClick={() => void handleResend(row)}
             >
-              Resend
+              {t('common:actions.retry')}
             </Button>
           )}
           <Button
             variant="ghost"
             size="sm"
-            aria-label={`View email log details for ${row.to}`}
+            aria-label={`${t('common:actions.viewDetails')}: ${row.to}`}
             leftIcon={<Eye className="h-3.5 w-3.5" />}
             onClick={() => setSelectedLog(row)}
           >
-            Details
+            {t('dashboard:nav.details')}
           </Button>
         </div>
       ),
@@ -178,8 +183,17 @@ export function AdminEmailsPage() {
 
   return (
     <div className="space-y-5">
+      <div>
+        <h2 className="font-display text-lg font-semibold text-slate-950">
+          {t('dashboard:admin.emails.heading')}
+        </h2>
+        <p className="mt-1 text-sm text-slate-600">
+          {t('dashboard:admin.emails.subtitle')}
+        </p>
+      </div>
+
       {error && (
-        <ErrorState compact title="Unable to load email logs" message={error} />
+        <ErrorState compact title={t('errors:genericTitle')} message={error} />
       )}
 
       <DataTable
@@ -188,14 +202,14 @@ export function AdminEmailsPage() {
         rowKey={(row) => row.id}
         isLoading={loading}
         searchable
-        searchPlaceholder="Search by recipient, template, subject, or error…"
+        searchPlaceholder={t('common:table.searchPlaceholder')}
         getSearchText={(row) =>
-          `${row.to} ${row.templateId} ${formatTemplateLabel(row.templateId)} ${row.subject} ${row.error} ${row.id}`
+          `${row.to} ${row.templateId} ${formatTemplateLabel(row.templateId, '')} ${row.subject} ${row.error} ${row.id}`
         }
         headerActions={
           <div className="flex items-center gap-2">
             <label htmlFor="email-log-status-filter" className="text-xs font-medium text-slate-600">
-              Status:
+              {t('dashboard:organizer.groups.status')}:
             </label>
             <select
               id="email-log-status-filter"
@@ -203,29 +217,33 @@ export function AdminEmailsPage() {
               onChange={(e) =>
                 setStatusFilter(e.target.value as 'all' | EmailLogStatus)
               }
-              className={`${SELECT_CLASS} w-36 py-1.5 text-xs`}
+              className={`${SELECT_CLASS} min-w-[8.5rem] w-auto py-1.5 text-xs`}
             >
-              <option value="all">All</option>
-              <option value="sent">Sent</option>
-              <option value="failed">Failed</option>
-              <option value="pending">Pending</option>
+              <option value="all">{t('common:actions.all')}</option>
+              <option value="sent">{t('common:status.sent')}</option>
+              <option value="failed">{t('common:status.failed')}</option>
+              <option value="pending">{t('common:status.pending')}</option>
             </select>
           </div>
         }
-        emptyTitle="No transactional emails logged yet"
-        emptyDescription="Email delivery records written by Firebase Cloud Functions will appear here automatically."
-        caption="Transactional email delivery log"
+        emptyTitle={t('common:table.noRecords')}
+        emptyDescription={t('dashboard:admin.emails.subtitle')}
+        caption={t('dashboard:admin.emails.heading')}
       />
 
       <Modal
         isOpen={Boolean(selectedLog)}
         onClose={() => setSelectedLog(null)}
-        title={selectedLog ? formatTemplateLabel(selectedLog.templateId) : 'Email details'}
-        description={selectedLog ? `Event key: ${selectedLog.id}` : undefined}
+        title={
+          selectedLog
+            ? formatTemplateLabel(selectedLog.templateId, t('dashboard:nav.emailLogs'))
+            : t('dashboard:nav.emailLogs')
+        }
+        description={selectedLog ? selectedLog.id : undefined}
         size="md"
         footer={
           selectedLog && (
-            <div className="flex w-full items-center justify-between gap-3">
+            <div className="flex w-full flex-wrap items-center justify-between gap-3">
               <StatusBadge status={selectedLog.status} />
               <div className="flex items-center gap-2">
                 {selectedLog.status === 'failed' && (
@@ -237,7 +255,7 @@ export function AdminEmailsPage() {
                     leftIcon={<RotateCw className="h-3.5 w-3.5" />}
                     onClick={() => void handleResend(selectedLog)}
                   >
-                    Resend email
+                    {t('common:actions.retry')}
                   </Button>
                 )}
                 <Button
@@ -245,7 +263,7 @@ export function AdminEmailsPage() {
                   size="sm"
                   onClick={() => setSelectedLog(null)}
                 >
-                  Close
+                  {t('common:actions.close')}
                 </Button>
               </div>
             </div>
@@ -256,43 +274,57 @@ export function AdminEmailsPage() {
           <div className="space-y-4 text-sm">
             <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-surface-subtle p-4">
               <div>
-                <dt className="text-xs font-medium text-slate-500">Recipient</dt>
+                <dt className="text-xs font-medium text-slate-500">
+                  {t('contact:form.emailLabel')}
+                </dt>
                 <dd className="mt-0.5 font-medium text-slate-900 break-all">
-                  {selectedLog.to || '—'}
+                  {selectedLog.to || t('common:notAvailable')}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">Template ID</dt>
+                <dt className="text-xs font-medium text-slate-500">ID</dt>
                 <dd className="mt-0.5 font-mono text-xs text-slate-800">
-                  {selectedLog.templateId || '—'}
+                  {selectedLog.templateId || t('common:notAvailable')}
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-xs font-medium text-slate-500">Subject</dt>
-                <dd className="mt-0.5 text-slate-900">{selectedLog.subject || '—'}</dd>
+                <dt className="text-xs font-medium text-slate-500">
+                  {t('contact:form.subjectLabel')}
+                </dt>
+                <dd className="mt-0.5 text-slate-900">
+                  {selectedLog.subject || t('common:notAvailable')}
+                </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">Created</dt>
+                <dt className="text-xs font-medium text-slate-500">
+                  {t('dashboard:organizer.groups.startDate')}
+                </dt>
                 <dd className="mt-0.5 font-mono tabular-nums text-xs text-slate-700">
                   {formatDateTime(selectedLog.createdAt)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">Sent at</dt>
+                <dt className="text-xs font-medium text-slate-500">
+                  {t('common:status.sent')}
+                </dt>
                 <dd className="mt-0.5 font-mono tabular-nums text-xs text-slate-700">
-                  {selectedLog.sentAt ? formatDateTime(selectedLog.sentAt) : '—'}
+                  {selectedLog.sentAt
+                    ? formatDateTime(selectedLog.sentAt)
+                    : t('common:notAvailable')}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">Delivery attempts</dt>
+                <dt className="text-xs font-medium text-slate-500">
+                  {t('common:actions.retry')}
+                </dt>
                 <dd className="mt-0.5 font-mono tabular-nums text-xs text-slate-700">
-                  {selectedLog.attempts}
+                  {formatNumber(selectedLog.attempts)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">Target user UID</dt>
+                <dt className="text-xs font-medium text-slate-500">UID</dt>
                 <dd className="mt-0.5 font-mono text-xs text-slate-700 break-all">
-                  {selectedLog.userId || '—'}
+                  {selectedLog.userId || t('common:notAvailable')}
                 </dd>
               </div>
             </dl>
@@ -304,7 +336,7 @@ export function AdminEmailsPage() {
               >
                 <AlertCircle className="h-4 w-4 shrink-0 text-red-700 mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-red-950">Delivery error</p>
+                  <p className="font-semibold text-red-950">{t('common:detailsPrefix')}</p>
                   <p className="mt-1 font-mono break-words whitespace-pre-wrap">
                     {selectedLog.error}
                   </p>

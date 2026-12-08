@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Eye, FileSpreadsheet } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
@@ -11,7 +12,7 @@ import { StatusBadge } from '../../components/StatusBadge';
 import { useToast } from '../../components/Toast';
 import { useAuth } from '../../hooks/useAuth';
 import { adminUpdateUser, subscribeAllUsers } from '../../lib/dashboardApi';
-import { formatDate } from '../../lib/format';
+import { formatDate, useFormatSettings } from '../../lib/format';
 import type { Role, UserProfile } from '../../types/dashboard';
 
 type PendingAction =
@@ -19,6 +20,9 @@ type PendingAction =
   | { type: 'toggle-disable'; user: UserProfile; nextDisabled: boolean };
 
 export function AdminUsersPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors', 'assistant']);
+  useFormatSettings();
+
   const { user: currentUser } = useAuth();
   const { showToast } = useToast();
 
@@ -61,8 +65,8 @@ export function AdminUsersPage() {
         });
         showToast({
           variant: 'success',
-          title: 'Role updated',
-          description: `${pendingAction.user.displayName} is now ${pendingAction.nextRole}.`,
+          title: t('common:actions.update'),
+          description: `${pendingAction.user.displayName} → ${t(`common:status.${pendingAction.nextRole}`)}`,
         });
       } else {
         await adminUpdateUser(pendingAction.user.uid, {
@@ -70,16 +74,18 @@ export function AdminUsersPage() {
         });
         showToast({
           variant: 'success',
-          title: pendingAction.nextDisabled ? 'Account disabled' : 'Account re-enabled',
-          description: `${pendingAction.user.displayName}'s account access has been updated.`,
+          title: pendingAction.nextDisabled
+            ? t('common:status.disabled')
+            : t('common:status.active'),
+          description: pendingAction.user.displayName,
         });
       }
       setPendingAction(null);
     } catch (err) {
       showToast({
         variant: 'error',
-        title: 'Update failed',
-        description: err instanceof Error ? err.message : 'Unable to update user.',
+        title: t('dashboard:member.profile.updateFailed'),
+        description: err instanceof Error ? err.message : t('errors:genericTitle'),
       });
     } finally {
       setIsUpdating(false);
@@ -89,14 +95,16 @@ export function AdminUsersPage() {
   const columns: DataTableColumn<UserProfile>[] = [
     {
       key: 'user',
-      header: 'User',
+      header: t('dashboard:nav.users'),
       sortValue: (u) => u.displayName,
       render: (u) => (
         <div>
           <p className="font-medium text-slate-950">
             {u.displayName}
             {u.uid === currentUser?.uid && (
-              <span className="ml-1.5 text-xs font-normal text-slate-500">(You)</span>
+              <span className="ms-1.5 text-xs font-normal text-slate-500">
+                ({t('assistant:youLabel')})
+              </span>
             )}
           </p>
           <p className="text-xs text-slate-500">{u.email}</p>
@@ -105,21 +113,21 @@ export function AdminUsersPage() {
     },
     {
       key: 'phone',
-      header: 'Phone',
+      header: t('dashboard:member.profile.phoneLabel'),
       render: (u) => (
         <span className="font-mono tabular-nums text-xs text-slate-600">
-          {u.phone || '—'}
+          {u.phone || t('common:notAvailable')}
         </span>
       ),
     },
     {
       key: 'location',
-      header: 'Location & Occupation',
+      header: `${t('dashboard:member.profile.cityLabel')} / ${t('dashboard:member.profile.occupationLabel')}`,
       render: (u) => {
         const location = [u.city, u.state].filter(Boolean).join(', ');
         return (
           <div className="text-xs">
-            <p className="text-slate-800">{location || '—'}</p>
+            <p className="text-slate-800">{location || t('common:notAvailable')}</p>
             {u.occupation && <p className="text-slate-500">{u.occupation}</p>}
           </div>
         );
@@ -127,13 +135,13 @@ export function AdminUsersPage() {
     },
     {
       key: 'role',
-      header: 'Role',
+      header: t('dashboard:member.profile.roleLabel'),
       sortValue: (u) => u.role,
       render: (u) => {
         const isSelf = u.uid === currentUser?.uid;
         return (
           <select
-            aria-label={`Change role for ${u.displayName}`}
+            aria-label={`${t('dashboard:member.profile.roleLabel')}: ${u.displayName}`}
             disabled={isSelf}
             value={u.role}
             onChange={(e) => {
@@ -144,16 +152,16 @@ export function AdminUsersPage() {
             }}
             className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20 disabled:bg-slate-50 disabled:text-slate-500"
           >
-            <option value="member">Member</option>
-            <option value="organizer">Organizer</option>
-            <option value="admin">Admin</option>
+            <option value="member">{t('common:status.member')}</option>
+            <option value="organizer">{t('common:status.organizer')}</option>
+            <option value="admin">{t('common:status.admin')}</option>
           </select>
         );
       },
     },
     {
       key: 'status',
-      header: 'Account',
+      header: t('common:nav.account'),
       sortValue: (u) => (u.disabled ? 'disabled' : 'active'),
       render: (u) => (
         <StatusBadge status={u.disabled ? 'disabled' : 'active'} />
@@ -161,7 +169,7 @@ export function AdminUsersPage() {
     },
     {
       key: 'createdAt',
-      header: 'Joined',
+      header: t('dashboard:organizer.groups.startDate'),
       sortValue: (u) => u.createdAt,
       render: (u) => (
         <span className="font-mono tabular-nums text-xs text-slate-600">
@@ -171,19 +179,19 @@ export function AdminUsersPage() {
     },
     {
       key: 'actions',
-      header: 'Actions',
+      header: '',
       align: 'right',
       render: (u) => {
         const isSelf = u.uid === currentUser?.uid;
         return (
-          <div className="inline-flex items-center justify-end gap-2">
+          <div className="inline-flex flex-wrap items-center justify-end gap-2">
             <Button
               variant="secondary"
               size="sm"
               leftIcon={<Eye className="h-3.5 w-3.5" />}
               onClick={() => setInspectUser(u)}
             >
-              Details
+              {t('dashboard:nav.details')}
             </Button>
             <Button
               variant="secondary"
@@ -197,7 +205,7 @@ export function AdminUsersPage() {
                 })
               }
             >
-              {u.disabled ? 'Enable' : 'Disable'}
+              {u.disabled ? t('common:status.active') : t('common:status.disabled')}
             </Button>
           </div>
         );
@@ -207,8 +215,17 @@ export function AdminUsersPage() {
 
   return (
     <div className="space-y-5">
+      <div>
+        <h2 className="font-display text-lg font-semibold text-slate-950">
+          {t('dashboard:admin.users.heading')}
+        </h2>
+        <p className="mt-1 text-sm text-slate-600">
+          {t('dashboard:admin.users.subtitle')}
+        </p>
+      </div>
+
       {error && (
-        <ErrorState compact title="Unable to load users" message={error} />
+        <ErrorState compact title={t('errors:genericTitle')} message={error} />
       )}
 
       <DataTable
@@ -217,7 +234,7 @@ export function AdminUsersPage() {
         rowKey={(u) => u.uid}
         isLoading={loading}
         searchable
-        searchPlaceholder="Search users by name, email, phone, city, or occupation…"
+        searchPlaceholder={t('common:table.searchPlaceholder')}
         getSearchText={(u) =>
           `${u.displayName} ${u.email} ${u.phone} ${u.city} ${u.state} ${u.occupation} ${u.nomineeName} ${u.role}`
         }
@@ -225,18 +242,18 @@ export function AdminUsersPage() {
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-center gap-2">
               <label htmlFor="admin-role-filter" className="text-xs font-medium text-slate-600">
-                Role:
+                {t('dashboard:member.profile.roleLabel')}:
               </label>
               <select
                 id="admin-role-filter"
                 value={roleFilter}
                 onChange={(e) => setRoleFilter(e.target.value as 'all' | Role)}
-                className={`${SELECT_CLASS} w-36 py-1.5 text-xs`}
+                className={`${SELECT_CLASS} min-w-[8.5rem] w-auto py-1.5 text-xs`}
               >
-                <option value="all">All roles</option>
-                <option value="admin">Admin</option>
-                <option value="organizer">Organizer</option>
-                <option value="member">Member</option>
+                <option value="all">{t('common:actions.all')}</option>
+                <option value="admin">{t('common:status.admin')}</option>
+                <option value="organizer">{t('common:status.organizer')}</option>
+                <option value="member">{t('common:status.member')}</option>
               </select>
             </div>
             <Button
@@ -246,48 +263,72 @@ export function AdminUsersPage() {
               leftIcon={<FileSpreadsheet className="h-4 w-4 text-emerald-700" />}
               onClick={() => setIsSheetsModalOpen(true)}
             >
-              Sync to Google Sheets
+              {t('dashboard:sheets.syncNow')}
             </Button>
           </div>
         }
-        emptyTitle="No users found"
-        emptyDescription="No accounts match the selected filter."
-        caption="Platform users"
+        emptyTitle={t('common:table.noRecords')}
+        emptyDescription={t('common:table.noMatchingRecords')}
+        caption={t('dashboard:admin.users.heading')}
       />
 
       <Modal
         isOpen={Boolean(inspectUser)}
         onClose={() => setInspectUser(null)}
-        title={inspectUser ? `${inspectUser.displayName} — Profile Details` : 'Profile Details'}
+        title={
+          inspectUser
+            ? `${inspectUser.displayName} — ${t('dashboard:member.profile.heading')}`
+            : t('dashboard:member.profile.heading')
+        }
         size="lg"
       >
         {inspectUser && (
           <div className="space-y-5 text-sm">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-medium text-slate-500">Email</p>
-                <p className="mt-0.5 text-slate-900">{inspectUser.email || '—'}</p>
+                <p className="text-xs font-medium text-slate-500">
+                  {t('dashboard:member.profile.emailLabel')}
+                </p>
+                <p className="mt-0.5 text-slate-900">
+                  {inspectUser.email || t('common:notAvailable')}
+                </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">Phone</p>
-                <p className="mt-0.5 font-mono text-slate-900">{inspectUser.phone || '—'}</p>
+                <p className="text-xs font-medium text-slate-500">
+                  {t('dashboard:member.profile.phoneLabel')}
+                </p>
+                <p className="mt-0.5 font-mono text-slate-900">
+                  {inspectUser.phone || t('common:notAvailable')}
+                </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">Date of Birth</p>
-                <p className="mt-0.5 text-slate-900">{inspectUser.dateOfBirth || '—'}</p>
+                <p className="text-xs font-medium text-slate-500">
+                  {t('dashboard:member.profile.dobLabel')}
+                </p>
+                <p className="mt-0.5 text-slate-900">
+                  {inspectUser.dateOfBirth || t('common:notAvailable')}
+                </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">Occupation</p>
-                <p className="mt-0.5 text-slate-900">{inspectUser.occupation || '—'}</p>
+                <p className="text-xs font-medium text-slate-500">
+                  {t('dashboard:member.profile.occupationLabel')}
+                </p>
+                <p className="mt-0.5 text-slate-900">
+                  {inspectUser.occupation || t('common:notAvailable')}
+                </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">Role</p>
+                <p className="text-xs font-medium text-slate-500">
+                  {t('dashboard:member.profile.roleLabel')}
+                </p>
                 <div className="mt-1">
                   <StatusBadge status={inspectUser.role} />
                 </div>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">KYC Status</p>
+                <p className="text-xs font-medium text-slate-500">
+                  {t('dashboard:nav.kycVerification')}
+                </p>
                 <div className="mt-1">
                   <StatusBadge status={inspectUser.kycStatus} />
                 </div>
@@ -296,7 +337,7 @@ export function AdminUsersPage() {
 
             <div className="border-t border-slate-200 pt-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Residential Address
+                {t('dashboard:member.profile.addressSection')}
               </p>
               <p className="mt-1 text-slate-900">
                 {[
@@ -306,25 +347,33 @@ export function AdminUsersPage() {
                   inspectUser.pincode,
                 ]
                   .filter(Boolean)
-                  .join(', ') || 'Not provided yet'}
+                  .join(', ') || t('common:notAvailable')}
               </p>
             </div>
 
             <div className="border-t border-slate-200 pt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <p className="text-xs font-medium text-slate-500">Nominee Name</p>
-                <p className="mt-0.5 text-slate-900">{inspectUser.nomineeName || '—'}</p>
-              </div>
-              <div>
-                <p className="text-xs font-medium text-slate-500">Relationship</p>
+                <p className="text-xs font-medium text-slate-500">
+                  {t('dashboard:member.profile.nomineeNameLabel')}
+                </p>
                 <p className="mt-0.5 text-slate-900">
-                  {inspectUser.nomineeRelationship || '—'}
+                  {inspectUser.nomineeName || t('common:notAvailable')}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">Nominee Phone</p>
+                <p className="text-xs font-medium text-slate-500">
+                  {t('dashboard:member.profile.nomineeRelLabel')}
+                </p>
+                <p className="mt-0.5 text-slate-900">
+                  {inspectUser.nomineeRelationship || t('common:notAvailable')}
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-medium text-slate-500">
+                  {t('dashboard:member.profile.nomineePhoneLabel')}
+                </p>
                 <p className="mt-0.5 font-mono text-slate-900">
-                  {inspectUser.nomineePhone || '—'}
+                  {inspectUser.nomineePhone || t('common:notAvailable')}
                 </p>
               </div>
             </div>
@@ -335,7 +384,7 @@ export function AdminUsersPage() {
       <Modal
         isOpen={isSheetsModalOpen}
         onClose={() => setIsSheetsModalOpen(false)}
-        title="Sync Member Directory to Google Sheets"
+        title={t('dashboard:sheets.adminTitle')}
         size="lg"
       >
         <GoogleSheetsSyncPanel mode="admin" profiles={filteredUsers} embedded />
@@ -351,27 +400,17 @@ export function AdminUsersPage() {
         }
         title={
           pendingAction?.type === 'role'
-            ? `Change role to ${pendingAction.nextRole}?`
+            ? `${t('common:actions.update')}: ${t(`common:status.${pendingAction.nextRole}`)}`
             : pendingAction?.nextDisabled
-              ? 'Disable user account?'
-              : 'Re-enable user account?'
+              ? t('common:status.disabled')
+              : t('common:status.active')
         }
         description={
-          pendingAction?.type === 'role'
-            ? `Update ${pendingAction.user.displayName} (${pendingAction.user.email}) from "${pendingAction.user.role}" to "${pendingAction.nextRole}"? Permissions take effect immediately.`
-            : pendingAction?.nextDisabled
-              ? `Disable ${pendingAction.user.displayName} (${pendingAction.user.email})? They will be blocked from accessing all dashboards.`
-              : pendingAction
-                ? `Re-enable ${pendingAction.user.displayName} (${pendingAction.user.email}) so they can access ApnaChit again?`
-                : ''
+          pendingAction
+            ? `${pendingAction.user.displayName} (${pendingAction.user.email})`
+            : ''
         }
-        confirmLabel={
-          pendingAction?.type === 'role'
-            ? 'Update role'
-            : pendingAction?.nextDisabled
-              ? 'Disable account'
-              : 'Enable account'
-        }
+        confirmLabel={t('common:actions.confirm')}
       />
     </div>
   );

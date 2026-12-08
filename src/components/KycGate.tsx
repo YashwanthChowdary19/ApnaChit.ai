@@ -1,12 +1,13 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, ShieldAlert } from 'lucide-react';
 import { getKycGateMessage, useKycGuard } from '../hooks/useKycGuard';
 import { Skeleton } from './Skeleton';
 import { StatusBadge } from './StatusBadge';
 
 export interface KycGateProps {
-  /** Human-readable phrase describing the gated capability (e.g. "make installment payments"). */
+  /** Human-readable phrase describing the gated capability. */
   actionLabel: string;
   /** Optional custom message shown when KYC is not approved. */
   redirectMessage?: string;
@@ -29,6 +30,7 @@ export function KycGate({
   compact = false,
   children,
 }: KycGateProps) {
+  const { t } = useTranslation('kyc');
   const { isApproved, kycStatus, loading } = useKycGuard();
   const navigate = useNavigate();
   const location = useLocation();
@@ -65,16 +67,16 @@ export function KycGate({
 
   const ctaLabel =
     kycStatus === 'pending'
-      ? 'View KYC status'
+      ? t('banner.viewKycStatus')
       : kycStatus === 'needs_more_info'
-        ? 'Update KYC documents'
+        ? t('banner.updateKycDocs')
         : kycStatus === 'rejected'
-          ? 'Resubmit KYC'
-          : 'Complete verification';
+          ? t('banner.resubmitKyc')
+          : t('banner.completeVerification');
 
   return (
     <section
-      aria-label="KYC verification required"
+      aria-label={t('gate.heading')}
       className={[
         'rounded-xl border border-amber-200 bg-amber-50/70',
         compact ? 'p-4' : 'p-6 sm:p-8',
@@ -88,7 +90,7 @@ export function KycGate({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="font-display text-base font-bold text-slate-950">
-                KYC verification required
+                {t('gate.heading')}
               </h2>
               <StatusBadge status={kycStatus} />
             </div>
@@ -104,7 +106,7 @@ export function KycGate({
           className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 active:scale-[0.99] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
         >
           <span>{ctaLabel}</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <ArrowRight className="h-4 w-4 rtl:rotate-180 shrink-0" aria-hidden="true" />
         </Link>
       </div>
     </section>

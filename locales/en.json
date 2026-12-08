@@ -1,0 +1,784 @@
+{
+  "common": {
+    "brandName": "ApnaChit",
+    "appTitle": "ApnaChit — Your Chit Fund Assistant",
+    "skipToContent": "Skip to content",
+    "skipToMain": "Skip to main content",
+    "nav": {
+      "primary": "Primary navigation",
+      "mobile": "Mobile navigation",
+      "home": "Home",
+      "assistant": "Assistant",
+      "about": "About",
+      "contact": "Contact",
+      "signIn": "Sign in",
+      "signOut": "Sign out",
+      "getStarted": "Get started",
+      "dashboard": "Dashboard",
+      "myDashboard": "My dashboard",
+      "publicHomepage": "Public homepage",
+      "account": "Account",
+      "openAccountMenu": "Open account menu",
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu",
+      "openSidebar": "Open navigation sidebar",
+      "closeSidebar": "Close sidebar navigation",
+      "breadcrumb": "Breadcrumb",
+      "switchView": "Switch view",
+      "chitFundAssistant": "Chit Fund Assistant",
+      "openAssistant": "Open Chit Fund Assistant"
+    },
+    "footer": {
+      "tagline": "Structured tools and clear guidance for understanding and managing rotating savings groups in India.",
+      "platformHeading": "Platform",
+      "accountHeading": "Account",
+      "languageHeading": "Language",
+      "createAccount": "Create account",
+      "disclaimer": "Disclaimer: ApnaChit is an informational and record-keeping assistant and is not a licensed financial, investment, tax, or legal advisor. Always verify chit fund registrations under applicable laws and review official terms before making financial commitments.",
+      "copyright": "© {{year}} ApnaChit",
+      "social": {
+        "website": "ApnaChit Website",
+        "linkedin": "ApnaChit on LinkedIn",
+        "share": "Share ApnaChit",
+        "email": "Email ApnaChit"
+      }
+    },
+    "language": {
+      "changeLanguage": "Change language",
+      "selectLanguage": "Select language",
+      "searchPlaceholder": "Search language…",
+      "noResults": "No matching languages found.",
+      "machineNotice": "This language is translated automatically and may contain errors.",
+      "currentLanguage": "Current language: {{name}}",
+      "updatedToast": "Language changed to {{name}}",
+      "saveFailed": "Could not sync language preference to your account."
+    },
+    "actions": {
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "close": "Close",
+      "confirm": "Confirm",
+      "retry": "Retry",
+      "dismiss": "Dismiss",
+      "refresh": "Refresh",
+      "back": "Back",
+      "next": "Next",
+      "previous": "Previous",
+      "continue": "Continue",
+      "submit": "Submit",
+      "edit": "Edit",
+      "delete": "Delete",
+      "remove": "Remove",
+      "view": "View",
+      "viewDetails": "View details",
+      "open": "Open",
+      "approve": "Approve",
+      "reject": "Reject",
+      "exportCsv": "Export CSV",
+      "reloadPage": "Reload page",
+      "search": "Search",
+      "filter": "Filter",
+      "all": "All",
+      "clear": "Clear",
+      "apply": "Apply",
+      "create": "Create",
+      "update": "Update",
+      "download": "Download"
+    },
+    "status": {
+      "admin": "Admin",
+      "organizer": "Organizer",
+      "member": "Member",
+      "draft": "Draft",
+      "open": "Open",
+      "running": "Running",
+      "completed": "Completed",
+      "suspended": "Suspended",
+      "pending": "Pending",
+      "active": "Active",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "removed": "Removed",
+      "paid": "Paid",
+      "partial": "Partial",
+      "overdue": "Overdue",
+      "processing": "Processing",
+      "new": "New",
+      "inProgress": "In progress",
+      "resolved": "Resolved",
+      "notSubmitted": "Not submitted",
+      "needsMoreInfo": "More info needed",
+      "disabled": "Disabled",
+      "sent": "Sent",
+      "failed": "Failed",
+      "unknown": "Unknown"
+    },
+    "table": {
+      "searchPlaceholder": "Search records…",
+      "noRecords": "No records found",
+      "noMatchingRecords": "No matching records found.",
+      "showingRange": "Showing {{start}}–{{end}} of {{total}}",
+      "pageOf": "Page {{page}} of {{totalPages}}"
+    },
+    "units": {
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months",
+      "members_one": "{{count}} member",
+      "members_other": "{{count}} members",
+      "monthNumber": "Month {{month}}",
+      "seconds": "{{count}}s",
+      "perMonth": "/ month",
+      "percent": "{{value}}%"
+    },
+    "memberFallback": "ApnaChit Member",
+    "userFallback": "ApnaChit User",
+    "foremanFallback": "Foreman",
+    "notAvailable": "—",
+    "detailsPrefix": "Details:"
+  },
+  "home": {
+    "eyebrow": "Clarity for rotating savings groups",
+    "heroTitle": "ApnaChit: Your Chit Fund Assistant",
+    "heroSubtitle": "Learn how Indian chit funds work, break down auction bids and monthly dividends, and keep rotating savings group records clear for every member.",
+    "chatWithAssistant": "Chat with Assistant",
+    "openDashboard": "Open dashboard",
+    "statsHeading": "Platform statistics",
+    "stats": {
+      "activeGroups": "Active Groups",
+      "totalSaved": "Total Saved (₹)",
+      "members": "Members",
+      "payoutsCompleted": "Payouts Completed",
+      "unavailable": "Live platform figures are currently unavailable ({{error}})"
+    },
+    "features": {
+      "eyebrow": "Key features",
+      "title": "Practical tools built around chit fund mechanics",
+      "subtitle": "Designed to remove guesswork from auctions, dividends, schedules, and group record-keeping.",
+      "groupManagement": {
+        "title": "Group management",
+        "description": "Organize member rosters, chit pool values, tenure lengths, and monthly contribution rules in one clear workspace."
+      },
+      "auctionCalculator": {
+        "title": "Auction and bid calculator",
+        "description": "Estimate reverse-auction discounts, foreman commission, and net prize money before placing or recording a bid."
+      },
+      "payoutSchedule": {
+        "title": "Payout schedule tracking",
+        "description": "Follow draw dates, prized subscribers, and remaining installment cycles across the entire term of your chit group."
+      },
+      "dividendCalc": {
+        "title": "Loan and dividend calculations",
+        "description": "Break down monthly surplus dividends per subscriber and compare effective borrowing cost with savings return."
+      },
+      "aiAssistant": {
+        "title": "AI assistant",
+        "description": "Ask plain-language questions about chit fund rules, auction bidding, dividend math, and risks whenever you need clarity."
+      },
+      "transparentRecords": {
+        "title": "Secure and transparent records",
+        "description": "Maintain a consistent ledger of contributions, winning bids, and disbursements so every participant follows the same numbers."
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "How it works",
+      "title": "A clear workflow from first question to final payout",
+      "subtitle": "Whether you are evaluating a chit fund for the first time or coordinating an established group, ApnaChit keeps every step transparent.",
+      "step1": {
+        "title": "Learn the mechanics",
+        "description": "Start a conversation with the Chit Fund Assistant to understand auctions, foreman commissions, dividend splits, and key risks before committing."
+      },
+      "step2": {
+        "title": "Structure your group",
+        "description": "Document the chit value, number of members, tenure, and monthly contribution schedule so every rule is clear from the first cycle."
+      },
+      "step3": {
+        "title": "Track every cycle transparently",
+        "description": "Log winning auction bids, calculate monthly member dividends, and keep payout schedules organized through final settlement."
+      }
+    },
+    "cta": {
+      "title": "Have a question about chit fund auctions or dividends?",
+      "subtitle": "Open the ApnaChit Assistant to walk through calculations, review common risks, or map out a rotating savings group schedule."
+    },
+    "illustration": {
+      "ariaLabel": "ApnaChit chit fund cycle overview illustration",
+      "badge": "Chit Cycle Ledger",
+      "poolLabel": "Chit Pool",
+      "dividendLabel": "Dividend Split",
+      "payoutLabel": "Net Payout",
+      "transparentNote": "Transparent monthly settlement"
+    }
+  },
+  "assistant": {
+    "title": "Chit Fund Assistant",
+    "historyHeading": "Past chats",
+    "mobileHistoryHeading": "ApnaChit History",
+    "newChat": "New chat",
+    "startNewChat": "Start new chat",
+    "hideSidebar": "Hide past chats sidebar",
+    "showSidebar": "Show past chats sidebar",
+    "openPastChats": "Open past chats",
+    "closePastChats": "Close past chats sidebar",
+    "savedHistoryLabel": "Saved chat history",
+    "loadingChats": "Loading saved chats",
+    "loadingConversation": "Loading conversation",
+    "noSavedChatsTitle": "No saved chats yet",
+    "noSavedChatsDesc": "Conversations you start with the Chit Fund Assistant will appear here automatically.",
+    "welcomeTitle": "Welcome to the Chit Fund Assistant",
+    "welcomeDescription": "Ask questions about Indian chit funds, auction discounts, dividend calculations, subscriber obligations, or how to organize a new savings group.",
+    "starters": {
+      "auction": "How does a chit fund auction work?",
+      "dividend": "Calculate dividend for a chit",
+      "risks": "What are the risks of joining a chit group?",
+      "setup": "Help me set up a new group"
+    },
+    "inputPlaceholder": "Ask about chit fund auctions, dividends, schedules, or group setup…",
+    "inputAriaLabel": "Message ApnaChit Assistant",
+    "sendAriaLabel": "Send message",
+    "stopGenerating": "Stop generating",
+    "disclaimer": "AI can make mistakes. Verify important financial details.",
+    "youLabel": "You",
+    "assistantLabel": "ApnaChit Assistant",
+    "yourMessageAria": "Your message",
+    "assistantResponseAria": "Assistant response",
+    "chatMessagesAria": "Chat messages",
+    "typingLabel": "ApnaChit Assistant is thinking…",
+    "responseFailed": "Response failed",
+    "fallbackError": "Unable to generate a response right now. Please try again.",
+    "saveErrorToast": "Couldn't save this chat",
+    "renameInputAria": "Rename conversation",
+    "saveChatTitleAria": "Save chat title",
+    "cancelRenameAria": "Cancel rename",
+    "renameConversationAria": "Rename conversation {{title}}",
+    "deleteConversationAria": "Delete conversation {{title}}",
+    "guestImport": {
+      "prompt_one": "You have {{count}} guest conversation saved on this device. Save it to your ApnaChit account?",
+      "prompt_other": "You have {{count}} guest conversations saved on this device. Save them to your ApnaChit account?",
+      "saveToAccount": "Save to account",
+      "importFailed": "Import failed"
+    },
+    "live": {
+      "waiting": "Waiting for ApnaChit Assistant response.",
+      "stopped": "Generation stopped.",
+      "replied": "ApnaChit Assistant replied.",
+      "errorPrefix": "Error: {{message}}"
+    }
+  },
+  "auth": {
+    "signInTitle": "Sign in to ApnaChit",
+    "signUpTitle": "Create your ApnaChit account",
+    "resetTitle": "Reset your password",
+    "signInSubtitle": "Sign in with your email and password or Google account to access your ApnaChit dashboard and saved conversations.",
+    "signUpSubtitle": "Sign up with email and password or your Google account to access your dashboard and sync your Chit Fund Assistant conversations.",
+    "resetSubtitle": "Enter your account email and we will send you a Firebase password reset link.",
+    "continueWithGoogle": "Continue with Google",
+    "signingIn": "Signing in…",
+    "orContinueWith": "or continue with",
+    "fullNameLabel": "Full name",
+    "fullNamePlaceholder": "Enter your full name",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholderSignIn": "Enter your password",
+    "passwordPlaceholderSignUp": "At least 6 characters",
+    "passwordHint": "Use at least 6 characters.",
+    "confirmPasswordLabel": "Confirm password",
+    "confirmPasswordPlaceholder": "Re-enter your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "showConfirmPassword": "Show confirm password",
+    "hideConfirmPassword": "Hide confirm password",
+    "forgotPassword": "Forgot password?",
+    "sendResetLink": "Send reset link",
+    "backToSignIn": "Back to sign in",
+    "createAccountBtn": "Create account",
+    "signInBtn": "Sign in",
+    "alreadyHaveAccount": "Already have an account?",
+    "newToApnaChit": "New to ApnaChit?",
+    "createAnAccount": "Create an account",
+    "signedInWithGoogle": "Signed in with Google",
+    "signedInWithEmail": "Signed in with Email",
+    "syncedDescription": "Your dashboard and Chit Fund Assistant conversations are synced securely to your account.",
+    "openMyDashboard": "Open my dashboard",
+    "openAssistant": "Open Chit Fund Assistant",
+    "securityNotice": "Authentication is secured by Firebase Authentication. Passwords are never stored in the database, and your profile and chat history remain private to your account.",
+    "resetSentNotice": "Password reset link sent to {{email}}. Check your inbox and spam folder.",
+    "signInFailed": "Sign-in failed",
+    "signUpFailed": "Sign-up failed",
+    "resetFailed": "Password reset failed",
+    "validation": {
+      "nameRequired": "Please enter your full name.",
+      "nameMinLength": "Full name must be at least 2 characters.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "Please enter a valid email address.",
+      "passwordRequired": "Please enter your password.",
+      "passwordMinLength": "Password must be at least 6 characters.",
+      "confirmPasswordRequired": "Please confirm your password.",
+      "passwordsMismatch": "Passwords do not match."
+    },
+    "firebaseErrors": {
+      "popupBlocked": "Your browser blocked the Google sign-in popup. Please allow popups for this site and try again.",
+      "networkFailed": "Network error while connecting to authentication. Please check your connection and retry.",
+      "unauthorizedDomain": "This domain is not authorized for sign-in yet. Please check your Firebase Auth authorized domains.",
+      "operationNotAllowed": "This sign-in method is not enabled yet in Firebase Console. Please enable Email/Password under Authentication > Sign-in method.",
+      "invalidCredential": "Invalid email or password. Please check your details and try again.",
+      "invalidEmail": "Please enter a valid email address.",
+      "emailInUse": "An account with this email already exists. Try signing in instead.",
+      "weakPassword": "Password is too weak. Please choose a password with at least 6 characters.",
+      "tooManyRequests": "Too many unsuccessful attempts. Please wait a few minutes before trying again.",
+      "userDisabled": "This account has been disabled. Please contact ApnaChit support.",
+      "generic": "Unable to complete authentication right now. Please try again."
+    },
+    "disabled": {
+      "title": "Account disabled",
+      "description": "Your ApnaChit account has been disabled by an administrator. If you believe this is an error, please contact support."
+    },
+    "notAuthorized": {
+      "title": "Access restricted",
+      "descriptionWithLabel": "You do not have permission to view {{label}} with your current account role.",
+      "descriptionGeneric": "You do not have permission to view this section with your current account role.",
+      "goToMyDashboard": "Go to my dashboard",
+      "backToHome": "Back to homepage"
+    }
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Get in touch with ApnaChit",
+    "subtitle": "Have a question about chit fund management, feedback on the assistant, or a partnership enquiry? Send us a message and we will review it promptly.",
+    "form": {
+      "nameLabel": "Name",
+      "namePlaceholder": "Your full name",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "subjectLabel": "Subject",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Share details of your enquiry, support request, or feedback…",
+      "privacyHint": "Please avoid sharing sensitive bank passwords, OTPs, or PAN numbers.",
+      "cooldownNotice": "Cooldown active: you can send another message in {{seconds}}s.",
+      "waitButton": "Wait {{seconds}}s",
+      "sendButton": "Send message",
+      "submissionFailed": "Submission failed",
+      "deliveryError": "We could not deliver your message right now. Please check your connection and try again."
+    },
+    "subjects": {
+      "General enquiry": "General enquiry",
+      "Support": "Support",
+      "Partnership": "Partnership",
+      "Feedback": "Feedback",
+      "Other": "Other"
+    },
+    "validation": {
+      "nameRequired": "Please enter your name.",
+      "nameMax": "Name must be {{max}} characters or fewer.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "Please enter a valid email address.",
+      "subjectInvalid": "Please select a valid subject.",
+      "messageRequired": "Please enter your message.",
+      "messageMax": "Message must be {{max}} characters or fewer."
+    },
+    "success": {
+      "toastTitle": "Message sent",
+      "toastDescription": "A confirmation email has been sent to {{email}}.",
+      "heading": "Message received",
+      "body": "Thank you for contacting ApnaChit regarding {{subject}}. Your enquiry has been recorded.",
+      "confirmationSent": "A confirmation email has been sent to {{email}}.",
+      "sendAnother": "Send another message",
+      "sendAnotherCountdown": "Send another message ({{seconds}}s)"
+    },
+    "infoPanel": {
+      "ariaLabel": "Direct contact information",
+      "heading": "Contact information",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "workingHours": "Working hours",
+      "connect": "Connect",
+      "notPublished": "Direct phone, email, and office details have not been published yet. Use the form on this page to send your enquiry directly."
+    }
+  },
+  "about": {
+    "title": "About ApnaChit",
+    "description": "Details on our mission, methodology, and how ApnaChit supports transparent rotating savings records will be published here soon.",
+    "notFoundTitle": "Page not found",
+    "notFoundDescription": "The page you requested does not exist. Return to the homepage or open the Chit Fund Assistant.",
+    "dashboardNotFoundDescription": "The dashboard section you requested does not exist.",
+    "backToLabel": "Back to {{label}}",
+    "returnHome": "Return home",
+    "openAssistant": "Open Assistant"
+  },
+  "kyc": {
+    "title": "KYC Verification",
+    "subtitle": "Complete identity and bank verification to unlock chit fund group memberships, payments, payouts, and organizer tools.",
+    "banner": {
+      "regionLabel": "KYC verification banner",
+      "pendingTitle": "KYC verification under review",
+      "needsMoreInfoTitle": "Action required: More KYC info requested",
+      "rejectedTitle": "KYC verification was not approved",
+      "defaultTitle": "Complete verification",
+      "pendingDesc": "Your KYC documents are being reviewed. Joining groups, payments, payouts, and group operations unlock upon approval.",
+      "needsMoreInfoDesc": "An administrator requested additional information or re-uploads. Update your KYC to unlock full access.",
+      "rejectedDesc": "Please review the admin feedback and resubmit your KYC verification.",
+      "defaultDesc": "Complete mandatory KYC verification before joining groups, making payments, receiving payouts, or managing chit groups.",
+      "viewStatus": "View status",
+      "viewKycStatus": "View KYC status",
+      "updateKyc": "Update KYC",
+      "updateKycDocs": "Update KYC documents",
+      "resubmitKyc": "Resubmit KYC",
+      "completeVerification": "Complete verification"
+    },
+    "gate": {
+      "heading": "KYC verification required",
+      "pendingMsg": "Your KYC verification is currently under review. You will be able to {{action}} once an administrator approves your documents.",
+      "needsMoreInfoMsg": "An administrator requested additional KYC information or clearer document uploads. Update your KYC before you can {{action}}.",
+      "rejectedMsg": "Your previous KYC submission was not approved. Please review the feedback and resubmit your KYC to {{action}}.",
+      "defaultMsg": "Complete mandatory KYC verification before you can {{action}}."
+    },
+    "steps": {
+      "personal": "Personal details",
+      "identity": "Identity proofs",
+      "bank": "Bank details",
+      "roleDetails": "Role & nominee",
+      "documents": "Upload documents",
+      "review": "Review & submit"
+    },
+    "fields": {
+      "applyingAs": "Applying as",
+      "memberRole": "Chit Fund Member",
+      "organizerRole": "Chit Fund Organizer (Foreman)",
+      "fullName": "Full legal name",
+      "dateOfBirth": "Date of birth",
+      "phone": "Mobile number",
+      "address": "Residential address",
+      "city": "City",
+      "state": "State",
+      "pincode": "PIN code",
+      "aadhaarNumber": "Aadhaar number (12 digits)",
+      "panNumber": "PAN number (10 characters)",
+      "bankHolderName": "Account holder name",
+      "bankName": "Bank name",
+      "bankAccountNumber": "Bank account number",
+      "bankIfsc": "IFSC code",
+      "firmName": "Chit fund / Firm name",
+      "registrationNumber": "Chit Funds Act registration number",
+      "gstNumber": "GSTIN (optional)",
+      "officeAddress": "Registered office address",
+      "yearsOfExperience": "Years of experience",
+      "occupation": "Occupation",
+      "incomeRange": "Annual income range",
+      "nomineeName": "Nominee full name",
+      "nomineeRelationship": "Nominee relationship",
+      "nomineePhone": "Nominee phone number",
+      "references": "Character / business references"
+    },
+    "docs": {
+      "aadhaarPdf": "Aadhaar Card (PDF)",
+      "panPdf": "PAN Card (PDF)",
+      "selfiePhoto": "Passport Photo / Selfie (JPG/PNG)",
+      "addressProofPdf": "Address Proof (PDF)",
+      "bankProofPdf": "Bank Statement / Cancelled Cheque (PDF)",
+      "registrationCertPdf": "Chit Fund Registration Certificate (PDF)"
+    },
+    "statusCards": {
+      "approvedTitle": "KYC Approved",
+      "approvedDesc": "Your identity and bank details are verified. You now have full access to ApnaChit features.",
+      "submittedOn": "Submitted on {{date}}",
+      "reviewedOn": "Reviewed on {{date}}",
+      "adminNotes": "Administrator feedback",
+      "requestedDocs": "Requested document re-uploads",
+      "submitKyc": "Submit KYC verification",
+      "resubmitBtn": "Resubmit KYC verification",
+      "submittedToastTitle": "KYC submitted",
+      "submittedToastDesc": "Your KYC application has been sent for administrator review."
+    },
+    "becomeOrganizer": {
+      "title": "Become a Chit Fund Organizer",
+      "subtitle": "Apply for Foreman access to create chit groups, onboard members, track monthly collections, and conduct auctions.",
+      "submitBtn": "Submit organizer application",
+      "submittedToastTitle": "Application submitted",
+      "submittedToastDesc": "Your organizer request is now under review by an administrator."
+    }
+  },
+  "dashboard": {
+    "workspaces": {
+      "memberPortal": "Member Portal",
+      "memberDashboard": "Member Dashboard",
+      "memberOverview": "Member Overview",
+      "organizerWorkspace": "Organizer Workspace",
+      "organizerDashboard": "Organizer Dashboard",
+      "organizerOverview": "Organizer Overview",
+      "adminConsole": "Admin Console",
+      "adminOverview": "Admin Overview",
+      "kycVerification": "KYC Verification",
+      "organizerApplication": "Organizer Application"
+    },
+    "nav": {
+      "overview": "Overview",
+      "platformOverview": "Platform Overview",
+      "myGroups": "My Groups",
+      "browseGroups": "Browse Groups",
+      "groupDetails": "Group Details",
+      "manageGroup": "Manage Group",
+      "details": "Details",
+      "payments": "Payments",
+      "payouts": "Payouts",
+      "joinRequests": "Join Requests",
+      "collections": "Collections",
+      "auctions": "Auctions",
+      "gmail": "Gmail",
+      "profile": "Profile",
+      "kycVerification": "KYC Verification",
+      "users": "Users",
+      "organizerRequests": "Organizer Requests",
+      "groups": "Groups",
+      "allGroups": "All Groups",
+      "contactMessages": "Contact Messages",
+      "emailLogs": "Email Logs",
+      "assistantActivity": "Assistant Activity",
+      "siteStats": "Site Stats",
+      "becomeOrganizer": "Become an organizer"
+    },
+    "member": {
+      "overview": {
+        "activeGroups": "Active groups",
+        "totalContributed": "Total contributed",
+        "upcomingDue": "Upcoming due",
+        "payoutsReceived": "Payouts received",
+        "myGroupsHeading": "My chit groups",
+        "recentPaymentsHeading": "Recent installments",
+        "noGroupsTitle": "You haven't joined any chit groups yet",
+        "noGroupsDesc": "Browse open chit groups to request membership once your KYC is verified.",
+        "browseGroupsCta": "Browse open groups",
+        "nextDue": "Next due: {{date}}"
+      },
+      "myGroups": {
+        "heading": "My chit groups",
+        "subtitle": "Track your active memberships, pending join requests, and monthly schedules.",
+        "tabs": {
+          "all": "All",
+          "active": "Active",
+          "pending": "Pending"
+        },
+        "emptyTitle": "No groups in this view",
+        "emptyDesc": "Explore open chit groups to send a join request.",
+        "foremanLabel": "Foreman: {{name}}",
+        "chitValue": "Chit value",
+        "monthlySubscription": "Monthly subscription",
+        "duration": "Duration",
+        "startDate": "Start date",
+        "openGroup": "Open group"
+      },
+      "browse": {
+        "heading": "Browse open chit groups",
+        "subtitle": "Review group pool values, monthly subscriptions, foreman commission, and request to join.",
+        "searchPlaceholder": "Search by group name or foreman…",
+        "requestToJoin": "Request to join",
+        "requestSent": "Request pending",
+        "alreadyMember": "Active member",
+        "requestSuccessTitle": "Join request submitted",
+        "requestSuccessDesc": "The foreman will review your membership request for {{name}}.",
+        "kycAction": "request to join a chit group",
+        "emptyTitle": "No open groups right now",
+        "emptyDesc": "Check back soon or ask your foreman to open a new chit group."
+      },
+      "payments": {
+        "heading": "My installment payments",
+        "subtitle": "View your monthly subscription dues, payment modes, and paid receipts across all groups.",
+        "totalPaid": "Total paid",
+        "pendingAmount": "Pending / overdue",
+        "paidCount": "Paid installments",
+        "emptyTitle": "No installment records yet",
+        "emptyDesc": "Installments recorded by your group foreman will appear here."
+      },
+      "payouts": {
+        "heading": "My prize payouts",
+        "subtitle": "Track auction wins, prize disbursements, and payout settlement dates.",
+        "totalReceived": "Total payouts received",
+        "pendingPayouts": "Pending / processing",
+        "emptyTitle": "No payouts recorded yet",
+        "emptyDesc": "When you win a monthly chit auction, your payout status will appear here."
+      },
+      "profile": {
+        "heading": "Member profile details",
+        "subtitle": "Maintain your personal, address, and nominee records in your ApnaChit database profile.",
+        "personalSection": "Personal & contact details",
+        "addressSection": "Residential address",
+        "nomineeSection": "Nominee details",
+        "fullNameLabel": "Full name",
+        "fullNamePlaceholder": "Your full name",
+        "phoneLabel": "Phone number",
+        "phoneHint": "Used by group foremen for installment reminders.",
+        "dobLabel": "Date of birth",
+        "occupationLabel": "Occupation",
+        "occupationPlaceholder": "e.g. Software Engineer, Business Owner",
+        "emailLabel": "Email address",
+        "emailHint": "Read-only account email",
+        "roleLabel": "Account role",
+        "roleHint": "Roles can only be updated by an administrator",
+        "streetLabel": "Street address",
+        "streetPlaceholder": "Flat / House No., Street, Locality",
+        "cityLabel": "City",
+        "stateLabel": "State",
+        "pincodeLabel": "PIN code",
+        "nomineeNameLabel": "Nominee full name",
+        "nomineeNamePlaceholder": "Nominee name",
+        "nomineeRelLabel": "Relationship",
+        "nomineeRelPlaceholder": "Spouse, Parent, Sibling",
+        "nomineePhoneLabel": "Nominee phone",
+        "memberSince": "Member since {{date}}",
+        "saveToDatabase": "Save to database",
+        "savedTitle": "Profile saved to database",
+        "savedDesc": "Your member profile details have been updated in ApnaChit.",
+        "updateFailed": "Update failed",
+        "nameRequiredTitle": "Full name required",
+        "nameRequiredDesc": "Please enter your full name before saving.",
+        "invalidPinTitle": "Invalid PIN code",
+        "invalidPinDesc": "Please enter a valid 6-digit Indian PIN code or leave it blank.",
+        "displayPrefsHeading": "Language & numeral display",
+        "nativeNumeralsLabel": "Use native numerals",
+        "nativeNumeralsDesc": "Format currency, numbers, and dates using digits native to your selected Indian language script instead of standard Latin digits (0–9). Example: {{sample}}.",
+        "nativeNumeralsEnabled": "Native numerals enabled",
+        "nativeNumeralsDisabled": "Standard numerals (0–9) enabled",
+        "emailNotifHeading": "Email notifications",
+        "emailNotifDesc": "Receive installment payment receipts and upcoming or overdue due-date reminders at {{email}}. Essential account, KYC verification, and security emails are always sent.",
+        "emailNotifToggleSr": "Toggle email notifications",
+        "emailNotifEnabledTitle": "Email notifications enabled",
+        "emailNotifEnabledDesc": "You will receive installment payment receipts and due date reminders by email.",
+        "emailNotifPausedTitle": "Optional email notifications paused",
+        "emailNotifPausedDesc": "Payment receipts and reminders are paused. Essential account and KYC emails will still be sent.",
+        "prefUpdateFailed": "Preference update failed",
+        "becomeOrganizerHeading": "Become an organizer",
+        "becomeOrganizerDesc": "Request Organizer (Foreman) access to create chit groups, approve subscribers, track collections, record monthly auctions, and export ledgers.",
+        "pendingReviewTitle": "Application pending review",
+        "pendingReviewDesc": "Submitted for {{businessName}} on {{date}}.",
+        "applyOrganizerCta": "Apply to become an organizer"
+      }
+    },
+    "organizer": {
+      "overview": {
+        "totalGroups": "Managed groups",
+        "activeMembers": "Active subscribers",
+        "pendingRequests": "Pending join requests",
+        "totalCollected": "Total collected",
+        "createGroup": "Create new group"
+      },
+      "groups": {
+        "heading": "My chit groups",
+        "createGroup": "Create group",
+        "editGroup": "Edit group",
+        "groupName": "Group name",
+        "chitValue": "Chit value (₹)",
+        "totalMembers": "Total members",
+        "durationMonths": "Duration (months)",
+        "monthlySubscription": "Monthly subscription (₹)",
+        "commissionPercent": "Foreman commission (%)",
+        "startDate": "Start date",
+        "status": "Status",
+        "emptyTitle": "No chit groups created yet",
+        "emptyDesc": "Create your first chit group to onboard members and track monthly auctions."
+      },
+      "requests": {
+        "heading": "Member join requests",
+        "subtitle": "Review and approve or reject membership applications across your chit groups.",
+        "emptyTitle": "No pending join requests",
+        "emptyDesc": "New member applications will appear here automatically."
+      },
+      "collections": {
+        "heading": "Monthly collections",
+        "subtitle": "Record and reconcile monthly member installment payments.",
+        "recordInstallment": "Record payment"
+      },
+      "auctions": {
+        "heading": "Chit auctions",
+        "subtitle": "Log monthly reverse-auction bids, calculate foreman commission, dividend per member, and net payout.",
+        "recordAuction": "Record auction",
+        "winner": "Winning subscriber",
+        "bidAmount": "Bid / discount amount (₹)",
+        "dividendPerMember": "Dividend / member",
+        "netPayout": "Net prize payout"
+      },
+      "payouts": {
+        "heading": "Prize payouts",
+        "subtitle": "Track and mark prize money disbursements for monthly auction winners.",
+        "recordPayout": "Record payout"
+      }
+    },
+    "admin": {
+      "overview": {
+        "totalUsers": "Total users",
+        "pendingKyc": "Pending KYC reviews",
+        "pendingOrganizers": "Organizer requests",
+        "totalGroups": "Total chit groups",
+        "contactEnquiries": "Open enquiries"
+      },
+      "users": {
+        "heading": "Platform users",
+        "subtitle": "Manage member accounts, roles, KYC statuses, and sync directory records to Google Sheets."
+      },
+      "kyc": {
+        "heading": "KYC verification queue",
+        "subtitle": "Review submitted identity proofs, bank details, and approve, reject, or request additional uploads."
+      },
+      "organizerRequests": {
+        "heading": "Organizer applications",
+        "subtitle": "Approve or decline verified members applying for Foreman privileges."
+      },
+      "groups": {
+        "heading": "All chit groups",
+        "subtitle": "Inspect all chit groups across the platform and suspend non-compliant groups if required."
+      },
+      "contact": {
+        "heading": "Contact enquiries",
+        "subtitle": "Triage incoming support, partnership, and feedback submissions."
+      },
+      "emails": {
+        "heading": "Transactional email logs",
+        "subtitle": "Audit delivery status and retry failed notifications sent by Cloud Functions."
+      },
+      "assistant": {
+        "heading": "Assistant activity",
+        "subtitle": "Overview of saved Chit Fund Assistant sessions across users."
+      },
+      "stats": {
+        "heading": "Public homepage statistics",
+        "subtitle": "Publish live aggregate figures displayed on the ApnaChit homepage.",
+        "autoCompute": "Auto-compute from Firestore",
+        "saveStats": "Publish stats"
+      }
+    },
+    "sheets": {
+      "memberTitle": "Google Sheets Profile Sync",
+      "memberSubtitle": "Save a live copy of your member profile directly to your own Google Sheet.",
+      "adminTitle": "Google Sheets Member Directory Sync",
+      "adminSubtitle": "Export and sync all member profile records to a Google Sheet in your Google Drive.",
+      "connectButton": "Connect Google Sheets",
+      "reconnectButton": "Reconnect Google",
+      "createAndSync": "Create & sync Google Sheet",
+      "syncNow": "Sync to Google Sheet",
+      "openSheet": "Open Google Sheet",
+      "lastSynced": "Last synced {{date}}"
+    },
+    "gmail": {
+      "heading": "Gmail Workspace",
+      "subtitle": "Read and send ApnaChit-related correspondence using your connected Google account.",
+      "connectButton": "Connect Gmail",
+      "composeButton": "Compose email",
+      "inbox": "Inbox",
+      "sent": "Sent"
+    }
+  },
+  "errors": {
+    "genericTitle": "Unable to load data",
+    "boundaryTitle": "Something went wrong",
+    "boundaryDefault": "An unexpected error occurred while rendering ApnaChit.",
+    "gemini": {
+      "notConfigured": "Gemini API key is not configured",
+      "badRequest": "The request was invalid",
+      "unauthorized": "The Gemini API key is missing, invalid or restricted",
+      "notFound": "The AI model is unavailable",
+      "rateLimited": "Too many requests or quota reached. Please wait and retry",
+      "serverError": "The AI service is temporarily unavailable",
+      "networkError": "Network error"
+    }
+  }
+}

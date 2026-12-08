@@ -1,0 +1,784 @@
+{
+  "common": {
+    "brandName": "ApnaChit",
+    "appTitle": "ApnaChit — توهان جو چٽ فنڊ مددگار",
+    "skipToContent": "مواد ڏانهن وڃو",
+    "skipToMain": "مکيه مواد ڏانهن وڃو",
+    "nav": {
+      "primary": "مکيه نيويگيشن",
+      "mobile": "موبائل نيويگيشن",
+      "home": "هوم",
+      "assistant": "مددگار",
+      "about": "اسان بابت",
+      "contact": "رابطو",
+      "signIn": "سائن ان",
+      "signOut": "سائن آئوٽ",
+      "getStarted": "شروع ڪريو",
+      "dashboard": "ڊيش بورڊ",
+      "myDashboard": "منهنجو ڊيش بورڊ",
+      "publicHomepage": "عوامي هوم پيج",
+      "account": "اڪائونٽ",
+      "openAccountMenu": "اڪائونٽ مينيو کوليو",
+      "openMenu": "نيويگيشن مينيو کوليو",
+      "closeMenu": "نيويگيشن مينيو بند ڪريو",
+      "openSidebar": "نيويگيشن سائيڊبار کوليو",
+      "closeSidebar": "سائيڊبار نيويگيشن بند ڪريو",
+      "breadcrumb": "بريڊڪرمب",
+      "switchView": "منظر تبديل ڪريو",
+      "chitFundAssistant": "چٽ فنڊ مددگار",
+      "openAssistant": "چٽ فنڊ مددگار کوليو"
+    },
+    "footer": {
+      "tagline": "ڀارت ۾ روٽيٽنگ سيونگز گروپن (چٽ فنڊن) کي سمجهڻ ۽ منظم ڪرڻ لاءِ منظم اوزار ۽ واضح رهنمائي.",
+      "platformHeading": "پليٽ فارم",
+      "accountHeading": "اڪائونٽ",
+      "languageHeading": "ٻولي",
+      "createAccount": "اڪائونٽ ٺاهيو",
+      "disclaimer": "وضاحت: ApnaChit هڪ معلوماتي ۽ رڪارڊ رکڻ وارو مددگار آهي ۽ ڪو لائسنس يافته مالي، سيڙپڪاري، ٽيڪس يا قانوني صلاحڪار ناهي. مالي فيصلا ڪرڻ کان اڳ هميشه لاڳو قانونن هيٺ چٽ فنڊ جي رجسٽريشن ۽ سرڪاري شرطن جي تصديق ڪريو.",
+      "copyright": "© {{year}} ApnaChit",
+      "social": {
+        "website": "ApnaChit ويب سائيٽ",
+        "linkedin": "LinkedIn تي ApnaChit",
+        "share": "ApnaChit شيئر ڪريو",
+        "email": "ApnaChit کي اي ميل ڪريو"
+      }
+    },
+    "language": {
+      "changeLanguage": "ٻولي تبديل ڪريو",
+      "selectLanguage": "ٻولي چونڊيو",
+      "searchPlaceholder": "ٻولي ڳوليو…",
+      "noResults": "ڪا به ملندڙ ٻولي نه ملي.",
+      "machineNotice": "هيءَ ٻولي خودڪار طريقي سان ترجمو ڪئي وئي آهي ۽ ان ۾ غلطيون ٿي سگهن ٿيون.",
+      "currentLanguage": "موجوده ٻولي: {{name}}",
+      "updatedToast": "ٻولي {{name}} ۾ تبديل ڪئي وئي",
+      "saveFailed": "توهان جي اڪائونٽ سان ٻولي جي ترجيح هم آهنگ نه ٿي سگهي."
+    },
+    "actions": {
+      "save": "محفوظ ڪريو",
+      "saving": "محفوظ ٿي رهيو آهي…",
+      "cancel": "رد ڪريو",
+      "close": "بند ڪريو",
+      "confirm": "تصديق ڪريو",
+      "retry": "ٻيهر ڪوشش ڪريو",
+      "dismiss": "خارج ڪريو",
+      "refresh": "تازو ڪريو",
+      "back": "واپس",
+      "next": "اڳيون",
+      "previous": "پويون",
+      "continue": "جاري رکو",
+      "submit": "جمع ڪريو",
+      "edit": "ترميم ڪريو",
+      "delete": "ڊاهي ڇڏيو",
+      "remove": "هٽايو",
+      "view": "ڏسو",
+      "viewDetails": "تفصيل ڏسو",
+      "open": "کوليو",
+      "approve": "منظور ڪريو",
+      "reject": "رد ڪريو",
+      "exportCsv": "CSV برآمد ڪريو",
+      "reloadPage": "صفحو ٻيهر لوڊ ڪريو",
+      "search": "ڳوليو",
+      "filter": "فلٽر ڪريو",
+      "all": "سڀ",
+      "clear": "صاف ڪريو",
+      "apply": "لاڳو ڪريو",
+      "create": "ٺاهيو",
+      "update": "اپڊيٽ ڪريو",
+      "download": "ڊائون لوڊ ڪريو"
+    },
+    "status": {
+      "admin": "ايڊمن",
+      "organizer": "آرگنائيزر",
+      "member": "ميمبر",
+      "draft": "مسودو",
+      "open": "کليل",
+      "running": "هلندڙ",
+      "completed": "مڪمل",
+      "suspended": "معطل",
+      "pending": "التوا هيٺ",
+      "active": "فعال",
+      "approved": "منظور ٿيل",
+      "rejected": "رد ٿيل",
+      "removed": "هٽايل",
+      "paid": "ادا ٿيل",
+      "partial": "جزوي",
+      "overdue": "مدت گذريل",
+      "processing": "عمل هيٺ",
+      "new": "نئون",
+      "inProgress": "جاري",
+      "resolved": "حل ٿيل",
+      "notSubmitted": "جمع نه ڪيل",
+      "needsMoreInfo": "وڌيڪ معلومات گهربل",
+      "disabled": "غير فعال",
+      "sent": "موڪليل",
+      "failed": "ناڪام",
+      "unknown": "اڻڄاتل"
+    },
+    "table": {
+      "searchPlaceholder": "رڪارڊ ڳوليو…",
+      "noRecords": "ڪو به رڪارڊ نه مليو",
+      "noMatchingRecords": "ڪو به ملندڙ رڪارڊ نه مليو.",
+      "showingRange": "{{total}} مان {{start}}–{{end}} ڏيکاريل",
+      "pageOf": "صفحو {{page}} / {{totalPages}}"
+    },
+    "units": {
+      "months_one": "{{count}} مهينو",
+      "months_other": "{{count}} مهينا",
+      "members_one": "{{count}} ميمبر",
+      "members_other": "{{count}} ميمبر",
+      "monthNumber": "مهينو {{month}}",
+      "seconds": "{{count}} سيڪنڊ",
+      "perMonth": "/ مهينو",
+      "percent": "{{value}}%"
+    },
+    "memberFallback": "ApnaChit ميمبر",
+    "userFallback": "ApnaChit صارف",
+    "foremanFallback": "فورمين",
+    "notAvailable": "—",
+    "detailsPrefix": "تفصيل:"
+  },
+  "home": {
+    "eyebrow": "روٽيٽنگ سيونگز گروپن لاءِ شفافيت",
+    "heroTitle": "ApnaChit: توهان جو چٽ فنڊ مددگار",
+    "heroSubtitle": "سکو ته هندستاني چٽ فنڊ ڪيئن ڪم ڪن ٿا، نيلامي جي ٻولين ۽ ماهوار منافعو (ڊيويڊنڊ) جو حساب سمجهو، ۽ هر ميمبر لاءِ بچت گروپ جا رڪارڊ واضح رکو.",
+    "chatWithAssistant": "مددگار سان ڳالهايو",
+    "openDashboard": "ڊيش بورڊ کوليو",
+    "statsHeading": "پليٽ فارم انگ اکر",
+    "stats": {
+      "activeGroups": "فعال گروپ",
+      "totalSaved": "ڪل بچت (₹)",
+      "members": "ميمبر",
+      "payoutsCompleted": "مڪمل ادائيگيون",
+      "unavailable": "لائيو پليٽ فارم انگ اکر هن وقت دستياب ناهن ({{error}})"
+    },
+    "features": {
+      "eyebrow": "مکيه خاصيتون",
+      "title": "چٽ فنڊ نظام لاءِ ٺاهيل عملي اوزار",
+      "subtitle": "نيلامي، ڊيويڊنڊ، شيڊول ۽ گروپ رڪارڊ مان اندازن کي ختم ڪرڻ لاءِ تيار ڪيل.",
+      "groupManagement": {
+        "title": "گروپ جو انتظام",
+        "description": "ميمبرن جي فهرست، چٽ پول جي قيمت، مدت ۽ ماهوار قسطن جا اصول هڪ واضح جاءِ تي منظم ڪريو."
+      },
+      "auctionCalculator": {
+        "title": "نيلامي ۽ ٻولي ڪيلڪيوليٽر",
+        "description": "ٻولي لڳائڻ يا درج ڪرڻ کان اڳ رورس-نيلامي رعايت، فورمين ڪميشن ۽ خالص انعامي رقم جو اندازو لڳايو."
+      },
+      "payoutSchedule": {
+        "title": "ادائيگي شيڊول ٽريڪنگ",
+        "description": "پنهنجي چٽ گروپ جي مڪمل مدت دوران ڊرا جي تاريخن، کٽيندڙ ميمبرن ۽ باقي قسطن جي دورن جي نگراني ڪريو."
+      },
+      "dividendCalc": {
+        "title": "قرض ۽ ڊيويڊنڊ جو حساب",
+        "description": "في ميمبر ماهوار ڊيويڊنڊ ورهاست سمجهو ۽ بچت جي منافعي سان قرض جي لاڳت جو مقابلو ڪريو."
+      },
+      "aiAssistant": {
+        "title": "AI مددگار",
+        "description": "جڏهن به وضاحت گهربل هجي، چٽ فنڊ اصولن، نيلامي ٻولي، ڊيويڊنڊ حساب ۽ خطرن بابت آسان ٻولي ۾ سوال پڇو."
+      },
+      "transparentRecords": {
+        "title": "محفوظ ۽ شفاف رڪارڊ",
+        "description": "قسطن، کٽيندڙ ٻولين ۽ ادائيگين جو هڪجهڙو کاتو رکو ته جيئن هر شرڪت ڪندڙ ساڳيا انگ اکر ڏسي."
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "هي ڪيئن ڪم ڪري ٿو",
+      "title": "پهرين سوال کان آخري ادائيگي تائين واضح عمل",
+      "subtitle": "چاهي توهان پهريون ڀيرو چٽ فنڊ سمجهي رهيا هجو يا ڪو گروپ هلائي رهيا هجو، ApnaChit هر قدم شفاف رکي ٿو.",
+      "step1": {
+        "title": "طريقيڪار سکو",
+        "description": "شامل ٿيڻ کان اڳ نيلامي، فورمين ڪميشن، ڊيويڊنڊ ورهاست ۽ اهم خطرن کي سمجهڻ لاءِ چٽ فنڊ مددگار سان ڳالهه ٻولهه شروع ڪريو."
+      },
+      "step2": {
+        "title": "پنهنجو گروپ ترتيب ڏيو",
+        "description": "چٽ جي قيمت، ميمبرن جو تعداد، مدت ۽ ماهوار قسط جو شيڊول درج ڪريو ته جيئن پهرين دور کان هر اصول واضح هجي."
+      },
+      "step3": {
+        "title": "هر دور کي شفاف طريقي سان ٽريڪ ڪريو",
+        "description": "کٽيندڙ نيلامي ٻوليون درج ڪريو، ماهوار ميمبر ڊيويڊنڊ جو حساب ڪريو ۽ آخري تصفيي تائين ادائيگي شيڊول منظم رکو."
+      }
+    },
+    "cta": {
+      "title": "ڇا چٽ فنڊ نيلامي يا ڊيويڊنڊ بابت ڪو سوال آهي؟",
+      "subtitle": "حساب سمجهڻ، عام خطرن جو جائزو وٺڻ يا روٽيٽنگ سيونگز گروپ شيڊول تيار ڪرڻ لاءِ ApnaChit مددگار کوليو."
+    },
+    "illustration": {
+      "ariaLabel": "ApnaChit چٽ فنڊ دور جو مختصر خاڪو",
+      "badge": "چٽ دور کاتو",
+      "poolLabel": "چٽ پول",
+      "dividendLabel": "ڊيويڊنڊ ورهاست",
+      "payoutLabel": "خالص ادائيگي",
+      "transparentNote": "شفاف ماهوار تصفيو"
+    }
+  },
+  "assistant": {
+    "title": "چٽ فنڊ مددگار",
+    "historyHeading": "گذريل چيٽس",
+    "mobileHistoryHeading": "ApnaChit تاريخ",
+    "newChat": "نئين چيٽ",
+    "startNewChat": "نئين چيٽ شروع ڪريو",
+    "hideSidebar": "گذريل چيٽس سائيڊبار لڪايو",
+    "showSidebar": "گذريل چيٽس سائيڊبار ڏيکاريو",
+    "openPastChats": "گذريل چيٽس کوليو",
+    "closePastChats": "گذريل چيٽس سائيڊبار بند ڪريو",
+    "savedHistoryLabel": "محفوظ چيٽ تاريخ",
+    "loadingChats": "محفوظ چيٽس لوڊ ٿي رهيون آهن",
+    "loadingConversation": "ڳالهه ٻولهه لوڊ ٿي رهي آهي",
+    "noSavedChatsTitle": "اڃا تائين ڪا محفوظ چيٽ ناهي",
+    "noSavedChatsDesc": "چٽ فنڊ مددگار سان شروع ڪيل ڳالهه ٻولهه هتي خودڪار ڏيکاري ويندي.",
+    "welcomeTitle": "چٽ فنڊ مددگار ۾ ڀليڪار",
+    "welcomeDescription": "هندستاني چٽ فنڊ، نيلامي رعايت، ڊيويڊنڊ حساب، ميمبرن جي ذميوارين يا نئون بچت گروپ ٺاهڻ بابت سوال پڇو.",
+    "starters": {
+      "auction": "چٽ فنڊ نيلامي ڪيئن ڪم ڪري ٿي؟",
+      "dividend": "چٽ لاءِ ڊيويڊنڊ جو حساب ڪريو",
+      "risks": "چٽ گروپ ۾ شامل ٿيڻ جا خطرا ڪهڙا آهن؟",
+      "setup": "نئون گروپ سيٽ اپ ڪرڻ ۾ منهنجي مدد ڪريو"
+    },
+    "inputPlaceholder": "چٽ فنڊ نيلامي، ڊيويڊنڊ، شيڊول يا گروپ سيٽ اپ بابت پڇو…",
+    "inputAriaLabel": "ApnaChit مددگار کي پيغام موڪليو",
+    "sendAriaLabel": "پيغام موڪليو",
+    "stopGenerating": "جواب روڪيو",
+    "disclaimer": "AI غلطيون ڪري سگهي ٿو. اهم مالي تفصيلن جي تصديق ضرور ڪريو.",
+    "youLabel": "توهان",
+    "assistantLabel": "ApnaChit مددگار",
+    "yourMessageAria": "توهان جو پيغام",
+    "assistantResponseAria": "مددگار جو جواب",
+    "chatMessagesAria": "چيٽ پيغام",
+    "typingLabel": "ApnaChit مددگار سوچي رهيو آهي…",
+    "responseFailed": "جواب ناڪام ٿيو",
+    "fallbackError": "هن وقت جواب تيار نه ٿي سگهيو. مهرباني ڪري ٻيهر ڪوشش ڪريو.",
+    "saveErrorToast": "هيءَ چيٽ محفوظ نه ٿي سگهي",
+    "renameInputAria": "ڳالهه ٻولهه جو نالو تبديل ڪريو",
+    "saveChatTitleAria": "چيٽ جو عنوان محفوظ ڪريو",
+    "cancelRenameAria": "نالو تبديل ڪرڻ رد ڪريو",
+    "renameConversationAria": "{{title}} ڳالهه ٻولهه جو نالو تبديل ڪريو",
+    "deleteConversationAria": "{{title}} ڳالهه ٻولهه ڊاهي ڇڏيو",
+    "guestImport": {
+      "prompt_one": "هن ڊيوائس تي {{count}} مهمان ڳالهه ٻولهه محفوظ آهي. ڇا ان کي پنهنجي ApnaChit اڪائونٽ ۾ محفوظ ڪيو وڃي؟",
+      "prompt_other": "هن ڊيوائس تي {{count}} مهمان ڳالهيون ٻوليون محفوظ آهن. ڇا انهن کي پنهنجي ApnaChit اڪائونٽ ۾ محفوظ ڪيو وڃي؟",
+      "saveToAccount": "اڪائونٽ ۾ محفوظ ڪريو",
+      "importFailed": "درآمد ناڪام ٿي"
+    },
+    "live": {
+      "waiting": "ApnaChit مددگار جي جواب جو انتظار آهي.",
+      "stopped": "جواب تيار ڪرڻ بند ڪيو ويو.",
+      "replied": "ApnaChit مددگار جواب ڏنو.",
+      "errorPrefix": "غلطي: {{message}}"
+    }
+  },
+  "auth": {
+    "signInTitle": "ApnaChit ۾ سائن ان ڪريو",
+    "signUpTitle": "پنهنجو ApnaChit اڪائونٽ ٺاهيو",
+    "resetTitle": "پنهنجو پاسورڊ ري سيٽ ڪريو",
+    "signInSubtitle": "پنهنجي ApnaChit ڊيش بورڊ ۽ محفوظ ڳالهين تائين رسائي لاءِ اي ميل ۽ پاسورڊ يا Google اڪائونٽ سان سائن ان ڪريو.",
+    "signUpSubtitle": "پنهنجي ڊيش بورڊ تائين رسائي ۽ چٽ فنڊ مددگار ڳالهين کي هم آهنگ ڪرڻ لاءِ اي ميل ۽ پاسورڊ يا Google اڪائونٽ سان سائن اپ ڪريو.",
+    "resetSubtitle": "پنهنجي اڪائونٽ جو اي ميل درج ڪريو ۽ اسان توهان کي Firebase پاسورڊ ري سيٽ لنڪ موڪلينداسين.",
+    "continueWithGoogle": "Google سان جاري رکو",
+    "signingIn": "سائن ان ٿي رهيو آهي…",
+    "orContinueWith": "يا ان سان جاري رکو",
+    "fullNameLabel": "پورو نالو",
+    "fullNamePlaceholder": "پنهنجو پورو نالو درج ڪريو",
+    "emailLabel": "اي ميل پتو",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "پاسورڊ",
+    "passwordPlaceholderSignIn": "پنهنجو پاسورڊ درج ڪريو",
+    "passwordPlaceholderSignUp": "گهٽ ۾ گهٽ 6 اکر",
+    "passwordHint": "گهٽ ۾ گهٽ 6 اکر استعمال ڪريو.",
+    "confirmPasswordLabel": "پاسورڊ جي تصديق ڪريو",
+    "confirmPasswordPlaceholder": "پنهنجو پاسورڊ ٻيهر درج ڪريو",
+    "showPassword": "پاسورڊ ڏيکاريو",
+    "hidePassword": "پاسورڊ لڪايو",
+    "showConfirmPassword": "تصديقي پاسورڊ ڏيکاريو",
+    "hideConfirmPassword": "تصديقي پاسورڊ لڪايو",
+    "forgotPassword": "پاسورڊ وسري ويو؟",
+    "sendResetLink": "ري سيٽ لنڪ موڪليو",
+    "backToSignIn": "سائن ان ڏانهن واپس",
+    "createAccountBtn": "اڪائونٽ ٺاهيو",
+    "signInBtn": "سائن ان",
+    "alreadyHaveAccount": "اڳ ۾ ئي اڪائونٽ آهي؟",
+    "newToApnaChit": "ApnaChit تي نوان آهيو؟",
+    "createAnAccount": "هڪ اڪائونٽ ٺاهيو",
+    "signedInWithGoogle": "Google سان سائن ان ٿيل",
+    "signedInWithEmail": "اي ميل سان سائن ان ٿيل",
+    "syncedDescription": "توهان جو ڊيش بورڊ ۽ چٽ فنڊ مددگار جون ڳالهيون توهان جي اڪائونٽ سان محفوظ هم آهنگ آهن.",
+    "openMyDashboard": "منهنجو ڊيش بورڊ کوليو",
+    "openAssistant": "چٽ فنڊ مددگار کوليو",
+    "securityNotice": "تصديق Firebase Authentication ذريعي محفوظ آهي. پاسورڊ ڪڏهن به ڊيٽابيس ۾ محفوظ ناهن ڪيا ويندا، ۽ توهان جو پروفائل ۽ چيٽ تاريخ توهان جي اڪائونٽ تائين نجي رهندي آهي.",
+    "resetSentNotice": "پاسورڊ ري سيٽ لنڪ {{email}} ڏانهن موڪليو ويو آهي. پنهنجو ان باڪس ۽ اسپيم فولڊر چيڪ ڪريو.",
+    "signInFailed": "سائن ان ناڪام ٿيو",
+    "signUpFailed": "سائن اپ ناڪام ٿيو",
+    "resetFailed": "پاسورڊ ري سيٽ ناڪام ٿيو",
+    "validation": {
+      "nameRequired": "مهرباني ڪري پنهنجو پورو نالو درج ڪريو.",
+      "nameMinLength": "پورو نالو گهٽ ۾ گهٽ 2 اکرن جو هجڻ گهرجي.",
+      "emailRequired": "مهرباني ڪري پنهنجو اي ميل پتو درج ڪريو.",
+      "emailInvalid": "مهرباني ڪري صحيح اي ميل پتو درج ڪريو.",
+      "passwordRequired": "مهرباني ڪري پنهنجو پاسورڊ درج ڪريو.",
+      "passwordMinLength": "پاسورڊ گهٽ ۾ گهٽ 6 اکرن جو هجڻ گهرجي.",
+      "confirmPasswordRequired": "مهرباني ڪري پنهنجي پاسورڊ جي تصديق ڪريو.",
+      "passwordsMismatch": "پاسورڊ نٿا ملن."
+    },
+    "firebaseErrors": {
+      "popupBlocked": "توهان جي برائوزر Google سائن-ان پاپ اپ بلاڪ ڪري ڇڏيو آهي. مهرباني ڪري هن سائيٽ لاءِ پاپ اپ جي اجازت ڏيو ۽ ٻيهر ڪوشش ڪريو.",
+      "networkFailed": "تصديق سان ڳنڍڻ وقت نيٽ ورڪ غلطي. مهرباني ڪري ڪنيڪشن چيڪ ڪري ٻيهر ڪوشش ڪريو.",
+      "unauthorizedDomain": "هي ڊومين اڃا سائن-ان لاءِ مجاز ناهي. مهرباني ڪري Firebase Auth مجاز ڊومين چيڪ ڪريو.",
+      "operationNotAllowed": "هي سائن-ان طريقو اڃا Firebase Console ۾ فعال ناهي. مهرباني ڪري Authentication > Sign-in method هيٺ Email/Password فعال ڪريو.",
+      "invalidCredential": "غلط اي ميل يا پاسورڊ. مهرباني ڪري تفصيل چيڪ ڪري ٻيهر ڪوشش ڪريو.",
+      "invalidEmail": "مهرباني ڪري صحيح اي ميل پتو درج ڪريو.",
+      "emailInUse": "هن اي ميل سان اڪائونٽ اڳ ۾ موجود آهي. ان جي بدران سائن ان ڪرڻ جي ڪوشش ڪريو.",
+      "weakPassword": "پاسورڊ تمام ڪمزور آهي. مهرباني ڪري گهٽ ۾ گهٽ 6 اکرن وارو پاسورڊ چونڊيو.",
+      "tooManyRequests": "تمام گهڻيون ناڪام ڪوششون. مهرباني ڪري ٻيهر ڪوشش کان اڳ ڪجهه منٽ انتظار ڪريو.",
+      "userDisabled": "هي اڪائونٽ غير فعال ڪيو ويو آهي. مهرباني ڪري ApnaChit سپورٽ سان رابطو ڪريو.",
+      "generic": "هن وقت تصديق مڪمل نه ٿي سگهي. مهرباني ڪري ٻيهر ڪوشش ڪريو."
+    },
+    "disabled": {
+      "title": "اڪائونٽ غير فعال",
+      "description": "توهان جو ApnaChit اڪائونٽ ايڊمن طرفان غير فعال ڪيو ويو آهي. جيڪڏهن توهان سمجهو ٿا ته هي غلطي آهي، مهرباني ڪري سپورٽ سان رابطو ڪريو."
+    },
+    "notAuthorized": {
+      "title": "رسائي محدود",
+      "descriptionWithLabel": "توهان جي موجوده اڪائونٽ ڪردار سان {{label}} ڏسڻ جي اجازت ناهي.",
+      "descriptionGeneric": "توهان جي موجوده اڪائونٽ ڪردار سان هن حصي کي ڏسڻ جي اجازت ناهي.",
+      "goToMyDashboard": "منهنجي ڊيش بورڊ ڏانهن وڃو",
+      "backToHome": "هوم پيج ڏانهن واپس"
+    }
+  },
+  "contact": {
+    "eyebrow": "رابطو",
+    "title": "ApnaChit سان رابطو ڪريو",
+    "subtitle": "چٽ فنڊ انتظام بابت سوال، مددگار بابت راءِ يا ڀائيواري جي پڇا ڳاڇا آهي؟ اسان کي پيغام موڪليو ۽ اسان جلد جائزو وٺنداسين.",
+    "form": {
+      "nameLabel": "نالو",
+      "namePlaceholder": "توهان جو پورو نالو",
+      "emailLabel": "اي ميل",
+      "emailPlaceholder": "you@example.com",
+      "subjectLabel": "موضوع",
+      "messageLabel": "پيغام",
+      "messagePlaceholder": "پنهنجي پڇا ڳاڇا، مدد جي درخواست يا راءِ جا تفصيل شيئر ڪريو…",
+      "privacyHint": "مهرباني ڪري حساس بينڪ پاسورڊ، OTP يا PAN نمبر شيئر ڪرڻ کان پاسو ڪريو.",
+      "cooldownNotice": "ڪول ڊائون فعال: توهان {{seconds}} سيڪنڊن ۾ ٻيو پيغام موڪلي سگهو ٿا.",
+      "waitButton": "{{seconds}} سيڪنڊ انتظار ڪريو",
+      "sendButton": "پيغام موڪليو",
+      "submissionFailed": "جمع ڪرائڻ ناڪام ٿيو",
+      "deliveryError": "اسان هن وقت توهان جو پيغام پهچائي نه سگهياسين. مهرباني ڪري ڪنيڪشن چيڪ ڪري ٻيهر ڪوشش ڪريو."
+    },
+    "subjects": {
+      "General enquiry": "عام پڇا ڳاڇا",
+      "Support": "سپورٽ",
+      "Partnership": "ڀائيواري",
+      "Feedback": "راءِ",
+      "Other": "ٻيو"
+    },
+    "validation": {
+      "nameRequired": "مهرباني ڪري پنهنجو نالو درج ڪريو.",
+      "nameMax": "نالو {{max}} اکرن يا گهٽ هجڻ گهرجي.",
+      "emailRequired": "مهرباني ڪري پنهنجو اي ميل پتو درج ڪريو.",
+      "emailInvalid": "مهرباني ڪري صحيح اي ميل پتو درج ڪريو.",
+      "subjectInvalid": "مهرباني ڪري صحيح موضوع چونڊيو.",
+      "messageRequired": "مهرباني ڪري پنهنجو پيغام درج ڪريو.",
+      "messageMax": "پيغام {{max}} اکرن يا گهٽ هجڻ گهرجي."
+    },
+    "success": {
+      "toastTitle": "پيغام موڪليو ويو",
+      "toastDescription": "تصديقي اي ميل {{email}} ڏانهن موڪلي وئي آهي.",
+      "heading": "پيغام ملي ويو",
+      "body": "{{subject}} بابت ApnaChit سان رابطو ڪرڻ لاءِ مهرباني. توهان جي پڇا ڳاڇا درج ڪئي وئي آهي.",
+      "confirmationSent": "تصديقي اي ميل {{email}} ڏانهن موڪلي وئي آهي.",
+      "sendAnother": "ٻيو پيغام موڪليو",
+      "sendAnotherCountdown": "ٻيو پيغام موڪليو ({{seconds}} سيڪنڊ)"
+    },
+    "infoPanel": {
+      "ariaLabel": "سڌي رابطي جي معلومات",
+      "heading": "رابطي جي معلومات",
+      "address": "پتو",
+      "phone": "فون",
+      "email": "اي ميل",
+      "workingHours": "ڪم جا ڪلاڪ",
+      "connect": "ڳنڍيو",
+      "notPublished": "سڌا فون، اي ميل ۽ آفيس تفصيل اڃا شايع ناهن ڪيا ويا. پنهنجي پڇا ڳاڇا سڌو موڪلڻ لاءِ هن صفحي جو فارم استعمال ڪريو."
+    }
+  },
+  "about": {
+    "title": "ApnaChit بابت",
+    "description": "اسان جي مشن، طريقيڪار ۽ ApnaChit ڪيئن شفاف روٽيٽنگ سيونگز رڪارڊ جي حمايت ڪري ٿو، جا تفصيل جلد هتي شايع ڪيا ويندا.",
+    "notFoundTitle": "صفحو نه مليو",
+    "notFoundDescription": "توهان جي درخواست ڪيل صفحو موجود ناهي. هوم پيج ڏانهن واپس وڃو يا چٽ فنڊ مددگار کوليو.",
+    "dashboardNotFoundDescription": "توهان جي درخواست ڪيل ڊيش بورڊ حصو موجود ناهي.",
+    "backToLabel": "{{label}} ڏانهن واپس",
+    "returnHome": "هوم ڏانهن واپس",
+    "openAssistant": "مددگار کوليو"
+  },
+  "kyc": {
+    "title": "KYC تصديق",
+    "subtitle": "چٽ فنڊ گروپ ميمبرشپ، ادائيگيون، انعامي رقم ۽ آرگنائيزر اوزار کولڻ لاءِ سڃاڻپ ۽ بينڪ تصديق مڪمل ڪريو.",
+    "banner": {
+      "regionLabel": "KYC تصديق بينر",
+      "pendingTitle": "KYC تصديق جائزي هيٺ آهي",
+      "needsMoreInfoTitle": "ڪارروائي گهربل: وڌيڪ KYC معلومات گهربل آهي",
+      "rejectedTitle": "KYC تصديق منظور نه ٿي",
+      "defaultTitle": "تصديق مڪمل ڪريو",
+      "pendingDesc": "توهان جي KYC دستاويزن جو جائزو ورتو پيو وڃي. منظوري کان پوءِ گروپن ۾ شامل ٿيڻ، ادائيگيون، پي آئوٽ ۽ گروپ آپريشن کلي ويندا.",
+      "needsMoreInfoDesc": "ايڊمن اضافي معلومات يا ٻيهر اپلوڊ گهريا آهن. مڪمل رسائي لاءِ پنهنجو KYC اپڊيٽ ڪريو.",
+      "rejectedDesc": "مهرباني ڪري ايڊمن جي راءِ ڏسو ۽ پنهنجي KYC تصديق ٻيهر جمع ڪريو.",
+      "defaultDesc": "گروپن ۾ شامل ٿيڻ، ادائيگي ڪرڻ، پي آئوٽ حاصل ڪرڻ يا چٽ گروپ هلائڻ کان اڳ لازمي KYC تصديق مڪمل ڪريو.",
+      "viewStatus": "حالت ڏسو",
+      "viewKycStatus": "KYC حالت ڏسو",
+      "updateKyc": "KYC اپڊيٽ ڪريو",
+      "updateKycDocs": "KYC دستاويز اپڊيٽ ڪريو",
+      "resubmitKyc": "KYC ٻيهر جمع ڪريو",
+      "completeVerification": "تصديق مڪمل ڪريو"
+    },
+    "gate": {
+      "heading": "KYC تصديق گهربل آهي",
+      "pendingMsg": "توهان جي KYC تصديق هن وقت جائزي هيٺ آهي. ايڊمن طرفان دستاويز منظور ٿيڻ کان پوءِ توهان {{action}} ڪري سگهندا.",
+      "needsMoreInfoMsg": "ايڊمن اضافي KYC معلومات يا صاف دستاويز اپلوڊ گهريا آهن. {{action}} کان اڳ پنهنجو KYC اپڊيٽ ڪريو.",
+      "rejectedMsg": "توهان جي گذريل KYC درخواست منظور نه ٿي. مهرباني ڪري راءِ ڏسو ۽ {{action}} لاءِ KYC ٻيهر جمع ڪريو.",
+      "defaultMsg": "{{action}} کان اڳ لازمي KYC تصديق مڪمل ڪريو."
+    },
+    "steps": {
+      "personal": "ذاتي تفصيل",
+      "identity": "سڃاڻپ ثبوت",
+      "bank": "بينڪ تفصيل",
+      "roleDetails": "ڪردار ۽ نامزد",
+      "documents": "دستاويز اپلوڊ ڪريو",
+      "review": "جائزو ۽ جمع"
+    },
+    "fields": {
+      "applyingAs": "طور درخواست ڏيندڙ",
+      "memberRole": "چٽ فنڊ ميمبر",
+      "organizerRole": "چٽ فنڊ آرگنائيزر (فورمين)",
+      "fullName": "پورو قانوني نالو",
+      "dateOfBirth": "جنم تاريخ",
+      "phone": "موبائل نمبر",
+      "address": "رهائشي پتو",
+      "city": "شهر",
+      "state": "رياست",
+      "pincode": "پن ڪوڊ",
+      "aadhaarNumber": "Aadhaar نمبر (12 انگ)",
+      "panNumber": "PAN نمبر (10 اکر)",
+      "bankHolderName": "اڪائونٽ هولڊر جو نالو",
+      "bankName": "بينڪ جو نالو",
+      "bankAccountNumber": "بينڪ اڪائونٽ نمبر",
+      "bankIfsc": "IFSC ڪوڊ",
+      "firmName": "چٽ فنڊ / فرم جو نالو",
+      "registrationNumber": "چٽ فنڊز ايڪٽ رجسٽريشن نمبر",
+      "gstNumber": "GSTIN (اختياري)",
+      "officeAddress": "رجسٽرڊ آفيس جو پتو",
+      "yearsOfExperience": "تجربي جا سال",
+      "occupation": "پيشو",
+      "incomeRange": "سالاني آمدني حد",
+      "nomineeName": "نامزد جو پورو نالو",
+      "nomineeRelationship": "نامزد سان رشتو",
+      "nomineePhone": "نامزد جو فون نمبر",
+      "references": "ڪردار / ڪاروباري حوالا"
+    },
+    "docs": {
+      "aadhaarPdf": "Aadhaar ڪارڊ (PDF)",
+      "panPdf": "PAN ڪارڊ (PDF)",
+      "selfiePhoto": "پاسپورٽ فوٽو / سيلفي (JPG/PNG)",
+      "addressProofPdf": "پتي جو ثبوت (PDF)",
+      "bankProofPdf": "بينڪ اسٽيٽمينٽ / منسوخ چيڪ (PDF)",
+      "registrationCertPdf": "چٽ فنڊ رجسٽريشن سرٽيفڪيٽ (PDF)"
+    },
+    "statusCards": {
+      "approvedTitle": "KYC منظور ٿيل",
+      "approvedDesc": "توهان جي سڃاڻپ ۽ بينڪ تفصيل تصديق ٿي ويا آهن. هاڻي توهان کي ApnaChit جي سڀني خاصيتن تائين مڪمل رسائي آهي.",
+      "submittedOn": "{{date}} تي جمع ڪيل",
+      "reviewedOn": "{{date}} تي جائزو ورتل",
+      "adminNotes": "ايڊمن جي راءِ",
+      "requestedDocs": "ٻيهر اپلوڊ لاءِ گهربل دستاويز",
+      "submitKyc": "KYC تصديق جمع ڪريو",
+      "resubmitBtn": "KYC تصديق ٻيهر جمع ڪريو",
+      "submittedToastTitle": "KYC جمع ٿي وئي",
+      "submittedToastDesc": "توهان جي KYC درخواست ايڊمن جي جائزي لاءِ موڪلي وئي آهي."
+    },
+    "becomeOrganizer": {
+      "title": "چٽ فنڊ آرگنائيزر بڻجو",
+      "subtitle": "چٽ گروپ ٺاهڻ، ميمبر شامل ڪرڻ، ماهوار وصوليون ٽريڪ ڪرڻ ۽ نيلامي ڪرڻ لاءِ فورمين رسائي لاءِ درخواست ڏيو.",
+      "submitBtn": "آرگنائيزر درخواست جمع ڪريو",
+      "submittedToastTitle": "درخواست جمع ٿي وئي",
+      "submittedToastDesc": "توهان جي آرگنائيزر درخواست هاڻي ايڊمن جي جائزي هيٺ آهي."
+    }
+  },
+  "dashboard": {
+    "workspaces": {
+      "memberPortal": "ميمبر پورٽل",
+      "memberDashboard": "ميمبر ڊيش بورڊ",
+      "memberOverview": "ميمبر جائزو",
+      "organizerWorkspace": "آرگنائيزر ورڪ اسپيس",
+      "organizerDashboard": "آرگنائيزر ڊيش بورڊ",
+      "organizerOverview": "آرگنائيزر جائزو",
+      "adminConsole": "ايڊمن ڪنسول",
+      "adminOverview": "ايڊمن جائزو",
+      "kycVerification": "KYC تصديق",
+      "organizerApplication": "آرگنائيزر درخواست"
+    },
+    "nav": {
+      "overview": "جائزو",
+      "platformOverview": "پليٽ فارم جائزو",
+      "myGroups": "منهنجا گروپ",
+      "browseGroups": "گروپ برائوز ڪريو",
+      "groupDetails": "گروپ تفصيل",
+      "manageGroup": "گروپ انتظام",
+      "details": "تفصيل",
+      "payments": "ادائيگيون",
+      "payouts": "پي آئوٽ",
+      "joinRequests": "شموليت درخواستون",
+      "collections": "وصوليون",
+      "auctions": "نيلاميون",
+      "gmail": "Gmail",
+      "profile": "پروفائل",
+      "kycVerification": "KYC تصديق",
+      "users": "صارفين",
+      "organizerRequests": "آرگنائيزر درخواستون",
+      "groups": "گروپ",
+      "allGroups": "سڀ گروپ",
+      "contactMessages": "رابطي جا پيغام",
+      "emailLogs": "اي ميل لاگز",
+      "assistantActivity": "مددگار سرگرمي",
+      "siteStats": "سائيٽ انگ اکر",
+      "becomeOrganizer": "آرگنائيزر بڻجو"
+    },
+    "member": {
+      "overview": {
+        "activeGroups": "فعال گروپ",
+        "totalContributed": "ڪل جمع رقم",
+        "upcomingDue": "ايندڙ قسط",
+        "payoutsReceived": "حاصل ٿيل پي آئوٽ",
+        "myGroupsHeading": "منهنجا چٽ گروپ",
+        "recentPaymentsHeading": "تازيون قسطون",
+        "noGroupsTitle": "توهان اڃا ڪنهن چٽ گروپ ۾ شامل ناهيو ٿيا",
+        "noGroupsDesc": "KYC تصديق ٿيڻ کان پوءِ ميمبرشپ جي درخواست لاءِ کليل چٽ گروپ برائوز ڪريو.",
+        "browseGroupsCta": "کليل گروپ برائوز ڪريو",
+        "nextDue": "ايندڙ تاريخ: {{date}}"
+      },
+      "myGroups": {
+        "heading": "منهنجا چٽ گروپ",
+        "subtitle": "پنهنجون فعال ميمبرشپون، التوا هيٺ شموليت درخواستون ۽ ماهوار شيڊول ٽريڪ ڪريو.",
+        "tabs": {
+          "all": "سڀ",
+          "active": "فعال",
+          "pending": "التوا هيٺ"
+        },
+        "emptyTitle": "هن منظر ۾ ڪو گروپ ناهي",
+        "emptyDesc": "شموليت جي درخواست موڪلڻ لاءِ کليل چٽ گروپ ڏسو.",
+        "foremanLabel": "فورمين: {{name}}",
+        "chitValue": "چٽ قيمت",
+        "monthlySubscription": "ماهوار قسط",
+        "duration": "مدت",
+        "startDate": "شروعاتي تاريخ",
+        "openGroup": "گروپ کوليو"
+      },
+      "browse": {
+        "heading": "کليل چٽ گروپ برائوز ڪريو",
+        "subtitle": "گروپ پول قيمت، ماهوار قسطون، فورمين ڪميشن ڏسو ۽ شامل ٿيڻ جي درخواست ڪريو.",
+        "searchPlaceholder": "گروپ نالي يا فورمين ذريعي ڳوليو…",
+        "requestToJoin": "شامل ٿيڻ جي درخواست ڪريو",
+        "requestSent": "درخواست التوا هيٺ",
+        "alreadyMember": "فعال ميمبر",
+        "requestSuccessTitle": "شموليت درخواست جمع ٿي",
+        "requestSuccessDesc": "فورمين {{name}} لاءِ توهان جي ميمبرشپ درخواست جو جائزو وٺندو.",
+        "kycAction": "چٽ گروپ ۾ شامل ٿيڻ جي درخواست ڪرڻ",
+        "emptyTitle": "هن وقت ڪو کليل گروپ ناهي",
+        "emptyDesc": "جلد ٻيهر چيڪ ڪريو يا پنهنجي فورمين کي نئون چٽ گروپ کولڻ لاءِ چئو."
+      },
+      "payments": {
+        "heading": "منهنجون قسط ادائيگيون",
+        "subtitle": "سڀني گروپن ۾ پنهنجون ماهوار قسط واجبات، ادائيگي جا طريقا ۽ رسيدون ڏسو.",
+        "totalPaid": "ڪل ادا ٿيل",
+        "pendingAmount": "باقي / مدت گذريل",
+        "paidCount": "ادا ٿيل قسطون",
+        "emptyTitle": "اڃا ڪو قسط رڪارڊ ناهي",
+        "emptyDesc": "توهان جي گروپ فورمين پاران درج ڪيل قسطون هتي ڏيکاريون وينديون."
+      },
+      "payouts": {
+        "heading": "منهنجا انعامي پي آئوٽ",
+        "subtitle": "نيلامي کٽڻ، انعامي ورهاست ۽ پي آئوٽ تصفيي جون تاريخون ٽريڪ ڪريو.",
+        "totalReceived": "ڪل حاصل ٿيل پي آئوٽ",
+        "pendingPayouts": "التوا هيٺ / عمل هيٺ",
+        "emptyTitle": "اڃا ڪو پي آئوٽ درج ناهي",
+        "emptyDesc": "جڏهن توهان ماهوار چٽ نيلامي کٽيندا، توهان جي پي آئوٽ حالت هتي ڏيکاري ويندي."
+      },
+      "profile": {
+        "heading": "ميمبر پروفائل تفصيل",
+        "subtitle": "پنهنجي ApnaChit ڊيٽابيس پروفائل ۾ ذاتي، پتو ۽ نامزد رڪارڊ محفوظ رکو.",
+        "personalSection": "ذاتي ۽ رابطي جا تفصيل",
+        "addressSection": "رهائشي پتو",
+        "nomineeSection": "نامزد تفصيل",
+        "fullNameLabel": "پورو نالو",
+        "fullNamePlaceholder": "توهان جو پورو نالو",
+        "phoneLabel": "فون نمبر",
+        "phoneHint": "قسط ياددهاني لاءِ گروپ فورمين پاران استعمال ڪيل.",
+        "dobLabel": "جنم تاريخ",
+        "occupationLabel": "پيشو",
+        "occupationPlaceholder": "مثال: سافٽ ويئر انجنيئر، ڪاروباري",
+        "emailLabel": "اي ميل پتو",
+        "emailHint": "صرف پڙهڻ لائق اڪائونٽ اي ميل",
+        "roleLabel": "اڪائونٽ ڪردار",
+        "roleHint": "ڪردار صرف ايڊمن اپڊيٽ ڪري سگهي ٿو",
+        "streetLabel": "گلي / گهر پتو",
+        "streetPlaceholder": "فليٽ / گهر نمبر، گلي، علائقو",
+        "cityLabel": "شهر",
+        "stateLabel": "رياست",
+        "pincodeLabel": "پن ڪوڊ",
+        "nomineeNameLabel": "نامزد جو پورو نالو",
+        "nomineeNamePlaceholder": "نامزد جو نالو",
+        "nomineeRelLabel": "رشتو",
+        "nomineeRelPlaceholder": "جيون ساٿي، والدين، ڀاءُ ڀيڻ",
+        "nomineePhoneLabel": "نامزد جو فون",
+        "memberSince": "{{date}} کان ميمبر",
+        "saveToDatabase": "ڊيٽابيس ۾ محفوظ ڪريو",
+        "savedTitle": "پروفائل ڊيٽابيس ۾ محفوظ ٿي",
+        "savedDesc": "توهان جا ميمبر پروفائل تفصيل ApnaChit ۾ اپڊيٽ ٿي ويا آهن.",
+        "updateFailed": "اپڊيٽ ناڪام ٿيو",
+        "nameRequiredTitle": "پورو نالو گهربل",
+        "nameRequiredDesc": "مهرباني ڪري محفوظ ڪرڻ کان اڳ پنهنجو پورو نالو درج ڪريو.",
+        "invalidPinTitle": "غلط پن ڪوڊ",
+        "invalidPinDesc": "مهرباني ڪري صحيح 6 انگن وارو هندستاني پن ڪوڊ درج ڪريو يا خالي ڇڏيو.",
+        "displayPrefsHeading": "ٻولي ۽ انگ ڊسپلي",
+        "nativeNumeralsLabel": "مقامي انگ استعمال ڪريو",
+        "nativeNumeralsDesc": "معياري لاطيني انگن (0–9) بدران پنهنجي چونڊيل هندستاني ٻولي جي مقامي انگن ۾ ڪرنسي، نمبر ۽ تاريخون ڏيکاريو. مثال: {{sample}}.",
+        "nativeNumeralsEnabled": "مقامي انگ فعال ڪيا ويا",
+        "nativeNumeralsDisabled": "معياري انگ (0–9) فعال ڪيا ويا",
+        "emailNotifHeading": "اي ميل اطلاع",
+        "emailNotifDesc": "{{email}} تي قسط ادائيگي رسيدون ۽ ايندڙ يا مدت گذريل تاريخن جون ياددهانيون حاصل ڪريو. ضروري اڪائونٽ، KYC تصديق ۽ حفاظتي اي ميل هميشه موڪليا ويندا آهن.",
+        "emailNotifToggleSr": "اي ميل اطلاع ٽوگل ڪريو",
+        "emailNotifEnabledTitle": "اي ميل اطلاع فعال ٿيا",
+        "emailNotifEnabledDesc": "توهان کي اي ميل ذريعي قسط ادائيگي رسيدون ۽ تاريخ ياددهانيون ملنديون.",
+        "emailNotifPausedTitle": "اختياري اي ميل اطلاع روڪيا ويا",
+        "emailNotifPausedDesc": "ادائيگي رسيدون ۽ ياددهانيون بند آهن. ضروري اڪائونٽ ۽ KYC اي ميل اڃا به موڪليا ويندا.",
+        "prefUpdateFailed": "ترجيح اپڊيٽ ناڪام ٿي",
+        "becomeOrganizerHeading": "آرگنائيزر بڻجو",
+        "becomeOrganizerDesc": "چٽ گروپ ٺاهڻ، ميمبر منظور ڪرڻ، وصوليون ٽريڪ ڪرڻ، ماهوار نيلامي درج ڪرڻ ۽ کاتا برآمد ڪرڻ لاءِ آرگنائيزر (فورمين) رسائي گهرو.",
+        "pendingReviewTitle": "درخواست جائزي هيٺ",
+        "pendingReviewDesc": "{{businessName}} لاءِ {{date}} تي جمع ڪيل.",
+        "applyOrganizerCta": "آرگنائيزر بڻجڻ لاءِ درخواست ڏيو"
+      }
+    },
+    "organizer": {
+      "overview": {
+        "totalGroups": "منظم گروپ",
+        "activeMembers": "فعال ميمبر",
+        "pendingRequests": "التوا هيٺ شموليت درخواستون",
+        "totalCollected": "ڪل وصولي",
+        "createGroup": "نئون گروپ ٺاهيو"
+      },
+      "groups": {
+        "heading": "منهنجا چٽ گروپ",
+        "createGroup": "گروپ ٺاهيو",
+        "editGroup": "گروپ ترميم ڪريو",
+        "groupName": "گروپ جو نالو",
+        "chitValue": "چٽ قيمت (₹)",
+        "totalMembers": "ڪل ميمبر",
+        "durationMonths": "مدت (مهينا)",
+        "monthlySubscription": "ماهوار قسط (₹)",
+        "commissionPercent": "فورمين ڪميشن (%)",
+        "startDate": "شروعاتي تاريخ",
+        "status": "حالت",
+        "emptyTitle": "اڃا ڪو چٽ گروپ نه ٺاهيو ويو آهي",
+        "emptyDesc": "ميمبر شامل ڪرڻ ۽ ماهوار نيلاميون ٽريڪ ڪرڻ لاءِ پنهنجو پهريون چٽ گروپ ٺاهيو."
+      },
+      "requests": {
+        "heading": "ميمبر شموليت درخواستون",
+        "subtitle": "پنهنجي چٽ گروپن ۾ ميمبرشپ درخواستن جو جائزو وٺو ۽ منظور يا رد ڪريو.",
+        "emptyTitle": "ڪا التوا هيٺ شموليت درخواست ناهي",
+        "emptyDesc": "نئين ميمبر درخواستون هتي خودڪار ڏيکاريون وينديون."
+      },
+      "collections": {
+        "heading": "ماهوار وصوليون",
+        "subtitle": "ماهوار ميمبر قسط ادائيگيون درج ۽ برابر ڪريو.",
+        "recordInstallment": "ادائيگي درج ڪريو"
+      },
+      "auctions": {
+        "heading": "چٽ نيلاميون",
+        "subtitle": "ماهوار رورس-نيلامي ٻوليون درج ڪريو، فورمين ڪميشن، في ميمبر ڊيويڊنڊ ۽ خالص پي آئوٽ جو حساب ڪريو.",
+        "recordAuction": "نيلامي درج ڪريو",
+        "winner": "کٽيندڙ ميمبر",
+        "bidAmount": "ٻولي / رعايت رقم (₹)",
+        "dividendPerMember": "ڊيويڊنڊ / ميمبر",
+        "netPayout": "خالص انعامي پي آئوٽ"
+      },
+      "payouts": {
+        "heading": "انعامي پي آئوٽ",
+        "subtitle": "ماهوار نيلامي کٽيندڙن لاءِ انعامي رقم ورهاست ٽريڪ ۽ نشانزد ڪريو.",
+        "recordPayout": "پي آئوٽ درج ڪريو"
+      }
+    },
+    "admin": {
+      "overview": {
+        "totalUsers": "ڪل صارفين",
+        "pendingKyc": "التوا هيٺ KYC جائزا",
+        "pendingOrganizers": "آرگنائيزر درخواستون",
+        "totalGroups": "ڪل چٽ گروپ",
+        "contactEnquiries": "کليل پڇا ڳاڇا"
+      },
+      "users": {
+        "heading": "پليٽ فارم صارفين",
+        "subtitle": "ميمبر اڪائونٽ، ڪردار، KYC حالتون منظم ڪريو ۽ Google Sheets سان ڊائريڪٽري رڪارڊ هم آهنگ ڪريو."
+      },
+      "kyc": {
+        "heading": "KYC تصديق قطار",
+        "subtitle": "جمع ٿيل سڃاڻپ ثبوت، بينڪ تفصيلن جو جائزو وٺو ۽ منظور، رد يا اضافي اپلوڊ گهرو."
+      },
+      "organizerRequests": {
+        "heading": "آرگنائيزر درخواستون",
+        "subtitle": "فورمين اختيارن لاءِ درخواست ڏيندڙ تصديق ٿيل ميمبرن کي منظور يا رد ڪريو."
+      },
+      "groups": {
+        "heading": "سڀ چٽ گروپ",
+        "subtitle": "پليٽ فارم تي سڀني چٽ گروپن جو معائنو ڪريو ۽ ضرورت پوڻ تي غير قانوني گروپ معطل ڪريو."
+      },
+      "contact": {
+        "heading": "رابطي جون پڇا ڳاڇائون",
+        "subtitle": "ايندڙ سپورٽ، ڀائيواري ۽ راءِ درخواستن جو انتظام ڪريو."
+      },
+      "emails": {
+        "heading": "ٽرانزيڪشنل اي ميل لاگز",
+        "subtitle": "ڊليوري حالت جو جائزو وٺو ۽ Cloud Functions ذريعي موڪليل ناڪام اطلاع ٻيهر ڪوشش ڪريو."
+      },
+      "assistant": {
+        "heading": "مددگار سرگرمي",
+        "subtitle": "صارفين ۾ محفوظ چٽ فنڊ مددگار سيشنن جو جائزو."
+      },
+      "stats": {
+        "heading": "عوامي هوم پيج انگ اکر",
+        "subtitle": "ApnaChit هوم پيج تي ڏيکاريل لائيو مجموعي انگ اکر شايع ڪريو.",
+        "autoCompute": "Firestore مان خودڪار حساب ڪريو",
+        "saveStats": "انگ اکر شايع ڪريو"
+      }
+    },
+    "sheets": {
+      "memberTitle": "Google Sheets پروفائل سنڪ",
+      "memberSubtitle": "پنهنجي ميمبر پروفائل جي لائيو ڪاپي سڌو پنهنجي Google Sheet ۾ محفوظ ڪريو.",
+      "adminTitle": "Google Sheets ميمبر ڊائريڪٽري سنڪ",
+      "adminSubtitle": "سڀ ميمبر پروفائل رڪارڊ پنهنجي Google Drive ۾ هڪ Google Sheet ڏانهن برآمد ۽ هم آهنگ ڪريو.",
+      "connectButton": "Google Sheets ڳنڍيو",
+      "reconnectButton": "Google ٻيهر ڳنڍيو",
+      "createAndSync": "Google Sheet ٺاهيو ۽ سنڪ ڪريو",
+      "syncNow": "Google Sheet سان سنڪ ڪريو",
+      "openSheet": "Google Sheet کوليو",
+      "lastSynced": "آخري سنڪ {{date}}"
+    },
+    "gmail": {
+      "heading": "Gmail ورڪ اسپيس",
+      "subtitle": "پنهنجي ڳنڍيل Google اڪائونٽ ذريعي ApnaChit سان لاڳاپيل خط و ڪتابت پڙهو ۽ موڪليو.",
+      "connectButton": "Gmail ڳنڍيو",
+      "composeButton": "اي ميل لکو",
+      "inbox": "ان باڪس",
+      "sent": "موڪليل"
+    }
+  },
+  "errors": {
+    "genericTitle": "ڊيٽا لوڊ نه ٿي سگهي",
+    "boundaryTitle": "ڪجهه غلط ٿي ويو",
+    "boundaryDefault": "ApnaChit رينڊر ڪرڻ دوران هڪ غير متوقع غلطي پيش آئي.",
+    "gemini": {
+      "notConfigured": "Gemini API ڪي ترتيب ڏنل ناهي",
+      "badRequest": "درخواست غير صحيح هئي",
+      "unauthorized": "Gemini API ڪي غائب، غلط يا محدود آهي",
+      "notFound": "AI ماڊل دستياب ناهي",
+      "rateLimited": "تمام گهڻيون درخواستون يا ڪوٽا مڪمل ٿيو. مهرباني ڪري انتظار ڪري ٻيهر ڪوشش ڪريو",
+      "serverError": "AI سروس عارضي طور تي دستياب ناهي",
+      "networkError": "نيٽ ورڪ غلطي"
+    }
+  }
+}

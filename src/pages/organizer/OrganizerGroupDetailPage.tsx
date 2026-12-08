@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Check, Download, Trash2, X } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -21,7 +22,7 @@ import {
   subscribeGroupPayouts,
   updateMembershipStatus,
 } from '../../lib/dashboardApi';
-import { formatDate, formatIndianCurrency } from '../../lib/format';
+import { formatDate, formatIndianCurrency, formatNumber, useFormatSettings } from '../../lib/format';
 import type {
   Auction,
   Group,
@@ -33,6 +34,8 @@ import type {
 type GroupTab = 'members' | 'installments' | 'auctions' | 'payouts';
 
 export function OrganizerGroupDetailPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
   const { groupId } = useParams<{ groupId: string }>();
   const { showToast } = useToast();
 
@@ -253,7 +256,7 @@ export function OrganizerGroupDetailPage() {
                 leftIcon={<Check className="h-3.5 w-3.5" />}
                 onClick={() => void handleStatusUpdate(m, 'active')}
               >
-                Approve
+                {t('common:actions.approve')}
               </Button>
               <Button
                 variant="secondary"
@@ -262,7 +265,7 @@ export function OrganizerGroupDetailPage() {
                 leftIcon={<X className="h-3.5 w-3.5 text-red-600" />}
                 onClick={() => void handleStatusUpdate(m, 'rejected')}
               >
-                Reject
+                {t('common:actions.reject')}
               </Button>
             </>
           )}
@@ -414,8 +417,8 @@ export function OrganizerGroupDetailPage() {
         to="/organizer/groups"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-brand-700"
       >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        <span>Back to My Groups</span>
+        <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+        <span>{t('dashboard:nav.myGroups')}</span>
       </Link>
 
       <Card padding="lg">
@@ -428,13 +431,13 @@ export function OrganizerGroupDetailPage() {
               <StatusBadge status={group.status} />
             </div>
             <p className="mt-1 text-sm text-slate-600">
-              Started {formatDate(group.startDate)} · Month {computeCurrentMonth(group)} of{' '}
-              {group.durationMonths}
+              {formatDate(group.startDate)} · {formatNumber(computeCurrentMonth(group))} /{' '}
+              {formatNumber(group.durationMonths)}
             </p>
           </div>
-          <div className="text-left sm:text-right">
+          <div className="text-start sm:text-end">
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
-              Chit Value
+              {t('dashboard:member.myGroups.chitValue')}
             </p>
             <p className="font-mono tabular-nums text-2xl font-bold text-brand-900">
               {formatIndianCurrency(group.chitValue)}
@@ -444,27 +447,33 @@ export function OrganizerGroupDetailPage() {
 
         <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-200 pt-5 sm:grid-cols-4">
           <div>
-            <dt className="text-xs text-slate-500">Active Members</dt>
+            <dt className="text-xs text-slate-500">
+              {t('dashboard:organizer.overview.activeMembers')}
+            </dt>
             <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
-              {activeCount} / {group.totalMembers}
+              {formatNumber(activeCount)} / {formatNumber(group.totalMembers)}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Monthly Subscription</dt>
+            <dt className="text-xs text-slate-500">
+              {t('dashboard:member.myGroups.monthlySubscription')}
+            </dt>
             <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
               {formatIndianCurrency(group.monthlySubscription)}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Foreman Commission</dt>
+            <dt className="text-xs text-slate-500">
+              {t('dashboard:organizer.groups.commissionPercent')}
+            </dt>
             <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
-              {group.commissionPercent}%
+              {t('common:units.percent', { value: formatNumber(group.commissionPercent) })}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Recorded Auctions</dt>
+            <dt className="text-xs text-slate-500">{t('dashboard:nav.auctions')}</dt>
             <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
-              {auctions.length}
+              {formatNumber(auctions.length)}
             </dd>
           </div>
         </dl>
@@ -473,12 +482,12 @@ export function OrganizerGroupDetailPage() {
       <Tabs
         activeId={activeTab}
         onChange={setActiveTab}
-        ariaLabel="Group management sections"
+        ariaLabel={t('dashboard:nav.manageGroup')}
         items={[
-          { id: 'members', label: 'Members', count: members.length },
-          { id: 'installments', label: 'Installments', count: installments.length },
-          { id: 'auctions', label: 'Auctions', count: auctions.length },
-          { id: 'payouts', label: 'Payouts', count: payouts.length },
+          { id: 'members', label: t('dashboard:organizer.groups.totalMembers'), count: members.length },
+          { id: 'installments', label: t('dashboard:nav.collections'), count: installments.length },
+          { id: 'auctions', label: t('dashboard:nav.auctions'), count: auctions.length },
+          { id: 'payouts', label: t('dashboard:nav.payouts'), count: payouts.length },
         ]}
       />
 

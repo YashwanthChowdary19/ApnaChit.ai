@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Calculator, Save } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -11,9 +12,12 @@ import {
   fetchSiteStatsSummary,
   saveSiteStatsSummary,
 } from '../../lib/dashboardApi';
-import { formatDateTime } from '../../lib/format';
+import { formatDateTime, useFormatSettings } from '../../lib/format';
 
 export function AdminSiteStatsPage() {
+  const { t } = useTranslation(['dashboard', 'home', 'common', 'errors']);
+  useFormatSettings();
+
   const { showToast } = useToast();
   const [activeGroups, setActiveGroups] = useState('');
   const [totalSaved, setTotalSaved] = useState('');
@@ -47,13 +51,11 @@ export function AdminSiteStatsPage() {
         setUpdatedAt(null);
       }
     } catch (err) {
-      setError(
-        err instanceof Error ? err.message : 'Unable to load stats/summary.'
-      );
+      setError(err instanceof Error ? err.message : t('errors:genericTitle'));
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     void loadStats();
@@ -70,16 +72,14 @@ export function AdminSiteStatsPage() {
       setPayoutsCompleted(String(computed.payoutsCompleted));
       showToast({
         variant: 'info',
-        title: 'Computed from Firestore',
-        description:
-          'Review the live figures below and click "Save site stats" to publish them to the homepage.',
+        title: t('dashboard:admin.stats.autoCompute'),
+        description: t('dashboard:admin.stats.saveStats'),
       });
     } catch (err) {
       showToast({
         variant: 'error',
-        title: 'Auto-compute failed',
-        description:
-          err instanceof Error ? err.message : 'Unable to aggregate Firestore records.',
+        title: t('errors:genericTitle'),
+        description: err instanceof Error ? err.message : t('errors:genericTitle'),
       });
     } finally {
       setIsComputing(false);
@@ -101,15 +101,14 @@ export function AdminSiteStatsPage() {
       setUpdatedAt(new Date().toISOString());
       showToast({
         variant: 'success',
-        title: 'Homepage stats published',
-        description: 'The public Homepage stats strip now displays these live figures.',
+        title: t('dashboard:admin.stats.saveStats'),
+        description: t('dashboard:admin.stats.subtitle'),
       });
     } catch (err) {
       showToast({
         variant: 'error',
-        title: 'Save failed',
-        description:
-          err instanceof Error ? err.message : 'Unable to save stats/summary.',
+        title: t('dashboard:member.profile.updateFailed'),
+        description: err instanceof Error ? err.message : t('errors:genericTitle'),
       });
     } finally {
       setIsSaving(false);
@@ -121,7 +120,7 @@ export function AdminSiteStatsPage() {
       {error && (
         <ErrorState
           compact
-          title="Unable to load site stats"
+          title={t('errors:genericTitle')}
           message={error}
           onRetry={() => void loadStats()}
         />
@@ -131,11 +130,10 @@ export function AdminSiteStatsPage() {
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
             <h2 className="font-display text-lg font-semibold text-slate-950">
-              Homepage statistics (stats/summary)
+              {t('dashboard:admin.stats.heading')}
             </h2>
             <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-              Publish verified platform figures to the public Homepage stats strip.
-              Until saved, the Homepage displays “—” rather than placeholder numbers.
+              {t('dashboard:admin.stats.subtitle')}
             </p>
           </div>
           <Button
@@ -145,7 +143,7 @@ export function AdminSiteStatsPage() {
             leftIcon={<Calculator className="h-4 w-4 text-brand-700" />}
             onClick={() => void handleAutoCompute()}
           >
-            Auto-compute from data
+            {t('dashboard:admin.stats.autoCompute')}
           </Button>
         </div>
 
@@ -161,8 +159,7 @@ export function AdminSiteStatsPage() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <FormField
                 id="stat-active-groups"
-                label="Active Groups"
-                hint="Count of open and running chit groups"
+                label={t('home:stats.activeGroups')}
                 required
               >
                 <input
@@ -180,8 +177,7 @@ export function AdminSiteStatsPage() {
 
               <FormField
                 id="stat-total-saved"
-                label="Total Saved (₹)"
-                hint="Cumulative rupees recorded in installments"
+                label={t('home:stats.totalSaved')}
                 required
               >
                 <input
@@ -199,8 +195,7 @@ export function AdminSiteStatsPage() {
 
               <FormField
                 id="stat-members"
-                label="Members"
-                hint="Active registered platform accounts"
+                label={t('home:stats.members')}
                 required
               >
                 <input
@@ -218,8 +213,7 @@ export function AdminSiteStatsPage() {
 
               <FormField
                 id="stat-payouts"
-                label="Payouts Completed"
-                hint="Count of paid prize disbursements"
+                label={t('home:stats.payoutsCompleted')}
                 required
               >
                 <input
@@ -239,8 +233,10 @@ export function AdminSiteStatsPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
               <p className="text-xs text-slate-500 font-mono tabular-nums">
                 {updatedAt
-                  ? `Last published: ${formatDateTime(updatedAt)}`
-                  : 'Not published yet'}
+                  ? t('dashboard:sheets.lastSynced', {
+                      date: formatDateTime(updatedAt),
+                    })
+                  : t('common:notAvailable')}
               </p>
               <Button
                 type="submit"
@@ -249,7 +245,7 @@ export function AdminSiteStatsPage() {
                 isLoading={isSaving}
                 leftIcon={<Save className="h-4 w-4" />}
               >
-                Save site stats
+                {t('dashboard:admin.stats.saveStats')}
               </Button>
             </div>
           </form>

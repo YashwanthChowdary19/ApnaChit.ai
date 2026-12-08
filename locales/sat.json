@@ -1,0 +1,784 @@
+{
+  "common": {
+    "brandName": "ApnaChit",
+    "appTitle": "ApnaChit — ᱟᱢᱟᱜ ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ",
+    "skipToContent": "ᱵᱤᱥᱚᱭ ᱛᱮ ᱪᱟᱞᱟᱜ ᱢᱮ",
+    "skipToMain": "ᱢᱩᱬᱩᱛ ᱵᱤᱥᱚᱭ ᱛᱮ ᱪᱟᱞᱟᱜ ᱢᱮ",
+    "nav": {
+      "primary": "ᱢᱩᱬᱩᱛ ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ",
+      "mobile": "ᱢᱚᱵᱟᱭᱤᱞ ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ",
+      "home": "ᱚᱲᱟᱜ",
+      "assistant": "ᱜᱚᱲᱚᱭᱤᱡ",
+      "about": "ᱟᱞᱮ ᱵᱟᱵᱚᱛ",
+      "contact": "ᱥᱟᱹᱜᱟᱹᱭ",
+      "signIn": "ᱥᱟᱭᱤᱱ ᱤᱱ",
+      "signOut": "ᱥᱟᱭᱤᱱ ᱟᱣᱩᱴ",
+      "getStarted": "ᱮᱛᱚᱦᱚᱵ ᱢᱮ",
+      "dashboard": "ᱰᱮᱥᱵᱚᱨᱰ",
+      "myDashboard": "ᱤᱧᱟᱜ ᱰᱮᱥᱵᱚᱨᱰ",
+      "publicHomepage": "ᱥᱟᱫᱷᱟᱨᱚᱱ ᱚᱲᱟᱜ ᱥᱟᱦᱴᱟ",
+      "account": "ᱮᱠᱟᱣᱩᱱᱴ",
+      "openAccountMenu": "ᱮᱠᱟᱣᱩᱱᱴ ᱢᱮᱱᱩ ᱡᱷᱤᱡᱽ ᱢᱮ",
+      "openMenu": "ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ ᱢᱮᱱᱩ ᱡᱷᱤᱡᱽ ᱢᱮ",
+      "closeMenu": "ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ ᱢᱮᱱᱩ ᱵᱚᱸᱫᱽ ᱢᱮ",
+      "openSidebar": "ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ ᱥᱟᱭᱤᱰᱵᱟᱨ ᱡᱷᱤᱡᱽ ᱢᱮ",
+      "closeSidebar": "ᱥᱟᱭᱤᱰᱵᱟᱨ ᱱᱮᱵᱷᱤᱜᱮᱥᱚᱱ ᱵᱚᱸᱫᱽ ᱢᱮ",
+      "breadcrumb": "ᱵᱨᱮᱰᱠᱨᱚᱢᱵ",
+      "switchView": "ᱧᱮᱞ ᱵᱚᱫᱚᱞ ᱢᱮ",
+      "chitFundAssistant": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ",
+      "openAssistant": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ ᱡᱷᱤᱡᱽ ᱢᱮ"
+    },
+    "footer": {
+      "tagline": "ᱵᱷᱟᱨᱚᱛ ᱨᱮ ᱟᱹᱪᱩᱨ ᱥᱟᱧᱪᱟᱣ ᱜᱟᱶᱛᱟ (ᱪᱤᱴ ᱯᱷᱟᱸᱰ) ᱵᱩᱡᱷᱟᱹᱣ ᱟᱨ ᱪᱟᱞᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱡᱟᱣ ᱥᱟᱯᱟᱵ ᱟᱨ ᱥᱟᱯᱷᱟ ᱫᱤᱥᱟᱹ ᱩᱫᱩᱜ᱾",
+      "platformHeading": "ᱯᱞᱮᱴᱯᱷᱚᱨᱢ",
+      "accountHeading": "ᱮᱠᱟᱣᱩᱱᱴ",
+      "languageHeading": "ᱯᱟᱹᱨᱥᱤ",
+      "createAccount": "ᱮᱠᱟᱣᱩᱱᱴ ᱛᱮᱭᱟᱨ ᱢᱮ",
+      "disclaimer": "ᱵᱟᱰᱟᱭ ᱚᱪᱚ: ApnaChit ᱫᱚ ᱢᱤᱫ ᱠᱷᱚᱵᱚᱨ ᱟᱨ ᱨᱮᱠᱚᱨᱰ ᱫᱚᱦᱚ ᱜᱚᱲᱚᱭᱤᱡ ᱠᱟᱱᱟ ᱟᱨ ᱱᱚᱣᱟ ᱫᱚ ᱞᱟᱭᱥᱮᱱᱥ ᱟᱠᱟᱱ ᱠᱟᱹᱣᱰᱤ, ᱱᱤᱵᱮᱥ, ᱴᱮᱠᱥ ᱥᱮ ᱟᱹᱭᱤᱱ ᱥᱟᱞᱟᱦᱠᱟᱨ ᱵᱟᱝ ᱠᱟᱱᱟ᱾ ᱠᱟᱹᱣᱰᱤ ᱜᱚᱴᱟ ᱢᱟᱲᱟᱝ ᱥᱟᱨᱟ ᱫᱤᱱ ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱨᱮᱡᱤᱥᱴᱨᱮᱥᱚᱱ ᱟᱨ ᱥᱚᱨᱠᱟᱨᱤ ᱱᱤᱭᱚᱢ ᱠᱚ ᱧᱮᱞ ᱴᱷᱤᱠ ᱢᱮ᱾",
+      "copyright": "© {{year}} ApnaChit",
+      "social": {
+        "website": "ApnaChit ᱣᱮᱵᱥᱟᱭᱤᱴ",
+        "linkedin": "LinkedIn ᱨᱮ ApnaChit",
+        "share": "ApnaChit ᱦᱟᱹᱴᱤᱧ ᱢᱮ",
+        "email": "ApnaChit ᱛᱮ ᱤᱢᱮᱞ ᱵᱷᱮᱡᱟᱭ ᱢᱮ"
+      }
+    },
+    "language": {
+      "changeLanguage": "ᱯᱟᱹᱨᱥᱤ ᱵᱚᱫᱚᱞ ᱢᱮ",
+      "selectLanguage": "ᱯᱟᱹᱨᱥᱤ ᱵᱟᱪᱷᱟᱣ ᱢᱮ",
+      "searchPlaceholder": "ᱯᱟᱹᱨᱥᱤ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ…",
+      "noResults": "ᱡᱟᱦᱟᱸᱱ ᱢᱤᱞᱟᱹᱣ ᱯᱟᱹᱨᱥᱤ ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ᱾",
+      "machineNotice": "ᱱᱚᱣᱟ ᱯᱟᱹᱨᱥᱤ ᱫᱚ ᱟᱡ ᱛᱮᱜᱮ ᱛᱚᱨᱡᱚᱢᱟ ᱟᱠᱟᱱᱟ ᱟᱨ ᱱᱚᱣᱟ ᱨᱮ ᱵᱷᱩᱞ ᱛᱟᱦᱮᱸ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾",
+      "currentLanguage": "ᱱᱤᱛᱚᱜᱟᱜ ᱯᱟᱹᱨᱥᱤ: {{name}}",
+      "updatedToast": "ᱯᱟᱹᱨᱥᱤ {{name}} ᱛᱮ ᱵᱚᱫᱚᱞ ᱮᱱᱟ",
+      "saveFailed": "ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱥᱟᱶ ᱯᱟᱹᱨᱥᱤ ᱯᱚᱥᱚᱱᱫ ᱥᱤᱸᱠ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ᱾"
+    },
+    "actions": {
+      "save": "ᱥᱟᱧᱪᱟᱣ ᱢᱮ",
+      "saving": "ᱥᱟᱧᱪᱟᱣ ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ…",
+      "cancel": "ᱵᱟᱹᱛᱤᱞ ᱢᱮ",
+      "close": "ᱵᱚᱸᱫᱽ ᱢᱮ",
+      "confirm": "ᱴᱷᱤᱠ ᱢᱮ",
+      "retry": "ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹᱭ ᱢᱮ",
+      "dismiss": "ᱚᱪᱚᱜ ᱢᱮ",
+      "refresh": "ᱱᱟᱣᱟᱭ ᱢᱮ",
+      "back": "ᱛᱟᱭᱚᱢ",
+      "next": "ᱞᱟᱦᱟ",
+      "previous": "ᱢᱟᱲᱟᱝ",
+      "continue": "ᱞᱟᱦᱟ ᱪᱟᱞᱟᱜ ᱢᱮ",
+      "submit": "ᱡᱚᱢᱟᱭ ᱢᱮ",
+      "edit": "ᱥᱟᱯᱲᱟᱣ ᱢᱮ",
+      "delete": "ᱢᱮᱴᱟᱣ ᱢᱮ",
+      "remove": "ᱚᱪᱚᱜ ᱢᱮ",
+      "view": "ᱧᱮᱞ ᱢᱮ",
+      "viewDetails": "ᱵᱤᱥᱛᱟᱨ ᱧᱮᱞ ᱢᱮ",
+      "open": "ᱡᱷᱤᱡᱽ ᱢᱮ",
+      "approve": "ᱢᱚᱧᱡᱩᱨ ᱢᱮ",
+      "reject": "ᱵᱟᱹᱛᱤᱞ ᱢᱮ",
+      "exportCsv": "CSV ᱵᱟᱦᱨᱮ ᱚᱰᱚᱠ ᱢᱮ",
+      "reloadPage": "ᱥᱟᱦᱴᱟ ᱫᱚᱦᱲᱟ ᱞᱚᱰ ᱢᱮ",
+      "search": "ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ",
+      "filter": "ᱯᱷᱤᱞᱴᱚᱨ ᱢᱮ",
+      "all": "ᱡᱚᱛᱚ",
+      "clear": "ᱥᱟᱯᱷᱟᱭ ᱢᱮ",
+      "apply": "ᱞᱟᱜᱩᱭ ᱢᱮ",
+      "create": "ᱛᱮᱭᱟᱨ ᱢᱮ",
+      "update": "ᱟᱯᱰᱮᱴ ᱢᱮ",
+      "download": "ᱰᱟᱣᱩᱱᱞᱚᱰ ᱢᱮ"
+    },
+    "status": {
+      "admin": "ᱮᱰᱢᱤᱱ",
+      "organizer": "ᱥᱟᱯᱲᱟᱣᱤᱡ",
+      "member": "ᱥᱚᱦᱮᱫ",
+      "draft": "ᱰᱨᱟᱯᱷᱴ",
+      "open": "ᱡᱷᱤᱡ",
+      "running": "ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ",
+      "completed": "ᱯᱩᱨᱟᱹᱣ ᱮᱱᱟ",
+      "suspended": "ᱛᱷᱩᱠᱩᱢ ᱟᱠᱟᱱᱟ",
+      "pending": "ᱛᱟᱺᱜᱤ ᱨᱮ",
+      "active": "ᱪᱟᱹᱞᱩ",
+      "approved": "ᱢᱚᱧᱡᱩᱨ ᱟᱠᱟᱱᱟ",
+      "rejected": "ᱵᱟᱹᱛᱤᱞ ᱟᱠᱟᱱᱟ",
+      "removed": "ᱚᱪᱚᱜ ᱟᱠᱟᱱᱟ",
+      "paid": "ᱮᱢ ᱟᱠᱟᱱᱟ",
+      "partial": "ᱟᱫᱷᱟ",
+      "overdue": "ᱚᱠᱛᱚ ᱯᱟᱨᱚᱢ ᱟᱠᱟᱱᱟ",
+      "processing": "ᱠᱟᱹᱢᱤ ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ",
+      "new": "ᱱᱟᱣᱟ",
+      "inProgress": "ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ",
+      "resolved": "ᱥᱚᱞᱦᱮ ᱟᱠᱟᱱᱟ",
+      "notSubmitted": "ᱡᱚᱢᱟ ᱵᱟᱝ ᱦᱩᱭ ᱟᱠᱟᱱᱟ",
+      "needsMoreInfo": "ᱟᱨᱦᱚᱸ ᱠᱷᱚᱵᱚᱨ ᱞᱟᱹᱠᱛᱤ",
+      "disabled": "ᱵᱚᱸᱫᱽ ᱟᱠᱟᱱᱟ",
+      "sent": "ᱵᱷᱮᱡᱟ ᱟᱠᱟᱱᱟ",
+      "failed": "ᱵᱟᱝ ᱥᱟᱹᱛ ᱞᱮᱱᱟ",
+      "unknown": "ᱵᱟᱝ ᱵᱟᱰᱟᱭ"
+    },
+    "table": {
+      "searchPlaceholder": "ᱨᱮᱠᱚᱨᱰ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ…",
+      "noRecords": "ᱡᱟᱦᱟᱸᱱ ᱨᱮᱠᱚᱨᱰ ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ",
+      "noMatchingRecords": "ᱡᱟᱦᱟᱸᱱ ᱢᱤᱞᱟᱹᱣ ᱨᱮᱠᱚᱨᱰ ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ᱾",
+      "showingRange": "{{total}} ᱠᱷᱚᱱ {{start}}–{{end}} ᱩᱫᱩᱜ ᱠᱟᱱᱟ",
+      "pageOf": "ᱥᱟᱦᱴᱟ {{page}} / {{totalPages}}"
+    },
+    "units": {
+      "months_one": "{{count}} ᱪᱟᱸᱫᱚ",
+      "months_other": "{{count}} ᱪᱟᱸᱫᱚ",
+      "members_one": "{{count}} ᱥᱚᱦᱮᱫ",
+      "members_other": "{{count}} ᱥᱚᱦᱮᱫ",
+      "monthNumber": "ᱪᱟᱸᱫᱚ {{month}}",
+      "seconds": "{{count}} ᱥᱮᱠᱮᱱᱰ",
+      "perMonth": "/ ᱪᱟᱸᱫᱚ",
+      "percent": "{{value}}%"
+    },
+    "memberFallback": "ApnaChit ᱥᱚᱦᱮᱫ",
+    "userFallback": "ApnaChit ᱵᱮᱵᱷᱟᱨᱤᱭᱟᱹ",
+    "foremanFallback": "ᱯᱷᱚᱨᱢᱮᱱ",
+    "notAvailable": "—",
+    "detailsPrefix": "ᱵᱤᱥᱛᱟᱨ:"
+  },
+  "home": {
+    "eyebrow": "ᱟᱹᱪᱩᱨ ᱥᱟᱧᱪᱟᱣ ᱜᱟᱶᱛᱟ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱯᱷᱟ ᱦᱤᱥᱟᱹᱵ",
+    "heroTitle": "ApnaChit: ᱟᱢᱟᱜ ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ",
+    "heroSubtitle": "ᱵᱷᱟᱨᱚᱛ ᱨᱮᱱᱟᱜ ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱪᱮᱫ ᱞᱮᱠᱟ ᱠᱟᱹᱢᱤᱭᱟ ᱪᱮᱫ ᱢᱮ, ᱱᱤᱞᱟᱢ ᱰᱟᱠ ᱟᱨ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱞᱟᱵᱷᱟᱸᱥ (ᱰᱤᱵᱷᱤᱰᱮᱱᱰ) ᱦᱤᱥᱟᱹᱵ ᱵᱩᱡᱷᱟᱹᱣ ᱢᱮ, ᱟᱨ ᱡᱚᱛᱚ ᱥᱚᱦᱮᱫ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱧᱪᱟᱣ ᱜᱟᱶᱛᱟ ᱨᱮᱠᱚᱨᱰ ᱥᱟᱯᱷᱟ ᱫᱚᱦᱚᱭ ᱢᱮ᱾",
+    "chatWithAssistant": "ᱜᱚᱲᱚᱭᱤᱡ ᱥᱟᱶ ᱜᱟᱞᱢᱟᱨᱟᱣ ᱢᱮ",
+    "openDashboard": "ᱰᱮᱥᱵᱚᱨᱰ ᱡᱷᱤᱡᱽ ᱢᱮ",
+    "statsHeading": "ᱯᱞᱮᱴᱯᱷᱚᱨᱢ ᱮᱞᱠᱷᱟ",
+    "stats": {
+      "activeGroups": "ᱪᱟᱹᱞᱩ ᱜᱟᱶᱛᱟ",
+      "totalSaved": "ᱡᱚᱛᱚ ᱥᱟᱧᱪᱟᱣ (₹)",
+      "members": "ᱥᱚᱦᱮᱫ",
+      "payoutsCompleted": "ᱯᱩᱨᱟᱹᱣ ᱟᱠᱟᱱ ᱯᱮᱟᱣᱩᱴ",
+      "unavailable": "ᱞᱟᱭᱤᱵᱷ ᱯᱞᱮᱴᱯᱷᱚᱨᱢ ᱮᱞᱠᱷᱟ ᱱᱤᱛᱚᱜ ᱵᱟᱝ ᱧᱟᱢᱚᱜ ᱠᱟᱱᱟ ({{error}})"
+    },
+    "features": {
+      "eyebrow": "ᱢᱩᱬᱩᱛ ᱜᱩᱱ",
+      "title": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱵᱮᱵᱚᱥᱛᱟ ᱞᱟᱹᱜᱤᱫ ᱛᱮᱭᱟᱨ ᱟᱠᱟᱱ ᱠᱟᱹᱢᱤ ᱥᱟᱯᱟᱵ",
+      "subtitle": "ᱱᱤᱞᱟᱢ, ᱞᱟᱵᱷᱟᱸᱥ, ᱚᱠᱛᱚ-ᱛᱟᱹᱞᱤᱠᱟ ᱟᱨ ᱜᱟᱶᱛᱟ ᱨᱮᱠᱚᱨᱰ ᱠᱷᱚᱱ ᱟᱱᱫᱟᱡ ᱚᱪᱚᱜ ᱞᱟᱹᱜᱤᱫ ᱛᱮᱭᱟᱨ ᱟᱠᱟᱱᱟ᱾",
+      "groupManagement": {
+        "title": "ᱜᱟᱶᱛᱟ ᱪᱟᱞᱟᱣ",
+        "description": "ᱥᱚᱦᱮᱫ ᱛᱟᱹᱞᱤᱠᱟ, ᱪᱤᱴ ᱯᱩᱞ ᱫᱟᱢ, ᱚᱠᱛᱚ ᱟᱨ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱠᱤᱥᱛᱤ ᱱᱤᱭᱚᱢ ᱢᱤᱫ ᱥᱟᱯᱷᱟ ᱡᱟᱭᱜᱟ ᱨᱮ ᱥᱟᱡᱟᱣ ᱫᱚᱦᱚᱭ ᱢᱮ᱾"
+      },
+      "auctionCalculator": {
+        "title": "ᱱᱤᱞᱟᱢ ᱟᱨ ᱰᱟᱠ ᱠᱮᱞᱠᱩᱞᱮᱴᱚᱨ",
+        "description": "ᱰᱟᱠ ᱮᱢ ᱥᱮ ᱨᱮᱠᱚᱨᱰ ᱢᱟᱲᱟᱝ ᱱᱤᱞᱟᱢ ᱪᱷᱩᱴ, ᱯᱷᱚᱨᱢᱮᱱ ᱠᱚᱢᱤᱥᱚᱱ ᱟᱨ ᱟᱥᱚᱞ ᱥᱤᱨᱯᱷᱟᱹ ᱴᱟᱠᱟ ᱨᱮᱱᱟᱜ ᱟᱱᱫᱟᱡ ᱞᱟᱜᱟᱣ ᱢᱮ᱾"
+      },
+      "payoutSchedule": {
+        "title": "ᱯᱮᱟᱣᱩᱴ ᱚᱠᱛᱚ-ᱛᱟᱹᱞᱤᱠᱟ ᱴᱨᱮᱠᱤᱝ",
+        "description": "ᱟᱢᱟᱜ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱨᱮᱱᱟᱜ ᱯᱩᱨᱟᱹ ᱚᱠᱛᱚ ᱨᱮ ᱰᱨᱚ ᱢᱟᱹᱦᱤᱛ, ᱡᱤᱛᱠᱟᱹᱨᱤᱭᱟᱹ ᱥᱚᱦᱮᱫ ᱟᱨ ᱵᱟᱹᱠᱤ ᱠᱤᱥᱛᱤ ᱪᱚᱠᱨᱚ ᱧᱮᱞ ᱢᱮ᱾"
+      },
+      "dividendCalc": {
+        "title": "ᱨᱤᱱ ᱟᱨ ᱞᱟᱵᱷᱟᱸᱥ ᱦᱤᱥᱟᱹᱵ",
+        "description": "ᱡᱚᱛᱚ ᱥᱚᱦᱮᱫ ᱟᱜ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱞᱟᱵᱷᱟᱸᱥ ᱦᱟᱹᱴᱤᱧ ᱵᱩᱡᱷᱟᱹᱣ ᱢᱮ ᱟᱨ ᱥᱟᱧᱪᱟᱣ ᱞᱟᱵᱷ ᱥᱟᱶ ᱨᱤᱱ ᱠᱷᱚᱨᱚᱪ ᱛᱩᱞᱟᱹᱡᱚᱠᱷᱟᱭ ᱢᱮ᱾"
+      },
+      "aiAssistant": {
+        "title": "AI ᱜᱚᱲᱚᱭᱤᱡ",
+        "description": "ᱡᱚᱠᱷᱚᱱ ᱥᱟᱯᱷᱟ ᱵᱩᱡᱷᱟᱹᱣ ᱞᱟᱹᱠᱛᱤ ᱦᱩᱭᱩᱜᱼᱟ, ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱱᱤᱭᱚᱢ, ᱱᱤᱞᱟᱢ ᱰᱟᱠ, ᱞᱟᱵᱷᱟᱸᱥ ᱮᱞᱠᱷᱟ ᱟᱨ ᱵᱤᱯᱚᱫ ᱵᱟᱵᱚᱛ ᱥᱟᱫᱷᱟᱨᱚᱱ ᱯᱟᱹᱨᱥᱤ ᱛᱮ ᱠᱩᱞᱤᱭ ᱢᱮ᱾"
+      },
+      "transparentRecords": {
+        "title": "ᱥᱩᱨᱚᱠᱷᱤᱛ ᱟᱨ ᱥᱟᱯᱷᱟ ᱨᱮᱠᱚᱨᱰ",
+        "description": "ᱠᱤᱥᱛᱤ, ᱡᱤᱛᱠᱟᱹᱨ ᱰᱟᱠ ᱟᱨ ᱦᱟᱹᱴᱤᱧ ᱨᱮᱱᱟᱜ ᱢᱤᱫ ᱞᱮᱠᱟᱱ ᱠᱷᱟᱛᱟ ᱫᱚᱦᱚᱭ ᱢᱮ ᱡᱮᱢᱚᱱ ᱡᱚᱛᱚ ᱦᱚᱲ ᱢᱤᱫ ᱮᱞ ᱠᱚ ᱧᱮᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾"
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "ᱱᱚᱣᱟ ᱪᱮᱫ ᱞᱮᱠᱟ ᱠᱟᱹᱢᱤᱭᱟ",
+      "title": "ᱯᱩᱭᱞᱩ ᱠᱩᱠᱞᱤ ᱠᱷᱚᱱ ᱢᱩᱪᱟᱹᱫ ᱯᱮᱟᱣᱩᱴ ᱫᱷᱟᱹᱵᱤᱡ ᱥᱟᱯᱷᱟ ᱰᱟᱦᱟᱨ",
+      "subtitle": "ᱟᱢ ᱯᱩᱭᱞᱩ ᱫᱷᱟᱣ ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱵᱩᱡᱷᱟᱹᱣ ᱮᱫ ᱥᱮ ᱜᱟᱶᱛᱟ ᱪᱟᱞᱟᱣ ᱮᱫ, ApnaChit ᱡᱚᱛᱚ ᱛᱷᱚᱠ ᱥᱟᱯᱷᱟ ᱫᱚᱦᱚᱭᱟ᱾",
+      "step1": {
+        "title": "ᱱᱤᱭᱚᱢ ᱪᱮᱫ ᱢᱮ",
+        "description": "ᱥᱮᱞᱮᱫ ᱢᱟᱲᱟᱝ ᱱᱤᱞᱟᱢ, ᱯᱷᱚᱨᱢᱮᱱ ᱠᱚᱢᱤᱥᱚᱱ, ᱞᱟᱵᱷᱟᱸᱥ ᱦᱟᱹᱴᱤᱧ ᱟᱨ ᱢᱩᱬᱩᱛ ᱵᱤᱯᱚᱫ ᱵᱩᱡᱷᱟᱹᱣ ᱞᱟᱹᱜᱤᱫ ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ ᱥᱟᱶ ᱜᱟᱞᱢᱟᱨᱟᱣ ᱮᱛᱚᱦᱚᱵ ᱢᱮ᱾"
+      },
+      "step2": {
+        "title": "ᱟᱢᱟᱜ ᱜᱟᱶᱛᱟ ᱥᱟᱡᱟᱣ ᱢᱮ",
+        "description": "ᱪᱤᱴ ᱫᱟᱢ, ᱥᱚᱦᱮᱫ ᱮᱞ, ᱚᱠᱛᱚ ᱟᱨ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱠᱤᱥᱛᱤ ᱛᱟᱹᱞᱤᱠᱟ ᱚᱞ ᱫᱚᱦᱚᱭ ᱢᱮ ᱡᱮᱢᱚᱱ ᱯᱩᱭᱞᱩ ᱪᱚᱠᱨᱚ ᱠᱷᱚᱱ ᱡᱚᱛᱚ ᱱᱤᱭᱚᱢ ᱥᱟᱯᱷᱟ ᱛᱟᱦᱮᱸᱱᱟ᱾"
+      },
+      "step3": {
+        "title": "ᱡᱚᱛᱚ ᱪᱚᱠᱨᱚ ᱥᱟᱯᱷᱟ ᱛᱮ ᱴᱨᱮᱠ ᱢᱮ",
+        "description": "ᱡᱤᱛᱠᱟᱹᱨ ᱱᱤᱞᱟᱢ ᱰᱟᱠ ᱨᱮᱠᱚᱨᱰ ᱢᱮ, ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱥᱚᱦᱮᱫ ᱞᱟᱵᱷᱟᱸᱥ ᱦᱤᱥᱟᱹᱵ ᱢᱮ ᱟᱨ ᱢᱩᱪᱟᱹᱫ ᱦᱤᱥᱟᱹᱵ ᱫᱷᱟᱹᱵᱤᱡ ᱯᱮᱟᱣᱩᱴ ᱛᱟᱹᱞᱤᱠᱟ ᱥᱟᱡᱟᱣ ᱫᱚᱦᱚᱭ ᱢᱮ᱾"
+      }
+    },
+    "cta": {
+      "title": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱱᱤᱞᱟᱢ ᱥᱮ ᱞᱟᱵᱷᱟᱸᱥ ᱵᱟᱵᱚᱛ ᱡᱟᱦᱟᱸᱱ ᱠᱩᱠᱞᱤ ᱢᱮᱱᱟᱜᱼᱟ?",
+      "subtitle": "ᱦᱤᱥᱟᱹᱵ ᱵᱩᱡᱷᱟᱹᱣ, ᱥᱟᱫᱷᱟᱨᱚᱱ ᱵᱤᱯᱚᱫ ᱧᱮᱞ ᱥᱮ ᱟᱹᱪᱩᱨ ᱥᱟᱧᱪᱟᱣ ᱜᱟᱶᱛᱟ ᱛᱟᱹᱞᱤᱠᱟ ᱛᱮᱭᱟᱨ ᱞᱟᱹᱜᱤᱫ ApnaChit ᱜᱚᱲᱚᱭᱤᱡ ᱡᱷᱤᱡᱽ ᱢᱮ᱾"
+    },
+    "illustration": {
+      "ariaLabel": "ApnaChit ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱪᱚᱠᱨᱚ ᱪᱤᱛᱟᱹᱨ",
+      "badge": "ᱪᱤᱴ ᱪᱚᱠᱨᱚ ᱠᱷᱟᱛᱟ",
+      "poolLabel": "ᱪᱤᱴ ᱯᱩᱞ",
+      "dividendLabel": "ᱞᱟᱵᱷᱟᱸᱥ ᱦᱟᱹᱴᱤᱧ",
+      "payoutLabel": "ᱟᱥᱚᱞ ᱯᱮᱟᱣᱩᱴ",
+      "transparentNote": "ᱥᱟᱯᱷᱟ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱦᱤᱥᱟᱹᱵ"
+    }
+  },
+  "assistant": {
+    "title": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ",
+    "historyHeading": "ᱢᱟᱲᱟᱝ ᱪᱮᱴ",
+    "mobileHistoryHeading": "ApnaChit ᱱᱟᱜᱟᱢ",
+    "newChat": "ᱱᱟᱣᱟ ᱪᱮᱴ",
+    "startNewChat": "ᱱᱟᱣᱟ ᱪᱮᱴ ᱮᱛᱚᱦᱚᱵ ᱢᱮ",
+    "hideSidebar": "ᱢᱟᱲᱟᱝ ᱪᱮᱴ ᱥᱟᱭᱤᱰᱵᱟᱨ ᱩᱠᱩᱭ ᱢᱮ",
+    "showSidebar": "ᱢᱟᱲᱟᱝ ᱪᱮᱴ ᱥᱟᱭᱤᱰᱵᱟᱨ ᱩᱫᱩᱜ ᱢᱮ",
+    "openPastChats": "ᱢᱟᱲᱟᱝ ᱪᱮᱴ ᱡᱷᱤᱡᱽ ᱢᱮ",
+    "closePastChats": "ᱢᱟᱲᱟᱝ ᱪᱮᱴ ᱥᱟᱭᱤᱰᱵᱟᱨ ᱵᱚᱸᱫᱽ ᱢᱮ",
+    "savedHistoryLabel": "ᱥᱟᱧᱪᱟᱣ ᱪᱮᱴ ᱱᱟᱜᱟᱢ",
+    "loadingChats": "ᱥᱟᱧᱪᱟᱣ ᱪᱮᱴ ᱞᱚᱰᱚᱜ ᱠᱟᱱᱟ",
+    "loadingConversation": "ᱜᱟᱞᱢᱟᱨᱟᱣ ᱞᱚᱰᱚᱜ ᱠᱟᱱᱟ",
+    "noSavedChatsTitle": "ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ ᱡᱟᱦᱟᱸᱱ ᱥᱟᱧᱪᱟᱣ ᱪᱮᱴ ᱵᱟᱹᱱᱩᱜᱼᱟ",
+    "noSavedChatsDesc": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ ᱥᱟᱶ ᱮᱛᱚᱦᱚᱵ ᱟᱠᱟᱱ ᱜᱟᱞᱢᱟᱨᱟᱣ ᱱᱚᱸᱰᱮ ᱟᱡ ᱛᱮᱜᱮ ᱧᱮᱞᱚᱜᱼᱟ᱾",
+    "welcomeTitle": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ ᱨᱮ ᱥᱟᱹᱜᱩᱱ ᱫᱟᱨᱟᱢ",
+    "welcomeDescription": "ᱵᱷᱟᱨᱚᱛ ᱨᱮᱱᱟᱜ ᱪᱤᱴ ᱯᱷᱟᱸᱰ, ᱱᱤᱞᱟᱢ ᱪᱷᱩᱴ, ᱞᱟᱵᱷᱟᱸᱥ ᱦᱤᱥᱟᱹᱵ, ᱥᱚᱦᱮᱫ ᱫᱟᱭᱤᱠ ᱥᱮ ᱱᱟᱣᱟ ᱥᱟᱧᱪᱟᱣ ᱜᱟᱶᱛᱟ ᱵᱮᱱᱟᱣ ᱵᱟᱵᱚᱛ ᱠᱩᱞᱤᱭ ᱢᱮ᱾",
+    "starters": {
+      "auction": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱱᱤᱞᱟᱢ ᱪᱮᱫ ᱞᱮᱠᱟ ᱠᱟᱹᱢᱤᱭᱟ?",
+      "dividend": "ᱪᱤᱴ ᱞᱟᱹᱜᱤᱫ ᱞᱟᱵᱷᱟᱸᱥ (ᱰᱤᱵᱷᱤᱰᱮᱱᱰ) ᱦᱤᱥᱟᱹᱵ ᱢᱮ",
+      "risks": "ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱨᱮ ᱥᱮᱞᱮᱫ ᱨᱮᱱᱟᱜ ᱵᱤᱯᱚᱫ ᱪᱮᱫ ᱠᱟᱱᱟ?",
+      "setup": "ᱱᱟᱣᱟ ᱜᱟᱶᱛᱟ ᱥᱮᱴᱟᱯ ᱨᱮ ᱤᱧ ᱜᱚᱲᱚᱣᱟᱹᱧ ᱢᱮ"
+    },
+    "inputPlaceholder": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱱᱤᱞᱟᱢ, ᱞᱟᱵᱷᱟᱸᱥ, ᱛᱟᱹᱞᱤᱠᱟ ᱥᱮ ᱜᱟᱶᱛᱟ ᱥᱮᱴᱟᱯ ᱵᱟᱵᱚᱛ ᱠᱩᱞᱤᱭ ᱢᱮ…",
+    "inputAriaLabel": "ApnaChit ᱜᱚᱲᱚᱭᱤᱡ ᱛᱮ ᱠᱷᱚᱵᱚᱨ ᱵᱷᱮᱡᱟᱭ ᱢᱮ",
+    "sendAriaLabel": "ᱠᱷᱚᱵᱚᱨ ᱵᱷᱮᱡᱟᱭ ᱢᱮ",
+    "stopGenerating": "ᱛᱮᱞᱟ ᱛᱷᱩᱠᱩᱢ ᱢᱮ",
+    "disclaimer": "AI ᱵᱷᱩᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ ᱠᱟᱹᱣᱰᱤ ᱵᱤᱥᱛᱟᱨ ᱧᱮᱞ ᱴᱷᱤᱠ ᱢᱮ᱾",
+    "youLabel": "ᱟᱢ",
+    "assistantLabel": "ApnaChit ᱜᱚᱲᱚᱭᱤᱡ",
+    "yourMessageAria": "ᱟᱢᱟᱜ ᱠᱷᱚᱵᱚᱨ",
+    "assistantResponseAria": "ᱜᱚᱲᱚᱭᱤᱡ ᱟᱜ ᱛᱮᱞᱟ",
+    "chatMessagesAria": "ᱪᱮᱴ ᱠᱷᱚᱵᱚᱨ",
+    "typingLabel": "ApnaChit ᱜᱚᱲᱚᱭᱤᱡ ᱩᱭᱦᱟᱹᱨ ᱮᱫᱟ…",
+    "responseFailed": "ᱛᱮᱞᱟ ᱵᱟᱝ ᱥᱟᱹᱛ ᱞᱮᱱᱟ",
+    "fallbackError": "ᱱᱤᱛᱚᱜ ᱛᱮᱞᱟ ᱛᱮᱭᱟᱨ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹᱭ ᱢᱮ᱾",
+    "saveErrorToast": "ᱱᱚᱣᱟ ᱪᱮᱴ ᱥᱟᱧᱪᱟᱣ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ",
+    "renameInputAria": "ᱜᱟᱞᱢᱟᱨᱟᱣ ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱢᱮ",
+    "saveChatTitleAria": "ᱪᱮᱴ ᱧᱩᱛᱩᱢ ᱥᱟᱧᱪᱟᱣ ᱢᱮ",
+    "cancelRenameAria": "ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱵᱟᱹᱛᱤᱞ ᱢᱮ",
+    "renameConversationAria": "{{title}} ᱜᱟᱞᱢᱟᱨᱟᱣ ᱧᱩᱛᱩᱢ ᱵᱚᱫᱚᱞ ᱢᱮ",
+    "deleteConversationAria": "{{title}} ᱜᱟᱞᱢᱟᱨᱟᱣ ᱢᱮᱴᱟᱣ ᱢᱮ",
+    "guestImport": {
+      "prompt_one": "ᱱᱚᱣᱟ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱨᱮ {{count}} ᱯᱮᱲᱟ ᱜᱟᱞᱢᱟᱨᱟᱣ ᱥᱟᱧᱪᱟᱣ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱱᱚᱣᱟ ᱟᱢᱟᱜ ApnaChit ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱥᱟᱧᱪᱟᱣ ᱢᱮ?",
+      "prompt_other": "ᱱᱚᱣᱟ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱨᱮ {{count}} ᱯᱮᱲᱟ ᱜᱟᱞᱢᱟᱨᱟᱣ ᱥᱟᱧᱪᱟᱣ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱱᱚᱣᱟ ᱠᱚ ᱟᱢᱟᱜ ApnaChit ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱥᱟᱧᱪᱟᱣ ᱢᱮ?",
+      "saveToAccount": "ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱥᱟᱧᱪᱟᱣ ᱢᱮ",
+      "importFailed": "ᱟᱹᱜᱩ ᱵᱟᱝ ᱥᱟᱹᱛ ᱞᱮᱱᱟ"
+    },
+    "live": {
+      "waiting": "ApnaChit ᱜᱚᱲᱚᱭᱤᱡ ᱟᱜ ᱛᱮᱞᱟ ᱛᱟᱺᱜᱤ ᱨᱮ᱾",
+      "stopped": "ᱛᱮᱞᱟ ᱛᱮᱭᱟᱨ ᱛᱷᱩᱠᱩᱢ ᱮᱱᱟ᱾",
+      "replied": "ApnaChit ᱜᱚᱲᱚᱭᱤᱡ ᱛᱮᱞᱟ ᱮᱢ ᱠᱮᱫᱟ᱾",
+      "errorPrefix": "ᱵᱷᱩᱞ: {{message}}"
+    }
+  },
+  "auth": {
+    "signInTitle": "ApnaChit ᱨᱮ ᱥᱟᱭᱤᱱ ᱤᱱ ᱢᱮ",
+    "signUpTitle": "ᱟᱢᱟᱜ ApnaChit ᱮᱠᱟᱣᱩᱱᱴ ᱛᱮᱭᱟᱨ ᱢᱮ",
+    "resetTitle": "ᱟᱢᱟᱜ ᱯᱟᱥᱣᱚᱨᱰ ᱨᱤᱥᱮᱴ ᱢᱮ",
+    "signInSubtitle": "ᱟᱢᱟᱜ ApnaChit ᱰᱮᱥᱵᱚᱨᱰ ᱟᱨ ᱥᱟᱧᱪᱟᱣ ᱜᱟᱞᱢᱟᱨᱟᱣ ᱧᱟᱢ ᱞᱟᱹᱜᱤᱫ ᱤᱢᱮᱞ ᱟᱨ ᱯᱟᱥᱣᱚᱨᱰ ᱥᱮ Google ᱮᱠᱟᱣᱩᱱᱴ ᱛᱮ ᱥᱟᱭᱤᱱ ᱤᱱ ᱢᱮ᱾",
+    "signUpSubtitle": "ᱟᱢᱟᱜ ᱰᱮᱥᱵᱚᱨᱰ ᱟᱨ ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ ᱜᱟᱞᱢᱟᱨᱟᱣ ᱥᱤᱸᱠ ᱞᱟᱹᱜᱤᱫ ᱤᱢᱮᱞ ᱟᱨ ᱯᱟᱥᱣᱚᱨᱰ ᱥᱮ Google ᱮᱠᱟᱣᱩᱱᱴ ᱛᱮ ᱥᱟᱭᱤᱱ ᱟᱯ ᱢᱮ᱾",
+    "resetSubtitle": "ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱤᱢᱮᱞ ᱚᱞ ᱢᱮ ᱟᱨ ᱟᱞᱮ Firebase ᱯᱟᱥᱣᱚᱨᱰ ᱨᱤᱥᱮᱴ ᱞᱤᱸᱠ ᱞᱮ ᱵᱷᱮᱡᱟ ᱟᱢᱟ᱾",
+    "continueWithGoogle": "Google ᱛᱮ ᱞᱟᱦᱟ ᱪᱟᱞᱟᱜ ᱢᱮ",
+    "signingIn": "ᱥᱟᱭᱤᱱ ᱤᱱ ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ…",
+    "orContinueWith": "ᱥᱮ ᱱᱚᱣᱟ ᱛᱮ ᱞᱟᱦᱟ ᱪᱟᱞᱟᱜ ᱢᱮ",
+    "fullNameLabel": "ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ",
+    "fullNamePlaceholder": "ᱟᱢᱟᱜ ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ ᱚᱞ ᱢᱮ",
+    "emailLabel": "ᱤᱢᱮᱞ ᱴᱷᱤᱠᱟᱹᱱᱟ",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "ᱯᱟᱥᱣᱚᱨᱰ",
+    "passwordPlaceholderSignIn": "ᱟᱢᱟᱜ ᱯᱟᱥᱣᱚᱨᱰ ᱚᱞ ᱢᱮ",
+    "passwordPlaceholderSignUp": "ᱠᱚᱢ ᱠᱷᱚᱱ ᱠᱚᱢ 6 ᱟᱠᱷᱚᱨ",
+    "passwordHint": "ᱠᱚᱢ ᱠᱷᱚᱱ ᱠᱚᱢ 6 ᱟᱠᱷᱚᱨ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾",
+    "confirmPasswordLabel": "ᱯᱟᱥᱣᱚᱨᱰ ᱴᱷᱤᱠ ᱢᱮ",
+    "confirmPasswordPlaceholder": "ᱟᱢᱟᱜ ᱯᱟᱥᱣᱚᱨᱰ ᱫᱚᱦᱲᱟ ᱚᱞ ᱢᱮ",
+    "showPassword": "ᱯᱟᱥᱣᱚᱨᱰ ᱩᱫᱩᱜ ᱢᱮ",
+    "hidePassword": "ᱯᱟᱥᱣᱚᱨᱰ ᱩᱠᱩᱭ ᱢᱮ",
+    "showConfirmPassword": "ᱴᱷᱤᱠ ᱯᱟᱥᱣᱚᱨᱰ ᱩᱫᱩᱜ ᱢᱮ",
+    "hideConfirmPassword": "ᱴᱷᱤᱠ ᱯᱟᱥᱣᱚᱨᱰ ᱩᱠᱩᱭ ᱢᱮ",
+    "forgotPassword": "ᱯᱟᱥᱣᱚᱨᱰ ᱦᱤᱲᱤᱧ ᱠᱮᱫᱟ?",
+    "sendResetLink": "ᱨᱤᱥᱮᱴ ᱞᱤᱸᱠ ᱵᱷᱮᱡᱟᱭ ᱢᱮ",
+    "backToSignIn": "ᱥᱟᱭᱤᱱ ᱤᱱ ᱛᱮ ᱨᱩᱣᱟᱹᱲ ᱢᱮ",
+    "createAccountBtn": "ᱮᱠᱟᱣᱩᱱᱴ ᱛᱮᱭᱟᱨ ᱢᱮ",
+    "signInBtn": "ᱥᱟᱭᱤᱱ ᱤᱱ",
+    "alreadyHaveAccount": "ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱮᱠᱟᱣᱩᱱᱴ ᱢᱮᱱᱟᱜᱼᱟ?",
+    "newToApnaChit": "ApnaChit ᱨᱮ ᱱᱟᱣᱟ ᱜᱮᱭᱟᱢ?",
+    "createAnAccount": "ᱢᱤᱫ ᱮᱠᱟᱣᱩᱱᱴ ᱛᱮᱭᱟᱨ ᱢᱮ",
+    "signedInWithGoogle": "Google ᱛᱮ ᱥᱟᱭᱤᱱ ᱤᱱ ᱮᱱᱟ",
+    "signedInWithEmail": "ᱤᱢᱮᱞ ᱛᱮ ᱥᱟᱭᱤᱱ ᱤᱱ ᱮᱱᱟ",
+    "syncedDescription": "ᱟᱢᱟᱜ ᱰᱮᱥᱵᱚᱨᱰ ᱟᱨ ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ ᱜᱟᱞᱢᱟᱨᱟᱣ ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱥᱩᱨᱚᱠᱷᱤᱛ ᱥᱤᱸᱠ ᱟᱠᱟᱱᱟ᱾",
+    "openMyDashboard": "ᱤᱧᱟᱜ ᱰᱮᱥᱵᱚᱨᱰ ᱡᱷᱤᱡᱽ ᱢᱮ",
+    "openAssistant": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ ᱡᱷᱤᱡᱽ ᱢᱮ",
+    "securityNotice": "ᱯᱨᱚᱢᱟᱱᱤᱠᱚᱨᱚᱱ Firebase Authentication ᱛᱮ ᱥᱩᱨᱚᱠᱷᱤᱛ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱯᱟᱥᱣᱚᱨᱰ ᱛᱤᱥ ᱦᱚᱸ ᱰᱮᱴᱟᱵᱮᱥ ᱨᱮ ᱵᱟᱝ ᱫᱚᱦᱚᱜᱼᱟ, ᱟᱨ ᱟᱢᱟᱜ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱟᱨ ᱪᱮᱴ ᱱᱟᱜᱟᱢ ᱟᱢᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱨᱮ ᱱᱤᱡᱮᱨ ᱛᱟᱦᱮᱸᱱᱟ᱾",
+    "resetSentNotice": "ᱯᱟᱥᱣᱚᱨᱰ ᱨᱤᱥᱮᱴ ᱞᱤᱸᱠ {{email}} ᱛᱮ ᱵᱷᱮᱡᱟ ᱟᱠᱟᱱᱟ᱾ ᱟᱢᱟᱜ ᱤᱱᱵᱚᱠᱥ ᱟᱨ ᱥᱯᱮᱢ ᱯᱷᱚᱞᱰᱚᱨ ᱧᱮᱞ ᱢᱮ᱾",
+    "signInFailed": "ᱥᱟᱭᱤᱱ ᱤᱱ ᱵᱟᱝ ᱥᱟᱹᱛ ᱞᱮᱱᱟ",
+    "signUpFailed": "ᱥᱟᱭᱤᱱ ᱟᱯ ᱵᱟᱝ ᱥᱟᱹᱛ ᱞᱮᱱᱟ",
+    "resetFailed": "ᱯᱟᱥᱣᱚᱨᱰ ᱨᱤᱥᱮᱴ ᱵᱟᱝ ᱥᱟᱹᱛ ᱞᱮᱱᱟ",
+    "validation": {
+      "nameRequired": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱟᱢᱟᱜ ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ ᱚᱞ ᱢᱮ᱾",
+      "nameMinLength": "ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ ᱠᱚᱢ ᱠᱷᱚᱱ ᱠᱚᱢ 2 ᱟᱠᱷᱚᱨ ᱦᱩᱭᱩᱜ ᱞᱟᱹᱠᱛᱤ᱾",
+      "emailRequired": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱟᱢᱟᱜ ᱤᱢᱮᱞ ᱴᱷᱤᱠᱟᱹᱱᱟ ᱚᱞ ᱢᱮ᱾",
+      "emailInvalid": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱥᱟᱹᱦᱤ ᱤᱢᱮᱞ ᱴᱷᱤᱠᱟᱹᱱᱟ ᱚᱞ ᱢᱮ᱾",
+      "passwordRequired": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱟᱢᱟᱜ ᱯᱟᱥᱣᱚᱨᱰ ᱚᱞ ᱢᱮ᱾",
+      "passwordMinLength": "ᱯᱟᱥᱣᱚᱨᱰ ᱠᱚᱢ ᱠᱷᱚᱱ ᱠᱚᱢ 6 ᱟᱠᱷᱚᱨ ᱦᱩᱭᱩᱜ ᱞᱟᱹᱠᱛᱤ᱾",
+      "confirmPasswordRequired": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱟᱢᱟᱜ ᱯᱟᱥᱣᱚᱨᱰ ᱴᱷᱤᱠ ᱢᱮ᱾",
+      "passwordsMismatch": "ᱯᱟᱥᱣᱚᱨᱰ ᱵᱟᱝ ᱢᱤᱞᱟᱹᱣᱜ ᱠᱟᱱᱟ᱾"
+    },
+    "firebaseErrors": {
+      "popupBlocked": "ᱟᱢᱟᱜ ᱵᱨᱟᱣᱩᱡᱚᱨ Google ᱥᱟᱭᱤᱱ-ᱤᱱ ᱯᱚᱯᱟᱯ ᱮ ᱛᱷᱩᱠᱩᱢ ᱠᱮᱫᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱱᱚᱣᱟ ᱥᱟᱭᱤᱴ ᱞᱟᱹᱜᱤᱫ ᱯᱚᱯᱟᱯ ᱟᱹᱭᱫᱟᱹᱨ ᱮᱢ ᱢᱮ ᱟᱨ ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹᱭ ᱢᱮ᱾",
+      "networkFailed": "ᱯᱨᱚᱢᱟᱱᱤᱠᱚᱨᱚᱱ ᱥᱟᱶ ᱡᱚᱲᱟᱣ ᱚᱠᱛᱚ ᱱᱮᱴᱣᱚᱨᱠ ᱵᱷᱩᱞ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱠᱚᱱᱮᱠᱥᱚᱱ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹᱭ ᱢᱮ᱾",
+      "unauthorizedDomain": "ᱱᱚᱣᱟ ᱰᱚᱢᱮᱱ ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ ᱥᱟᱭᱤᱱ-ᱤᱱ ᱞᱟᱹᱜᱤᱫ ᱟᱹᱭᱫᱟᱹᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ Firebase Auth ᱟᱹᱭᱫᱟᱹᱨ ᱰᱚᱢᱮᱱ ᱧᱮᱞ ᱢᱮ᱾",
+      "operationNotAllowed": "ᱱᱚᱣᱟ ᱥᱟᱭᱤᱱ-ᱤᱱ ᱦᱚᱨᱟ ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ Firebase Console ᱨᱮ ᱪᱟᱹᱞᱩ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ Authentication > Sign-in method ᱞᱟᱛᱟᱨ ᱨᱮ Email/Password ᱪᱟᱹᱞᱩᱭ ᱢᱮ᱾",
+      "invalidCredential": "ᱵᱷᱩᱞ ᱤᱢᱮᱞ ᱥᱮ ᱯᱟᱥᱣᱚᱨᱰ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱵᱤᱥᱛᱟᱨ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹᱭ ᱢᱮ᱾",
+      "invalidEmail": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱥᱟᱹᱦᱤ ᱤᱢᱮᱞ ᱴᱷᱤᱠᱟᱹᱱᱟ ᱚᱞ ᱢᱮ᱾",
+      "emailInUse": "ᱱᱚᱣᱟ ᱤᱢᱮᱞ ᱥᱟᱶ ᱮᱠᱟᱣᱩᱱᱴ ᱢᱟᱲᱟᱝ ᱠᱷᱚᱱ ᱢᱮᱱᱟᱜᱼᱟ᱾ ᱱᱚᱣᱟ ᱵᱚᱫᱚᱞ ᱥᱟᱭᱤᱱ ᱤᱱ ᱨᱤᱠᱟᱹᱭ ᱢᱮ᱾",
+      "weakPassword": "ᱯᱟᱥᱣᱚᱨᱰ ᱟᱹᱰᱤ ᱠᱚᱢᱡᱚᱨ ᱜᱮᱭᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱠᱚᱢ ᱠᱷᱚᱱ ᱠᱚᱢ 6 ᱟᱠᱷᱚᱨ ᱨᱮᱱᱟᱜ ᱯᱟᱥᱣᱚᱨᱰ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾",
+      "tooManyRequests": "ᱟᱹᱰᱤ ᱜᱟᱱ ᱵᱟᱝ ᱥᱟᱹᱛ ᱨᱤᱠᱟᱹ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹ ᱢᱟᱲᱟᱝ ᱛᱤᱱᱟᱹᱜ ᱢᱤᱱᱤᱴ ᱛᱟᱺᱜᱤᱭ ᱢᱮ᱾",
+      "userDisabled": "ᱱᱚᱣᱟ ᱮᱠᱟᱣᱩᱱᱴ ᱵᱚᱸᱫᱽ ᱟᱠᱟᱱᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ApnaChit ᱜᱚᱲᱚ ᱥᱟᱶ ᱥᱟᱹᱜᱟᱹᱭ ᱢᱮ᱾",
+      "generic": "ᱱᱤᱛᱚᱜ ᱯᱨᱚᱢᱟᱱᱤᱠᱚᱨᱚᱱ ᱯᱩᱨᱟᱹᱣ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹᱭ ᱢᱮ᱾"
+    },
+    "disabled": {
+      "title": "ᱮᱠᱟᱣᱩᱱᱴ ᱵᱚᱸᱫᱽ ᱟᱠᱟᱱᱟ",
+      "description": "ᱟᱢᱟᱜ ApnaChit ᱮᱠᱟᱣᱩᱱᱴ ᱢᱤᱫ ᱮᱰᱢᱤᱱ ᱦᱚᱛᱮᱛᱮ ᱵᱚᱸᱫᱽ ᱟᱠᱟᱱᱟ᱾ ᱡᱩᱫᱤ ᱱᱚᱣᱟ ᱵᱷᱩᱞ ᱠᱟᱱᱟ ᱢᱮᱱᱛᱮ ᱵᱩᱡᱷᱟᱹᱣ ᱮᱫᱟ, ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱜᱚᱲᱚ ᱥᱟᱶ ᱥᱟᱹᱜᱟᱹᱭ ᱢᱮ᱾"
+    },
+    "notAuthorized": {
+      "title": "ᱵᱚᱞᱚᱱ ᱥᱤᱢᱟᱹ ᱢᱮᱱᱟᱜᱼᱟ",
+      "descriptionWithLabel": "ᱟᱢᱟᱜ ᱱᱤᱛᱚᱜᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱯᱟᱴ ᱥᱟᱶ {{label}} ᱧᱮᱞ ᱨᱮᱱᱟᱜ ᱟᱹᱭᱫᱟᱹᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾",
+      "descriptionGeneric": "ᱟᱢᱟᱜ ᱱᱤᱛᱚᱜᱟᱜ ᱮᱠᱟᱣᱩᱱᱴ ᱯᱟᱴ ᱥᱟᱶ ᱱᱚᱣᱟ ᱦᱟᱹᱴᱤᱧ ᱧᱮᱞ ᱨᱮᱱᱟᱜ ᱟᱹᱭᱫᱟᱹᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾",
+      "goToMyDashboard": "ᱤᱧᱟᱜ ᱰᱮᱥᱵᱚᱨᱰ ᱛᱮ ᱪᱟᱞᱟᱜ ᱢᱮ",
+      "backToHome": "ᱚᱲᱟᱜ ᱥᱟᱦᱴᱟ ᱛᱮ ᱨᱩᱣᱟᱹᱲ ᱢᱮ"
+    }
+  },
+  "contact": {
+    "eyebrow": "ᱥᱟᱹᱜᱟᱹᱭ",
+    "title": "ApnaChit ᱥᱟᱶ ᱥᱟᱹᱜᱟᱹᱭ ᱢᱮ",
+    "subtitle": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱪᱟᱞᱟᱣ ᱵᱟᱵᱚᱛ ᱠᱩᱠᱞᱤ, ᱜᱚᱲᱚᱭᱤᱡ ᱪᱮᱛᱟᱱ ᱢᱚᱛᱟᱢᱚᱛ ᱥᱮ ᱵᱷᱟᱹᱜᱤᱫᱟᱹᱨᱤ ᱠᱩᱞᱤ ᱢᱮᱱᱟᱜᱼᱟ? ᱟᱞᱮ ᱠᱷᱚᱵᱚᱨ ᱵᱷᱮᱡᱟ ᱟᱞᱮ ᱢᱮ ᱟᱨ ᱟᱞᱮ ᱞᱚᱜᱚᱱ ᱞᱮ ᱧᱮᱞᱟ᱾",
+    "form": {
+      "nameLabel": "ᱧᱩᱛᱩᱢ",
+      "namePlaceholder": "ᱟᱢᱟᱜ ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ",
+      "emailLabel": "ᱤᱢᱮᱞ",
+      "emailPlaceholder": "you@example.com",
+      "subjectLabel": "ᱵᱤᱥᱚᱭ",
+      "messageLabel": "ᱠᱷᱚᱵᱚᱨ",
+      "messagePlaceholder": "ᱟᱢᱟᱜ ᱠᱩᱞᱤ, ᱜᱚᱲᱚ ᱱᱮᱦᱚᱨ ᱥᱮ ᱢᱚᱛᱟᱢᱚᱛ ᱨᱮᱱᱟᱜ ᱵᱤᱥᱛᱟᱨ ᱚᱞ ᱢᱮ…",
+      "privacyHint": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ ᱵᱮᱸᱠ ᱯᱟᱥᱣᱚᱨᱰ, OTP ᱥᱮ PAN ᱮᱞ ᱟᱞᱚᱢ ᱦᱟᱹᱴᱤᱧᱟ᱾",
+      "cooldownNotice": "ᱠᱩᱞᱰᱟᱣᱩᱱ ᱪᱟᱹᱞᱩ ᱢᱮᱱᱟᱜᱼᱟ: ᱟᱢ {{seconds}} ᱥᱮᱠᱮᱱᱰ ᱛᱟᱭᱚᱢ ᱮᱴᱟᱜ ᱠᱷᱚᱵᱚᱨ ᱵᱷᱮᱡᱟ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾",
+      "waitButton": "{{seconds}} ᱥᱮ. ᱛᱟᱺᱜᱤᱭ ᱢᱮ",
+      "sendButton": "ᱠᱷᱚᱵᱚᱨ ᱵᱷᱮᱡᱟᱭ ᱢᱮ",
+      "submissionFailed": "ᱡᱚᱢᱟ ᱵᱟᱝ ᱥᱟᱹᱛ ᱞᱮᱱᱟ",
+      "deliveryError": "ᱟᱞᱮ ᱱᱤᱛᱚᱜ ᱟᱢᱟᱜ ᱠᱷᱚᱵᱚᱨ ᱵᱟᱞᱮ ᱥᱮᱴᱮᱨ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱠᱚᱱᱮᱠᱥᱚᱱ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹᱭ ᱢᱮ᱾"
+    },
+    "subjects": {
+      "General enquiry": "ᱥᱟᱫᱷᱟᱨᱚᱱ ᱠᱩᱞᱤ",
+      "Support": "ᱜᱚᱲᱚ",
+      "Partnership": "ᱵᱷᱟᱹᱜᱤᱫᱟᱹᱨᱤ",
+      "Feedback": "ᱢᱚᱛᱟᱢᱚᱛ",
+      "Other": "ᱮᱴᱟᱜ"
+    },
+    "validation": {
+      "nameRequired": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱟᱢᱟᱜ ᱧᱩᱛᱩᱢ ᱚᱞ ᱢᱮ᱾",
+      "nameMax": "ᱧᱩᱛᱩᱢ {{max}} ᱟᱠᱷᱚᱨ ᱥᱮ ᱚᱱᱟ ᱠᱷᱚᱱ ᱠᱚᱢ ᱦᱩᱭᱩᱜ ᱞᱟᱹᱠᱛᱤ᱾",
+      "emailRequired": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱟᱢᱟᱜ ᱤᱢᱮᱞ ᱴᱷᱤᱠᱟᱹᱱᱟ ᱚᱞ ᱢᱮ᱾",
+      "emailInvalid": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱥᱟᱹᱦᱤ ᱤᱢᱮᱞ ᱴᱷᱤᱠᱟᱹᱱᱟ ᱚᱞ ᱢᱮ᱾",
+      "subjectInvalid": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱥᱟᱹᱦᱤ ᱵᱤᱥᱚᱭ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾",
+      "messageRequired": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱟᱢᱟᱜ ᱠᱷᱚᱵᱚᱨ ᱚᱞ ᱢᱮ᱾",
+      "messageMax": "ᱠᱷᱚᱵᱚᱨ {{max}} ᱟᱠᱷᱚᱨ ᱥᱮ ᱚᱱᱟ ᱠᱷᱚᱱ ᱠᱚᱢ ᱦᱩᱭᱩᱜ ᱞᱟᱹᱠᱛᱤ᱾"
+    },
+    "success": {
+      "toastTitle": "ᱠᱷᱚᱵᱚᱨ ᱵᱷᱮᱡᱟ ᱮᱱᱟ",
+      "toastDescription": "{{email}} ᱛᱮ ᱢᱤᱫ ᱴᱷᱤᱠ ᱤᱢᱮᱞ ᱵᱷᱮᱡᱟ ᱟᱠᱟᱱᱟ᱾",
+      "heading": "ᱠᱷᱚᱵᱚᱨ ᱧᱟᱢ ᱮᱱᱟ",
+      "body": "{{subject}} ᱵᱟᱵᱚᱛ ApnaChit ᱥᱟᱶ ᱥᱟᱹᱜᱟᱹᱭ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱨᱦᱟᱣ᱾ ᱟᱢᱟᱜ ᱠᱩᱞᱤ ᱨᱮᱠᱚᱨᱰ ᱟᱠᱟᱱᱟ᱾",
+      "confirmationSent": "{{email}} ᱛᱮ ᱢᱤᱫ ᱴᱷᱤᱠ ᱤᱢᱮᱞ ᱵᱷᱮᱡᱟ ᱟᱠᱟᱱᱟ᱾",
+      "sendAnother": "ᱮᱴᱟᱜ ᱠᱷᱚᱵᱚᱨ ᱵᱷᱮᱡᱟᱭ ᱢᱮ",
+      "sendAnotherCountdown": "ᱮᱴᱟᱜ ᱠᱷᱚᱵᱚᱨ ᱵᱷᱮᱡᱟᱭ ᱢᱮ ({{seconds}} ᱥᱮ.)"
+    },
+    "infoPanel": {
+      "ariaLabel": "ᱥᱤᱫᱷᱟᱹ ᱥᱟᱹᱜᱟᱹᱭ ᱠᱷᱚᱵᱚᱨ",
+      "heading": "ᱥᱟᱹᱜᱟᱹᱭ ᱠᱷᱚᱵᱚᱨ",
+      "address": "ᱴᱷᱤᱠᱟᱹᱱᱟ",
+      "phone": "ᱯᱷᱚᱱ",
+      "email": "ᱤᱢᱮᱞ",
+      "workingHours": "ᱠᱟᱹᱢᱤ ᱚᱠᱛᱚ",
+      "connect": "ᱡᱚᱲᱟᱣ ᱢᱮ",
+      "notPublished": "ᱥᱤᱫᱷᱟᱹ ᱯᱷᱚᱱ, ᱤᱢᱮᱞ ᱟᱨ ᱚᱯᱷᱤᱥ ᱵᱤᱥᱛᱟᱨ ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ ᱵᱟᱝ ᱩᱪᱷᱟᱹᱱ ᱟᱠᱟᱱᱟ᱾ ᱟᱢᱟᱜ ᱠᱩᱞᱤ ᱥᱤᱫᱷᱟᱹ ᱵᱷᱮᱡᱟ ᱞᱟᱹᱜᱤᱫ ᱱᱚᱣᱟ ᱥᱟᱦᱴᱟ ᱨᱮᱱᱟᱜ ᱯᱷᱚᱨᱢ ᱵᱮᱵᱷᱟᱨ ᱢᱮ᱾"
+    }
+  },
+  "about": {
+    "title": "ApnaChit ᱵᱟᱵᱚᱛ",
+    "description": "ᱟᱞᱮᱭᱟᱜ ᱡᱚᱥ, ᱦᱚᱨᱟ ᱟᱨ ApnaChit ᱪᱮᱫ ᱞᱮᱠᱟ ᱥᱟᱯᱷᱟ ᱟᱹᱪᱩᱨ ᱥᱟᱧᱪᱟᱣ ᱨᱮᱠᱚᱨᱰ ᱨᱮ ᱜᱚᱲᱚᱭᱟ ᱚᱱᱟ ᱵᱤᱥᱛᱟᱨ ᱞᱚᱜᱚᱱ ᱱᱚᱸᱰᱮ ᱩᱪᱷᱟᱹᱱᱚᱜᱼᱟ᱾",
+    "notFoundTitle": "ᱥᱟᱦᱴᱟ ᱵᱟᱝ ᱧᱟᱢ ᱞᱮᱱᱟ",
+    "notFoundDescription": "ᱟᱢ ᱠᱷᱚᱡᱽ ᱟᱠᱟᱫ ᱥᱟᱦᱴᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱚᱲᱟᱜ ᱥᱟᱦᱴᱟ ᱛᱮ ᱨᱩᱣᱟᱹᱲ ᱢᱮ ᱥᱮ ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ ᱡᱷᱤᱡᱽ ᱢᱮ᱾",
+    "dashboardNotFoundDescription": "ᱟᱢ ᱠᱷᱚᱡᱽ ᱟᱠᱟᱫ ᱰᱮᱥᱵᱚᱨᱰ ᱦᱟᱹᱴᱤᱧ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾",
+    "backToLabel": "{{label}} ᱛᱮ ᱨᱩᱣᱟᱹᱲ ᱢᱮ",
+    "returnHome": "ᱚᱲᱟᱜ ᱛᱮ ᱨᱩᱣᱟᱹᱲ ᱢᱮ",
+    "openAssistant": "ᱜᱚᱲᱚᱭᱤᱡ ᱡᱷᱤᱡᱽ ᱢᱮ"
+  },
+  "kyc": {
+    "title": "KYC ᱛᱚᱱᱚᱞ",
+    "subtitle": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱟᱶᱛᱟ ᱥᱚᱦᱮᱫ, ᱯᱮᱢᱮᱱᱴ, ᱯᱮᱟᱣᱩᱴ ᱟᱨ ᱥᱟᱯᱲᱟᱣᱤᱡ ᱥᱟᱯᱟᱵ ᱡᱷᱤᱡᱽ ᱞᱟᱹᱜᱤᱫ ᱩᱯᱨᱩᱢ ᱟᱨ ᱵᱮᱸᱠ ᱛᱚᱱᱚᱞ ᱯᱩᱨᱟᱹᱣ ᱢᱮ᱾",
+    "banner": {
+      "regionLabel": "KYC ᱛᱚᱱᱚᱞ ᱵᱮᱱᱚᱨ",
+      "pendingTitle": "KYC ᱛᱚᱱᱚᱞ ᱧᱮᱞ ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ",
+      "needsMoreInfoTitle": "ᱠᱟᱹᱢᱤ ᱞᱟᱹᱠᱛᱤ: ᱟᱨᱦᱚᱸ KYC ᱠᱷᱚᱵᱚᱨ ᱠᱷᱚᱡᱽ ᱟᱠᱟᱱᱟ",
+      "rejectedTitle": "KYC ᱛᱚᱱᱚᱞ ᱢᱚᱧᱡᱩᱨ ᱵᱟᱝ ᱞᱮᱱᱟ",
+      "defaultTitle": "ᱛᱚᱱᱚᱞ ᱯᱩᱨᱟᱹᱣ ᱢᱮ",
+      "pendingDesc": "ᱟᱢᱟᱜ KYC ᱠᱟᱜᱚᱡᱽ ᱠᱚ ᱧᱮᱞ ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ᱾ ᱢᱚᱧᱡᱩᱨ ᱛᱟᱭᱚᱢ ᱜᱟᱶᱛᱟ ᱨᱮ ᱥᱮᱞᱮᱫ, ᱯᱮᱢᱮᱱᱴ, ᱯᱮᱟᱣᱩᱴ ᱟᱨ ᱜᱟᱶᱛᱟ ᱠᱟᱹᱢᱤ ᱡᱷᱤᱡᱚᱜᱼᱟ᱾",
+      "needsMoreInfoDesc": "ᱮᱰᱢᱤᱱ ᱟᱨᱦᱚᱸ ᱠᱷᱚᱵᱚᱨ ᱥᱮ ᱫᱚᱦᱲᱟ ᱟᱯᱞᱚᱰ ᱮ ᱠᱷᱚᱡᱽ ᱟᱠᱟᱫᱟ᱾ ᱯᱩᱨᱟᱹ ᱵᱚᱞᱚᱱ ᱞᱟᱹᱜᱤᱫ ᱟᱢᱟᱜ KYC ᱟᱯᱰᱮᱴ ᱢᱮ᱾",
+      "rejectedDesc": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱮᱰᱢᱤᱱ ᱟᱜ ᱢᱚᱛᱟᱢᱚᱛ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱟᱢᱟᱜ KYC ᱛᱚᱱᱚᱞ ᱫᱚᱦᱲᱟ ᱡᱚᱢᱟᱭ ᱢᱮ᱾",
+      "defaultDesc": "ᱜᱟᱶᱛᱟ ᱨᱮ ᱥᱮᱞᱮᱫ, ᱯᱮᱢᱮᱱᱴ, ᱯᱮᱟᱣᱩᱴ ᱦᱟᱛᱟᱣ ᱥᱮ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱪᱟᱞᱟᱣ ᱢᱟᱲᱟᱝ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ KYC ᱛᱚᱱᱚᱞ ᱯᱩᱨᱟᱹᱣ ᱢᱮ᱾",
+      "viewStatus": "ᱚᱵᱚᱥᱛᱟ ᱧᱮᱞ ᱢᱮ",
+      "viewKycStatus": "KYC ᱚᱵᱚᱥᱛᱟ ᱧᱮᱞ ᱢᱮ",
+      "updateKyc": "KYC ᱟᱯᱰᱮᱴ ᱢᱮ",
+      "updateKycDocs": "KYC ᱠᱟᱜᱚᱡᱽ ᱟᱯᱰᱮᱴ ᱢᱮ",
+      "resubmitKyc": "KYC ᱫᱚᱦᱲᱟ ᱡᱚᱢᱟᱭ ᱢᱮ",
+      "completeVerification": "ᱛᱚᱱᱚᱞ ᱯᱩᱨᱟᱹᱣ ᱢᱮ"
+    },
+    "gate": {
+      "heading": "KYC ᱛᱚᱱᱚᱞ ᱞᱟᱹᱠᱛᱤ ᱢᱮᱱᱟᱜᱼᱟ",
+      "pendingMsg": "ᱟᱢᱟᱜ KYC ᱛᱚᱱᱚᱞ ᱱᱤᱛᱚᱜ ᱧᱮᱞ ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ᱾ ᱮᱰᱢᱤᱱ ᱠᱟᱜᱚᱡᱽ ᱢᱚᱧᱡᱩᱨ ᱛᱟᱭᱚᱢ ᱟᱢ {{action}} ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾",
+      "needsMoreInfoMsg": "ᱮᱰᱢᱤᱱ ᱟᱨᱦᱚᱸ KYC ᱠᱷᱚᱵᱚᱨ ᱥᱮ ᱥᱟᱯᱷᱟ ᱠᱟᱜᱚᱡᱽ ᱟᱯᱞᱚᱰ ᱮ ᱠᱷᱚᱡᱽ ᱟᱠᱟᱫᱟ᱾ {{action}} ᱢᱟᱲᱟᱝ ᱟᱢᱟᱜ KYC ᱟᱯᱰᱮᱴ ᱢᱮ᱾",
+      "rejectedMsg": "ᱟᱢᱟᱜ ᱢᱟᱲᱟᱝ KYC ᱡᱚᱢᱟ ᱢᱚᱧᱡᱩᱨ ᱵᱟᱝ ᱞᱮᱱᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱢᱚᱛᱟᱢᱚᱛ ᱧᱮᱞ ᱢᱮ ᱟᱨ {{action}} ᱞᱟᱹᱜᱤᱫ KYC ᱫᱚᱦᱲᱟ ᱡᱚᱢᱟᱭ ᱢᱮ᱾",
+      "defaultMsg": "{{action}} ᱢᱟᱲᱟᱝ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ KYC ᱛᱚᱱᱚᱞ ᱯᱩᱨᱟᱹᱣ ᱢᱮ᱾"
+    },
+    "steps": {
+      "personal": "ᱱᱤᱡᱮᱨ ᱵᱤᱥᱛᱟᱨ",
+      "identity": "ᱩᱯᱨᱩᱢ ᱯᱨᱚᱢᱟᱱ",
+      "bank": "ᱵᱮᱸᱠ ᱵᱤᱥᱛᱟᱨ",
+      "roleDetails": "ᱯᱟᱴ ᱟᱨ ᱱᱚᱢᱤᱱᱤ",
+      "documents": "ᱠᱟᱜᱚᱡᱽ ᱟᱯᱞᱚᱰ ᱢᱮ",
+      "review": "ᱧᱮᱞ ᱟᱨ ᱡᱚᱢᱟ"
+    },
+    "fields": {
+      "applyingAs": "ᱱᱚᱣᱟ ᱞᱮᱠᱟᱛᱮ ᱟᱨᱡᱤ",
+      "memberRole": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱥᱚᱦᱮᱫ",
+      "organizerRole": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱥᱟᱯᱲᱟᱣᱤᱡ (ᱯᱷᱚᱨᱢᱮᱱ)",
+      "fullName": "ᱯᱩᱨᱟᱹ ᱟᱹᱭᱤᱱ ᱧᱩᱛᱩᱢ",
+      "dateOfBirth": "ᱡᱟᱱᱟᱢ ᱢᱟᱹᱦᱤᱛ",
+      "phone": "ᱢᱚᱵᱟᱭᱤᱞ ᱮᱞ",
+      "address": "ᱛᱟᱦᱮᱸᱱ ᱴᱷᱤᱠᱟᱹᱱᱟ",
+      "city": "ᱥᱚᱦᱚᱨ",
+      "state": "ᱯᱚᱱᱚᱛ",
+      "pincode": "ᱯᱤᱱ ᱠᱚᱰ",
+      "aadhaarNumber": "Aadhaar ᱮᱞ (12 ᱮᱞ)",
+      "panNumber": "PAN ᱮᱞ (10 ᱟᱠᱷᱚᱨ)",
+      "bankHolderName": "ᱮᱠᱟᱣᱩᱱᱴ ᱢᱟᱹᱞᱤᱠ ᱧᱩᱛᱩᱢ",
+      "bankName": "ᱵᱮᱸᱠ ᱧᱩᱛᱩᱢ",
+      "bankAccountNumber": "ᱵᱮᱸᱠ ᱮᱠᱟᱣᱩᱱᱴ ᱮᱞ",
+      "bankIfsc": "IFSC ᱠᱚᱰ",
+      "firmName": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ / ᱯᱷᱚᱨᱢ ᱧᱩᱛᱩᱢ",
+      "registrationNumber": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱟᱹᱭᱤᱱ ᱨᱮᱡᱤᱥᱴᱨᱮᱥᱚᱱ ᱮᱞ",
+      "gstNumber": "GSTIN (ᱢᱚᱱᱮ ᱞᱮᱠᱟ)",
+      "officeAddress": "ᱨᱮᱡᱤᱥᱴᱚᱨ ᱚᱯᱷᱤᱥ ᱴᱷᱤᱠᱟᱹᱱᱟ",
+      "yearsOfExperience": "ᱟᱹᱱᱩᱵᱷᱚᱵ ᱥᱮᱨᱢᱟ",
+      "occupation": "ᱠᱟᱹᱢᱤ",
+      "incomeRange": "ᱥᱮᱨᱢᱟᱠᱤᱭᱟᱹ ᱟᱭ ᱥᱤᱢᱟᱹ",
+      "nomineeName": "ᱱᱚᱢᱤᱱᱤ ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ",
+      "nomineeRelationship": "ᱱᱚᱢᱤᱱᱤ ᱥᱟᱶ ᱥᱟᱹᱜᱟᱹᱭ",
+      "nomineePhone": "ᱱᱚᱢᱤᱱᱤ ᱯᱷᱚᱱ ᱮᱞ",
+      "references": "ᱪᱟᱹᱨᱤᱛ / ᱵᱮᱯᱟᱨ ᱩᱯᱨᱩᱢ"
+    },
+    "docs": {
+      "aadhaarPdf": "Aadhaar ᱠᱟᱨᱰ (PDF)",
+      "panPdf": "PAN ᱠᱟᱨᱰ (PDF)",
+      "selfiePhoto": "ᱯᱟᱥᱯᱚᱨᱴ ᱯᱷᱚᱴᱚ / ᱥᱮᱞᱯᱷᱤ (JPG/PNG)",
+      "addressProofPdf": "ᱴᱷᱤᱠᱟᱹᱱᱟ ᱯᱨᱚᱢᱟᱱ (PDF)",
+      "bankProofPdf": "ᱵᱮᱸᱠ ᱥᱴᱮᱴᱢᱮᱱᱴ / ᱵᱟᱹᱛᱤᱞ ᱪᱮᱠ (PDF)",
+      "registrationCertPdf": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱨᱮᱡᱤᱥᱴᱨᱮᱥᱚᱱ ᱥᱟᱨᱴᱤᱯᱷᱤᱠᱮᱴ (PDF)"
+    },
+    "statusCards": {
+      "approvedTitle": "KYC ᱢᱚᱧᱡᱩᱨ",
+      "approvedDesc": "ᱟᱢᱟᱜ ᱩᱯᱨᱩᱢ ᱟᱨ ᱵᱮᱸᱠ ᱵᱤᱥᱛᱟᱨ ᱛᱚᱱᱚᱞ ᱯᱩᱨᱟᱹᱣ ᱮᱱᱟ᱾ ᱱᱤᱛᱚᱜ ᱟᱢ ApnaChit ᱜᱩᱱ ᱠᱚᱨᱮ ᱯᱩᱨᱟᱹ ᱵᱚᱞᱚ ᱫᱟᱲᱮᱭᱟᱜᱼᱟᱢ᱾",
+      "submittedOn": "{{date}} ᱨᱮ ᱡᱚᱢᱟ ᱟᱠᱟᱱᱟ",
+      "reviewedOn": "{{date}} ᱨᱮ ᱧᱮᱞ ᱟᱠᱟᱱᱟ",
+      "adminNotes": "ᱮᱰᱢᱤᱱ ᱟᱜ ᱢᱚᱛᱟᱢᱚᱛ",
+      "requestedDocs": "ᱫᱚᱦᱲᱟ ᱟᱯᱞᱚᱰ ᱞᱟᱹᱜᱤᱫ ᱠᱷᱚᱡᱽ ᱠᱟᱜᱚᱡᱽ",
+      "submitKyc": "KYC ᱛᱚᱱᱚᱞ ᱡᱚᱢᱟᱭ ᱢᱮ",
+      "resubmitBtn": "KYC ᱛᱚᱱᱚᱞ ᱫᱚᱦᱲᱟ ᱡᱚᱢᱟᱭ ᱢᱮ",
+      "submittedToastTitle": "KYC ᱡᱚᱢᱟ ᱮᱱᱟ",
+      "submittedToastDesc": "ᱟᱢᱟᱜ KYC ᱟᱨᱡᱤ ᱮᱰᱢᱤᱱ ᱧᱮᱞ ᱞᱟᱹᱜᱤᱫ ᱵᱷᱮᱡᱟ ᱟᱠᱟᱱᱟ᱾"
+    },
+    "becomeOrganizer": {
+      "title": "ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱥᱟᱯᱲᱟᱣᱤᱡ ᱵᱮᱱᱟᱣ ᱢᱮ",
+      "subtitle": "ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱛᱮᱭᱟᱨ, ᱥᱚᱦᱮᱫ ᱥᱮᱞᱮᱫ, ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱛᱩᱢᱟᱹᱞ ᱴᱨᱮᱠ ᱟᱨ ᱱᱤᱞᱟᱢ ᱪᱟᱞᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱯᱷᱚᱨᱢᱮᱱ ᱵᱚᱞᱚᱱ ᱟᱨᱡᱤ ᱮᱢ ᱢᱮ᱾",
+      "submitBtn": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱟᱨᱡᱤ ᱡᱚᱢᱟᱭ ᱢᱮ",
+      "submittedToastTitle": "ᱟᱨᱡᱤ ᱡᱚᱢᱟ ᱮᱱᱟ",
+      "submittedToastDesc": "ᱟᱢᱟᱜ ᱥᱟᱯᱲᱟᱣᱤᱡ ᱱᱮᱦᱚᱨ ᱱᱤᱛᱚᱜ ᱮᱰᱢᱤᱱ ᱧᱮᱞ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾"
+    }
+  },
+  "dashboard": {
+    "workspaces": {
+      "memberPortal": "ᱥᱚᱦᱮᱫ ᱯᱚᱨᱴᱟᱞ",
+      "memberDashboard": "ᱥᱚᱦᱮᱫ ᱰᱮᱥᱵᱚᱨᱰ",
+      "memberOverview": "ᱥᱚᱦᱮᱫ ᱠᱷᱟᱴᱚ ᱧᱮᱞ",
+      "organizerWorkspace": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱠᱟᱹᱢᱤ ᱴᱷᱟᱶ",
+      "organizerDashboard": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱰᱮᱥᱵᱚᱨᱰ",
+      "organizerOverview": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱠᱷᱟᱴᱚ ᱧᱮᱞ",
+      "adminConsole": "ᱮᱰᱢᱤᱱ ᱠᱚᱱᱥᱚᱞ",
+      "adminOverview": "ᱮᱰᱢᱤᱱ ᱠᱷᱟᱴᱚ ᱧᱮᱞ",
+      "kycVerification": "KYC ᱛᱚᱱᱚᱞ",
+      "organizerApplication": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱟᱨᱡᱤ"
+    },
+    "nav": {
+      "overview": "ᱠᱷᱟᱴᱚ ᱧᱮᱞ",
+      "platformOverview": "ᱯᱞᱮᱴᱯᱷᱚᱨᱢ ᱠᱷᱟᱴᱚ ᱧᱮᱞ",
+      "myGroups": "ᱤᱧᱟᱜ ᱜᱟᱶᱛᱟ",
+      "browseGroups": "ᱜᱟᱶᱛᱟ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ",
+      "groupDetails": "ᱜᱟᱶᱛᱟ ᱵᱤᱥᱛᱟᱨ",
+      "manageGroup": "ᱜᱟᱶᱛᱟ ᱪᱟᱞᱟᱣ",
+      "details": "ᱵᱤᱥᱛᱟᱨ",
+      "payments": "ᱯᱮᱢᱮᱱᱴ",
+      "payouts": "ᱯᱮᱟᱣᱩᱴ",
+      "joinRequests": "ᱥᱮᱞᱮᱫ ᱱᱮᱦᱚᱨ",
+      "collections": "ᱛᱩᱢᱟᱹᱞ",
+      "auctions": "ᱱᱤᱞᱟᱢ",
+      "gmail": "Gmail",
+      "profile": "ᱯᱨᱚᱯᱷᱟᱭᱤᱞ",
+      "kycVerification": "KYC ᱛᱚᱱᱚᱞ",
+      "users": "ᱵᱮᱵᱷᱟᱨᱤᱭᱟᱹ",
+      "organizerRequests": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱱᱮᱦᱚᱨ",
+      "groups": "ᱜᱟᱶᱛᱟ",
+      "allGroups": "ᱡᱚᱛᱚ ᱜᱟᱶᱛᱟ",
+      "contactMessages": "ᱥᱟᱹᱜᱟᱹᱭ ᱠᱷᱚᱵᱚᱨ",
+      "emailLogs": "ᱤᱢᱮᱞ ᱞᱚᱜ",
+      "assistantActivity": "ᱜᱚᱲᱚᱭᱤᱡ ᱠᱟᱹᱢᱤ",
+      "siteStats": "ᱥᱟᱭᱤᱴ ᱮᱞᱠᱷᱟ",
+      "becomeOrganizer": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱵᱮᱱᱟᱣ ᱢᱮ"
+    },
+    "member": {
+      "overview": {
+        "activeGroups": "ᱪᱟᱹᱞᱩ ᱜᱟᱶᱛᱟ",
+        "totalContributed": "ᱡᱚᱛᱚ ᱮᱱᱮᱢ",
+        "upcomingDue": "ᱦᱤᱡᱩᱜ ᱠᱤᱥᱛᱤ",
+        "payoutsReceived": "ᱧᱟᱢ ᱟᱠᱟᱱ ᱯᱮᱟᱣᱩᱴ",
+        "myGroupsHeading": "ᱤᱧᱟᱜ ᱪᱤᱴ ᱜᱟᱶᱛᱟ",
+        "recentPaymentsHeading": "ᱱᱤᱛᱚᱜᱟᱜ ᱠᱤᱥᱛᱤ",
+        "noGroupsTitle": "ᱟᱢ ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ ᱡᱟᱦᱟᱸᱱ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱨᱮ ᱵᱟᱢ ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱᱟ",
+        "noGroupsDesc": "KYC ᱛᱚᱱᱚᱞ ᱛᱟᱭᱚᱢ ᱥᱚᱦᱮᱫ ᱱᱮᱦᱚᱨ ᱞᱟᱹᱜᱤᱫ ᱡᱷᱤᱡ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ᱾",
+        "browseGroupsCta": "ᱡᱷᱤᱡ ᱜᱟᱶᱛᱟ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ",
+        "nextDue": "ᱞᱟᱦᱟ ᱢᱟᱹᱦᱤᱛ: {{date}}"
+      },
+      "myGroups": {
+        "heading": "ᱤᱧᱟᱜ ᱪᱤᱴ ᱜᱟᱶᱛᱟ",
+        "subtitle": "ᱟᱢᱟᱜ ᱪᱟᱹᱞᱩ ᱥᱚᱦᱮᱫ, ᱛᱟᱺᱜᱤ ᱥᱮᱞᱮᱫ ᱱᱮᱦᱚᱨ ᱟᱨ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱛᱟᱹᱞᱤᱠᱟ ᱴᱨᱮᱠ ᱢᱮ᱾",
+        "tabs": {
+          "all": "ᱡᱚᱛᱚ",
+          "active": "ᱪᱟᱹᱞᱩ",
+          "pending": "ᱛᱟᱺᱜᱤ ᱨᱮ"
+        },
+        "emptyTitle": "ᱱᱚᱣᱟ ᱧᱮᱞ ᱨᱮ ᱡᱟᱦᱟᱸᱱ ᱜᱟᱶᱛᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ",
+        "emptyDesc": "ᱥᱮᱞᱮᱫ ᱱᱮᱦᱚᱨ ᱵᱷᱮᱡᱟ ᱞᱟᱹᱜᱤᱫ ᱡᱷᱤᱡ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱧᱮᱞ ᱢᱮ᱾",
+        "foremanLabel": "ᱯᱷᱚᱨᱢᱮᱱ: {{name}}",
+        "chitValue": "ᱪᱤᱴ ᱫᱟᱢ",
+        "monthlySubscription": "ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱠᱤᱥᱛᱤ",
+        "duration": "ᱚᱠᱛᱚ",
+        "startDate": "ᱮᱛᱚᱦᱚᱵ ᱢᱟᱹᱦᱤᱛ",
+        "openGroup": "ᱜᱟᱶᱛᱟ ᱡᱷᱤᱡᱽ ᱢᱮ"
+      },
+      "browse": {
+        "heading": "ᱡᱷᱤᱡ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ",
+        "subtitle": "ᱜᱟᱶᱛᱟ ᱯᱩᱞ ᱫᱟᱢ, ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱠᱤᱥᱛᱤ, ᱯᱷᱚᱨᱢᱮᱱ ᱠᱚᱢᱤᱥᱚᱱ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱥᱮᱞᱮᱫ ᱱᱮᱦᱚᱨ ᱢᱮ᱾",
+        "searchPlaceholder": "ᱜᱟᱶᱛᱟ ᱧᱩᱛᱩᱢ ᱥᱮ ᱯᱷᱚᱨᱢᱮᱱ ᱛᱮ ᱥᱮᱸᱫᱽᱨᱟᱭ ᱢᱮ…",
+        "requestToJoin": "ᱥᱮᱞᱮᱫ ᱱᱮᱦᱚᱨ ᱢᱮ",
+        "requestSent": "ᱱᱮᱦᱚᱨ ᱛᱟᱺᱜᱤ ᱨᱮ",
+        "alreadyMember": "ᱪᱟᱹᱞᱩ ᱥᱚᱦᱮᱫ",
+        "requestSuccessTitle": "ᱥᱮᱞᱮᱫ ᱱᱮᱦᱚᱨ ᱡᱚᱢᱟ ᱮᱱᱟ",
+        "requestSuccessDesc": "ᱯᱷᱚᱨᱢᱮᱱ {{name}} ᱞᱟᱹᱜᱤᱫ ᱟᱢᱟᱜ ᱥᱚᱦᱮᱫ ᱱᱮᱦᱚᱨ ᱮ ᱧᱮᱞᱟ᱾",
+        "kycAction": "ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱨᱮ ᱥᱮᱞᱮᱫ ᱱᱮᱦᱚᱨ",
+        "emptyTitle": "ᱱᱤᱛᱚᱜ ᱡᱟᱦᱟᱸᱱ ᱡᱷᱤᱡ ᱜᱟᱶᱛᱟ ᱵᱟᱹᱱᱩᱜᱼᱟ",
+        "emptyDesc": "ᱞᱚᱜᱚᱱ ᱫᱚᱦᱲᱟ ᱧᱮᱞ ᱢᱮ ᱥᱮ ᱟᱢᱤᱡ ᱯᱷᱚᱨᱢᱮᱱ ᱱᱟᱣᱟ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱡᱷᱤᱡᱽ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱛᱟᱭ ᱢᱮ᱾"
+      },
+      "payments": {
+        "heading": "ᱤᱧᱟᱜ ᱠᱤᱥᱛᱤ ᱯᱮᱢᱮᱱᱴ",
+        "subtitle": "ᱡᱚᱛᱚ ᱜᱟᱶᱛᱟ ᱨᱮ ᱟᱢᱟᱜ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱠᱤᱥᱛᱤ ᱵᱟᱹᱠᱤ, ᱯᱮᱢᱮᱱᱴ ᱦᱚᱨᱟ ᱟᱨ ᱨᱚᱥᱤᱫ ᱧᱮᱞ ᱢᱮ᱾",
+        "totalPaid": "ᱡᱚᱛᱚ ᱮᱢ ᱟᱠᱟᱱ",
+        "pendingAmount": "ᱵᱟᱹᱠᱤ / ᱚᱠᱛᱚ ᱯᱟᱨᱚᱢ",
+        "paidCount": "ᱮᱢ ᱟᱠᱟᱱ ᱠᱤᱥᱛᱤ",
+        "emptyTitle": "ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ ᱡᱟᱦᱟᱸᱱ ᱠᱤᱥᱛᱤ ᱨᱮᱠᱚᱨᱰ ᱵᱟᱹᱱᱩᱜᱼᱟ",
+        "emptyDesc": "ᱟᱢᱟᱜ ᱜᱟᱶᱛᱟ ᱯᱷᱚᱨᱢᱮᱱ ᱦᱚᱛᱮᱛᱮ ᱨᱮᱠᱚᱨᱰ ᱟᱠᱟᱱ ᱠᱤᱥᱛᱤ ᱱᱚᱸᱰᱮ ᱧᱮᱞᱚᱜᱼᱟ᱾"
+      },
+      "payouts": {
+        "heading": "ᱤᱧᱟᱜ ᱥᱤᱨᱯᱷᱟᱹ ᱯᱮᱟᱣᱩᱴ",
+        "subtitle": "ᱱᱤᱞᱟᱢ ᱡᱤᱛᱠᱟᱹᱨ, ᱥᱤᱨᱯᱷᱟᱹ ᱦᱟᱹᱴᱤᱧ ᱟᱨ ᱯᱮᱟᱣᱩᱴ ᱢᱟᱹᱦᱤᱛ ᱴᱨᱮᱠ ᱢᱮ᱾",
+        "totalReceived": "ᱡᱚᱛᱚ ᱧᱟᱢ ᱯᱮᱟᱣᱩᱴ",
+        "pendingPayouts": "ᱛᱟᱺᱜᱤ / ᱠᱟᱹᱢᱤ ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟ",
+        "emptyTitle": "ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ ᱡᱟᱦᱟᱸᱱ ᱯᱮᱟᱣᱩᱴ ᱨᱮᱠᱚᱨᱰ ᱵᱟᱹᱱᱩᱜᱼᱟ",
+        "emptyDesc": "ᱡᱚᱠᱷᱚᱱ ᱟᱢ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱪᱤᱴ ᱱᱤᱞᱟᱢ ᱮᱢ ᱡᱤᱛᱠᱟᱹᱨᱚᱜᱼᱟ, ᱟᱢᱟᱜ ᱯᱮᱟᱣᱩᱴ ᱚᱵᱚᱥᱛᱟ ᱱᱚᱸᱰᱮ ᱧᱮᱞᱚᱜᱼᱟ᱾"
+      },
+      "profile": {
+        "heading": "ᱥᱚᱦᱮᱫ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱵᱤᱥᱛᱟᱨ",
+        "subtitle": "ᱟᱢᱟᱜ ApnaChit ᱰᱮᱴᱟᱵᱮᱥ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱨᱮ ᱱᱤᱡᱮᱨ, ᱴᱷᱤᱠᱟᱹᱱᱟ ᱟᱨ ᱱᱚᱢᱤᱱᱤ ᱨᱮᱠᱚᱨᱰ ᱫᱚᱦᱚᱭ ᱢᱮ᱾",
+        "personalSection": "ᱱᱤᱡᱮᱨ ᱟᱨ ᱥᱟᱹᱜᱟᱹᱭ ᱵᱤᱥᱛᱟᱨ",
+        "addressSection": "ᱛᱟᱦᱮᱸᱱ ᱴᱷᱤᱠᱟᱹᱱᱟ",
+        "nomineeSection": "ᱱᱚᱢᱤᱱᱤ ᱵᱤᱥᱛᱟᱨ",
+        "fullNameLabel": "ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ",
+        "fullNamePlaceholder": "ᱟᱢᱟᱜ ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ",
+        "phoneLabel": "ᱯᱷᱚᱱ ᱮᱞ",
+        "phoneHint": "ᱠᱤᱥᱛᱤ ᱩᱭᱦᱟᱹᱨ ᱞᱟᱹᱜᱤᱫ ᱜᱟᱶᱛᱟ ᱯᱷᱚᱨᱢᱮᱱ ᱠᱚ ᱵᱮᱵᱷᱟᱨᱟ᱾",
+        "dobLabel": "ᱡᱟᱱᱟᱢ ᱢᱟᱹᱦᱤᱛ",
+        "occupationLabel": "ᱠᱟᱹᱢᱤ",
+        "occupationPlaceholder": "ᱡᱮᱞᱮᱠᱟ: ᱥᱚᱯᱷᱴᱣᱮᱭᱟᱨ ᱤᱱᱡᱤᱱᱤᱭᱚᱨ, ᱵᱮᱯᱟᱨᱤ",
+        "emailLabel": "ᱤᱢᱮᱞ ᱴᱷᱤᱠᱟᱹᱱᱟ",
+        "emailHint": "ᱠᱷᱟᱹᱞᱤ ᱯᱟᱲᱦᱟᱣ ᱮᱠᱟᱣᱩᱱᱴ ᱤᱢᱮᱞ",
+        "roleLabel": "ᱮᱠᱟᱣᱩᱱᱴ ᱯᱟᱴ",
+        "roleHint": "ᱯᱟᱴ ᱠᱷᱟᱹᱞᱤ ᱮᱰᱢᱤᱱ ᱜᱮ ᱟᱯᱰᱮᱴ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ",
+        "streetLabel": "ᱰᱟᱦᱟᱨ / ᱚᱲᱟᱜ ᱴᱷᱤᱠᱟᱹᱱᱟ",
+        "streetPlaceholder": "ᱯᱷᱞᱮᱴ / ᱚᱲᱟᱜ ᱮᱞ, ᱰᱟᱦᱟᱨ, ᱴᱚᱞᱟ",
+        "cityLabel": "ᱥᱚᱦᱚᱨ",
+        "stateLabel": "ᱯᱚᱱᱚᱛ",
+        "pincodeLabel": "ᱯᱤᱱ ᱠᱚᱰ",
+        "nomineeNameLabel": "ᱱᱚᱢᱤᱱᱤ ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ",
+        "nomineeNamePlaceholder": "ᱱᱚᱢᱤᱱᱤ ᱧᱩᱛᱩᱢ",
+        "nomineeRelLabel": "ᱥᱟᱹᱜᱟᱹᱭ",
+        "nomineeRelPlaceholder": "ᱡᱩᱨᱤ, ᱟᱭᱳ-ᱵᱟᱵᱟ, ᱵᱚᱭᱦᱟ-ᱢᱤᱥᱤ",
+        "nomineePhoneLabel": "ᱱᱚᱢᱤᱱᱤ ᱯᱷᱚᱱ",
+        "memberSince": "{{date}} ᱠᱷᱚᱱ ᱥᱚᱦᱮᱫ",
+        "saveToDatabase": "ᱰᱮᱴᱟᱵᱮᱥ ᱨᱮ ᱥᱟᱧᱪᱟᱣ ᱢᱮ",
+        "savedTitle": "ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱰᱮᱴᱟᱵᱮᱥ ᱨᱮ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ",
+        "savedDesc": "ᱟᱢᱟᱜ ᱥᱚᱦᱮᱫ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱵᱤᱥᱛᱟᱨ ApnaChit ᱨᱮ ᱟᱯᱰᱮᱴ ᱮᱱᱟ᱾",
+        "updateFailed": "ᱟᱯᱰᱮᱴ ᱵᱟᱝ ᱥᱟᱹᱛ ᱞᱮᱱᱟ",
+        "nameRequiredTitle": "ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ ᱞᱟᱹᱠᱛᱤ",
+        "nameRequiredDesc": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱥᱟᱧᱪᱟᱣ ᱢᱟᱲᱟᱝ ᱟᱢᱟᱜ ᱯᱩᱨᱟᱹ ᱧᱩᱛᱩᱢ ᱚᱞ ᱢᱮ᱾",
+        "invalidPinTitle": "ᱵᱷᱩᱞ ᱯᱤᱱ ᱠᱚᱰ",
+        "invalidPinDesc": "ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱥᱟᱹᱦᱤ 6 ᱮᱞ ᱨᱮᱱᱟᱜ ᱵᱷᱟᱨᱚᱛ ᱯᱤᱱ ᱠᱚᱰ ᱚᱞ ᱢᱮ ᱥᱮ ᱠᱷᱟᱹᱞᱤ ᱟᱲᱟᱜ ᱢᱮ᱾",
+        "displayPrefsHeading": "ᱯᱟᱹᱨᱥᱤ ᱟᱨ ᱮᱞ ᱩᱫᱩᱜ",
+        "nativeNumeralsLabel": "ᱟᱯᱱᱟᱨ ᱞᱤᱯᱤ ᱮᱞ ᱵᱮᱵᱷᱟᱨ ᱢᱮ",
+        "nativeNumeralsDesc": "ᱥᱟᱫᱷᱟᱨᱚᱱ ᱞᱮᱴᱤᱱ ᱮᱞ (0–9) ᱵᱚᱫᱚᱞ ᱟᱢ ᱵᱟᱪᱷᱟᱣ ᱵᱷᱟᱨᱚᱛ ᱯᱟᱹᱨᱥᱤ ᱨᱮᱱᱟᱜ ᱟᱯᱱᱟᱨ ᱮᱞ ᱛᱮ ᱴᱟᱠᱟ, ᱮᱞ ᱟᱨ ᱢᱟᱹᱦᱤᱛ ᱩᱫᱩᱜ ᱢᱮ᱾ ᱡᱮᱞᱮᱠᱟ: {{sample}}᱾",
+        "nativeNumeralsEnabled": "ᱟᱯᱱᱟᱨ ᱮᱞ ᱪᱟᱹᱞᱩ ᱮᱱᱟ",
+        "nativeNumeralsDisabled": "ᱥᱟᱫᱷᱟᱨᱚᱱ ᱮᱞ (0–9) ᱪᱟᱹᱞᱩ ᱮᱱᱟ",
+        "emailNotifHeading": "ᱤᱢᱮᱞ ᱠᱷᱚᱵᱚᱨ",
+        "emailNotifDesc": "{{email}} ᱨᱮ ᱠᱤᱥᱛᱤ ᱯᱮᱢᱮᱱᱴ ᱨᱚᱥᱤᱫ ᱟᱨ ᱦᱤᱡᱩᱜ ᱥᱮ ᱚᱠᱛᱚ ᱯᱟᱨᱚᱢ ᱢᱟᱹᱦᱤᱛ ᱩᱭᱦᱟᱹᱨ ᱧᱟᱢ ᱢᱮ᱾ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ ᱮᱠᱟᱣᱩᱱᱴ, KYC ᱛᱚᱱᱚᱞ ᱟᱨ ᱥᱩᱨᱚᱠᱷᱟ ᱤᱢᱮᱞ ᱥᱟᱨᱟ ᱫᱤᱱ ᱵᱷᱮᱡᱟᱜᱼᱟ᱾",
+        "emailNotifToggleSr": "ᱤᱢᱮᱞ ᱠᱷᱚᱵᱚᱨ ᱴᱚᱜᱚᱞ ᱢᱮ",
+        "emailNotifEnabledTitle": "ᱤᱢᱮᱞ ᱠᱷᱚᱵᱚᱨ ᱪᱟᱹᱞᱩ ᱮᱱᱟ",
+        "emailNotifEnabledDesc": "ᱟᱢ ᱤᱢᱮᱞ ᱛᱮ ᱠᱤᱥᱛᱤ ᱯᱮᱢᱮᱱᱴ ᱨᱚᱥᱤᱫ ᱟᱨ ᱢᱟᱹᱦᱤᱛ ᱩᱭᱦᱟᱹᱨ ᱮᱢ ᱧᱟᱢᱟ᱾",
+        "emailNotifPausedTitle": "ᱢᱚᱱᱮ ᱞᱮᱠᱟ ᱤᱢᱮᱞ ᱠᱷᱚᱵᱚᱨ ᱛᱷᱩᱠᱩᱢ ᱮᱱᱟ",
+        "emailNotifPausedDesc": "ᱯᱮᱢᱮᱱᱴ ᱨᱚᱥᱤᱫ ᱟᱨ ᱩᱭᱦᱟᱹᱨ ᱵᱚᱸᱫᱽ ᱟᱠᱟᱱᱟ᱾ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ ᱮᱠᱟᱣᱩᱱᱴ ᱟᱨ KYC ᱤᱢᱮᱞ ᱵᱷᱮᱡᱟᱜ ᱛᱟᱦᱮᱸᱱᱟ᱾",
+        "prefUpdateFailed": "ᱯᱚᱥᱚᱱᱫ ᱟᱯᱰᱮᱴ ᱵᱟᱝ ᱥᱟᱹᱛ ᱞᱮᱱᱟ",
+        "becomeOrganizerHeading": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱵᱮᱱᱟᱣ ᱢᱮ",
+        "becomeOrganizerDesc": "ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱛᱮᱭᱟᱨ, ᱥᱚᱦᱮᱫ ᱢᱚᱧᱡᱩᱨ, ᱛᱩᱢᱟᱹᱞ ᱴᱨᱮᱠ, ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱱᱤᱞᱟᱢ ᱨᱮᱠᱚᱨᱰ ᱟᱨ ᱠᱷᱟᱛᱟ ᱵᱟᱦᱨᱮ ᱚᱰᱚᱠ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱯᱲᱟᱣᱤᱡ (ᱯᱷᱚᱨᱢᱮᱱ) ᱵᱚᱞᱚᱱ ᱱᱮᱦᱚᱨ ᱢᱮ᱾",
+        "pendingReviewTitle": "ᱟᱨᱡᱤ ᱧᱮᱞ ᱨᱮ ᱢᱮᱱᱟᱜᱼᱟ",
+        "pendingReviewDesc": "{{businessName}} ᱞᱟᱹᱜᱤᱫ {{date}} ᱨᱮ ᱡᱚᱢᱟ ᱟᱠᱟᱱᱟ᱾",
+        "applyOrganizerCta": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱵᱮᱱᱟᱣ ᱞᱟᱹᱜᱤᱫ ᱟᱨᱡᱤ ᱮᱢ ᱢᱮ"
+      }
+    },
+    "organizer": {
+      "overview": {
+        "totalGroups": "ᱪᱟᱞᱟᱣ ᱜᱟᱶᱛᱟ",
+        "activeMembers": "ᱪᱟᱹᱞᱩ ᱥᱚᱦᱮᱫ",
+        "pendingRequests": "ᱛᱟᱺᱜᱤ ᱥᱮᱞᱮᱫ ᱱᱮᱦᱚᱨ",
+        "totalCollected": "ᱡᱚᱛᱚ ᱛᱩᱢᱟᱹᱞ",
+        "createGroup": "ᱱᱟᱣᱟ ᱜᱟᱶᱛᱟ ᱛᱮᱭᱟᱨ ᱢᱮ"
+      },
+      "groups": {
+        "heading": "ᱤᱧᱟᱜ ᱪᱤᱴ ᱜᱟᱶᱛᱟ",
+        "createGroup": "ᱜᱟᱶᱛᱟ ᱛᱮᱭᱟᱨ ᱢᱮ",
+        "editGroup": "ᱜᱟᱶᱛᱟ ᱥᱟᱯᱲᱟᱣ ᱢᱮ",
+        "groupName": "ᱜᱟᱶᱛᱟ ᱧᱩᱛᱩᱢ",
+        "chitValue": "ᱪᱤᱴ ᱫᱟᱢ (₹)",
+        "totalMembers": "ᱡᱚᱛᱚ ᱥᱚᱦᱮᱫ",
+        "durationMonths": "ᱚᱠᱛᱚ (ᱪᱟᱸᱫᱚ)",
+        "monthlySubscription": "ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱠᱤᱥᱛᱤ (₹)",
+        "commissionPercent": "ᱯᱷᱚᱨᱢᱮᱱ ᱠᱚᱢᱤᱥᱚᱱ (%)",
+        "startDate": "ᱮᱛᱚᱦᱚᱵ ᱢᱟᱹᱦᱤᱛ",
+        "status": "ᱚᱵᱚᱥᱛᱟ",
+        "emptyTitle": "ᱱᱤᱛ ᱫᱷᱟᱹᱵᱤᱡ ᱡᱟᱦᱟᱸᱱ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱵᱟᱝ ᱛᱮᱭᱟᱨ ᱟᱠᱟᱱᱟ",
+        "emptyDesc": "ᱥᱚᱦᱮᱫ ᱥᱮᱞᱮᱫ ᱟᱨ ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱱᱤᱞᱟᱢ ᱴᱨᱮᱠ ᱞᱟᱹᱜᱤᱫ ᱟᱢᱟᱜ ᱯᱩᱭᱞᱩ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱛᱮᱭᱟᱨ ᱢᱮ᱾"
+      },
+      "requests": {
+        "heading": "ᱥᱚᱦᱮᱫ ᱥᱮᱞᱮᱫ ᱱᱮᱦᱚᱨ",
+        "subtitle": "ᱟᱢᱟᱜ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱨᱮ ᱥᱚᱦᱮᱫ ᱟᱨᱡᱤ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱢᱚᱧᱡᱩᱨ ᱥᱮ ᱵᱟᱹᱛᱤᱞ ᱢᱮ᱾",
+        "emptyTitle": "ᱡᱟᱦᱟᱸᱱ ᱛᱟᱺᱜᱤ ᱥᱮᱞᱮᱫ ᱱᱮᱦᱚᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ",
+        "emptyDesc": "ᱱᱟᱣᱟ ᱥᱚᱦᱮᱫ ᱟᱨᱡᱤ ᱱᱚᱸᱰᱮ ᱟᱡ ᱛᱮᱜᱮ ᱧᱮᱞᱚᱜᱼᱟ᱾"
+      },
+      "collections": {
+        "heading": "ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱛᱩᱢᱟᱹᱞ",
+        "subtitle": "ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱥᱚᱦᱮᱫ ᱠᱤᱥᱛᱤ ᱯᱮᱢᱮᱱᱴ ᱨᱮᱠᱚᱨᱰ ᱟᱨ ᱢᱤᱞᱟᱹᱣ ᱢᱮ᱾",
+        "recordInstallment": "ᱯᱮᱢᱮᱱᱴ ᱨᱮᱠᱚᱨᱰ ᱢᱮ"
+      },
+      "auctions": {
+        "heading": "ᱪᱤᱴ ᱱᱤᱞᱟᱢ",
+        "subtitle": "ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱱᱤᱞᱟᱢ ᱰᱟᱠ ᱨᱮᱠᱚᱨᱰ ᱢᱮ, ᱯᱷᱚᱨᱢᱮᱱ ᱠᱚᱢᱤᱥᱚᱱ, ᱡᱚᱛᱚ ᱥᱚᱦᱮᱫ ᱞᱟᱵᱷᱟᱸᱥ ᱟᱨ ᱟᱥᱚᱞ ᱯᱮᱟᱣᱩᱴ ᱦᱤᱥᱟᱹᱵ ᱢᱮ᱾",
+        "recordAuction": "ᱱᱤᱞᱟᱢ ᱨᱮᱠᱚᱨᱰ ᱢᱮ",
+        "winner": "ᱡᱤᱛᱠᱟᱹᱨ ᱥᱚᱦᱮᱫ",
+        "bidAmount": "ᱰᱟᱠ / ᱪᱷᱩᱴ ᱴᱟᱠᱟ (₹)",
+        "dividendPerMember": "ᱞᱟᱵᱷᱟᱸᱥ / ᱥᱚᱦᱮᱫ",
+        "netPayout": "ᱟᱥᱚᱞ ᱥᱤᱨᱯᱷᱟᱹ ᱯᱮᱟᱣᱩᱴ"
+      },
+      "payouts": {
+        "heading": "ᱥᱤᱨᱯᱷᱟᱹ ᱯᱮᱟᱣᱩᱴ",
+        "subtitle": "ᱪᱟᱸᱫᱚᱠᱤᱭᱟᱹ ᱱᱤᱞᱟᱢ ᱡᱤᱛᱠᱟᱹᱨᱤᱭᱟᱹ ᱞᱟᱹᱜᱤᱫ ᱥᱤᱨᱯᱷᱟᱹ ᱴᱟᱠᱟ ᱦᱟᱹᱴᱤᱧ ᱴᱨᱮᱠ ᱟᱨ ᱪᱤᱱᱦᱟᱹᱭ ᱢᱮ᱾",
+        "recordPayout": "ᱯᱮᱟᱣᱩᱴ ᱨᱮᱠᱚᱨᱰ ᱢᱮ"
+      }
+    },
+    "admin": {
+      "overview": {
+        "totalUsers": "ᱡᱚᱛᱚ ᱵᱮᱵᱷᱟᱨᱤᱭᱟᱹ",
+        "pendingKyc": "ᱛᱟᱺᱜᱤ KYC ᱧᱮᱞ",
+        "pendingOrganizers": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱱᱮᱦᱚᱨ",
+        "totalGroups": "ᱡᱚᱛᱚ ᱪᱤᱴ ᱜᱟᱶᱛᱟ",
+        "contactEnquiries": "ᱡᱷᱤᱡ ᱠᱩᱞᱤ"
+      },
+      "users": {
+        "heading": "ᱯᱞᱮᱴᱯᱷᱚᱨᱢ ᱵᱮᱵᱷᱟᱨᱤᱭᱟᱹ",
+        "subtitle": "ᱥᱚᱦᱮᱫ ᱮᱠᱟᱣᱩᱱᱴ, ᱯᱟᱴ, KYC ᱚᱵᱚᱥᱛᱟ ᱪᱟᱞᱟᱣ ᱢᱮ ᱟᱨ Google Sheets ᱥᱟᱶ ᱰᱟᱭᱨᱮᱠᱴᱚᱨᱤ ᱨᱮᱠᱚᱨᱰ ᱥᱤᱸᱠ ᱢᱮ᱾"
+      },
+      "kyc": {
+        "heading": "KYC ᱛᱚᱱᱚᱞ ᱛᱷᱟᱨ",
+        "subtitle": "ᱡᱚᱢᱟ ᱩᱯᱨᱩᱢ ᱯᱨᱚᱢᱟᱱ, ᱵᱮᱸᱠ ᱵᱤᱥᱛᱟᱨ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱢᱚᱧᱡᱩᱨ, ᱵᱟᱹᱛᱤᱞ ᱥᱮ ᱟᱨᱦᱚᱸ ᱟᱯᱞᱚᱰ ᱠᱷᱚᱡᱽ ᱢᱮ᱾"
+      },
+      "organizerRequests": {
+        "heading": "ᱥᱟᱯᱲᱟᱣᱤᱡ ᱟᱨᱡᱤ",
+        "subtitle": "ᱯᱷᱚᱨᱢᱮᱱ ᱟᱹᱭᱫᱟᱹᱨ ᱞᱟᱹᱜᱤᱫ ᱟᱨᱡᱤ ᱮᱢ ᱛᱚᱱᱚᱞ ᱥᱚᱦᱮᱫ ᱢᱚᱧᱡᱩᱨ ᱥᱮ ᱵᱟᱹᱛᱤᱞ ᱢᱮ᱾"
+      },
+      "groups": {
+        "heading": "ᱡᱚᱛᱚ ᱪᱤᱴ ᱜᱟᱶᱛᱟ",
+        "subtitle": "ᱯᱞᱮᱴᱯᱷᱚᱨᱢ ᱨᱮ ᱡᱚᱛᱚ ᱪᱤᱴ ᱜᱟᱶᱛᱟ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱞᱟᱹᱠᱛᱤ ᱞᱮᱠᱟᱛᱮ ᱱᱤᱭᱚᱢ ᱵᱟᱦᱨᱮ ᱜᱟᱶᱛᱟ ᱛᱷᱩᱠᱩᱢ ᱢᱮ᱾"
+      },
+      "contact": {
+        "heading": "ᱥᱟᱹᱜᱟᱹᱭ ᱠᱩᱞᱤ",
+        "subtitle": "ᱦᱤᱡᱩᱜ ᱜᱚᱲᱚ, ᱵᱷᱟᱹᱜᱤᱫᱟᱹᱨᱤ ᱟᱨ ᱢᱚᱛᱟᱢᱚᱛ ᱡᱚᱢᱟ ᱠᱚ ᱪᱟᱞᱟᱣ ᱢᱮ᱾"
+      },
+      "emails": {
+        "heading": "ᱞᱮᱱᱫᱮᱱ ᱤᱢᱮᱞ ᱞᱚᱜ",
+        "subtitle": "ᱥᱮᱴᱮᱨ ᱚᱵᱚᱥᱛᱟ ᱧᱮᱞ ᱢᱮ ᱟᱨ Cloud Functions ᱛᱮ ᱵᱷᱮᱡᱟ ᱵᱟᱝ ᱥᱟᱹᱛ ᱠᱷᱚᱵᱚᱨ ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹᱭ ᱢᱮ᱾"
+      },
+      "assistant": {
+        "heading": "ᱜᱚᱲᱚᱭᱤᱡ ᱠᱟᱹᱢᱤ",
+        "subtitle": "ᱵᱮᱵᱷᱟᱨᱤᱭᱟᱹ ᱛᱟᱞᱟ ᱨᱮ ᱥᱟᱧᱪᱟᱣ ᱪᱤᱴ ᱯᱷᱟᱸᱰ ᱜᱚᱲᱚᱭᱤᱡ ᱥᱮᱥᱚᱱ ᱨᱮᱱᱟᱜ ᱠᱷᱟᱴᱚ ᱧᱮᱞ᱾"
+      },
+      "stats": {
+        "heading": "ᱥᱟᱫᱷᱟᱨᱚᱱ ᱚᱲᱟᱜ ᱥᱟᱦᱴᱟ ᱮᱞᱠᱷᱟ",
+        "subtitle": "ApnaChit ᱚᱲᱟᱜ ᱥᱟᱦᱴᱟ ᱨᱮ ᱧᱮᱞᱚᱜ ᱞᱟᱭᱤᱵᱷ ᱡᱚᱛᱚ ᱮᱞᱠᱷᱟ ᱩᱪᱷᱟᱹᱱ ᱢᱮ᱾",
+        "autoCompute": "Firestore ᱠᱷᱚᱱ ᱟᱡ ᱛᱮ ᱦᱤᱥᱟᱹᱵ ᱢᱮ",
+        "saveStats": "ᱮᱞᱠᱷᱟ ᱩᱪᱷᱟᱹᱱ ᱢᱮ"
+      }
+    },
+    "sheets": {
+      "memberTitle": "Google Sheets ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱥᱤᱸᱠ",
+      "memberSubtitle": "ᱟᱢᱟᱜ ᱥᱚᱦᱮᱫ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱨᱮᱱᱟᱜ ᱞᱟᱭᱤᱵᱷ ᱱᱚᱠᱚᱞ ᱥᱤᱫᱷᱟᱹ ᱟᱢᱟᱜ Google Sheet ᱨᱮ ᱥᱟᱧᱪᱟᱣ ᱢᱮ᱾",
+      "adminTitle": "Google Sheets ᱥᱚᱦᱮᱫ ᱰᱟᱭᱨᱮᱠᱴᱚᱨᱤ ᱥᱤᱸᱠ",
+      "adminSubtitle": "ᱡᱚᱛᱚ ᱥᱚᱦᱮᱫ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ ᱨᱮᱠᱚᱨᱰ ᱟᱢᱟᱜ Google Drive ᱨᱮ ᱢᱤᱫ Google Sheet ᱛᱮ ᱵᱟᱦᱨᱮ ᱚᱰᱚᱠ ᱟᱨ ᱥᱤᱸᱠ ᱢᱮ᱾",
+      "connectButton": "Google Sheets ᱡᱚᱲᱟᱣ ᱢᱮ",
+      "reconnectButton": "Google ᱫᱚᱦᱲᱟ ᱡᱚᱲᱟᱣ ᱢᱮ",
+      "createAndSync": "Google Sheet ᱛᱮᱭᱟᱨ ᱟᱨ ᱥᱤᱸᱠ ᱢᱮ",
+      "syncNow": "Google Sheet ᱛᱮ ᱥᱤᱸᱠ ᱢᱮ",
+      "openSheet": "Google Sheet ᱡᱷᱤᱡᱽ ᱢᱮ",
+      "lastSynced": "ᱢᱩᱪᱟᱹᱫ ᱥᱤᱸᱠ {{date}}"
+    },
+    "gmail": {
+      "heading": "Gmail ᱠᱟᱹᱢᱤ ᱴᱷᱟᱶ",
+      "subtitle": "ᱟᱢᱟᱜ ᱡᱚᱲᱟᱣ Google ᱮᱠᱟᱣᱩᱱᱴ ᱛᱮ ApnaChit ᱥᱟᱹᱜᱟᱹᱭ ᱤᱢᱮᱞ ᱯᱟᱲᱦᱟᱣ ᱟᱨ ᱵᱷᱮᱡᱟᱭ ᱢᱮ᱾",
+      "connectButton": "Gmail ᱡᱚᱲᱟᱣ ᱢᱮ",
+      "composeButton": "ᱤᱢᱮᱞ ᱚᱞ ᱢᱮ",
+      "inbox": "ᱤᱱᱵᱚᱠᱥ",
+      "sent": "ᱵᱷᱮᱡᱟ ᱟᱠᱟᱱ"
+    }
+  },
+  "errors": {
+    "genericTitle": "ᱰᱮᱴᱟ ᱞᱚᱰ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱫᱼᱟ",
+    "boundaryTitle": "ᱡᱟᱦᱟᱸᱱᱟᱜ ᱵᱷᱩᱞ ᱮᱱᱟ",
+    "boundaryDefault": "ApnaChit ᱩᱫᱩᱜ ᱚᱠᱛᱚ ᱢᱤᱫ ᱵᱟᱝ ᱟᱥᱟ ᱵᱷᱩᱞ ᱦᱩᱭ ᱮᱱᱟ᱾",
+    "gemini": {
+      "notConfigured": "Gemini API ᱠᱤ ᱠᱚᱱᱯᱷᱤᱜᱚᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ",
+      "badRequest": "ᱱᱮᱦᱚᱨ ᱵᱷᱩᱞ ᱛᱟᱦᱮᱸ ᱠᱟᱱᱟ",
+      "unauthorized": "Gemini API ᱠᱤ ᱵᱟᱹᱱᱩᱜᱼᱟ, ᱵᱷᱩᱞ ᱥᱮ ᱵᱚᱸᱫᱽ ᱢᱮᱱᱟᱜᱼᱟ",
+      "notFound": "AI ᱢᱚᱰᱮᱞ ᱵᱟᱝ ᱧᱟᱢᱚᱜ ᱠᱟᱱᱟ",
+      "rateLimited": "ᱟᱹᱰᱤ ᱜᱟᱱ ᱱᱮᱦᱚᱨ ᱥᱮ ᱠᱚᱴᱟ ᱯᱩᱨᱟᱹᱣ ᱮᱱᱟ᱾ ᱫᱟᱭᱟ ᱠᱟᱛᱮ ᱛᱟᱺᱜᱤᱭ ᱢᱮ ᱟᱨ ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹᱭ ᱢᱮ",
+      "serverError": "AI ᱥᱮᱵᱟ ᱛᱷᱚᱲᱟ ᱚᱠᱛᱚ ᱞᱟᱹᱜᱤᱫ ᱵᱟᱝ ᱧᱟᱢᱚᱜ ᱠᱟᱱᱟ",
+      "networkError": "ᱱᱮᱴᱣᱚᱨᱠ ᱵᱷᱩᱞ"
+    }
+  }
+}

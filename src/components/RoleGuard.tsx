@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { LogOut, Slash } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { NotAuthorizedPage } from '../pages/NotAuthorizedPage';
@@ -23,6 +24,7 @@ export function RoleGuard({
   requiredLabel,
   children,
 }: RoleGuardProps) {
+  const { t } = useTranslation(['auth', 'common']);
   const { user, role, disabled, loading, signOut } = useAuth();
   const location = useLocation();
 
@@ -61,11 +63,10 @@ export function RoleGuard({
             <Slash className="h-6 w-6" />
           </div>
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
-            Account disabled
+            {t('auth:disabled.title')}
           </h1>
           <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-            Your ApnaChit account has been disabled by an administrator. If you believe
-            this is an error, please contact support.
+            {t('auth:disabled.description')}
           </p>
           <div className="mt-6">
             <Button
@@ -74,7 +75,7 @@ export function RoleGuard({
               leftIcon={<LogOut className="h-4 w-4" />}
               onClick={() => void signOut()}
             >
-              Sign out
+              {t('common:nav.signOut')}
             </Button>
           </div>
         </Card>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { PauseCircle, PlayCircle } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
@@ -9,10 +10,17 @@ import { SELECT_CLASS } from '../../components/FormField';
 import { StatusBadge } from '../../components/StatusBadge';
 import { useToast } from '../../components/Toast';
 import { subscribeAllGroups, updateGroup } from '../../lib/dashboardApi';
-import { formatDate, formatIndianCurrency } from '../../lib/format';
+import {
+  formatDate,
+  formatIndianCurrency,
+  useFormatSettings,
+} from '../../lib/format';
 import type { Group, GroupStatus } from '../../types/dashboard';
 
 export function AdminGroupsPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
+
   const { showToast } = useToast();
   const [groups, setGroups] = useState<Group[]>([]);
   const [loading, setLoading] = useState(true);
@@ -53,19 +61,15 @@ export function AdminGroupsPage() {
       });
       showToast({
         variant: 'success',
-        title:
-          pendingAction.nextStatus === 'suspended'
-            ? 'Group suspended'
-            : 'Group reopened',
-        description: `"${pendingAction.group.name}" status updated to ${pendingAction.nextStatus}.`,
+        title: t(`common:status.${pendingAction.nextStatus}`),
+        description: pendingAction.group.name,
       });
       setPendingAction(null);
     } catch (err) {
       showToast({
         variant: 'error',
-        title: 'Update failed',
-        description:
-          err instanceof Error ? err.message : 'Unable to update group status.',
+        title: t('dashboard:member.profile.updateFailed'),
+        description: err instanceof Error ? err.message : t('errors:genericTitle'),
       });
     } finally {
       setIsUpdating(false);
@@ -75,7 +79,7 @@ export function AdminGroupsPage() {
   const columns: DataTableColumn<Group>[] = [
     {
       key: 'name',
-      header: 'Group',
+      header: t('dashboard:organizer.groups.groupName'),
       sortValue: (g) => g.name,
       render: (g) => (
         <div>
@@ -86,14 +90,16 @@ export function AdminGroupsPage() {
             {g.name}
           </Link>
           <p className="text-xs text-slate-500 mt-0.5">
-            Foreman: {g.organizerName}
+            {t('dashboard:member.myGroups.foremanLabel', {
+              name: g.organizerName || t('common:foremanFallback'),
+            })}
           </p>
         </div>
       ),
     },
     {
       key: 'chitValue',
-      header: 'Chit Value',
+      header: t('dashboard:member.myGroups.chitValue'),
       align: 'right',
       sortValue: (g) => g.chitValue,
       render: (g) => (
@@ -104,17 +110,18 @@ export function AdminGroupsPage() {
     },
     {
       key: 'terms',
-      header: 'Terms',
+      header: t('dashboard:member.myGroups.monthlySubscription'),
       render: (g) => (
         <span className="font-mono tabular-nums text-xs text-slate-600">
-          {g.totalMembers} seats · {g.durationMonths} mo ·{' '}
-          {formatIndianCurrency(g.monthlySubscription)}/mo
+          {t('common:units.members', { count: g.totalMembers })} ·{' '}
+          {t('common:units.months', { count: g.durationMonths })} ·{' '}
+          {formatIndianCurrency(g.monthlySubscription)} {t('common:units.perMonth')}
         </span>
       ),
     },
     {
       key: 'startDate',
-      header: 'Start Date',
+      header: t('dashboard:member.myGroups.startDate'),
       sortValue: (g) => g.startDate,
       render: (g) => (
         <span className="font-mono tabular-nums text-xs text-slate-600">
@@ -124,13 +131,13 @@ export function AdminGroupsPage() {
     },
     {
       key: 'status',
-      header: 'Status',
+      header: t('dashboard:organizer.groups.status'),
       sortValue: (g) => g.status,
       render: (g) => <StatusBadge status={g.status} />,
     },
     {
       key: 'actions',
-      header: 'Moderation',
+      header: '',
       align: 'right',
       render: (g) =>
         g.status === 'suspended' ? (
@@ -140,7 +147,7 @@ export function AdminGroupsPage() {
             leftIcon={<PlayCircle className="h-3.5 w-3.5 text-accent-700" />}
             onClick={() => setPendingAction({ group: g, nextStatus: 'open' })}
           >
-            Reopen
+            {t('common:status.open')}
           </Button>
         ) : (
           <Button
@@ -151,7 +158,7 @@ export function AdminGroupsPage() {
               setPendingAction({ group: g, nextStatus: 'suspended' })
             }
           >
-            Suspend
+            {t('common:status.suspended')}
           </Button>
         ),
     },
@@ -159,8 +166,17 @@ export function AdminGroupsPage() {
 
   return (
     <div className="space-y-5">
+      <div>
+        <h2 className="font-display text-lg font-semibold text-slate-950">
+          {t('dashboard:admin.groups.heading')}
+        </h2>
+        <p className="mt-1 text-sm text-slate-600">
+          {t('dashboard:admin.groups.subtitle')}
+        </p>
+      </div>
+
       {error && (
-        <ErrorState compact title="Unable to load groups" message={error} />
+        <ErrorState compact title={t('errors:genericTitle')} message={error} />
       )}
 
       <DataTable
@@ -169,12 +185,12 @@ export function AdminGroupsPage() {
         rowKey={(g) => g.id}
         isLoading={loading}
         searchable
-        searchPlaceholder="Search groups by name or foreman…"
+        searchPlaceholder={t('dashboard:member.browse.searchPlaceholder')}
         getSearchText={(g) => `${g.name} ${g.organizerName} ${g.status}`}
         headerActions={
           <div className="flex items-center gap-2">
             <label htmlFor="admin-group-filter" className="text-xs font-medium text-slate-600">
-              Status:
+              {t('dashboard:organizer.groups.status')}:
             </label>
             <select
               id="admin-group-filter"
@@ -182,20 +198,20 @@ export function AdminGroupsPage() {
               onChange={(e) =>
                 setStatusFilter(e.target.value as 'all' | GroupStatus)
               }
-              className={`${SELECT_CLASS} w-36 py-1.5 text-xs`}
+              className={`${SELECT_CLASS} min-w-[8.5rem] w-auto py-1.5 text-xs`}
             >
-              <option value="all">All statuses</option>
-              <option value="draft">Draft</option>
-              <option value="open">Open</option>
-              <option value="running">Running</option>
-              <option value="completed">Completed</option>
-              <option value="suspended">Suspended</option>
+              <option value="all">{t('common:actions.all')}</option>
+              <option value="draft">{t('common:status.draft')}</option>
+              <option value="open">{t('common:status.open')}</option>
+              <option value="running">{t('common:status.running')}</option>
+              <option value="completed">{t('common:status.completed')}</option>
+              <option value="suspended">{t('common:status.suspended')}</option>
             </select>
           </div>
         }
-        emptyTitle="No chit groups found"
-        emptyDescription="Groups created by organizers will appear here for moderation."
-        caption="All platform chit groups"
+        emptyTitle={t('common:table.noRecords')}
+        emptyDescription={t('dashboard:admin.groups.subtitle')}
+        caption={t('dashboard:admin.groups.heading')}
       />
 
       <ConfirmDialog
@@ -206,21 +222,11 @@ export function AdminGroupsPage() {
         destructive={pendingAction?.nextStatus === 'suspended'}
         title={
           pendingAction?.nextStatus === 'suspended'
-            ? 'Suspend chit group?'
-            : 'Reopen chit group?'
+            ? t('common:status.suspended')
+            : t('common:status.open')
         }
-        description={
-          pendingAction?.nextStatus === 'suspended'
-            ? `Suspend "${pendingAction.group.name}"? It will be hidden from member browsing until reopened by an administrator.`
-            : pendingAction
-              ? `Reopen "${pendingAction.group.name}" and set its status to "open"?`
-              : ''
-        }
-        confirmLabel={
-          pendingAction?.nextStatus === 'suspended'
-            ? 'Suspend group'
-            : 'Reopen group'
-        }
+        description={pendingAction ? pendingAction.group.name : ''}
+        confirmLabel={t('common:actions.confirm')}
       />
     </div>
   );

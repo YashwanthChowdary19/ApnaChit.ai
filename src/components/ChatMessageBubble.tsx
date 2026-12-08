@@ -1,7 +1,8 @@
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { useTranslation } from 'react-i18next';
 import { User } from 'lucide-react';
-import { formatChatTimestamp } from '../lib/format';
+import { formatChatTimestamp, useFormatSettings } from '../lib/format';
 import type { ChatMessage } from '../types/api';
 import { BrandMark } from './BrandMark';
 import { ErrorState } from './ErrorState';
@@ -14,10 +15,12 @@ export interface ChatMessageBubbleProps {
 }
 
 /**
- * Renders a user or assistant chat message with avatar, timestamp,
- * safe Markdown formatting (lists, bold, tables), and inline error recovery.
+ * Renders a user or assistant chat message with avatar, dir="auto" text direction,
+ * locale-aware timestamp, safe Markdown formatting, and inline error recovery.
  */
 export function ChatMessageBubble({ message, onRetry }: ChatMessageBubbleProps) {
+  const { t } = useTranslation(['assistant', 'common']);
+  useFormatSettings();
   const isUser = message.role === 'user';
   const timeLabel = formatChatTimestamp(message.timestamp);
 
@@ -27,7 +30,7 @@ export function ChatMessageBubble({ message, onRetry }: ChatMessageBubbleProps) 
         'flex items-start gap-3',
         isUser ? 'flex-row-reverse' : 'flex-row',
       ].join(' ')}
-      aria-label={isUser ? 'Your message' : 'Assistant response'}
+      aria-label={isUser ? t('assistant:yourMessageAria') : t('assistant:assistantResponseAria')}
     >
       {/* Avatar */}
       <div className="mt-0.5 shrink-0" aria-hidden="true">
@@ -50,22 +53,25 @@ export function ChatMessageBubble({ message, onRetry }: ChatMessageBubbleProps) 
         {message.status === 'error' ? (
           <ErrorState
             compact
-            title="Response failed"
-            message={
-              message.errorMessage ??
-              'Unable to get a response from the assistant. Please try again.'
-            }
+            title={t('assistant:responseFailed')}
+            message={message.errorMessage ?? t('assistant:fallbackError')}
             details={message.errorDetails}
             onRetry={onRetry}
-            retryLabel="Retry"
+            retryLabel={t('common:actions.retry')}
             className="w-full"
           />
         ) : isUser ? (
-          <div className="rounded-xl rounded-tr-xs bg-brand-700 text-white px-4 py-3 text-[15px] leading-relaxed whitespace-pre-wrap break-words shadow-xs">
+          <div
+            dir="auto"
+            className="rounded-xl rounded-se-xs bg-brand-700 text-white px-4 py-3 text-[15px] leading-relaxed whitespace-pre-wrap break-words shadow-xs"
+          >
             {message.content}
           </div>
         ) : (
-          <div className="rounded-xl rounded-tl-xs bg-surface-muted border border-slate-200/90 text-slate-900 px-4 py-3.5 text-[15px] leading-relaxed break-words w-full">
+          <div
+            dir="auto"
+            className="rounded-xl rounded-ss-xs bg-surface-muted border border-slate-200/90 text-slate-900 px-4 py-3.5 text-[15px] leading-relaxed break-words w-full"
+          >
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
@@ -91,19 +97,19 @@ export function ChatMessageBubble({ message, onRetry }: ChatMessageBubbleProps) 
                   <strong className="font-semibold text-slate-950">{children}</strong>
                 ),
                 ul: ({ children }) => (
-                  <ul className="my-2 ml-5 list-disc space-y-1 text-slate-800">
+                  <ul className="my-2 ms-5 list-disc space-y-1 text-slate-800">
                     {children}
                   </ul>
                 ),
                 ol: ({ children }) => (
-                  <ol className="my-2 ml-5 list-decimal space-y-1 text-slate-800">
+                  <ol className="my-2 ms-5 list-decimal space-y-1 text-slate-800">
                     {children}
                   </ol>
                 ),
                 li: ({ children }) => <li className="leading-relaxed">{children}</li>,
                 table: ({ children }) => (
                   <div className="my-3 overflow-x-auto rounded-lg border border-slate-200 bg-white">
-                    <table className="w-full border-collapse text-left text-sm">
+                    <table className="w-full border-collapse text-start text-sm">
                       {children}
                     </table>
                   </div>
@@ -114,7 +120,7 @@ export function ChatMessageBubble({ message, onRetry }: ChatMessageBubbleProps) 
                   </thead>
                 ),
                 th: ({ children }) => (
-                  <th className="px-3 py-2 font-semibold whitespace-nowrap">{children}</th>
+                  <th className="px-3 py-2 font-semibold">{children}</th>
                 ),
                 td: ({ children }) => (
                   <td className="px-3 py-2 border-t border-slate-100 text-slate-800 font-mono text-[13px] tabular-nums">
@@ -124,7 +130,10 @@ export function ChatMessageBubble({ message, onRetry }: ChatMessageBubbleProps) 
                 code: ({ children, className }) => {
                   const isBlock = Boolean(className);
                   return isBlock ? (
-                    <code className="block overflow-x-auto rounded-lg bg-slate-900 text-slate-100 p-3 font-mono text-xs my-2">
+                    <code
+                      dir="ltr"
+                      className="block overflow-x-auto rounded-lg bg-slate-900 text-slate-100 p-3 font-mono text-xs my-2 text-left"
+                    >
                       {children}
                     </code>
                   ) : (
@@ -149,7 +158,7 @@ export function ChatMessageBubble({ message, onRetry }: ChatMessageBubbleProps) 
         {/* Metadata timestamp */}
         {timeLabel && (
           <div className="mt-1.5 px-1 flex items-center gap-1.5 text-xs text-slate-500">
-            <span>{isUser ? 'You' : 'ApnaChit Assistant'}</span>
+            <span>{isUser ? t('assistant:youLabel') : t('assistant:assistantLabel')}</span>
             <span aria-hidden="true">·</span>
             <time dateTime={message.timestamp} className="font-mono tabular-nums">
               {timeLabel}

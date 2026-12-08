@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, Home, ShieldAlert } from 'lucide-react';
 import { getButtonClassName } from '../components/Button';
 import { Card } from '../components/Card';
@@ -14,6 +15,7 @@ export interface NotAuthorizedPageProps {
  * that their current role does not permit.
  */
 export function NotAuthorizedPage({ requiredLabel }: NotAuthorizedPageProps) {
+  const { t } = useTranslation('auth');
   const { role } = useAuth();
   const dashboardPath = getDashboardPathForRole(role);
 
@@ -27,11 +29,12 @@ export function NotAuthorizedPage({ requiredLabel }: NotAuthorizedPageProps) {
           <ShieldAlert className="h-6 w-6" />
         </div>
         <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
-          Not authorized
+          {t('notAuthorized.title')}
         </h1>
         <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
-          Your current account role (<span className="font-semibold text-slate-800 capitalize">{role}</span>) does not have access to this workspace
-          {requiredLabel ? ` (${requiredLabel})` : ''}.
+          {requiredLabel
+            ? t('notAuthorized.descriptionWithLabel', { label: requiredLabel })
+            : t('notAuthorized.descriptionGeneric')}
         </p>
 
         <div className="mt-7 flex flex-col gap-2.5">
@@ -43,8 +46,8 @@ export function NotAuthorizedPage({ requiredLabel }: NotAuthorizedPageProps) {
               fullWidth: true,
             })}
           >
-            <span>Go to my dashboard</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{t('notAuthorized.goToMyDashboard')}</span>
+            <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
           </Link>
           <Link
             to="/"
@@ -55,7 +58,7 @@ export function NotAuthorizedPage({ requiredLabel }: NotAuthorizedPageProps) {
             })}
           >
             <Home className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Back to home</span>
+            <span>{t('notAuthorized.backToHome')}</span>
           </Link>
         </div>
       </Card>

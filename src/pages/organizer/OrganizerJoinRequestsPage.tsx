@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Check, X } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { DataTable, type DataTableColumn } from '../../components/DataTable';
@@ -13,9 +14,11 @@ import {
   type PendingJoinRequestRow,
 } from '../../hooks/useOrganizerGroups';
 import { updateMembershipStatus } from '../../lib/dashboardApi';
-import { formatDate } from '../../lib/format';
+import { formatDate, useFormatSettings } from '../../lib/format';
 
 export function OrganizerJoinRequestsPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
   const { requireKyc } = useKycGuard();
   const { showToast } = useToast();
   const { metrics, loading, error, refresh } = useOrganizerPortfolioSummary();
@@ -25,25 +28,22 @@ export function OrganizerJoinRequestsPage() {
     row: PendingJoinRequestRow,
     status: 'active' | 'rejected'
   ) => {
-    if (!requireKyc('manage group join requests')) return;
+    if (!requireKyc(t('dashboard:nav.joinRequests'))) return;
     const key = `${row.group.id}_${row.membership.userId}`;
     setBusyKey(key);
     try {
       await updateMembershipStatus(row.group.id, row.membership.userId, status);
       showToast({
         variant: 'success',
-        title: status === 'active' ? 'Member approved' : 'Request rejected',
-        description:
-          status === 'active'
-            ? `${row.membership.name} is now an active subscriber of ${row.group.name}.`
-            : `${row.membership.name}'s request for ${row.group.name} was rejected.`,
+        title: status === 'active' ? t('common:status.approved') : t('common:status.rejected'),
+        description: `${row.membership.name} — ${row.group.name}`,
       });
       refresh();
     } catch (err) {
       showToast({
         variant: 'error',
-        title: 'Action failed',
-        description: err instanceof Error ? err.message : 'Unable to update request.',
+        title: t('errors:genericTitle'),
+        description: err instanceof Error ? err.message : t('errors:genericTitle'),
       });
     } finally {
       setBusyKey(null);
@@ -53,7 +53,7 @@ export function OrganizerJoinRequestsPage() {
   const columns: DataTableColumn<PendingJoinRequestRow>[] = [
     {
       key: 'member',
-      header: 'Applicant',
+      header: t('common:status.member'),
       sortValue: (r) => r.membership.name,
       render: (r) => (
         <div>
@@ -64,7 +64,7 @@ export function OrganizerJoinRequestsPage() {
     },
     {
       key: 'group',
-      header: 'Group',
+      header: t('dashboard:organizer.groups.groupName'),
       sortValue: (r) => r.group.name,
       render: (r) => (
         <Link
@@ -77,7 +77,7 @@ export function OrganizerJoinRequestsPage() {
     },
     {
       key: 'requestedAt',
-      header: 'Requested',
+      header: t('dashboard:organizer.groups.startDate'),
       sortValue: (r) => r.membership.joinedAt,
       render: (r) => (
         <span className="font-mono tabular-nums text-slate-600">
@@ -87,12 +87,12 @@ export function OrganizerJoinRequestsPage() {
     },
     {
       key: 'status',
-      header: 'Status',
+      header: t('dashboard:organizer.groups.status'),
       render: (r) => <StatusBadge status={r.membership.status} />,
     },
     {
       key: 'actions',
-      header: 'Decision',
+      header: '',
       align: 'right',
       render: (r) => {
         const key = `${r.group.id}_${r.membership.userId}`;
@@ -106,7 +106,7 @@ export function OrganizerJoinRequestsPage() {
               leftIcon={<Check className="h-3.5 w-3.5" />}
               onClick={() => void handleDecision(r, 'active')}
             >
-              Approve
+              {t('common:actions.approve')}
             </Button>
             <Button
               variant="secondary"
@@ -115,7 +115,7 @@ export function OrganizerJoinRequestsPage() {
               leftIcon={<X className="h-3.5 w-3.5 text-red-600" />}
               onClick={() => void handleDecision(r, 'rejected')}
             >
-              Reject
+              {t('common:actions.reject')}
             </Button>
           </div>
         );
@@ -124,12 +124,12 @@ export function OrganizerJoinRequestsPage() {
   ];
 
   return (
-    <KycGate actionLabel="manage group join requests">
+    <KycGate actionLabel={t('dashboard:nav.joinRequests')}>
       <div className="space-y-5">
         {error && (
           <ErrorState
             compact
-            title="Unable to load join requests"
+            title={t('errors:genericTitle')}
             message={error}
             onRetry={refresh}
           />
@@ -141,11 +141,11 @@ export function OrganizerJoinRequestsPage() {
           rowKey={(r) => `${r.group.id}_${r.membership.userId}`}
           isLoading={loading}
           searchable
-          searchPlaceholder="Search by applicant or group…"
+          searchPlaceholder={t('common:table.searchPlaceholder')}
           getSearchText={(r) => `${r.membership.name} ${r.group.name}`}
-          emptyTitle="No pending join requests"
-          emptyDescription="When members request to join your open chit groups, their applications will appear here for approval."
-          caption="Pending group join requests"
+          emptyTitle={t('dashboard:organizer.requests.emptyTitle')}
+          emptyDescription={t('dashboard:organizer.requests.emptyDesc')}
+          caption={t('dashboard:organizer.requests.heading')}
         />
       </div>
     </KycGate>

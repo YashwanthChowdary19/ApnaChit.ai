@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
@@ -33,6 +34,8 @@ import {
   setGmailAccessToken as storeGmailToken,
   syncUserProfile,
 } from '../lib/firebase';
+import { setUseNativeNumerals } from '../lib/format';
+import i18n, { changeAppLanguage } from '../lib/i18n';
 import type { KycStatus, Role, UserProfile } from '../types/dashboard';
 
 export interface AuthContextValue {
@@ -83,31 +86,31 @@ function mapFirebaseAuthError(error: unknown): string {
     case 'auth/cancelled-popup-request':
       return '';
     case 'auth/popup-blocked':
-      return 'Your browser blocked the Google sign-in popup. Please allow popups for this site and try again.';
+      return i18n.t('auth:firebaseErrors.popupBlocked');
     case 'auth/network-request-failed':
-      return 'Network error while connecting to authentication. Please check your connection and retry.';
+      return i18n.t('auth:firebaseErrors.networkFailed');
     case 'auth/unauthorized-domain':
-      return 'This domain is not authorized for sign-in yet. Please check your Firebase Auth authorized domains.';
+      return i18n.t('auth:firebaseErrors.unauthorizedDomain');
     case 'auth/operation-not-allowed':
-      return 'This sign-in method is not enabled yet in Firebase Console. Please enable Email/Password under Authentication > Sign-in method.';
+      return i18n.t('auth:firebaseErrors.operationNotAllowed');
     case 'auth/invalid-credential':
     case 'auth/wrong-password':
     case 'auth/user-not-found':
-      return 'Invalid email or password. Please check your details and try again.';
+      return i18n.t('auth:firebaseErrors.invalidCredential');
     case 'auth/invalid-email':
-      return 'Please enter a valid email address.';
+      return i18n.t('auth:firebaseErrors.invalidEmail');
     case 'auth/email-already-in-use':
-      return 'An account with this email already exists. Try signing in instead.';
+      return i18n.t('auth:firebaseErrors.emailInUse');
     case 'auth/weak-password':
-      return 'Password is too weak. Please choose a password with at least 6 characters.';
+      return i18n.t('auth:firebaseErrors.weakPassword');
     case 'auth/too-many-requests':
-      return 'Too many unsuccessful attempts. Please wait a few minutes before trying again.';
+      return i18n.t('auth:firebaseErrors.tooManyRequests');
     case 'auth/user-disabled':
-      return 'This account has been disabled. Please contact ApnaChit support.';
+      return i18n.t('auth:firebaseErrors.userDisabled');
     default:
       return error instanceof Error
         ? error.message
-        : 'Unable to complete authentication right now. Please try again.';
+        : i18n.t('auth:firebaseErrors.generic');
   }
 }
 
@@ -159,10 +162,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return unsubscribe;
   }, []);
 
+  const syncedPrefsUidRef = useRef<string | null>(null);
+
   // Real-time listener on users/{uid} so role changes and disable flags take effect immediately
   const uid = user?.uid ?? null;
   useEffect(() => {
     if (!authReady || !uid) {
+      syncedPrefsUidRef.current = null;
       return;
     }
 
@@ -171,7 +177,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       userDocRef,
       (snapshot) => {
         if (snapshot.exists()) {
-          setUserProfile(mapUserDoc(snapshot.id, snapshot.data()));
+          const mapped = mapUserDoc(snapshot.id, snapshot.data());
+          setUserProfile(mapped);
+          if (syncedPrefsUidRef.current !== uid) {
+            syncedPrefsUidRef.current = uid;
+            if (mapped.preferredLanguage) {
+              void changeAppLanguage(mapped.preferredLanguage);
+            }
+            setUseNativeNumerals(mapped.useNativeNumerals);
+          }
         } else {
           setUserProfile(null);
         }

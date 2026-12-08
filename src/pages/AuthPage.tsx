@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
   CheckCircle2,
@@ -38,6 +39,7 @@ interface FormErrors {
  * with Firestore profile persistence.
  */
 export function AuthPage({ mode }: AuthPageProps) {
+  const { t } = useTranslation(['auth', 'common']);
   const {
     user,
     role,
@@ -74,16 +76,16 @@ export function AuthPage({ mode }: AuthPageProps) {
   }, [mode, clearAuthError]);
 
   const heading = resetMode
-    ? 'Reset your password'
+    ? t('auth:resetTitle')
     : isSignUp
-      ? 'Create your ApnaChit account'
-      : 'Sign in to ApnaChit';
+      ? t('auth:signUpTitle')
+      : t('auth:signInTitle');
 
   const subtitle = resetMode
-    ? 'Enter your account email and we will send you a Firebase password reset link.'
+    ? t('auth:resetSubtitle')
     : isSignUp
-      ? 'Sign up with email and password or your Google account to access your dashboard and sync your Chit Fund Assistant conversations.'
-      : 'Sign in with your email and password or Google account to access your ApnaChit dashboard and saved conversations.';
+      ? t('auth:signUpSubtitle')
+      : t('auth:signInSubtitle');
 
   const userInitials = (user?.displayName || user?.email || 'A')
     .split(/\s+/)
@@ -102,31 +104,31 @@ export function AuthPage({ mode }: AuthPageProps) {
     if (!resetMode && isSignUp) {
       const trimmedName = fullName.trim();
       if (!trimmedName) {
-        errors.fullName = 'Please enter your full name.';
+        errors.fullName = t('auth:validation.nameRequired');
       } else if (trimmedName.length < 2) {
-        errors.fullName = 'Full name must be at least 2 characters.';
+        errors.fullName = t('auth:validation.nameMinLength');
       }
     }
 
     const trimmedEmail = email.trim();
     if (!trimmedEmail) {
-      errors.email = 'Please enter your email address.';
+      errors.email = t('auth:validation.emailRequired');
     } else if (!EMAIL_REGEX.test(trimmedEmail)) {
-      errors.email = 'Please enter a valid email address.';
+      errors.email = t('auth:validation.emailInvalid');
     }
 
     if (!resetMode) {
       if (!password) {
-        errors.password = 'Please enter your password.';
+        errors.password = t('auth:validation.passwordRequired');
       } else if (isSignUp && password.length < 6) {
-        errors.password = 'Password must be at least 6 characters.';
+        errors.password = t('auth:validation.passwordMinLength');
       }
 
       if (isSignUp) {
         if (!confirmPassword) {
-          errors.confirmPassword = 'Please confirm your password.';
+          errors.confirmPassword = t('auth:validation.confirmPasswordRequired');
         } else if (confirmPassword !== password) {
-          errors.confirmPassword = 'Passwords do not match.';
+          errors.confirmPassword = t('auth:validation.passwordsMismatch');
         }
       }
     }
@@ -185,7 +187,7 @@ export function AuthPage({ mode }: AuthPageProps) {
               {user.photoURL ? (
                 <img
                   src={user.photoURL}
-                  alt={user.displayName ?? 'Signed-in user avatar'}
+                  alt={user.displayName ?? t('common:memberFallback')}
                   referrerPolicy="no-referrer"
                   className="h-16 w-16 rounded-full border border-slate-200 object-cover"
                 />
@@ -197,9 +199,11 @@ export function AuthPage({ mode }: AuthPageProps) {
             </div>
 
             <div className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-700 mb-2">
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
-                {signedInWithGoogle ? 'Signed in with Google' : 'Signed in with Email'}
+                {signedInWithGoogle
+                  ? t('auth:signedInWithGoogle')
+                  : t('auth:signedInWithEmail')}
               </span>
             </div>
 
@@ -207,13 +211,12 @@ export function AuthPage({ mode }: AuthPageProps) {
               id="auth-page-heading"
               className="font-display text-2xl font-bold tracking-tight text-slate-950"
             >
-              {user.displayName || 'ApnaChit Member'}
+              {user.displayName || t('common:memberFallback')}
             </h1>
             <p className="mt-1 text-sm text-slate-600">{user.email}</p>
 
             <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-              Your dashboard and Chit Fund Assistant conversations are synced securely to
-              your account.
+              {t('auth:syncedDescription')}
             </p>
 
             <div className="mt-7 flex flex-col gap-3">
@@ -226,8 +229,8 @@ export function AuthPage({ mode }: AuthPageProps) {
                 })}
               >
                 <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Open my dashboard</span>
-                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{t('auth:openMyDashboard')}</span>
+                <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
               </Link>
               <Link
                 to="/assistant"
@@ -237,7 +240,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                   fullWidth: true,
                 })}
               >
-                <span>Open Chit Fund Assistant</span>
+                <span>{t('auth:openAssistant')}</span>
               </Link>
               <Button
                 variant="ghost"
@@ -246,7 +249,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                 leftIcon={<LogOut className="h-4 w-4" />}
                 onClick={() => void signOut()}
               >
-                Sign out
+                {t('common:nav.signOut')}
               </Button>
             </div>
           </div>
@@ -274,14 +277,14 @@ export function AuthPage({ mode }: AuthPageProps) {
                   compact
                   title={
                     resetMode
-                      ? 'Password reset failed'
+                      ? t('auth:resetFailed')
                       : isSignUp
-                        ? 'Sign-up failed'
-                        : 'Sign-in failed'
+                        ? t('auth:signUpFailed')
+                        : t('auth:signInFailed')
                   }
                   message={authError}
                   onRetry={clearAuthError}
-                  retryLabel="Dismiss"
+                  retryLabel={t('common:actions.dismiss')}
                 />
               </div>
             )}
@@ -292,11 +295,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                 className="mt-6 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
               >
                 <Mail className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>
-                  Password reset link sent to{' '}
-                  <strong className="font-semibold">{resetSentTo}</strong>. Check your
-                  inbox and spam folder.
-                </span>
+                <span>{t('auth:resetSentNotice', { email: resetSentTo })}</span>
               </div>
             )}
 
@@ -304,7 +303,7 @@ export function AuthPage({ mode }: AuthPageProps) {
               {!resetMode && isSignUp && (
                 <FormField
                   id="auth-full-name"
-                  label="Full name"
+                  label={t('auth:fullNameLabel')}
                   required
                   error={fieldErrors.fullName}
                 >
@@ -321,7 +320,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                         setFieldErrors((prev) => ({ ...prev, fullName: undefined }));
                       }
                     }}
-                    placeholder="Enter your full name"
+                    placeholder={t('auth:fullNamePlaceholder')}
                     className={INPUT_CLASS}
                   />
                 </FormField>
@@ -329,13 +328,14 @@ export function AuthPage({ mode }: AuthPageProps) {
 
               <FormField
                 id="auth-email"
-                label="Email address"
+                label={t('auth:emailLabel')}
                 required
                 error={fieldErrors.email}
               >
                 <input
                   id="auth-email"
                   type="email"
+                  dir="ltr"
                   autoComplete="email"
                   maxLength={254}
                   disabled={isSigningIn}
@@ -346,20 +346,20 @@ export function AuthPage({ mode }: AuthPageProps) {
                       setFieldErrors((prev) => ({ ...prev, email: undefined }));
                     }
                   }}
-                  placeholder="you@example.com"
+                  placeholder={t('auth:emailPlaceholder')}
                   className={INPUT_CLASS}
                 />
               </FormField>
 
               {!resetMode && (
                 <div>
-                  <div className="flex items-center justify-between mb-1.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <label
                       htmlFor="auth-password"
                       className="block text-sm font-medium text-slate-800"
                     >
-                      Password
-                      <span className="ml-0.5 text-red-600" aria-hidden="true">
+                      {t('auth:passwordLabel')}
+                      <span className="ms-0.5 text-red-600" aria-hidden="true">
                         *
                       </span>
                     </label>
@@ -374,7 +374,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                         }}
                         className="text-xs font-medium text-brand-700 hover:text-brand-800 underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
                       >
-                        Forgot password?
+                        {t('auth:forgotPassword')}
                       </button>
                     )}
                   </div>
@@ -392,15 +392,19 @@ export function AuthPage({ mode }: AuthPageProps) {
                         }
                       }}
                       placeholder={
-                        isSignUp ? 'At least 6 characters' : 'Enter your password'
+                        isSignUp
+                          ? t('auth:passwordPlaceholderSignUp')
+                          : t('auth:passwordPlaceholderSignIn')
                       }
-                      className={`${INPUT_CLASS} pr-11`}
+                      className={`${INPUT_CLASS} pe-11`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword((prev) => !prev)}
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                      aria-label={
+                        showPassword ? t('auth:hidePassword') : t('auth:showPassword')
+                      }
+                      className="absolute end-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -416,7 +420,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                   ) : (
                     isSignUp && (
                       <p className="mt-1.5 text-xs text-slate-500">
-                        Use at least 6 characters.
+                        {t('auth:passwordHint')}
                       </p>
                     )
                   )}
@@ -426,7 +430,7 @@ export function AuthPage({ mode }: AuthPageProps) {
               {!resetMode && isSignUp && (
                 <FormField
                   id="auth-confirm-password"
-                  label="Confirm password"
+                  label={t('auth:confirmPasswordLabel')}
                   required
                   error={fieldErrors.confirmPassword}
                 >
@@ -446,18 +450,18 @@ export function AuthPage({ mode }: AuthPageProps) {
                           }));
                         }
                       }}
-                      placeholder="Re-enter your password"
-                      className={`${INPUT_CLASS} pr-11`}
+                      placeholder={t('auth:confirmPasswordPlaceholder')}
+                      className={`${INPUT_CLASS} pe-11`}
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPassword((prev) => !prev)}
                       aria-label={
                         showConfirmPassword
-                          ? 'Hide confirm password'
-                          : 'Show confirm password'
+                          ? t('auth:hideConfirmPassword')
+                          : t('auth:showConfirmPassword')
                       }
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                      className="absolute end-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
                     >
                       {showConfirmPassword ? (
                         <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -477,10 +481,10 @@ export function AuthPage({ mode }: AuthPageProps) {
                 isLoading={isSigningIn}
               >
                 {resetMode
-                  ? 'Send reset link'
+                  ? t('auth:sendResetLink')
                   : isSignUp
-                    ? 'Create account'
-                    : 'Sign in'}
+                    ? t('auth:createAccountBtn')
+                    : t('auth:signInBtn')}
               </Button>
 
               {resetMode && (
@@ -495,7 +499,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                     }}
                     className="text-sm font-medium text-brand-700 hover:text-brand-800 underline underline-offset-4 cursor-pointer"
                   >
-                    Back to sign in
+                    {t('auth:backToSignIn')}
                   </button>
                 </div>
               )}
@@ -508,7 +512,9 @@ export function AuthPage({ mode }: AuthPageProps) {
                     <div className="w-full border-t border-slate-200" />
                   </div>
                   <div className="relative flex justify-center text-xs uppercase tracking-wider">
-                    <span className="bg-white px-3 text-slate-500">or continue with</span>
+                    <span className="bg-white px-3 text-slate-500">
+                      {t('auth:orContinueWith')}
+                    </span>
                   </div>
                 </div>
 
@@ -527,32 +533,28 @@ export function AuthPage({ mode }: AuthPageProps) {
                 className="h-4 w-4 text-accent-700 shrink-0 mt-0.5"
                 aria-hidden="true"
               />
-              <p>
-                Authentication is secured by Firebase Authentication. Passwords are never
-                stored in the database, and your profile and chat history remain private
-                to your account.
-              </p>
+              <p>{t('auth:securityNotice')}</p>
             </div>
 
             <div className="mt-6 border-t border-slate-200 pt-5 text-center text-sm text-slate-600">
               {isSignUp ? (
                 <>
-                  Already have an account?{' '}
+                  {t('auth:alreadyHaveAccount')}{' '}
                   <Link
                     to="/signin"
                     className="font-medium text-brand-700 hover:text-brand-800 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
                   >
-                    Sign in
+                    {t('auth:signInBtn')}
                   </Link>
                 </>
               ) : (
                 <>
-                  New to ApnaChit?{' '}
+                  {t('auth:newToApnaChit')}{' '}
                   <Link
                     to="/signup"
                     className="font-medium text-brand-700 hover:text-brand-800 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
                   >
-                    Create an account
+                    {t('auth:createAnAccount')}
                   </Link>
                 </>
               )}

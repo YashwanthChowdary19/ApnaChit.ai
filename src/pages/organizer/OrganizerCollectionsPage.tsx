@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Download, Edit3, Plus } from 'lucide-react';
 import { Button, getButtonClassName } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -26,7 +27,7 @@ import {
   subscribeGroupInstallments,
   subscribeGroupMembers,
 } from '../../lib/dashboardApi';
-import { formatDate, formatIndianCurrency } from '../../lib/format';
+import { formatDate, formatIndianCurrency, useFormatSettings } from '../../lib/format';
 import type {
   Auction,
   Installment,
@@ -44,6 +45,8 @@ interface MemberCollectionRow {
 }
 
 export function OrganizerCollectionsPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
   const { requireKyc } = useKycGuard();
   const { showToast } = useToast();
   const { groups, loading: groupsLoading, error: groupsError } = useOrganizerGroups();
@@ -360,7 +363,7 @@ export function OrganizerCollectionsPage() {
           leftIcon={<Edit3 className="h-3.5 w-3.5" />}
           onClick={() => openModalForRow(r)}
         >
-          Record
+          {t('dashboard:organizer.collections.recordInstallment')}
         </Button>
       ),
     },
@@ -447,12 +450,12 @@ export function OrganizerCollectionsPage() {
             leftIcon={<Download className="h-4 w-4" />}
             onClick={handleExportCsv}
           >
-            Export CSV
+            {t('common:actions.exportCsv')}
           </Button>
         }
-        emptyTitle="No active members in this group"
-        emptyDescription="Approve member join requests for this group before recording monthly collections."
-        caption="Monthly member collections"
+        emptyTitle={t('common:table.noRecords')}
+        emptyDescription={t('dashboard:organizer.collections.subtitle')}
+        caption={t('dashboard:organizer.collections.heading')}
       />
 
       <Modal
@@ -543,10 +546,10 @@ export function OrganizerCollectionsPage() {
               onClick={() => setEditingRow(null)}
               disabled={isSaving}
             >
-              Cancel
+              {t('common:actions.cancel')}
             </Button>
             <Button type="submit" variant="primary" size="sm" isLoading={isSaving}>
-              Save collection
+              {t('common:actions.save')}
             </Button>
           </div>
         </form>

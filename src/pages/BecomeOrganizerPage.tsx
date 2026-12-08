@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,6 +13,7 @@ import {
 import { BrandMark } from '../components/BrandMark';
 import { FileUploadField } from '../components/FileUploadField';
 import { FormField, INPUT_CLASS } from '../components/FormField';
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Skeleton } from '../components/Skeleton';
 import { StatusBadge } from '../components/StatusBadge';
 import { useToast } from '../components/Toast';
@@ -42,6 +44,7 @@ function inputClasses(hasError: boolean): string {
  * and submitting an organizer role request.
  */
 export function BecomeOrganizerPage() {
+  const { t } = useTranslation(['kyc', 'common']);
   const { user, userProfile, role, kycStatus } = useAuth();
   const { showToast } = useToast();
 
@@ -180,8 +183,8 @@ export function BecomeOrganizerPage() {
       setRegistrationCertFile(null);
       showToast({
         variant: 'success',
-        title: 'Organizer application submitted',
-        description: `A confirmation email has been sent to ${user.email}.`,
+        title: t('kyc:becomeOrganizer.submittedToastTitle'),
+        description: t('kyc:becomeOrganizer.submittedToastDesc'),
       });
     } catch (err) {
       showToast({
@@ -200,24 +203,27 @@ export function BecomeOrganizerPage() {
   return (
     <div className="min-h-screen bg-surface-subtle text-slate-900">
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex min-h-16 max-w-4xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
           <Link
             to="/"
             className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
           >
             <BrandMark size={26} />
             <span className="font-display text-base font-bold tracking-tight text-slate-950">
-              ApnaChit
+              {t('common:brandName')}
             </span>
           </Link>
 
-          <Link
-            to={dashboardHome}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to dashboard</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher variant="compact" />
+            <Link
+              to={dashboardHome}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+            >
+              <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              <span>{t('common:nav.dashboard')}</span>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -225,10 +231,10 @@ export function BecomeOrganizerPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-              Become an Organizer
+              {t('kyc:becomeOrganizer.title')}
             </h1>
             <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-              Apply for Chit Fund Foreman / Organizer privileges to create groups, run auctions, collect installments, and disburse payouts.
+              {t('kyc:becomeOrganizer.subtitle')}
             </p>
           </div>
           {role !== 'admin' && <StatusBadge status={kycStatus} />}
@@ -509,12 +515,12 @@ export function BecomeOrganizerPage() {
               ))}
             </div>
 
-            <div className="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-5">
               <Link
                 to={dashboardHome}
                 className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
               >
-                Cancel
+                {t('common:actions.cancel')}
               </Link>
               <button
                 type="submit"
@@ -522,7 +528,7 @@ export function BecomeOrganizerPage() {
                 className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-brand-700 px-5 py-2 text-sm font-medium text-white hover:bg-brand-800 active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
               >
                 <Building2 className="h-4 w-4" aria-hidden="true" />
-                <span>{submitting ? 'Submitting application…' : 'Submit Organizer Application'}</span>
+                <span>{submitting ? t('common:actions.saving') : t('kyc:becomeOrganizer.submitBtn')}</span>
               </button>
             </div>
           </form>

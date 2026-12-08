@@ -274,14 +274,61 @@ function p(content: string): string {
   return `<p style="margin:0 0 14px 0;font-size:15px;line-height:24px;color:#334155;">${content}</p>`;
 }
 
+export type LocalizedEmailRenderer<T extends EmailTemplateId = EmailTemplateId> = (
+  data: EmailTemplateDataMap[T],
+  overrideSubject?: string
+) => RenderedEmail;
+
+/**
+ * Registry for localized email templates keyed by `${templateId}_${lang}` (e.g. `welcome_hi`, `kyc_approved_te`).
+ * Populated as localized email templates are authored; when a key is not registered, rendering automatically
+ * falls back to the English template below.
+ */
+export const LOCALIZED_EMAIL_TEMPLATES: Partial<
+  Record<string, LocalizedEmailRenderer>
+> = {};
+
+/**
+ * Normalizes a preferred language code and resolves the effective template key:
+ * checks `${templateId}_${lang}` in LOCALIZED_EMAIL_TEMPLATES first, then falls back to `${templateId}` (English).
+ */
+export function resolveEmailTemplateKey(
+  templateId: EmailTemplateId,
+  preferredLanguage?: string | null
+): { resolvedKey: string; language: string } {
+  const normalized =
+    typeof preferredLanguage === 'string'
+      ? preferredLanguage.trim().toLowerCase().split(/[-_]/)[0]
+      : '';
+
+  if (normalized && normalized !== 'en') {
+    const localizedKey = `${templateId}_${normalized}`;
+    if (typeof LOCALIZED_EMAIL_TEMPLATES[localizedKey] === 'function') {
+      return { resolvedKey: localizedKey, language: normalized };
+    }
+  }
+
+  return { resolvedKey: templateId, language: 'en' };
+}
+
 /**
  * Renders subject, responsive inline-CSS HTML, and plain text for any supported ApnaChit email template.
+ * Checks for a localized `${templateId}_${lang}` renderer first and falls back to English when unavailable.
  */
 export function renderEmailTemplate<T extends EmailTemplateId>(
   templateId: T,
   rawData: EmailTemplateDataMap[T],
-  overrideSubject?: string
+  overrideSubject?: string,
+  preferredLanguage?: string | null
 ): RenderedEmail {
+  const { resolvedKey } = resolveEmailTemplateKey(templateId, preferredLanguage);
+  const localizedRenderer = LOCALIZED_EMAIL_TEMPLATES[resolvedKey] as
+    | LocalizedEmailRenderer<T>
+    | undefined;
+  if (localizedRenderer) {
+    return localizedRenderer(rawData, overrideSubject);
+  }
+
   const appUrl = getAppBaseUrl();
 
   switch (templateId) {

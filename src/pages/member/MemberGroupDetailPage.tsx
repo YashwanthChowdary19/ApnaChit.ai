@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
 import { Card } from '../../components/Card';
 import { DataTable, type DataTableColumn } from '../../components/DataTable';
@@ -17,7 +18,7 @@ import {
   fetchGroupMembers,
   fetchMemberRecordForGroup,
 } from '../../lib/dashboardApi';
-import { formatDate, formatIndianCurrency } from '../../lib/format';
+import { formatDate, formatIndianCurrency, formatNumber, useFormatSettings } from '../../lib/format';
 import type { Auction, Group, Installment, Membership } from '../../types/dashboard';
 
 type DetailTab = 'schedule' | 'payments' | 'auctions' | 'members';
@@ -33,6 +34,8 @@ interface ScheduleRow {
 }
 
 export function MemberGroupDetailPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
   const { groupId } = useParams<{ groupId: string }>();
   const { user, role } = useAuth();
 
@@ -319,8 +322,8 @@ export function MemberGroupDetailPage() {
         to="/member/groups"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-brand-700 transition-colors"
       >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        <span>Back to My Groups</span>
+        <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+        <span>{t('dashboard:nav.myGroups')}</span>
       </Link>
 
       {/* Group Summary Card */}
@@ -332,21 +335,16 @@ export function MemberGroupDetailPage() {
                 {group.name}
               </h2>
               <StatusBadge status={group.status} />
-              {myMembership && (
-                <StatusBadge
-                  status={myMembership.status}
-                  label={`Seat: ${myMembership.status}`}
-                />
-              )}
+              {myMembership && <StatusBadge status={myMembership.status} />}
             </div>
             <p className="mt-1.5 text-sm text-slate-600">
-              Foreman: <span className="font-medium text-slate-900">{group.organizerName}</span> ·
-              Started {formatDate(group.startDate)}
+              {t('dashboard:member.myGroups.foremanLabel', { name: group.organizerName })} ·{' '}
+              {formatDate(group.startDate)}
             </p>
           </div>
-          <div className="text-left sm:text-right">
+          <div className="text-start sm:text-end">
             <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
-              Chit Value
+              {t('dashboard:member.myGroups.chitValue')}
             </p>
             <p className="font-mono tabular-nums text-2xl font-bold text-brand-900">
               {formatIndianCurrency(group.chitValue)}
@@ -356,27 +354,33 @@ export function MemberGroupDetailPage() {
 
         <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-200 pt-5 sm:grid-cols-4">
           <div>
-            <dt className="text-xs text-slate-500">Monthly Subscription</dt>
+            <dt className="text-xs text-slate-500">
+              {t('dashboard:member.myGroups.monthlySubscription')}
+            </dt>
             <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
               {formatIndianCurrency(group.monthlySubscription)}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Current Cycle</dt>
+            <dt className="text-xs text-slate-500">{t('dashboard:member.myGroups.duration')}</dt>
             <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
-              Month {currentMonth} of {group.durationMonths}
+              {formatNumber(currentMonth)} / {formatNumber(group.durationMonths)}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Group Capacity</dt>
+            <dt className="text-xs text-slate-500">
+              {t('dashboard:organizer.groups.totalMembers')}
+            </dt>
             <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
-              {group.totalMembers} members
+              {t('common:units.members', { count: group.totalMembers })}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">Foreman Commission</dt>
+            <dt className="text-xs text-slate-500">
+              {t('dashboard:organizer.groups.commissionPercent')}
+            </dt>
             <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
-              {group.commissionPercent}%
+              {t('common:units.percent', { value: formatNumber(group.commissionPercent) })}
             </dd>
           </div>
         </dl>

@@ -22,6 +22,8 @@ import { getFunctions } from 'firebase/functions';
 import firebaseConfig from '../../firebase-applet-config.json';
 import type { ChatMessage, ChatSession } from '../types/api';
 import type { Role } from '../types/dashboard';
+import { getActiveFormatLanguage, getUseNativeNumerals } from './format';
+import { normalizeLanguageCode } from './languages';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -270,6 +272,8 @@ export async function syncUserProfile(
         kycStatus: 'not_submitted',
         disabled: false,
         emailNotifications: true,
+        preferredLanguage: getActiveFormatLanguage(),
+        useNativeNumerals: getUseNativeNumerals(),
         createdAt: serverTimestamp(),
         lastLoginAt: serverTimestamp(),
       });
@@ -449,6 +453,43 @@ export async function updateOwnEmailNotifications(
   try {
     await updateDoc(doc(db, 'users', safeUid), {
       emailNotifications: Boolean(enabled),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, userPath);
+  }
+}
+
+/**
+ * Persists the signed-in user's preferred UI & assistant language in users/{uid}.preferredLanguage.
+ */
+export async function updateOwnLanguagePreference(
+  uid: string,
+  languageCode: string
+): Promise<void> {
+  const safeUid = sanitizeFirestoreId(uid);
+  const normalized = normalizeLanguageCode(languageCode);
+  const userPath = `users/${safeUid}`;
+  try {
+    await updateDoc(doc(db, 'users', safeUid), {
+      preferredLanguage: normalized,
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, userPath);
+  }
+}
+
+/**
+ * Persists the signed-in user's native numerals preference in users/{uid}.useNativeNumerals.
+ */
+export async function updateOwnNativeNumerals(
+  uid: string,
+  enabled: boolean
+): Promise<void> {
+  const safeUid = sanitizeFirestoreId(uid);
+  const userPath = `users/${safeUid}`;
+  try {
+    await updateDoc(doc(db, 'users', safeUid), {
+      useNativeNumerals: Boolean(enabled),
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, userPath);

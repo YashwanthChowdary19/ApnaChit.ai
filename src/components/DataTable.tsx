@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowDown,
   ArrowUp,
@@ -7,6 +8,7 @@ import {
   ChevronRight,
   Search,
 } from 'lucide-react';
+import { formatNumber, useFormatSettings } from '../lib/format';
 import { Button } from './Button';
 import { Skeleton } from './Skeleton';
 
@@ -37,7 +39,7 @@ export interface DataTableProps<T> {
 
 /**
  * Reusable typed fintech data table with search, client-side column sorting,
- * pagination, loading skeletons, and empty states.
+ * locale-aware pagination, RTL logical alignment, loading skeletons, and empty states.
  */
 export function DataTable<T>({
   columns,
@@ -45,19 +47,25 @@ export function DataTable<T>({
   rowKey,
   isLoading = false,
   searchable = false,
-  searchPlaceholder = 'Search records…',
+  searchPlaceholder,
   getSearchText,
   pageSize = 10,
-  emptyTitle = 'No records found',
-  emptyDescription = 'There is nothing to show here yet.',
+  emptyTitle,
+  emptyDescription,
   emptyAction,
   headerActions,
   caption,
 }: DataTableProps<T>) {
+  const { t, i18n } = useTranslation('common');
+  useFormatSettings();
   const [searchQuery, setSearchQuery] = useState('');
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
   const [page, setPage] = useState(1);
+
+  const resolvedSearchPlaceholder = searchPlaceholder ?? t('table.searchPlaceholder');
+  const resolvedEmptyTitle = emptyTitle ?? t('table.noRecords');
+  const resolvedEmptyDesc = emptyDescription ?? t('table.noMatchingRecords');
 
   const filteredData = useMemo(() => {
     const trimmed = searchQuery.trim().toLowerCase();
@@ -84,11 +92,13 @@ export function DataTable<T>({
       if (typeof av === 'number' && typeof bv === 'number') {
         cmp = av - bv;
       } else {
-        cmp = String(av).localeCompare(String(bv), 'en-IN', { numeric: true });
+        cmp = String(av).localeCompare(String(bv), i18n.language || 'en-IN', {
+          numeric: true,
+        });
       }
       return sortDirection === 'asc' ? cmp : -cmp;
     });
-  }, [filteredData, sortKey, sortDirection, columns]);
+  }, [filteredData, sortKey, sortDirection, columns, i18n.language]);
 
   const totalPages = Math.max(1, Math.ceil(sortedData.length / pageSize));
   const safePage = Math.min(page, totalPages);
@@ -111,6 +121,8 @@ export function DataTable<T>({
   };
 
   const showToolbar = searchable || Boolean(headerActions);
+  const rangeStart = (safePage - 1) * pageSize + 1;
+  const rangeEnd = Math.min(safePage * pageSize, sortedData.length);
 
   return (
     <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
@@ -119,7 +131,7 @@ export function DataTable<T>({
           {searchable ? (
             <div className="relative w-full sm:max-w-xs">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
                 aria-hidden="true"
               />
               <input
@@ -129,9 +141,9 @@ export function DataTable<T>({
                   setSearchQuery(e.target.value);
                   setPage(1);
                 }}
-                placeholder={searchPlaceholder}
-                aria-label={searchPlaceholder}
-                className="w-full rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20"
+                placeholder={resolvedSearchPlaceholder}
+                aria-label={resolvedSearchPlaceholder}
+                className="w-full rounded-xl border border-slate-300 bg-white py-2 ps-9 pe-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20"
               />
             </div>
           ) : (
@@ -145,7 +157,7 @@ export function DataTable<T>({
       )}
 
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm">
+        <table className="w-full border-collapse text-start text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}
           <thead>
             <tr className="border-b border-slate-200 bg-surface-subtle text-xs font-semibold uppercase tracking-wide text-slate-500">
@@ -153,35 +165,35 @@ export function DataTable<T>({
                 const isSorted = sortKey === column.key;
                 const alignClass =
                   column.align === 'right'
-                    ? 'text-right'
+                    ? 'text-end'
                     : column.align === 'center'
                       ? 'text-center'
-                      : 'text-left';
+                      : 'text-start';
 
                 return (
                   <th
                     key={column.key}
                     scope="col"
-                    className={`px-4 py-3 whitespace-nowrap sm:px-5 ${alignClass} ${column.className ?? ''}`}
+                    className={`px-4 py-3 align-bottom sm:px-5 leading-snug ${alignClass} ${column.className ?? ''}`}
                   >
                     {column.sortValue ? (
                       <button
                         type="button"
                         onClick={() => handleSort(column.key)}
                         className={[
-                          'inline-flex items-center gap-1.5 font-semibold uppercase tracking-wide text-slate-600 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs cursor-pointer',
+                          'inline-flex items-center gap-1.5 font-semibold uppercase tracking-wide text-slate-600 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs cursor-pointer text-start',
                           column.align === 'right' ? 'flex-row-reverse' : '',
                         ].join(' ')}
                       >
                         <span>{column.header}</span>
                         {isSorted ? (
                           sortDirection === 'asc' ? (
-                            <ArrowUp className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
+                            <ArrowUp className="h-3.5 w-3.5 shrink-0 text-brand-700" aria-hidden="true" />
                           ) : (
-                            <ArrowDown className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
+                            <ArrowDown className="h-3.5 w-3.5 shrink-0 text-brand-700" aria-hidden="true" />
                           )
                         ) : (
-                          <ArrowUpDown className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                          <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
                         )}
                       </button>
                     ) : (
@@ -208,12 +220,12 @@ export function DataTable<T>({
               <tr>
                 <td colSpan={columns.length} className="px-6 py-12 text-center">
                   <p className="font-display text-base font-semibold text-slate-900">
-                    {searchQuery.trim() ? 'No matching records' : emptyTitle}
+                    {searchQuery.trim() ? t('table.noRecords') : resolvedEmptyTitle}
                   </p>
                   <p className="mt-1 text-sm text-slate-600 max-w-md mx-auto">
                     {searchQuery.trim()
-                      ? `No results matched "${searchQuery.trim()}". Try clearing your search.`
-                      : emptyDescription}
+                      ? t('table.noMatchingRecords')
+                      : resolvedEmptyDesc}
                   </p>
                   {!searchQuery.trim() && emptyAction && (
                     <div className="mt-4 flex justify-center">{emptyAction}</div>
@@ -229,10 +241,10 @@ export function DataTable<T>({
                   {columns.map((column) => {
                     const alignClass =
                       column.align === 'right'
-                        ? 'text-right'
+                        ? 'text-end'
                         : column.align === 'center'
                           ? 'text-center'
-                          : 'text-left';
+                          : 'text-start';
                     return (
                       <td
                         key={column.key}
@@ -252,8 +264,11 @@ export function DataTable<T>({
       {!isLoading && sortedData.length > pageSize && (
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-surface-subtle px-4 py-3 text-xs text-slate-600 sm:px-5">
           <p className="font-mono tabular-nums">
-            Showing {(safePage - 1) * pageSize + 1}–
-            {Math.min(safePage * pageSize, sortedData.length)} of {sortedData.length}
+            {t('table.showingRange', {
+              start: formatNumber(rangeStart),
+              end: formatNumber(rangeEnd),
+              total: formatNumber(sortedData.length),
+            })}
           </p>
           <div className="flex items-center gap-2">
             <Button
@@ -261,21 +276,24 @@ export function DataTable<T>({
               size="sm"
               disabled={safePage <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              leftIcon={<ChevronLeft className="h-3.5 w-3.5" />}
+              leftIcon={<ChevronLeft className="h-3.5 w-3.5 rtl:rotate-180" />}
             >
-              Previous
+              {t('actions.previous')}
             </Button>
             <span className="font-mono tabular-nums text-xs font-medium text-slate-700 px-1">
-              {safePage} / {totalPages}
+              {t('table.pageOf', {
+                page: formatNumber(safePage),
+                totalPages: formatNumber(totalPages),
+              })}
             </span>
             <Button
               variant="secondary"
               size="sm"
               disabled={safePage >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              rightIcon={<ChevronRight className="h-3.5 w-3.5" />}
+              rightIcon={<ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" />}
             >
-              Next
+              {t('actions.next')}
             </Button>
           </div>
         </div>

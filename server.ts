@@ -20,6 +20,16 @@ const GEMINI_MODELS = [
 const APNA_CHIT_SYSTEM_INSTRUCTION =
   "You are ApnaChit Assistant, a helpful, accurate, and friendly guide for chit funds in India. Help users understand how chit funds work (subscription, auction/bid, discount, dividend, foreman commission, payout order), perform calculations step by step, and manage groups. Use ₹ and Indian number formatting. Show formulas and assumptions clearly. Keep answers concise and well structured. You are not a licensed financial or legal advisor. For legal or regulatory questions, mention the Chit Funds Act, 1982 and recommend verifying with a registered foreman or a professional. If you don't know something, say so.";
 
+function resolveLanguageName(raw: unknown): string {
+  if (typeof raw !== 'string') return 'English';
+  const cleaned = raw.replace(/[\r\n\t]+/g, ' ').replace(/[^a-zA-Z\s()-]/g, '').trim().slice(0, 40);
+  return cleaned || 'English';
+}
+
+function buildSystemInstruction(languageName: string): string {
+  return `${APNA_CHIT_SYSTEM_INSTRUCTION}\n\nReply in ${languageName} using its native script unless the user writes in another language. If the user writes in a romanised form (for example Hinglish or Tanglish), reply in the same style. Keep numbers in ₹ with Indian grouping.`;
+}
+
 function createGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
@@ -294,6 +304,11 @@ async function startServer() {
       }
     });
 
+    const languageName = resolveLanguageName(
+      (req.body as { languageName?: unknown } | undefined)?.languageName
+    );
+    const systemInstruction = buildSystemInstruction(languageName);
+
     const contents = toGeminiContents(validation.messages);
     if (contents.length === 0) {
       res.status(400).json({
@@ -328,7 +343,7 @@ async function startServer() {
             model,
             contents,
             config: {
-              systemInstruction: APNA_CHIT_SYSTEM_INSTRUCTION,
+              systemInstruction,
               abortSignal: upstreamAbort.signal,
             },
           });
@@ -384,7 +399,7 @@ async function startServer() {
               model,
               contents,
               config: {
-                systemInstruction: APNA_CHIT_SYSTEM_INSTRUCTION,
+                systemInstruction,
                 abortSignal: upstreamAbort.signal,
               },
             });

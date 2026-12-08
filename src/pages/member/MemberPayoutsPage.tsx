@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { DataTable, type DataTableColumn } from '../../components/DataTable';
 import { ErrorState } from '../../components/ErrorState';
 import { KycGate } from '../../components/KycGate';
@@ -7,15 +8,17 @@ import {
   useMemberDashboardData,
   type MemberPayoutRow,
 } from '../../hooks/useMemberDashboardData';
-import { formatDate, formatIndianCurrency } from '../../lib/format';
+import { formatCurrency, formatDate, useFormatSettings } from '../../lib/format';
 
 export function MemberPayoutsPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
   const { loading, error, refresh, payouts } = useMemberDashboardData();
 
   const columns: DataTableColumn<MemberPayoutRow>[] = [
     {
       key: 'groupName',
-      header: 'Group',
+      header: t('dashboard:organizer.groups.groupName'),
       sortValue: (row) => row.groupName,
       render: (row) => (
         <Link
@@ -28,34 +31,34 @@ export function MemberPayoutsPage() {
     },
     {
       key: 'month',
-      header: 'Auction Month',
+      header: t('dashboard:nav.auctions'),
       sortValue: (row) => row.month,
       render: (row) => (
         <span className="font-mono tabular-nums text-slate-700">
-          Month {row.month}
+          {t('common:units.monthNumber', { month: row.month })}
         </span>
       ),
     },
     {
       key: 'amount',
-      header: 'Payout Amount',
+      header: t('dashboard:organizer.auctions.netPayout'),
       align: 'right',
       sortValue: (row) => row.amount,
       render: (row) => (
         <span className="font-mono tabular-nums font-semibold text-accent-700">
-          {formatIndianCurrency(row.amount)}
+          {formatCurrency(row.amount)}
         </span>
       ),
     },
     {
       key: 'status',
-      header: 'Status',
+      header: t('dashboard:organizer.groups.status'),
       sortValue: (row) => row.status,
       render: (row) => <StatusBadge status={row.status} />,
     },
     {
       key: 'paidAt',
-      header: 'Disbursed Date',
+      header: t('dashboard:member.myGroups.startDate'),
       sortValue: (row) => row.paidAt ?? '',
       render: (row) => (
         <span className="font-mono tabular-nums text-slate-600">
@@ -66,12 +69,12 @@ export function MemberPayoutsPage() {
   ];
 
   return (
-    <KycGate actionLabel="receive chit fund payouts">
+    <KycGate actionLabel={t('dashboard:nav.payouts')}>
       <div className="space-y-5">
         {error && (
           <ErrorState
             compact
-            title="Unable to load payouts"
+            title={t('errors:genericTitle')}
             message={error}
             onRetry={refresh}
           />
@@ -83,11 +86,11 @@ export function MemberPayoutsPage() {
           rowKey={(row) => `${row.groupId}_${row.id}`}
           isLoading={loading}
           searchable
-          searchPlaceholder="Search payouts by group or status…"
+          searchPlaceholder={t('common:table.searchPlaceholder')}
           getSearchText={(row) => `${row.groupName} month ${row.month} ${row.status}`}
-          emptyTitle="No payouts received yet"
-          emptyDescription="When you win a monthly chit auction and your payout is recorded by the foreman, it will appear here."
-          caption="Member payouts received"
+          emptyTitle={t('dashboard:member.payouts.emptyTitle')}
+          emptyDescription={t('dashboard:member.payouts.emptyDesc')}
+          caption={t('dashboard:member.payouts.heading')}
         />
       </div>
     </KycGate>

@@ -1,0 +1,784 @@
+{
+  "common": {
+    "brandName": "ApnaChit",
+    "appTitle": "ApnaChit — آپ کا چٹ فنڈ معاون",
+    "skipToContent": "اصل مواد پر جائیں",
+    "skipToMain": "اصل مواد پر جائیں",
+    "nav": {
+      "primary": "بنیادی نیویگیشن",
+      "mobile": "موبائل نیویگیشن",
+      "home": "ہوم",
+      "assistant": "معاون",
+      "about": "ہمارے بارے میں",
+      "contact": "رابطہ",
+      "signIn": "سائن ان",
+      "signOut": "سائن آؤٹ",
+      "getStarted": "شروع کریں",
+      "dashboard": "ڈیش بورڈ",
+      "myDashboard": "میرا ڈیش بورڈ",
+      "publicHomepage": "عوامی ہوم پیج",
+      "account": "اکاؤنٹ",
+      "openAccountMenu": "اکاؤنٹ مینو کھولیں",
+      "openMenu": "نیویگیشن مینو کھولیں",
+      "closeMenu": "نیویگیشن مینو بند کریں",
+      "openSidebar": "سائیڈ بار نیویگیشن کھولیں",
+      "closeSidebar": "سائیڈ بار نیویگیشن بند کریں",
+      "breadcrumb": "بریڈ کرمب",
+      "switchView": "منظر تبدیل کریں",
+      "chitFundAssistant": "چٹ فنڈ معاون",
+      "openAssistant": "چٹ فنڈ معاون کھولیں"
+    },
+    "footer": {
+      "tagline": "بھارت میں چٹ فنڈ گروپوں کو سمجھنے اور منظم کرنے کے لیے واضح اور منظم اوزار۔",
+      "platformHeading": "پلیٹ فارم",
+      "accountHeading": "اکاؤنٹ",
+      "languageHeading": "زبان",
+      "createAccount": "اکاؤنٹ بنائیں",
+      "disclaimer": "اعلان دستبرداری: ApnaChit ایک معلوماتی اور ریکارڈ کیپنگ معاون ہے اور یہ کوئی لائسنس یافتہ مالی، سرمایہ کاری، ٹیکس یا قانونی مشیر نہیں ہے۔ مالی فیصلے کرنے سے پہلے متعلقہ قوانین کے تحت چٹ فنڈ رجسٹریشن اور سرکاری شرائط کی تصدیق ضرور کریں۔",
+      "copyright": "© {{year}} ApnaChit",
+      "social": {
+        "website": "ApnaChit ویب سائٹ",
+        "linkedin": "LinkedIn پر ApnaChit",
+        "share": "ApnaChit شیئر کریں",
+        "email": "ApnaChit کو ای میل کریں"
+      }
+    },
+    "language": {
+      "changeLanguage": "زبان تبدیل کریں",
+      "selectLanguage": "زبان منتخب کریں",
+      "searchPlaceholder": "زبان تلاش کریں…",
+      "noResults": "کوئی مماثل زبان نہیں ملی۔",
+      "machineNotice": "یہ زبان خودکار طور پر ترجمہ کی گئی ہے اور اس میں غلطیاں ہو سکتی ہیں۔",
+      "currentLanguage": "موجودہ زبان: {{name}}",
+      "updatedToast": "زبان تبدیل کر کے {{name}} کر دی گئی ہے",
+      "saveFailed": "آپ کے اکاؤنٹ میں زبان کی ترجیح محفوظ نہیں ہو سکی۔"
+    },
+    "actions": {
+      "save": "محفوظ کریں",
+      "saving": "محفوظ ہو رہا ہے…",
+      "cancel": "منسوخ کریں",
+      "close": "بند کریں",
+      "confirm": "تصدیق کریں",
+      "retry": "دوبارہ کوشش کریں",
+      "dismiss": "بند کریں",
+      "refresh": "تازہ کریں",
+      "back": "واپس",
+      "next": "اگلا",
+      "previous": "پچھلا",
+      "continue": "جاری رکھیں",
+      "submit": "جمع کرائیں",
+      "edit": "ترمیم کریں",
+      "delete": "حذف کریں",
+      "remove": "ہٹائیں",
+      "view": "دیکھیں",
+      "viewDetails": "تفصیلات دیکھیں",
+      "open": "کھولیں",
+      "approve": "منظور کریں",
+      "reject": "مسترد کریں",
+      "exportCsv": "CSV برآمد کریں",
+      "reloadPage": "صفحہ دوبارہ لوڈ کریں",
+      "search": "تلاش کریں",
+      "filter": "فلٹر",
+      "all": "سب",
+      "clear": "صاف کریں",
+      "apply": "لاگو کریں",
+      "create": "بنائیں",
+      "update": "اپ ڈیٹ کریں",
+      "download": "ڈاؤن لوڈ کریں"
+    },
+    "status": {
+      "admin": "ایڈمن",
+      "organizer": "فورمین / منتظم",
+      "member": "رکن",
+      "draft": "مسودہ",
+      "open": "کھلا",
+      "running": "جاری",
+      "completed": "مکمل",
+      "suspended": "معطل",
+      "pending": "زیر التواء",
+      "active": "فعال",
+      "approved": "منظور شدہ",
+      "rejected": "مسترد شدہ",
+      "removed": "ہٹا دیا گیا",
+      "paid": "ادا شدہ",
+      "partial": "جزوی",
+      "overdue": "میعاد گزر چکی",
+      "processing": "زیر عمل",
+      "new": "نیا",
+      "inProgress": "جاری ہے",
+      "resolved": "حل شدہ",
+      "notSubmitted": "جمع نہیں کرایا گیا",
+      "needsMoreInfo": "مزید معلومات درکار ہیں",
+      "disabled": "غیر فعال",
+      "sent": "بھیجا گیا",
+      "failed": "ناکام",
+      "unknown": "نامعلوم"
+    },
+    "table": {
+      "searchPlaceholder": "ریکارڈ تلاش کریں…",
+      "noRecords": "کوئی ریکارڈ نہیں ملا",
+      "noMatchingRecords": "کوئی مماثل ریکارڈ نہیں ملا۔",
+      "showingRange": "{{total}} میں سے {{start}}–{{end}} دکھایا جا رہا ہے",
+      "pageOf": "صفحہ {{page}} از {{totalPages}}"
+    },
+    "units": {
+      "months_one": "{{count}} مہینہ",
+      "months_other": "{{count}} مہینے",
+      "members_one": "{{count}} رکن",
+      "members_other": "{{count}} ارکان",
+      "monthNumber": "مہینہ {{month}}",
+      "seconds": "{{count}} سیکنڈ",
+      "perMonth": "/ ماہ",
+      "percent": "{{value}}%"
+    },
+    "memberFallback": "ApnaChit رکن",
+    "userFallback": "ApnaChit صارف",
+    "foremanFallback": "فورمین",
+    "notAvailable": "—",
+    "detailsPrefix": "تفصیلات:"
+  },
+  "home": {
+    "eyebrow": "چٹ فنڈ گروپوں کے لیے شفافیت",
+    "heroTitle": "ApnaChit: آپ کا چٹ فنڈ معاون",
+    "heroSubtitle": "جانیں کہ بھارتی چٹ فنڈ کیسے کام کرتے ہیں، نیلامی کی بولی اور ماہانہ منافع (ڈیویڈنڈ) کا حساب لگائیں، اور ہر رکن کے لیے ریکارڈ واضح رکھیں۔",
+    "chatWithAssistant": "معاون سے بات کریں",
+    "openDashboard": "ڈیش بورڈ کھولیں",
+    "statsHeading": "پلیٹ فارم کے اعداد و شمار",
+    "stats": {
+      "activeGroups": "فعال گروپس",
+      "totalSaved": "کل بچت (₹)",
+      "members": "ارکان",
+      "payoutsCompleted": "مکمل ادائیگیاں",
+      "unavailable": "لائیو پلیٹ فارم اعداد و شمار فی الحال دستیاب نہیں ہیں ({{error}})"
+    },
+    "features": {
+      "eyebrow": "اہم خصوصیات",
+      "title": "چٹ فنڈ نظام کے لیے عملی اوزار",
+      "subtitle": "نیلامی، منافع، شیڈول اور گروپ ریکارڈ سے ابہام دور کرنے کے لیے تیار کیا گیا۔",
+      "groupManagement": {
+        "title": "گروپ مینجمنٹ",
+        "description": "ارکان کی فہرست، چٹ کی مالیت، مدت اور ماہانہ قسط کے قواعد ایک واضح جگہ پر منظم کریں۔"
+      },
+      "auctionCalculator": {
+        "title": "نیلامی اور بولی کیلکولیٹر",
+        "description": "بولی لگانے یا درج کرنے سے پہلے رعایت، فورمین کمیشن اور خالص انعامی رقم کا اندازہ لگائیں۔"
+      },
+      "payoutSchedule": {
+        "title": "ادائیگی شیڈول ٹریکنگ",
+        "description": "پوری چٹ مدت کے دوران قرعہ اندازی کی تاریخیں، فاتح ارکان اور باقی اقساط پر نظر رکھیں۔"
+      },
+      "dividendCalc": {
+        "title": "قرض اور منافع کا حساب",
+        "description": "فی رکن ماہانہ منافع دیکھیں اور مؤثر قرض لاگت کا بچت کے منافع سے موازنہ کریں۔"
+      },
+      "aiAssistant": {
+        "title": "AI معاون",
+        "description": "چٹ فنڈ کے اصولوں، نیلامی، منافع کے حساب اور خطرات کے بارے میں آسان زبان میں کبھی بھی سوال پوچھیں۔"
+      },
+      "transparentRecords": {
+        "title": "محفوظ اور شفاف ریکارڈ",
+        "description": "اقساط، جیتی گئی بولیوں اور ادائیگیوں کا مستقل کھاتہ رکھیں تاکہ ہر رکن ایک ہی اعداد دیکھے۔"
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "یہ کیسے کام کرتا ہے",
+      "title": "پہلے سوال سے آخری ادائیگی تک واضح طریقہ کار",
+      "subtitle": "چاہے آپ پہلی بار چٹ فنڈ سمجھ رہے ہوں یا کسی گروپ کا انتظام کر رہے ہوں، ApnaChit ہر قدم شفاف رکھتا ہے۔",
+      "step1": {
+        "title": "طریقہ کار سمجھیں",
+        "description": "شامل ہونے سے پہلے نیلامی، فورمین کمیشن، منافع کی تقسیم اور خطرات سمجھنے کے لیے معاون سے گفتگو کریں۔"
+      },
+      "step2": {
+        "title": "اپنا گروپ ترتیب دیں",
+        "description": "چٹ کی رقم، ارکان کی تعداد، مدت اور ماہانہ قسط کا شیڈول درج کریں تاکہ پہلے مہینے سے ہر اصول واضح رہے۔"
+      },
+      "step3": {
+        "title": "ہر مہینے کو شفاف انداز میں ٹریک کریں",
+        "description": "نیلامی کی کامیاب بولیاں درج کریں، ماہانہ منافع کا حساب لگائیں اور آخری تصفیے تک ادائیگیاں منظم رکھیں۔"
+      }
+    },
+    "cta": {
+      "title": "کیا چٹ فنڈ نیلامی یا منافع کے بارے میں کوئی سوال ہے؟",
+      "subtitle": "حساب کتاب سمجھنے، عام خطرات جاننے یا گروپ شیڈول بنانے کے لیے ApnaChit معاون کھولیں۔"
+    },
+    "illustration": {
+      "ariaLabel": "ApnaChit چٹ فنڈ سائیکل کا خاکہ",
+      "badge": "چٹ سائیکل کھاتہ",
+      "poolLabel": "چٹ پول",
+      "dividendLabel": "منافع تقسیم",
+      "payoutLabel": "خالص ادائیگی",
+      "transparentNote": "شفاف ماہانہ تصفیہ"
+    }
+  },
+  "assistant": {
+    "title": "چٹ فنڈ معاون",
+    "historyHeading": "گزشتہ چیٹس",
+    "mobileHistoryHeading": "ApnaChit تاریخ",
+    "newChat": "نئی چیٹ",
+    "startNewChat": "نئی چیٹ شروع کریں",
+    "hideSidebar": "گزشتہ چیٹس کا سائیڈ بار چھپائیں",
+    "showSidebar": "گزشتہ چیٹس کا سائیڈ بار دکھائیں",
+    "openPastChats": "گزشتہ چیٹس کھولیں",
+    "closePastChats": "گزشتہ چیٹس کا سائیڈ بار بند کریں",
+    "savedHistoryLabel": "محفوظ شدہ چیٹ تاریخ",
+    "loadingChats": "محفوظ شدہ چیٹس لوڈ ہو رہی ہیں",
+    "loadingConversation": "گفتگو لوڈ ہو رہی ہے",
+    "noSavedChatsTitle": "ابھی کوئی محفوظ چیٹ نہیں ہے",
+    "noSavedChatsDesc": "چٹ فنڈ معاون کے ساتھ آپ کی گفتگو یہاں خودکار طور پر نظر آئے گی۔",
+    "welcomeTitle": "چٹ فنڈ معاون میں خوش آمدید",
+    "welcomeDescription": "بھارتی چٹ فنڈز، نیلامی رعایت، منافع کے حساب، ارکان کی ذمہ داریوں یا نیا گروپ بنانے کے بارے میں سوالات پوچھیں۔",
+    "starters": {
+      "auction": "چٹ فنڈ نیلامی کیسے کام کرتی ہے؟",
+      "dividend": "چٹ کے لیے منافع (ڈیویڈنڈ) کا حساب لگائیں",
+      "risks": "چٹ گروپ میں شامل ہونے کے کیا خطرات ہیں؟",
+      "setup": "نیا گروپ بنانے میں میری مدد کریں"
+    },
+    "inputPlaceholder": "چٹ فنڈ نیلامی، منافع، شیڈول یا گروپ سیٹ اپ کے بارے میں پوچھیں…",
+    "inputAriaLabel": "ApnaChit معاون کو پیغام لکھیں",
+    "sendAriaLabel": "پیغام بھیجیں",
+    "stopGenerating": "جواب روکیں",
+    "disclaimer": "AI سے غلطیاں ہو سکتی ہیں۔ اہم مالی تفصیلات کی تصدیق ضرور کریں۔",
+    "youLabel": "آپ",
+    "assistantLabel": "ApnaChit معاون",
+    "yourMessageAria": "آپ کا پیغام",
+    "assistantResponseAria": "معاون کا جواب",
+    "chatMessagesAria": "چیٹ پیغامات",
+    "typingLabel": "ApnaChit معاون سوچ رہا ہے…",
+    "responseFailed": "جواب ناکام ہو گیا",
+    "fallbackError": "فی الحال جواب تیار نہیں ہو سکا۔ براہ کرم دوبارہ کوشش کریں۔",
+    "saveErrorToast": "یہ چیٹ محفوظ نہیں ہو سکی",
+    "renameInputAria": "گفتگو کا نام تبدیل کریں",
+    "saveChatTitleAria": "چیٹ کا عنوان محفوظ کریں",
+    "cancelRenameAria": "نام کی تبدیلی منسوخ کریں",
+    "renameConversationAria": "{{title}} گفتگو کا نام تبدیل کریں",
+    "deleteConversationAria": "{{title}} گفتگو حذف کریں",
+    "guestImport": {
+      "prompt_one": "اس ڈیوائس پر {{count}} مہمان گفتگو محفوظ ہے۔ کیا اسے اپنے ApnaChit اکاؤنٹ میں محفوظ کریں؟",
+      "prompt_other": "اس ڈیوائس پر {{count}} مہمان گفتگوئیں محفوظ ہیں۔ کیا انہیں اپنے ApnaChit اکاؤنٹ میں محفوظ کریں؟",
+      "saveToAccount": "اکاؤنٹ میں محفوظ کریں",
+      "importFailed": "درآمد ناکام ہو گئی"
+    },
+    "live": {
+      "waiting": "ApnaChit معاون کے جواب کا انتظار ہے۔",
+      "stopped": "جواب روک دیا گیا۔",
+      "replied": "ApnaChit معاون نے جواب دیا۔",
+      "errorPrefix": "خرابی: {{message}}"
+    }
+  },
+  "auth": {
+    "signInTitle": "ApnaChit میں سائن ان کریں",
+    "signUpTitle": "اپنا ApnaChit اکاؤنٹ بنائیں",
+    "resetTitle": "اپنا پاس ورڈ ری سیٹ کریں",
+    "signInSubtitle": "اپنے ڈیش بورڈ اور محفوظ گفتگو تک رسائی کے لیے ای میل اور پاس ورڈ یا Google اکاؤنٹ سے سائن ان کریں۔",
+    "signUpSubtitle": "ڈیش بورڈ تک رسائی اور چٹ فنڈ معاون کی گفتگو کو سنک کرنے کے لیے سائن اپ کریں۔",
+    "resetSubtitle": "اپنا اکاؤنٹ ای میل درج کریں اور ہم آپ کو Firebase پاس ورڈ ری سیٹ لنک بھیجیں گے۔",
+    "continueWithGoogle": "Google کے ساتھ جاری رکھیں",
+    "signingIn": "سائن ان ہو رہا ہے…",
+    "orContinueWith": "یا اس کے ساتھ جاری رکھیں",
+    "fullNameLabel": "پورا نام",
+    "fullNamePlaceholder": "اپنا پورا نام درج کریں",
+    "emailLabel": "ای میل پتہ",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "پاس ورڈ",
+    "passwordPlaceholderSignIn": "اپنا پاس ورڈ درج کریں",
+    "passwordPlaceholderSignUp": "کم از کم 6 حروف",
+    "passwordHint": "کم از کم 6 حروف استعمال کریں۔",
+    "confirmPasswordLabel": "پاس ورڈ کی تصدیق کریں",
+    "confirmPasswordPlaceholder": "اپنا پاس ورڈ دوبارہ درج کریں",
+    "showPassword": "پاس ورڈ دکھائیں",
+    "hidePassword": "پاس ورڈ چھپائیں",
+    "showConfirmPassword": "تصدیقی پاس ورڈ دکھائیں",
+    "hideConfirmPassword": "تصدیقی پاس ورڈ چھپائیں",
+    "forgotPassword": "پاس ورڈ بھول گئے؟",
+    "sendResetLink": "ری سیٹ لنک بھیجیں",
+    "backToSignIn": "سائن ان پر واپس جائیں",
+    "createAccountBtn": "اکاؤنٹ بنائیں",
+    "signInBtn": "سائن ان",
+    "alreadyHaveAccount": "کیا آپ کا پہلے سے اکاؤنٹ ہے؟",
+    "newToApnaChit": "ApnaChit پر نئے ہیں؟",
+    "createAnAccount": "اکاؤنٹ بنائیں",
+    "signedInWithGoogle": "Google کے ساتھ سائن ان ہیں",
+    "signedInWithEmail": "ای میل کے ساتھ سائن ان ہیں",
+    "syncedDescription": "آپ کا ڈیش بورڈ اور چٹ فنڈ معاون کی گفتگو محفوظ طریقے سے آپ کے اکاؤنٹ سے منسلک ہیں۔",
+    "openMyDashboard": "میرا ڈیش بورڈ کھولیں",
+    "openAssistant": "چٹ فنڈ معاون کھولیں",
+    "securityNotice": "تصدیق Firebase Authentication کے ذریعے محفوظ ہے۔ پاس ورڈ کبھی ڈیٹا بیس میں محفوظ نہیں ہوتے۔",
+    "resetSentNotice": "{{email}} پر پاس ورڈ ری سیٹ لنک بھیج دیا گیا ہے۔ اپنا ان باکس اور اسپام فولڈر چیک کریں۔",
+    "signInFailed": "سائن ان ناکام رہا",
+    "signUpFailed": "سائن اپ ناکام رہا",
+    "resetFailed": "پاس ورڈ ری سیٹ ناکام رہا",
+    "validation": {
+      "nameRequired": "براہ کرم اپنا پورا نام درج کریں۔",
+      "nameMinLength": "پورا نام کم از کم 2 حروف کا ہونا چاہیے۔",
+      "emailRequired": "براہ کرم اپنا ای میل پتہ درج کریں۔",
+      "emailInvalid": "براہ کرم ایک درست ای میل پتہ درج کریں۔",
+      "passwordRequired": "براہ کرم اپنا پاس ورڈ درج کریں۔",
+      "passwordMinLength": "پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔",
+      "confirmPasswordRequired": "براہ کرم اپنے پاس ورڈ کی تصدیق کریں۔",
+      "passwordsMismatch": "پاس ورڈ آپس میں میل نہیں کھاتے۔"
+    },
+    "firebaseErrors": {
+      "popupBlocked": "آپ کے براؤزر نے Google سائن ان پاپ اپ کو روک دیا۔ براہ کرم پاپ اپ کی اجازت دیں اور دوبارہ کوشش کریں۔",
+      "networkFailed": "تصدیق سے جڑتے وقت نیٹ ورک کی خرابی پیش آئی۔",
+      "unauthorizedDomain": "یہ ڈومین ابھی سائن ان کے لیے مجاز نہیں ہے۔",
+      "operationNotAllowed": "یہ سائن ان طریقہ ابھی Firebase Console میں فعال نہیں ہے۔",
+      "invalidCredential": "غلط ای میل یا پاس ورڈ۔ براہ کرم تفصیلات چیک کریں۔",
+      "invalidEmail": "براہ کرم ایک درست ای میل پتہ درج کریں۔",
+      "emailInUse": "اس ای میل کے ساتھ پہلے ہی اکاؤنٹ موجود ہے۔ براہ کرم سائن ان کریں۔",
+      "weakPassword": "پاس ورڈ کمزور ہے۔ کم از کم 6 حروف کا پاس ورڈ منتخب کریں۔",
+      "tooManyRequests": "بہت زیادہ ناکام کوششیں۔ چند منٹ بعد دوبارہ کوشش کریں۔",
+      "userDisabled": "یہ اکاؤنٹ غیر فعال کر دیا گیا ہے۔ براہ کرم ApnaChit سپورٹ سے رابطہ کریں۔",
+      "generic": "فی الحال تصدیق مکمل نہیں ہو سکی۔ براہ کرم دوبارہ کوشش کریں۔"
+    },
+    "disabled": {
+      "title": "اکاؤنٹ غیر فعال ہے",
+      "description": "آپ کا ApnaChit اکاؤنٹ ایڈمنسٹریٹر کی طرف سے غیر فعال کر دیا گیا ہے۔ اگر یہ غلطی ہے تو سپورٹ سے رابطہ کریں۔"
+    },
+    "notAuthorized": {
+      "title": "رسائی محدود ہے",
+      "descriptionWithLabel": "آپ کے موجودہ اکاؤنٹ رول کے ساتھ {{label}} دیکھنے کی اجازت نہیں ہے۔",
+      "descriptionGeneric": "آپ کے موجودہ اکاؤنٹ رول کے ساتھ یہ حصہ دیکھنے کی اجازت نہیں ہے۔",
+      "goToMyDashboard": "میرے ڈیش بورڈ پر جائیں",
+      "backToHome": "ہوم پیج پر واپس جائیں"
+    }
+  },
+  "contact": {
+    "eyebrow": "رابطہ",
+    "title": "ApnaChit سے رابطہ کریں",
+    "subtitle": "چٹ فنڈ مینجمنٹ، معاون پر رائے یا شراکت داری کی معلومات کے لیے ہمیں پیغام بھیجیں۔",
+    "form": {
+      "nameLabel": "نام",
+      "namePlaceholder": "آپ کا پورا نام",
+      "emailLabel": "ای میل",
+      "emailPlaceholder": "you@example.com",
+      "subjectLabel": "موضوع",
+      "messageLabel": "پیغام",
+      "messagePlaceholder": "اپنی انکوائری، سپورٹ درخواست یا رائے کی تفصیل لکھیں…",
+      "privacyHint": "براہ کرم حساس بینک پاس ورڈ، OTP یا PAN نمبر شیئر نہ کریں۔",
+      "cooldownNotice": "وقفہ فعال ہے: آپ {{seconds}} سیکنڈ میں دوسرا پیغام بھیج سکتے ہیں۔",
+      "waitButton": "{{seconds}} سیکنڈ انتظار کریں",
+      "sendButton": "پیغام بھیجیں",
+      "submissionFailed": "ارسال ناکام ہو گیا",
+      "deliveryError": "فی الحال آپ کا پیغام نہیں بھیجا جا سکا۔ اپنا انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔"
+    },
+    "subjects": {
+      "General enquiry": "عمومی انکوائری",
+      "Support": "سپورٹ / مدد",
+      "Partnership": "شراکت داری",
+      "Feedback": "رائے / تجویز",
+      "Other": "دیگر"
+    },
+    "validation": {
+      "nameRequired": "براہ کرم اپنا نام درج کریں۔",
+      "nameMax": "نام {{max}} حروف یا اس سے کم ہونا چاہیے۔",
+      "emailRequired": "براہ کرم اپنا ای میل پتہ درج کریں۔",
+      "emailInvalid": "براہ کرم ایک درست ای میل پتہ درج کریں۔",
+      "subjectInvalid": "براہ کرم ایک درست موضوع منتخب کریں۔",
+      "messageRequired": "براہ کرم اپنا پیغام درج کریں۔",
+      "messageMax": "پیغام {{max}} حروف یا اس سے کم ہونا چاہیے۔"
+    },
+    "success": {
+      "toastTitle": "پیغام بھیج دیا گیا",
+      "toastDescription": "{{email}} پر تصدیقی ای میل بھیج دی گئی ہے۔",
+      "heading": "پیغام موصول ہوا",
+      "body": "{{subject}} کے حوالے سے ApnaChit سے رابطہ کرنے کا شکریہ۔ آپ کی انکوائری درج کر لی گئی ہے۔",
+      "confirmationSent": "{{email}} پر تصدیقی ای میل بھیج دی گئی ہے۔",
+      "sendAnother": "ایک اور پیغام بھیجیں",
+      "sendAnotherCountdown": "ایک اور پیغام بھیجیں ({{seconds}} سیکنڈ)"
+    },
+    "infoPanel": {
+      "ariaLabel": "براہ راست رابطے کی معلومات",
+      "heading": "رابطے کی معلومات",
+      "address": "پتہ",
+      "phone": "فون",
+      "email": "ای میل",
+      "workingHours": "اوقات کار",
+      "connect": "جڑیں",
+      "notPublished": "براہ راست فون، ای میل اور دفتر کی تفصیلات ابھی شائع نہیں کی گئیں۔ براہ راست پیغام بھیجنے کے لیے اس صفحے کا فارم استعمال کریں۔"
+    }
+  },
+  "about": {
+    "title": "ApnaChit کے بارے میں",
+    "description": "ہمارے مشن، طریقہ کار اور ApnaChit شفاف چٹ فنڈ ریکارڈ میں کیسے مدد کرتا ہے، اس کی تفصیلات جلد یہاں شائع کی جائیں گی۔",
+    "notFoundTitle": "صفحہ نہیں ملا",
+    "notFoundDescription": "آپ کا مطلوبہ صفحہ موجود نہیں ہے۔ ہوم پیج پر واپس جائیں یا چٹ فنڈ معاون کھولیں۔",
+    "dashboardNotFoundDescription": "آپ کا مطلوبہ ڈیش بورڈ سیکشن موجود نہیں ہے۔",
+    "backToLabel": "{{label}} پر واپس جائیں",
+    "returnHome": "ہوم پر واپس جائیں",
+    "openAssistant": "معاون کھولیں"
+  },
+  "kyc": {
+    "title": "KYC تصدیق",
+    "subtitle": "چٹ فنڈ گروپ رکنیت، اقساط، ادائیگیوں اور منتظم اوزاروں کو کھولنے کے لیے شناخت اور بینک تصدیق مکمل کریں۔",
+    "banner": {
+      "regionLabel": "KYC تصدیق بینر",
+      "pendingTitle": "KYC تصدیق زیر جائزہ ہے",
+      "needsMoreInfoTitle": "کارروائی درکار: مزید KYC معلومات طلب کی گئی ہیں",
+      "rejectedTitle": "KYC تصدیق منظور نہیں ہوئی",
+      "defaultTitle": "تصدیق مکمل کریں",
+      "pendingDesc": "آپ کی KYC دستاویزات کا جائزہ لیا جا رہا ہے۔ منظوری کے بعد گروپ میں شمولیت، ادائیگیاں اور انتظام کھل جائے گا۔",
+      "needsMoreInfoDesc": "ایڈمنسٹریٹر نے مزید معلومات یا دوبارہ دستاویزات اپ لوڈ کرنے کو کہا ہے۔ مکمل رسائی کے لیے اپنا KYC اپ ڈیٹ کریں۔",
+      "rejectedDesc": "براہ کرم ایڈمن کے تبصرے دیکھیں اور اپنا KYC دوبارہ جمع کرائیں۔",
+      "defaultDesc": "گروپس میں شامل ہونے، اقساط ادا کرنے یا گروپس چلانے سے پہلے لازمی KYC تصدیق مکمل کریں۔",
+      "viewStatus": "حالت دیکھیں",
+      "viewKycStatus": "KYC حالت دیکھیں",
+      "updateKyc": "KYC اپ ڈیٹ کریں",
+      "updateKycDocs": "KYC دستاویزات اپ ڈیٹ کریں",
+      "resubmitKyc": "KYC دوبارہ جمع کرائیں",
+      "completeVerification": "تصدیق مکمل کریں"
+    },
+    "gate": {
+      "heading": "KYC تصدیق لازمی ہے",
+      "pendingMsg": "آپ کی KYC تصدیق فی الحال زیر جائزہ ہے۔ منظوری کے بعد آپ {{action}} کر سکیں گے۔",
+      "needsMoreInfoMsg": "ایڈمن نے مزید KYC معلومات یا واضح دستاویزات مانگی ہیں۔ {{action}} سے پہلے اپنا KYC اپ ڈیٹ کریں۔",
+      "rejectedMsg": "آپ کی گزشتہ KYC درخواست منظور نہیں ہوئی۔ {{action}} کے لیے براہ کرم KYC دوبارہ جمع کرائیں۔",
+      "defaultMsg": "{{action}} سے پہلے لازمی KYC تصدیق مکمل کریں۔"
+    },
+    "steps": {
+      "personal": "ذاتی تفصیلات",
+      "identity": "شناختی ثبوت",
+      "bank": "بینک تفصیلات",
+      "roleDetails": "کردار اور نامزد",
+      "documents": "دستاویزات اپ لوڈ",
+      "review": "جائزہ اور جمع کرائیں"
+    },
+    "fields": {
+      "applyingAs": "درخواست کی قسم",
+      "memberRole": "چٹ فنڈ رکن",
+      "organizerRole": "چٹ فنڈ منتظم (فورمین)",
+      "fullName": "پورا قانونی نام",
+      "dateOfBirth": "تاریخ پیدائش",
+      "phone": "موبائل نمبر",
+      "address": "رہائشی پتہ",
+      "city": "شہر",
+      "state": "ریاست",
+      "pincode": "پن کوڈ",
+      "aadhaarNumber": "Aadhaar نمبر (12 ہندسے)",
+      "panNumber": "PAN نمبر (10 حروف)",
+      "bankHolderName": "اکاؤنٹ ہولڈر کا نام",
+      "bankName": "بینک کا نام",
+      "bankAccountNumber": "بینک اکاؤنٹ نمبر",
+      "bankIfsc": "IFSC کوڈ",
+      "firmName": "چٹ فنڈ / فرم کا نام",
+      "registrationNumber": "چٹ فنڈز ایکٹ رجسٹریشن نمبر",
+      "gstNumber": "GSTIN (اختیاری)",
+      "officeAddress": "رجسٹرڈ دفتر کا پتہ",
+      "yearsOfExperience": "تجربے کے سال",
+      "occupation": "پیشہ",
+      "incomeRange": "سالانہ آمدنی کی حد",
+      "nomineeName": "نامزد شخص کا پورا نام",
+      "nomineeRelationship": "نامزد سے رشتہ",
+      "nomineePhone": "نامزد کا فون نمبر",
+      "references": "شخصی / کاروباری حوالے"
+    },
+    "docs": {
+      "aadhaarPdf": "Aadhaar کارڈ (PDF)",
+      "panPdf": "PAN کارڈ (PDF)",
+      "selfiePhoto": "پاسپورٹ فوٹو / سیلفی (JPG/PNG)",
+      "addressProofPdf": "پتے کا ثبوت (PDF)",
+      "bankProofPdf": "بینک اسٹیٹمنٹ / منسوخ چیک (PDF)",
+      "registrationCertPdf": "چٹ فنڈ رجسٹریشن سرٹیفکیٹ (PDF)"
+    },
+    "statusCards": {
+      "approvedTitle": "KYC منظور ہو گئی",
+      "approvedDesc": "آپ کی شناخت اور بینک تفصیلات کی تصدیق ہو چکی ہے۔ اب آپ کو ApnaChit کی تمام سہولیات تک رسائی حاصل ہے۔",
+      "submittedOn": "{{date}} کو جمع کرایا گیا",
+      "reviewedOn": "{{date}} کو جائزہ لیا گیا",
+      "adminNotes": "ایڈمنسٹریٹر کی رائے",
+      "requestedDocs": "دوبارہ اپ لوڈ کے لیے مطلوب دستاویزات",
+      "submitKyc": "KYC تصدیق جمع کرائیں",
+      "resubmitBtn": "KYC تصدیق دوبارہ جمع کرائیں",
+      "submittedToastTitle": "KYC جمع ہو گئی",
+      "submittedToastDesc": "آپ کی KYC درخواست ایڈمنسٹریٹر کے جائزے کے لیے بھیج دی گئی ہے۔"
+    },
+    "becomeOrganizer": {
+      "title": "چٹ فنڈ منتظم (فورمین) بنیں",
+      "subtitle": "چٹ گروپس بنانے، ارکان شامل کرنے، ماہانہ وصولی ٹریک کرنے اور نیلامی منعقد کرنے کے لیے درخواست دیں۔",
+      "submitBtn": "منتظم درخواست جمع کرائیں",
+      "submittedToastTitle": "درخواست جمع ہو گئی",
+      "submittedToastDesc": "آپ کی منتظم درخواست اب ایڈمنسٹریٹر کے پاس زیر جائزہ ہے۔"
+    }
+  },
+  "dashboard": {
+    "workspaces": {
+      "memberPortal": "رکن پورٹل",
+      "memberDashboard": "رکن ڈیش بورڈ",
+      "memberOverview": "رکن کا خلاصہ",
+      "organizerWorkspace": "منتظم ورک اسپیس",
+      "organizerDashboard": "منتظم ڈیش بورڈ",
+      "organizerOverview": "منتظم کا خلاصہ",
+      "adminConsole": "ایڈمن کنسول",
+      "adminOverview": "ایڈمن خلاصہ",
+      "kycVerification": "KYC تصدیق",
+      "organizerApplication": "منتظم درخواست"
+    },
+    "nav": {
+      "overview": "خلاصہ",
+      "platformOverview": "پلیٹ فارم خلاصہ",
+      "myGroups": "میرے گروپس",
+      "browseGroups": "گروپس دیکھیں",
+      "groupDetails": "گروپ کی تفصیلات",
+      "manageGroup": "گروپ کا انتظام",
+      "details": "تفصیلات",
+      "payments": "ادائیگیاں",
+      "payouts": "انعامی ادائیگیاں",
+      "joinRequests": "شمولیت کی درخواستیں",
+      "collections": "وصولیاں",
+      "auctions": "نیلامیاں",
+      "gmail": "Gmail",
+      "profile": "پروفائل",
+      "kycVerification": "KYC تصدیق",
+      "users": "صارفین",
+      "organizerRequests": "منتظم کی درخواستیں",
+      "groups": "گروپس",
+      "allGroups": "تمام گروپس",
+      "contactMessages": "رابطہ پیغامات",
+      "emailLogs": "ای میل لاگز",
+      "assistantActivity": "معاون کی سرگرمی",
+      "siteStats": "سائٹ اعداد و شمار",
+      "becomeOrganizer": "منتظم بنیں"
+    },
+    "member": {
+      "overview": {
+        "activeGroups": "فعال گروپس",
+        "totalContributed": "کل جمع کردہ رقم",
+        "upcomingDue": "آئندہ واجب الادا",
+        "payoutsReceived": "موصولہ انعامی رقم",
+        "myGroupsHeading": "میرے چٹ گروپس",
+        "recentPaymentsHeading": "حالیہ اقساط",
+        "noGroupsTitle": "آپ ابھی کسی چٹ گروپ میں شامل نہیں ہوئے",
+        "noGroupsDesc": "KYC منظور ہونے کے بعد کھلے چٹ گروپس دیکھیں اور شمولیت کی درخواست بھیجیں۔",
+        "browseGroupsCta": "کھلے گروپس دیکھیں",
+        "nextDue": "اگلی مقررہ تاریخ: {{date}}"
+      },
+      "myGroups": {
+        "heading": "میرے چٹ گروپس",
+        "subtitle": "اپنی فعال رکنیت، زیر التواء درخواستیں اور ماہانہ شیڈول ٹریک کریں۔",
+        "tabs": {
+          "all": "سب",
+          "active": "فعال",
+          "pending": "زیر التواء"
+        },
+        "emptyTitle": "اس حصے میں کوئی گروپ نہیں ہے",
+        "emptyDesc": "شمولیت کی درخواست بھیجنے کے لیے کھلے چٹ گروپس دیکھیں۔",
+        "foremanLabel": "فورمین: {{name}}",
+        "chitValue": "چٹ مالیت",
+        "monthlySubscription": "ماہانہ قسط",
+        "duration": "مدت",
+        "startDate": "آغاز کی تاریخ",
+        "openGroup": "گروپ کھولیں"
+      },
+      "browse": {
+        "heading": "کھلے چٹ گروپس دیکھیں",
+        "subtitle": "گروپ کی مالیت، ماہانہ قسط اور فورمین کمیشن کا جائزہ لیں اور شمولیت کی درخواست کریں۔",
+        "searchPlaceholder": "گروپ کے نام یا فورمین سے تلاش کریں…",
+        "requestToJoin": "شمولیت کی درخواست کریں",
+        "requestSent": "درخواست زیر التواء",
+        "alreadyMember": "فعال رکن",
+        "requestSuccessTitle": "شمولیت کی درخواست جمع ہو گئی",
+        "requestSuccessDesc": "فورمین {{name}} کے لیے آپ کی رکنیت کی درخواست کا جائزہ لیں گے۔",
+        "kycAction": "چٹ گروپ میں شمولیت کی درخواست کرنا",
+        "emptyTitle": "فی الحال کوئی کھلا گروپ نہیں ہے",
+        "emptyDesc": "بعد میں دوبارہ دیکھیں یا اپنے فورمین سے نیا چٹ گروپ کھولنے کو کہیں۔"
+      },
+      "payments": {
+        "heading": "میری اقساط کی ادائیگیاں",
+        "subtitle": "تمام گروپس میں اپنی ماہانہ اقساط، ادائیگی کے طریقے اور رسیدیں دیکھیں۔",
+        "totalPaid": "کل ادا شدہ",
+        "pendingAmount": "زیر التواء / میعاد گزر چکی",
+        "paidCount": "ادا شدہ اقساط",
+        "emptyTitle": "ابھی کوئی قسط ریکارڈ نہیں ہے",
+        "emptyDesc": "آپ کے گروپ فورمین کے درج کردہ ریکارڈ یہاں نظر آئیں گے۔"
+      },
+      "payouts": {
+        "heading": "میری انعامی ادائیگیاں",
+        "subtitle": "نیلامی کی جیت، انعامی رقم کی تقسیم اور تصفیہ کی تاریخیں ٹریک کریں۔",
+        "totalReceived": "کل موصولہ رقم",
+        "pendingPayouts": "زیر التواء / زیر عمل",
+        "emptyTitle": "ابھی کوئی انعامی ادائیگی درج نہیں ہے",
+        "emptyDesc": "جب آپ ماہانہ چٹ نیلامی جیتیں گے تو آپ کی ادائیگی کی حالت یہاں نظر آئے گی۔"
+      },
+      "profile": {
+        "heading": "رکن پروفائل کی تفصیلات",
+        "subtitle": "اپنے ApnaChit ڈیٹا بیس پروفائل میں ذاتی، پتہ اور نامزد ریکارڈ محفوظ رکھیں۔",
+        "personalSection": "ذاتی اور رابطے کی تفصیلات",
+        "addressSection": "رہائشی پتہ",
+        "nomineeSection": "نامزد کی تفصیلات",
+        "fullNameLabel": "پورا نام",
+        "fullNamePlaceholder": "آپ کا پورا نام",
+        "phoneLabel": "فون نمبر",
+        "phoneHint": "قسط کی یاد دہانی کے لیے گروپ فورمین استعمال کرتے ہیں۔",
+        "dobLabel": "تاریخ پیدائش",
+        "occupationLabel": "پیشہ",
+        "occupationPlaceholder": "مثلاً سافٹ ویئر انجینئر، کاروباری مالک",
+        "emailLabel": "ای میل پتہ",
+        "emailHint": "اکاؤنٹ ای میل (ناقابل تبدیلی)",
+        "roleLabel": "اکاؤنٹ کردار",
+        "roleHint": "کردار صرف ایڈمنسٹریٹر تبدیل کر سکتا ہے",
+        "streetLabel": "گلی / مکان کا پتہ",
+        "streetPlaceholder": "فلیٹ / مکان نمبر، گلی، محلہ",
+        "cityLabel": "شہر",
+        "stateLabel": "ریاست",
+        "pincodeLabel": "پن کوڈ",
+        "nomineeNameLabel": "نامزد کا پورا نام",
+        "nomineeNamePlaceholder": "نامزد کا نام",
+        "nomineeRelLabel": "رشتہ",
+        "nomineeRelPlaceholder": "شریک حیات، والدین، بہن بھائی",
+        "nomineePhoneLabel": "نامزد کا فون",
+        "memberSince": "{{date}} سے رکن",
+        "saveToDatabase": "ڈیٹا بیس میں محفوظ کریں",
+        "savedTitle": "پروفائل ڈیٹا بیس میں محفوظ ہو گئی",
+        "savedDesc": "آپ کی رکن پروفائل کی تفصیلات ApnaChit میں اپ ڈیٹ ہو گئی ہیں۔",
+        "updateFailed": "اپ ڈیٹ ناکام رہا",
+        "nameRequiredTitle": "پورا نام درکار ہے",
+        "nameRequiredDesc": "محفوظ کرنے سے پہلے براہ کرم اپنا پورا نام درج کریں۔",
+        "invalidPinTitle": "غلط پن کوڈ",
+        "invalidPinDesc": "براہ کرم 6 ہندسوں کا درست بھارتی پن کوڈ درج کریں یا خالی چھوڑ دیں۔",
+        "displayPrefsHeading": "زبان اور اعداد کی نمایش",
+        "nativeNumeralsLabel": "مقامی ہندسے استعمال کریں",
+        "nativeNumeralsDesc": "معیاری اعداد (0–9) کے بجائے اپنی منتخب کردہ بھارتی زبان کے مقامی ہندسوں میں کرنسی، اعداد اور تاریخیں دکھائیں۔ مثال: {{sample}}۔",
+        "nativeNumeralsEnabled": "مقامی ہندسے فعال ہو گئے",
+        "nativeNumeralsDisabled": "معیاری ہندسے (0–9) فعال ہو گئے",
+        "emailNotifHeading": "ای میل اطلاعات",
+        "emailNotifDesc": "{{email}} پر قسط کی رسیدیں اور مقررہ تاریخ کی یاد دہانیاں حاصل کریں۔ ضروری اکاؤنٹ، KYC اور سیکیورٹی ای میلز ہمیشہ بھیجی جاتی ہیں۔",
+        "emailNotifToggleSr": "ای میل اطلاعات تبدیل کریں",
+        "emailNotifEnabledTitle": "ای میل اطلاعات فعال ہو گئیں",
+        "emailNotifEnabledDesc": "آپ کو ای میل کے ذریعے قسط کی رسیدیں اور یاد دہانیاں موصول ہوں گی۔",
+        "emailNotifPausedTitle": "اختیاری ای میل اطلاعات روک دی گئیں",
+        "emailNotifPausedDesc": "ادائیگی کی رسیدیں اور یاد دہانیاں روک دی گئی ہیں۔ ضروری اکاؤنٹ اور KYC ای میلز جاری رہیں گی۔",
+        "prefUpdateFailed": "ترجیح اپ ڈیٹ ناکام رہی",
+        "becomeOrganizerHeading": "منتظم (فورمین) بنیں",
+        "becomeOrganizerDesc": "چٹ گروپس بنانے، ارکان منظور کرنے، وصولی اور ماہانہ نیلامیوں کا انتظام کرنے کے لیے منتظم رسائی کی درخواست کریں۔",
+        "pendingReviewTitle": "درخواست زیر جائزہ ہے",
+        "pendingReviewDesc": "{{businessName}} کے لیے {{date}} کو جمع کرائی گئی۔",
+        "applyOrganizerCta": "منتظم بننے کے لیے درخواست دیں"
+      }
+    },
+    "organizer": {
+      "overview": {
+        "totalGroups": "زیر انتظام گروپس",
+        "activeMembers": "فعال ارکان",
+        "pendingRequests": "زیر التواء درخواستیں",
+        "totalCollected": "کل وصولی",
+        "createGroup": "نیا گروپ بنائیں"
+      },
+      "groups": {
+        "heading": "میرے چٹ گروپس",
+        "createGroup": "گروپ بنائیں",
+        "editGroup": "گروپ میں ترمیم کریں",
+        "groupName": "گروپ کا نام",
+        "chitValue": "چٹ مالیت (₹)",
+        "totalMembers": "کل ارکان",
+        "durationMonths": "مدت (مہینے)",
+        "monthlySubscription": "ماہانہ قسط (₹)",
+        "commissionPercent": "فورمین کمیشن (%)",
+        "startDate": "آغاز کی تاریخ",
+        "status": "حالت",
+        "emptyTitle": "ابھی کوئی چٹ گروپ نہیں بنایا گیا",
+        "emptyDesc": "ارکان شامل کرنے اور ماہانہ نیلامی ٹریک کرنے کے لیے اپنا پہلا چٹ گروپ بنائیں۔"
+      },
+      "requests": {
+        "heading": "ارکان کی شمولیت کی درخواستیں",
+        "subtitle": "اپنے چٹ گروپس میں رکنیت کی درخواستوں کا جائزہ لیں اور منظور یا مسترد کریں۔",
+        "emptyTitle": "کوئی زیر التواء درخواست نہیں ہے",
+        "emptyDesc": "نئے ارکان کی درخواستیں یہاں خودکار طور پر نظر آئیں گی۔"
+      },
+      "collections": {
+        "heading": "ماہانہ وصولیاں",
+        "subtitle": "ارکان کی ماہانہ اقساط کی ادائیگیاں درج کریں اور جانچیں۔",
+        "recordInstallment": "ادائیگی درج کریں"
+      },
+      "auctions": {
+        "heading": "چٹ نیلامیاں",
+        "subtitle": "ماہانہ نیلامی کی بولیاں درج کریں، فورمین کمیشن، فی رکن منافع اور خالص ادائیگی کا حساب لگائیں۔",
+        "recordAuction": "نیلامی درج کریں",
+        "winner": "فاتح رکن",
+        "bidAmount": "بولی / رعایت کی رقم (₹)",
+        "dividendPerMember": "منافع / رکن",
+        "netPayout": "خالص انعامی ادائیگی"
+      },
+      "payouts": {
+        "heading": "انعامی ادائیگیاں",
+        "subtitle": "ماہانہ نیلامی کے فاتحین کو انعامی رقم کی تقسیم ٹریک اور درج کریں۔",
+        "recordPayout": "ادائیگی درج کریں"
+      }
+    },
+    "admin": {
+      "overview": {
+        "totalUsers": "کل صارفین",
+        "pendingKyc": "زیر التواء KYC جائزے",
+        "pendingOrganizers": "منتظم درخواستیں",
+        "totalGroups": "کل چٹ گروپس",
+        "contactEnquiries": "کھلی انکوائریاں"
+      },
+      "users": {
+        "heading": "پلیٹ فارم صارفین",
+        "subtitle": "رکن اکاؤنٹس، کردار، KYC حالت منظم کریں اور ریکارڈ Google Sheets میں سنک کریں۔"
+      },
+      "kyc": {
+        "heading": "KYC تصدیق قطار",
+        "subtitle": "جمع کرائی گئی شناختی دستاویزات اور بینک تفصیلات کا جائزہ لیں اور منظور، مسترد یا مزید معلومات طلب کریں۔"
+      },
+      "organizerRequests": {
+        "heading": "منتظم درخواستیں",
+        "subtitle": "فورمین اختیارات کے لیے درخواست دینے والے تصدیق شدہ ارکان کو منظور یا مسترد کریں۔"
+      },
+      "groups": {
+        "heading": "تمام چٹ گروپس",
+        "subtitle": "پلیٹ فارم کے تمام چٹ گروپس کی نگرانی کریں اور ضرورت پڑنے پر معطل کریں۔"
+      },
+      "contact": {
+        "heading": "رابطہ انکوائریاں",
+        "subtitle": "آنے والے سپورٹ، شراکت داری اور رائے کے پیغامات کو منظم کریں۔"
+      },
+      "emails": {
+        "heading": "ٹرانزیکشنل ای میل لاگز",
+        "subtitle": "Cloud Functions کے ذریعے بھیجی گئی ای میلز کی ترسیل کی حالت دیکھیں اور ناکام ای میلز دوبارہ بھیجیں۔"
+      },
+      "assistant": {
+        "heading": "معاون کی سرگرمی",
+        "subtitle": "صارفین کے محفوظ شدہ چٹ فنڈ معاون سیشنز کا خلاصہ۔"
+      },
+      "stats": {
+        "heading": "عوامی ہوم پیج اعداد و شمار",
+        "subtitle": "ApnaChit ہوم پیج پر دکھائے جانے والے لائیو اعداد و شمار شائع کریں۔",
+        "autoCompute": "Firestore سے خودکار حساب لگائیں",
+        "saveStats": "اعداد و شمار شائع کریں"
+      }
+    },
+    "sheets": {
+      "memberTitle": "Google Sheets پروفائل سنک",
+      "memberSubtitle": "اپنی رکن پروفائل کی لائیو کاپی براہ راست اپنی Google Sheet میں محفوظ کریں۔",
+      "adminTitle": "Google Sheets رکن ڈائریکٹری سنک",
+      "adminSubtitle": "تمام رکن پروفائل ریکارڈ اپنے Google Drive کی Google Sheet میں برآمد اور سنک کریں۔",
+      "connectButton": "Google Sheets منسلک کریں",
+      "reconnectButton": "Google دوبارہ منسلک کریں",
+      "createAndSync": "Google Sheet بنائیں اور سنک کریں",
+      "syncNow": "Google Sheet میں سنک کریں",
+      "openSheet": "Google Sheet کھولیں",
+      "lastSynced": "آخری سنک {{date}}"
+    },
+    "gmail": {
+      "heading": "Gmail ورک اسپیس",
+      "subtitle": "اپنے منسلک Google اکاؤنٹ کے ذریعے ApnaChit سے متعلق ای میلز پڑھیں اور بھیجیں۔",
+      "connectButton": "Gmail منسلک کریں",
+      "composeButton": "ای میل لکھیں",
+      "inbox": "ان باکس",
+      "sent": "بھیجے گئے"
+    }
+  },
+  "errors": {
+    "genericTitle": "ڈیٹا لوڈ نہیں ہو سکا",
+    "boundaryTitle": "کچھ غلط ہو گیا",
+    "boundaryDefault": "ApnaChit لوڈ کرتے وقت غیر متوقع خرابی پیش آئی۔",
+    "gemini": {
+      "notConfigured": "Gemini API کلید ترتیب نہیں دی گئی ہے",
+      "badRequest": "درخواست غلط تھی",
+      "unauthorized": "Gemini API کلید غائب، غلط یا محدود ہے",
+      "notFound": "AI ماڈل دستیاب نہیں ہے",
+      "rateLimited": "بہت زیادہ درخواستیں یا کوٹہ ختم ہو گیا۔ براہ کرم انتظار کر کے دوبارہ کوشش کریں",
+      "serverError": "AI سروس عارضی طور پر دستیاب نہیں ہے",
+      "networkError": "نیٹ ورک کی خرابی"
+    }
+  }
+}

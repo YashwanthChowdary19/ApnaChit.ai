@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { AlertCircle, RefreshCw } from 'lucide-react';
 import { Button } from './Button';
 
@@ -21,14 +22,18 @@ export interface ErrorStateProps {
  * Accessible error state with explicit icon + label signaling and optional Retry button.
  */
 export function ErrorState({
-  title = 'Unable to load data',
+  title,
   message,
   details,
   onRetry,
-  retryLabel = 'Retry',
+  retryLabel,
   compact = false,
   className = '',
 }: ErrorStateProps) {
+  const { t } = useTranslation(['common', 'errors']);
+  const resolvedTitle = title ?? t('errors:genericTitle');
+  const resolvedRetryLabel = retryLabel ?? t('common:actions.retry');
+
   if (compact) {
     return (
       <div
@@ -44,12 +49,12 @@ export function ErrorState({
           <AlertCircle className="h-4 w-4 text-red-700 shrink-0 mt-0.5" aria-hidden="true" />
           <div className="min-w-0">
             <div>
-              <span className="font-semibold text-red-950">{title}: </span>
+              <span className="font-semibold text-red-950">{resolvedTitle}: </span>
               <span className="text-red-800">{message}</span>
             </div>
             {details && (
               <p className="mt-1 text-xs text-red-700/85 break-words font-mono">
-                Details: {details}
+                {t('common:detailsPrefix')} {details}
               </p>
             )}
           </div>
@@ -62,7 +67,7 @@ export function ErrorState({
             leftIcon={<RefreshCw className="h-3.5 w-3.5" />}
             className="border-red-300 text-red-900 hover:bg-red-100/70"
           >
-            {retryLabel}
+            {resolvedRetryLabel}
           </Button>
         )}
       </div>
@@ -82,8 +87,12 @@ export function ErrorState({
       <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 text-red-700">
         <AlertCircle className="h-5 w-5" aria-hidden="true" />
       </div>
-      <h3 className="font-display text-base font-semibold text-red-950">{title}</h3>
-      <p className="mt-1.5 text-sm text-red-800 max-w-md mx-auto leading-relaxed">{message}</p>
+      <h3 className="font-display text-base font-semibold text-red-950">
+        {resolvedTitle}
+      </h3>
+      <p className="mt-1.5 text-sm text-red-800 max-w-md mx-auto leading-relaxed">
+        {message}
+      </p>
       {onRetry && (
         <div className="mt-4">
           <Button
@@ -93,7 +102,7 @@ export function ErrorState({
             leftIcon={<RefreshCw className="h-3.5 w-3.5" />}
             className="border-red-300 text-red-900 hover:bg-red-100/70"
           >
-            {retryLabel}
+            {resolvedRetryLabel}
           </Button>
         </div>
       )}

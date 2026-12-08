@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Check, ExternalLink, X } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
@@ -13,7 +14,7 @@ import {
   subscribeAllUsers,
   subscribeOrganizerRequests,
 } from '../../lib/dashboardApi';
-import { formatDate } from '../../lib/format';
+import { formatDate, formatNumber, useFormatSettings } from '../../lib/format';
 import type {
   KycStatus,
   OrganizerRequest,
@@ -22,6 +23,9 @@ import type {
 } from '../../types/dashboard';
 
 export function AdminOrganizerRequestsPage() {
+  const { t } = useTranslation(['dashboard', 'kyc', 'common', 'errors']);
+  useFormatSettings();
+
   const { showToast } = useToast();
   const [requests, setRequests] = useState<OrganizerRequest[]>([]);
   const [users, setUsers] = useState<UserProfile[]>([]);
@@ -97,20 +101,16 @@ export function AdminOrganizerRequestsPage() {
         variant: 'success',
         title:
           pendingDecision.decision === 'approved'
-            ? 'Organizer approved'
-            : 'Application rejected',
-        description:
-          pendingDecision.decision === 'approved'
-            ? `${pendingDecision.request.name} now has the Organizer role.`
-            : `${pendingDecision.request.name}'s organizer request was rejected.`,
+            ? t('common:status.approved')
+            : t('common:status.rejected'),
+        description: pendingDecision.request.name,
       });
       setPendingDecision(null);
     } catch (err) {
       showToast({
         variant: 'error',
-        title: 'Action failed',
-        description:
-          err instanceof Error ? err.message : 'Unable to review request.',
+        title: t('dashboard:member.profile.updateFailed'),
+        description: err instanceof Error ? err.message : t('errors:genericTitle'),
       });
     } finally {
       setIsUpdating(false);
@@ -120,7 +120,7 @@ export function AdminOrganizerRequestsPage() {
   const columns: DataTableColumn<OrganizerRequest>[] = [
     {
       key: 'applicant',
-      header: 'Applicant',
+      header: t('kyc:fields.fullName'),
       sortValue: (r) => r.name,
       render: (r) => (
         <div>
@@ -132,17 +132,18 @@ export function AdminOrganizerRequestsPage() {
     },
     {
       key: 'business',
-      header: 'Business / Chit Firm',
+      header: t('kyc:fields.firmName'),
       sortValue: (r) => r.businessName,
       render: (r) => (
         <div>
           <p className="font-medium text-slate-900">{r.businessName}</p>
           <p className="text-xs text-slate-500 font-mono">
-            Reg: {r.registrationNumber || '—'}
+            {r.registrationNumber || t('common:notAvailable')}
           </p>
           {r.yearsOfExperience !== null && (
             <p className="text-xs text-slate-500">
-              {r.yearsOfExperience} yrs exp{r.gstNumber ? ` · GST ${r.gstNumber}` : ''}
+              {t('kyc:fields.yearsOfExperience')}: {formatNumber(r.yearsOfExperience)}
+              {r.gstNumber ? ` · ${r.gstNumber}` : ''}
             </p>
           )}
         </div>
@@ -150,7 +151,7 @@ export function AdminOrganizerRequestsPage() {
     },
     {
       key: 'kyc',
-      header: 'KYC Status',
+      header: t('dashboard:nav.kycVerification'),
       sortValue: (r) => kycStatusByUid.get(r.userId) ?? 'not_submitted',
       render: (r) => {
         const kycStatus = kycStatusByUid.get(r.userId) ?? 'not_submitted';
@@ -162,7 +163,7 @@ export function AdminOrganizerRequestsPage() {
                 to={`/admin/kyc?uid=${encodeURIComponent(r.userId)}`}
                 className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 hover:text-brand-800 hover:underline underline-offset-2"
               >
-                <span>View KYC</span>
+                <span>{t('kyc:banner.viewKycStatus')}</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
               </Link>
             </div>
@@ -172,7 +173,7 @@ export function AdminOrganizerRequestsPage() {
     },
     {
       key: 'createdAt',
-      header: 'Submitted',
+      header: t('dashboard:organizer.groups.startDate'),
       sortValue: (r) => r.createdAt,
       render: (r) => (
         <span className="font-mono tabular-nums text-xs text-slate-600">
@@ -182,26 +183,25 @@ export function AdminOrganizerRequestsPage() {
     },
     {
       key: 'status',
-      header: 'Request Status',
+      header: t('dashboard:organizer.groups.status'),
       sortValue: (r) => r.status,
       render: (r) => <StatusBadge status={r.status} />,
     },
     {
       key: 'actions',
-      header: 'Decision',
+      header: '',
       align: 'right',
       render: (r) => {
         if (r.status !== 'pending') {
-          return <span className="text-xs text-slate-400">Reviewed</span>;
+          return <StatusBadge status={r.status} />;
         }
         const applicantKycStatus = kycStatusByUid.get(r.userId) ?? 'not_submitted';
         const kycApproved = applicantKycStatus === 'approved';
-        const disabledTooltip =
-          "Applicant's KYC must be approved before approving this organizer request.";
+        const disabledTooltip = t('kyc:gate.heading');
 
         return (
           <div className="flex flex-col items-end gap-1">
-            <div className="inline-flex items-center gap-2">
+            <div className="inline-flex flex-wrap items-center justify-end gap-2">
               <span
                 title={kycApproved ? undefined : disabledTooltip}
                 className="inline-block"
@@ -210,17 +210,13 @@ export function AdminOrganizerRequestsPage() {
                   variant="primary"
                   size="sm"
                   disabled={!kycApproved}
-                  aria-label={
-                    kycApproved
-                      ? `Approve ${r.name} as organizer`
-                      : `Approve disabled: ${disabledTooltip}`
-                  }
+                  aria-label={`${t('common:actions.approve')} ${r.name}`}
                   leftIcon={<Check className="h-3.5 w-3.5" />}
                   onClick={() =>
                     setPendingDecision({ request: r, decision: 'approved' })
                   }
                 >
-                  Approve
+                  {t('common:actions.approve')}
                 </Button>
               </span>
               <Button
@@ -231,12 +227,12 @@ export function AdminOrganizerRequestsPage() {
                   setPendingDecision({ request: r, decision: 'rejected' })
                 }
               >
-                Reject
+                {t('common:actions.reject')}
               </Button>
             </div>
             {!kycApproved && (
               <span className="text-[11px] text-amber-800">
-                Approve KYC first to enable
+                {t('kyc:gate.heading')}
               </span>
             )}
           </div>
@@ -247,10 +243,19 @@ export function AdminOrganizerRequestsPage() {
 
   return (
     <div className="space-y-5">
+      <div>
+        <h2 className="font-display text-lg font-semibold text-slate-950">
+          {t('dashboard:admin.organizerRequests.heading')}
+        </h2>
+        <p className="mt-1 text-sm text-slate-600">
+          {t('dashboard:admin.organizerRequests.subtitle')}
+        </p>
+      </div>
+
       {error && (
         <ErrorState
           compact
-          title="Unable to load organizer requests"
+          title={t('errors:genericTitle')}
           message={error}
         />
       )}
@@ -261,14 +266,14 @@ export function AdminOrganizerRequestsPage() {
         rowKey={(r) => r.id}
         isLoading={loading}
         searchable
-        searchPlaceholder="Search by applicant, business, or reg. no…"
+        searchPlaceholder={t('common:table.searchPlaceholder')}
         getSearchText={(r) =>
           `${r.name} ${r.email} ${r.phone} ${r.businessName} ${r.registrationNumber}`
         }
         headerActions={
           <div className="flex items-center gap-2">
             <label htmlFor="org-req-filter" className="text-xs font-medium text-slate-600">
-              Status:
+              {t('dashboard:organizer.groups.status')}:
             </label>
             <select
               id="org-req-filter"
@@ -276,22 +281,18 @@ export function AdminOrganizerRequestsPage() {
               onChange={(e) =>
                 setStatusFilter(e.target.value as 'all' | OrganizerRequestStatus)
               }
-              className={`${SELECT_CLASS} w-36 py-1.5 text-xs`}
+              className={`${SELECT_CLASS} min-w-[8.5rem] w-auto py-1.5 text-xs`}
             >
-              <option value="all">All</option>
-              <option value="pending">Pending</option>
-              <option value="approved">Approved</option>
-              <option value="rejected">Rejected</option>
+              <option value="all">{t('common:actions.all')}</option>
+              <option value="pending">{t('common:status.pending')}</option>
+              <option value="approved">{t('common:status.approved')}</option>
+              <option value="rejected">{t('common:status.rejected')}</option>
             </select>
           </div>
         }
-        emptyTitle="No organizer requests"
-        emptyDescription={
-          statusFilter === 'pending'
-            ? 'There are no pending organizer applications waiting for approval.'
-            : 'No organizer applications match the current filter.'
-        }
-        caption="Organizer role applications"
+        emptyTitle={t('common:table.noRecords')}
+        emptyDescription={t('dashboard:admin.organizerRequests.subtitle')}
+        caption={t('dashboard:admin.organizerRequests.heading')}
       />
 
       <ConfirmDialog
@@ -302,18 +303,18 @@ export function AdminOrganizerRequestsPage() {
         destructive={pendingDecision?.decision === 'rejected'}
         title={
           pendingDecision?.decision === 'approved'
-            ? 'Approve organizer request?'
-            : 'Reject organizer request?'
+            ? t('common:actions.approve')
+            : t('common:actions.reject')
         }
         description={
-          pendingDecision?.decision === 'approved'
-            ? `Approving ${pendingDecision.request.name} (${pendingDecision.request.businessName}) will set their role to "organizer", allowing them to create and manage chit groups.`
-            : pendingDecision
-              ? `Reject ${pendingDecision.request.name}'s application? Their role will remain "member".`
-              : ''
+          pendingDecision
+            ? `${pendingDecision.request.name} (${pendingDecision.request.businessName})`
+            : ''
         }
         confirmLabel={
-          pendingDecision?.decision === 'approved' ? 'Approve & promote' : 'Reject'
+          pendingDecision?.decision === 'approved'
+            ? t('common:actions.approve')
+            : t('common:actions.reject')
         }
       />
     </div>

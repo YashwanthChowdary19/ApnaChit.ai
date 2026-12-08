@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   FileText,
   Inbox,
@@ -29,7 +30,7 @@ import { Skeleton } from './Skeleton';
 import { Tabs, type TabItem } from './Tabs';
 import { useToast } from './Toast';
 import { useAuth } from '../hooks/useAuth';
-import { formatDateTime, formatIndianNumber, formatSessionDate } from '../lib/format';
+import { formatDateTime, formatIndianNumber, formatSessionDate, useFormatSettings } from '../lib/format';
 import {
   createGmailDraft,
   extractEmailAddress,
@@ -96,6 +97,8 @@ function emptyComposeForm(): ComposeFormState {
 }
 
 export function GmailWorkspace() {
+  const { t } = useTranslation(['dashboard', 'common']);
+  useFormatSettings();
   const {
     user,
     gmailAccessToken,
@@ -107,6 +110,15 @@ export function GmailWorkspace() {
   const { showToast } = useToast();
   const location = useLocation();
   const navigate = useNavigate();
+
+  const folderTabs = useMemo<TabItem<FolderId>[]>(
+    () => [
+      { id: 'INBOX', label: t('dashboard:gmail.inbox'), icon: <Inbox className="h-4 w-4" /> },
+      { id: 'SENT', label: t('dashboard:gmail.sent'), icon: <Send className="h-4 w-4" /> },
+      ...FOLDER_TABS.slice(2),
+    ],
+    [t]
+  );
 
   const [profile, setProfile] = useState<GmailProfile | null>(null);
   const [activeFolder, setActiveFolder] = useState<FolderId>('INBOX');
@@ -483,18 +495,16 @@ export function GmailWorkspace() {
             </div>
 
             <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950">
-              Connect your Gmail account
+              {t('dashboard:gmail.heading')}
             </h2>
             <p className="mt-2.5 max-w-lg text-sm text-slate-600 leading-relaxed">
-              View ApnaChit receipts, KYC updates, and member conversations directly from
-              your dashboard. Compose, reply, save drafts, and organize emails without
-              leaving ApnaChit.
+              {t('dashboard:gmail.subtitle')}
             </p>
 
             {authError && (
               <div
                 role="alert"
-                className="mt-5 w-full rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-left text-sm text-red-800"
+                className="mt-5 w-full rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-start text-sm text-red-800"
               >
                 {authError}
               </div>
@@ -503,8 +513,8 @@ export function GmailWorkspace() {
             <div className="mt-6">
               <GoogleSignInButton
                 size="lg"
-                label="Connect Gmail with Google"
-                busyLabel="Connecting Gmail…"
+                label={t('dashboard:gmail.connectButton')}
+                busyLabel={t('common:actions.saving')}
                 onAction={handleConnectGmail}
               />
             </div>
@@ -578,7 +588,7 @@ export function GmailWorkspace() {
               leftIcon={<PenSquare className="h-4 w-4" />}
               onClick={() => handleOpenCompose()}
             >
-              Compose
+              {t('dashboard:gmail.composeButton')}
             </Button>
             <Button
               variant="secondary"
@@ -591,7 +601,7 @@ export function GmailWorkspace() {
               onClick={() => void loadProfileAndMessages(activeFolder, activeQuery)}
               disabled={loadingList}
             >
-              Refresh
+              {t('common:actions.refresh')}
             </Button>
             <Button
               variant="ghost"
@@ -606,7 +616,7 @@ export function GmailWorkspace() {
                 });
               }}
             >
-              Disconnect
+              {t('common:nav.signOut')}
             </Button>
           </div>
         </div>
@@ -616,12 +626,12 @@ export function GmailWorkspace() {
       <Card padding="none" className="overflow-hidden">
         <div className="px-4 pt-3 sm:px-5">
           <Tabs
-            items={FOLDER_TABS}
+            items={folderTabs}
             activeId={activeFolder}
             onChange={(nextFolder) => {
               setActiveFolder(nextFolder);
             }}
-            ariaLabel="Gmail folders"
+            ariaLabel={t('dashboard:gmail.heading')}
           />
         </div>
 
@@ -634,30 +644,30 @@ export function GmailWorkspace() {
           >
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
                 aria-hidden="true"
               />
               <input
                 type="search"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Search Gmail (e.g. ApnaChit, is:unread, from:name@example.com)…"
-                aria-label="Search Gmail messages"
-                className="w-full rounded-xl border border-slate-300 bg-white pl-9 pr-9 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20"
+                placeholder={t('common:table.searchPlaceholder')}
+                aria-label={t('common:actions.search')}
+                className="w-full rounded-xl border border-slate-300 bg-white ps-9 pe-9 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={handleClearSearch}
-                  aria-label="Clear search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  aria-label={t('common:actions.clear')}
+                  className="absolute end-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               )}
             </div>
             <Button type="submit" variant="secondary" size="sm">
-              Search
+              {t('common:actions.search')}
             </Button>
           </form>
 
@@ -758,7 +768,7 @@ export function GmailWorkspace() {
                     type="button"
                     onClick={() => void handleOpenMessage(msg)}
                     className={[
-                      'w-full text-left px-4 py-3.5 sm:px-5 transition-colors cursor-pointer',
+                      'w-full text-start px-4 py-3.5 sm:px-5 transition-colors cursor-pointer',
                       'hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-700',
                       msg.isUnread ? 'bg-brand-50/35' : 'bg-white',
                     ].join(' ')}

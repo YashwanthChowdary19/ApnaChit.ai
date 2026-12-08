@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, Gavel, IndianRupee, Plus, UserPlus, Users } from 'lucide-react';
 import { getButtonClassName } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -8,9 +9,11 @@ import { Skeleton } from '../../components/Skeleton';
 import { StatCard } from '../../components/StatCard';
 import { StatusBadge } from '../../components/StatusBadge';
 import { useOrganizerPortfolioSummary } from '../../hooks/useOrganizerGroups';
-import { formatDate, formatIndianCurrency } from '../../lib/format';
+import { formatCurrency, formatDate, formatNumber, useFormatSettings } from '../../lib/format';
 
 export function OrganizerOverviewPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
   const { groups, metrics, loading, error, refresh } =
     useOrganizerPortfolioSummary();
 
@@ -19,47 +22,47 @@ export function OrganizerOverviewPage() {
       {error && (
         <ErrorState
           compact
-          title="Unable to load organizer metrics"
+          title={t('errors:genericTitle')}
           message={error}
           onRetry={refresh}
         />
       )}
 
       {/* 5 Organizer KPI Cards */}
-      <section aria-label="Organizer summary metrics">
+      <section aria-label={t('dashboard:workspaces.organizerOverview')}>
         <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-slate-200">
             <StatCard
-              label="My Groups"
+              label={t('dashboard:organizer.overview.totalGroups')}
               value={loading ? null : metrics.totalGroups}
               isLoading={loading}
-              helperText="Total created"
+              helperText={t('dashboard:nav.myGroups')}
             />
             <StatCard
-              label="Total Members"
+              label={t('dashboard:organizer.overview.activeMembers')}
               value={loading ? null : metrics.totalMembers}
               isLoading={loading}
-              helperText="Active subscribers"
+              helperText={t('common:status.active')}
             />
             <StatCard
-              label="Collections This Month"
+              label={t('dashboard:organizer.overview.totalCollected')}
               value={loading ? null : metrics.collectionsThisMonth}
               isCurrency
               isLoading={loading}
-              helperText="Recorded paid this month"
+              helperText={t('dashboard:nav.collections')}
             />
             <StatCard
-              label="Pending Dues"
+              label={t('dashboard:member.payments.pendingAmount')}
               value={loading ? null : metrics.pendingDues}
               isCurrency
               isLoading={loading}
-              helperText="Unpaid & partial balance"
+              helperText={t('common:status.pending')}
             />
             <StatCard
-              label="Upcoming Auctions"
+              label={t('dashboard:nav.auctions')}
               value={loading ? null : metrics.upcomingAuctions}
               isLoading={loading}
-              helperText="Current cycle pending"
+              helperText={t('common:status.pending')}
             />
           </div>
         </div>
@@ -75,10 +78,10 @@ export function OrganizerOverviewPage() {
                   id="organizer-groups-heading"
                   className="font-display text-base font-semibold text-slate-950"
                 >
-                  Your chit groups
+                  {t('dashboard:organizer.groups.heading')}
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Click any group to manage members, collections, auctions, and payouts
+                  {t('dashboard:nav.manageGroup')}
                 </p>
               </div>
               <Link
@@ -86,7 +89,7 @@ export function OrganizerOverviewPage() {
                 className={getButtonClassName({ variant: 'primary', size: 'sm' })}
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
-                <span>Manage groups</span>
+                <span>{t('dashboard:organizer.overview.createGroup')}</span>
               </Link>
             </div>
 
@@ -98,8 +101,8 @@ export function OrganizerOverviewPage() {
             ) : groups.length === 0 ? (
               <EmptyState
                 icon={<Users className="h-5 w-5" />}
-                title="No chit groups created yet"
-                description="Create your first chit group to start enrolling members and tracking monthly cycles."
+                title={t('dashboard:organizer.groups.emptyTitle')}
+                description={t('dashboard:organizer.groups.emptyDesc')}
                 className="py-10"
               >
                 <div className="flex justify-center">
@@ -108,7 +111,7 @@ export function OrganizerOverviewPage() {
                     className={getButtonClassName({ variant: 'primary', size: 'sm' })}
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
-                    <span>Create first group</span>
+                    <span>{t('dashboard:organizer.groups.createGroup')}</span>
                   </Link>
                 </div>
               </EmptyState>
@@ -127,8 +130,8 @@ export function OrganizerOverviewPage() {
                         {group.name}
                       </Link>
                       <p className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
-                        Chit {formatIndianCurrency(group.chitValue)} ·{' '}
-                        {formatIndianCurrency(group.monthlySubscription)}/mo · Starts{' '}
+                        {formatCurrency(group.chitValue)} ·{' '}
+                        {formatCurrency(group.monthlySubscription)} {t('common:units.perMonth')} ·{' '}
                         {formatDate(group.startDate)}
                       </p>
                     </div>
@@ -138,8 +141,8 @@ export function OrganizerOverviewPage() {
                         to={`/organizer/groups/${group.id}`}
                         className="text-xs font-medium text-brand-700 hover:text-brand-800 inline-flex items-center gap-1"
                       >
-                        <span>Open</span>
-                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{t('common:actions.open')}</span>
+                        <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
                       </Link>
                     </div>
                   </li>
@@ -154,10 +157,10 @@ export function OrganizerOverviewPage() {
           <Card padding="md">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-base font-semibold text-slate-950">
-                Pending join requests
+                {t('dashboard:organizer.overview.pendingRequests')}
               </h2>
               <span className="font-mono tabular-nums text-xs font-semibold rounded-md bg-brand-50 text-brand-800 px-2 py-0.5">
-                {loading ? '—' : metrics.pendingRequests.length}
+                {loading ? '—' : formatNumber(metrics.pendingRequests.length)}
               </span>
             </div>
 
@@ -167,7 +170,7 @@ export function OrganizerOverviewPage() {
               </div>
             ) : metrics.pendingRequests.length === 0 ? (
               <p className="mt-3 text-xs text-slate-500 leading-relaxed">
-                No pending member requests across your groups right now.
+                {t('dashboard:organizer.requests.emptyTitle')}
               </p>
             ) : (
               <ul className="mt-3 divide-y divide-slate-100">
@@ -192,14 +195,14 @@ export function OrganizerOverviewPage() {
                 })}
               >
                 <UserPlus className="h-4 w-4 text-brand-700" aria-hidden="true" />
-                <span>Review join requests</span>
+                <span>{t('dashboard:nav.joinRequests')}</span>
               </Link>
             </div>
           </Card>
 
           <Card padding="md">
             <h2 className="font-display text-base font-semibold text-slate-950">
-              Monthly operations
+              {t('dashboard:nav.collections')}
             </h2>
             <div className="mt-3 flex flex-col gap-2">
               <Link
@@ -213,9 +216,9 @@ export function OrganizerOverviewPage() {
               >
                 <span className="inline-flex items-center gap-2">
                   <IndianRupee className="h-4 w-4 text-accent-700" aria-hidden="true" />
-                  <span>Record collections</span>
+                  <span>{t('dashboard:organizer.collections.recordInstallment')}</span>
                 </span>
-                <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-slate-400 rtl:rotate-180" aria-hidden="true" />
               </Link>
               <Link
                 to="/organizer/auctions"
@@ -228,9 +231,9 @@ export function OrganizerOverviewPage() {
               >
                 <span className="inline-flex items-center gap-2">
                   <Gavel className="h-4 w-4 text-brand-700" aria-hidden="true" />
-                  <span>Log monthly auction</span>
+                  <span>{t('dashboard:organizer.auctions.recordAuction')}</span>
                 </span>
-                <ArrowRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-slate-400 rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
           </Card>

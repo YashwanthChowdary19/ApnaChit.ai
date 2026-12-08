@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { DataTable, type DataTableColumn } from '../../components/DataTable';
 import { ErrorState } from '../../components/ErrorState';
 import { KycGate } from '../../components/KycGate';
@@ -7,15 +8,17 @@ import {
   useMemberDashboardData,
   type MemberInstallmentRow,
 } from '../../hooks/useMemberDashboardData';
-import { formatDate, formatIndianCurrency } from '../../lib/format';
+import { formatCurrency, formatDate, useFormatSettings } from '../../lib/format';
 
 export function MemberPaymentsPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
   const { loading, error, refresh, installments } = useMemberDashboardData();
 
   const columns: DataTableColumn<MemberInstallmentRow>[] = [
     {
       key: 'groupName',
-      header: 'Group',
+      header: t('dashboard:organizer.groups.groupName'),
       sortValue: (row) => row.groupName,
       render: (row) => (
         <Link
@@ -28,39 +31,39 @@ export function MemberPaymentsPage() {
     },
     {
       key: 'month',
-      header: 'Month',
+      header: t('dashboard:member.myGroups.duration'),
       sortValue: (row) => row.month,
       render: (row) => (
         <span className="font-mono tabular-nums text-slate-700">
-          Month {row.month}
+          {t('common:units.monthNumber', { month: row.month })}
         </span>
       ),
     },
     {
       key: 'amountDue',
-      header: 'Amount Due',
+      header: t('dashboard:member.payments.pendingAmount'),
       align: 'right',
       sortValue: (row) => row.amountDue,
       render: (row) => (
         <span className="font-mono tabular-nums text-slate-700">
-          {formatIndianCurrency(row.amountDue)}
+          {formatCurrency(row.amountDue)}
         </span>
       ),
     },
     {
       key: 'amountPaid',
-      header: 'Amount Paid',
+      header: t('dashboard:member.payments.totalPaid'),
       align: 'right',
       sortValue: (row) => row.amountPaid,
       render: (row) => (
         <span className="font-mono tabular-nums font-semibold text-slate-950">
-          {formatIndianCurrency(row.amountPaid)}
+          {formatCurrency(row.amountPaid)}
         </span>
       ),
     },
     {
       key: 'paidAt',
-      header: 'Date',
+      header: t('dashboard:member.myGroups.startDate'),
       sortValue: (row) => row.paidAt ?? '',
       render: (row) => (
         <span className="font-mono tabular-nums text-slate-600">
@@ -70,24 +73,24 @@ export function MemberPaymentsPage() {
     },
     {
       key: 'paymentMode',
-      header: 'Mode',
+      header: 'UPI / Mode',
       render: (row) => <span className="text-slate-600">{row.paymentMode || '—'}</span>,
     },
     {
       key: 'status',
-      header: 'Status',
+      header: t('dashboard:organizer.groups.status'),
       sortValue: (row) => row.status,
       render: (row) => <StatusBadge status={row.status} />,
     },
   ];
 
   return (
-    <KycGate actionLabel="make installment payments">
+    <KycGate actionLabel={t('dashboard:nav.payments')}>
       <div className="space-y-5">
         {error && (
           <ErrorState
             compact
-            title="Unable to load payment history"
+            title={t('errors:genericTitle')}
             message={error}
             onRetry={refresh}
           />
@@ -99,13 +102,13 @@ export function MemberPaymentsPage() {
           rowKey={(row) => `${row.groupId}_${row.id}`}
           isLoading={loading}
           searchable
-          searchPlaceholder="Search by group, status, or mode…"
+          searchPlaceholder={t('common:table.searchPlaceholder')}
           getSearchText={(row) =>
             `${row.groupName} month ${row.month} ${row.status} ${row.paymentMode}`
           }
-          emptyTitle="No installment payments yet"
-          emptyDescription="Your monthly chit fund contributions recorded by group foremen will appear here."
-          caption="Member installment history"
+          emptyTitle={t('dashboard:member.payments.emptyTitle')}
+          emptyDescription={t('dashboard:member.payments.emptyDesc')}
+          caption={t('dashboard:member.payments.heading')}
         />
       </div>
     </KycGate>

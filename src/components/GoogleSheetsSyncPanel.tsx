@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   CheckCircle2,
   ExternalLink,
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { updateOwnGoogleSheetLink } from '../lib/firebase';
-import { formatDateTime } from '../lib/format';
+import { formatDateTime, useFormatSettings } from '../lib/format';
 import {
   createMemberProfilesSpreadsheet,
   extractSpreadsheetId,
@@ -45,6 +46,8 @@ export function GoogleSheetsSyncPanel({
   onBeforeSync,
   embedded = false,
 }: GoogleSheetsSyncPanelProps) {
+  const { t } = useTranslation(['dashboard', 'common']);
+  useFormatSettings();
   const {
     user,
     userProfile,
@@ -336,13 +339,13 @@ export function GoogleSheetsSyncPanel({
           <div>
             <h2 className="font-display text-base font-semibold text-slate-950">
               {mode === 'admin'
-                ? 'Sync member profiles to Google Sheets'
-                : 'Google Sheets backup & sync'}
+                ? t('dashboard:sheets.adminTitle')
+                : t('dashboard:sheets.memberTitle')}
             </h2>
             <p className="mt-1 text-sm text-slate-600 leading-relaxed">
               {mode === 'admin'
-                ? `Export and keep ${profiles.length} member profile record${profiles.length === 1 ? '' : 's'} synchronized with a Google Sheet. Existing rows matching Member ID are updated automatically.`
-                : 'Keep a live copy of your member profile details in Google Sheets alongside your ApnaChit database record.'}
+                ? t('dashboard:sheets.adminSubtitle')
+                : t('dashboard:sheets.memberSubtitle')}
             </p>
           </div>
         </div>
@@ -368,8 +371,8 @@ export function GoogleSheetsSyncPanel({
             </p>
           </div>
           <GoogleSignInButton
-            label="Connect Google Sheets"
-            busyLabel="Connecting…"
+            label={t('dashboard:sheets.connectButton')}
+            busyLabel={t('common:actions.saving')}
             onAction={handleConnect}
           />
         </div>
@@ -388,7 +391,7 @@ export function GoogleSheetsSyncPanel({
                   </p>
                   {lastSyncedAt && (
                     <p className="text-xs text-slate-600">
-                      Last synced: {formatDateTime(lastSyncedAt)}
+                      {t('dashboard:sheets.lastSynced', { date: formatDateTime(lastSyncedAt) })}
                     </p>
                   )}
                 </div>
@@ -400,7 +403,7 @@ export function GoogleSheetsSyncPanel({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors"
                   >
-                    <span>Open sheet</span>
+                    <span>{t('dashboard:sheets.openSheet')}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                   <Button
@@ -410,7 +413,7 @@ export function GoogleSheetsSyncPanel({
                     onClick={() => void handleDisconnectSheet()}
                     leftIcon={<Unlink className="h-3.5 w-3.5" />}
                   >
-                    Change sheet
+                    {t('dashboard:sheets.reconnectButton')}
                   </Button>
                 </div>
               </div>
@@ -451,9 +454,7 @@ export function GoogleSheetsSyncPanel({
                     })
                   }
                 >
-                  {mode === 'admin'
-                    ? `Sync ${profiles.length} member${profiles.length === 1 ? '' : 's'} to Sheet`
-                    : 'Sync profile to Sheet'}
+                  {t('dashboard:sheets.syncNow')}
                 </Button>
               </div>
             </div>
@@ -492,7 +493,7 @@ export function GoogleSheetsSyncPanel({
                     })
                   }
                 >
-                  Create Google Sheet
+                  {t('dashboard:sheets.createAndSync')}
                 </Button>
               </div>
 

@@ -1,0 +1,784 @@
+{
+  "common": {
+    "brandName": "ApnaChit",
+    "appTitle": "ApnaChit — नोंथांनि चिट फान्ड मददगिरि",
+    "skipToContent": "आयदायाव थां",
+    "skipToMain": "गाहाय आयदायाव थां",
+    "nav": {
+      "primary": "गाहाय नेभिगेसन",
+      "mobile": "मबाइल नेभिगेसन",
+      "home": "न'",
+      "assistant": "मददगिरि",
+      "about": "जोंनि सोमोन्दै",
+      "contact": "जगाजग",
+      "signIn": "साइन इन",
+      "signOut": "साइन आउट",
+      "getStarted": "जागायजेन",
+      "dashboard": "देसबर्ड",
+      "myDashboard": "आंनि देसबर्ड",
+      "publicHomepage": "रायजो न' बिलाइ",
+      "account": "एकाउन्ट",
+      "openAccountMenu": "एकाउन्ट मेनु खेव",
+      "openMenu": "नेभिगेसन मेनु खेव",
+      "closeMenu": "नेभिगेसन मेनु बन्द खालाम",
+      "openSidebar": "नेभिगेसन साइडबार खेव",
+      "closeSidebar": "साइडबार नेभिगेसन बन्द खालाम",
+      "breadcrumb": "ब्रेदक्राम्ब",
+      "switchView": "नुथाय सोलाय",
+      "chitFundAssistant": "चिट फान्ड मददगिरि",
+      "openAssistant": "चिट फान्ड मददगिरि खेव"
+    },
+    "footer": {
+      "tagline": "भारतआव गिदिंलाबाय थानाय रां जमा हान्जाफोरखौ (चिट फान्ड) बुजिनो आरो सामलायनो थाखाय साजायनाय आयजें आरो रोखा दिन्थिथाय।",
+      "platformHeading": "प्लेटफर्म",
+      "accountHeading": "एकाउन्ट",
+      "languageHeading": "राव",
+      "createAccount": "एकाउन्ट बानाय",
+      "disclaimer": "मिथिहोनाय: ApnaChit आ मोनसे खौरां आरो रेकर्ड दोनग्रा मददगिरि आरो बेयो लायसेन्स गोनां रांआरि, बाहायनाय, खाजोना एबा आयेननि सुबुरुनगिरि नङा। रांआरि थांखि लानायनि सिगां अरायबो चिट फान्ड रेजिस्ट्रेसन आरो सरकारी नेमफोरखौ नायगिरना लानो नांगौ।",
+      "copyright": "© {{year}} ApnaChit",
+      "social": {
+        "website": "ApnaChit वेबसाइट",
+        "linkedin": "LinkedIn आव ApnaChit",
+        "share": "ApnaChit सेयार खालाम",
+        "email": "ApnaChit आव इमेइल हर"
+      }
+    },
+    "language": {
+      "changeLanguage": "राव सोलाय",
+      "selectLanguage": "राव सायख'",
+      "searchPlaceholder": "राव नागिर…",
+      "noResults": "गोरोबनाय राव मोनाखै।",
+      "machineNotice": "बे रावखौ गावनोगाव राव सोलायनाय जादों आरो बेयाव गोरोन्थि थानो हागौ।",
+      "currentLanguage": "दासान्दिनि राव: {{name}}",
+      "updatedToast": "रावखौ {{name}} आव सोलायबाय",
+      "saveFailed": "नोंथांनि एकाउन्टजों राव पचन्द सिंक खालामनो हायाखै।"
+    },
+    "actions": {
+      "save": "दोनथुम",
+      "saving": "दोनथुमगासिनो दं…",
+      "cancel": "नेवसि",
+      "close": "बन्द खालाम",
+      "confirm": "रोखा खालाम",
+      "retry": "फिन नाजा",
+      "dismiss": "बोखार",
+      "refresh": "गोदान खालाम",
+      "back": "उनफिन",
+      "next": "उननि",
+      "previous": "सिगांनि",
+      "continue": "आवगाय",
+      "submit": "जमा हो",
+      "edit": "सुजु",
+      "delete": "हुखार",
+      "remove": "बोखार",
+      "view": "नाय",
+      "viewDetails": "गुवारै नाय",
+      "open": "खेव",
+      "approve": "गनाय",
+      "reject": "नेवसि",
+      "exportCsv": "CSV दैथायहर",
+      "reloadPage": "बिलाइ फिन लड खालाम",
+      "search": "नागिर",
+      "filter": "फिल्टार खालाम",
+      "all": "गासै",
+      "clear": "साफा खालाम",
+      "apply": "बाहाय",
+      "create": "सोरजि",
+      "update": "अपदेत खालाम",
+      "download": "दाउनलद खालाम"
+    },
+    "status": {
+      "admin": "एदमिन",
+      "organizer": "बान्जायगिरि",
+      "member": "सोद्रोमा",
+      "draft": "द्राफ्ट",
+      "open": "गेवलां",
+      "running": "सोलिगासिनो",
+      "completed": "जोबबाय",
+      "suspended": "दोनथ'नाय",
+      "pending": "नेनाय दं",
+      "active": "मावथि",
+      "approved": "गनायजानाय",
+      "rejected": "नेवसिजानाय",
+      "removed": "बोखारजानाय",
+      "paid": "होखाबाय",
+      "partial": "खावसे",
+      "overdue": "सम बारलांबाय",
+      "processing": "खामानियाव दं",
+      "new": "गोदान",
+      "inProgress": "सोलिगासिनो",
+      "resolved": "सुस्रांनाय जाबाय",
+      "notSubmitted": "जमा होआखै",
+      "needsMoreInfo": "बांद्राय खौरां नांगौ",
+      "disabled": "बन्द खालामनाय",
+      "sent": "हरबाय",
+      "failed": "फेलें जाबाय",
+      "unknown": "मिथिमोना"
+    },
+    "table": {
+      "searchPlaceholder": "रेकर्ड नागिर…",
+      "noRecords": "जेबो रेकर्ड मोनाखै",
+      "noMatchingRecords": "गोरोबनाय रेकर्ड मोनाखै।",
+      "showingRange": "{{total}} नि गेजेराव {{start}}–{{end}} दिन्थिगासिनो",
+      "pageOf": "बिलाइ {{page}} / {{totalPages}}"
+    },
+    "units": {
+      "months_one": "{{count}} दान",
+      "months_other": "{{count}} दान",
+      "members_one": "{{count}} सोद्रोमा",
+      "members_other": "{{count}} सोद्रोमा",
+      "monthNumber": "दान {{month}}",
+      "seconds": "{{count}} सेकेन्द",
+      "perMonth": "/ दान",
+      "percent": "{{value}}%"
+    },
+    "memberFallback": "ApnaChit सोद्रोमा",
+    "userFallback": "ApnaChit बाहायगिरि",
+    "foremanFallback": "फरमेन",
+    "notAvailable": "—",
+    "detailsPrefix": "गुवारै:"
+  },
+  "home": {
+    "eyebrow": "गिदिंलाबाय थानाय जमा हान्जाफोरनि रोखाथि",
+    "heroTitle": "ApnaChit: नोंथांनि चिट फान्ड मददगिरि",
+    "heroSubtitle": "भारतनि चिट फान्डआ माबोरै खामानि मावो सोलों, निलाम दाक आरो दानफ्रोम लाभांस (दिभिदेन्द) साननायखौ बुजि आरो मोनफ्रोम सोद्रोमानि थाखाय जमा हान्जानि हिसाब रोखा दोन।",
+    "chatWithAssistant": "मददगिरिजों रायज्लाय",
+    "openDashboard": "देसबर्ड खेव",
+    "statsHeading": "प्लेटफर्म अनजिमा",
+    "stats": {
+      "activeGroups": "मावथि हान्जाफोर",
+      "totalSaved": "गासै जमा (₹)",
+      "members": "सोद्रोमाफोर",
+      "payoutsCompleted": "जोबनाय पेआउटफोर",
+      "unavailable": "लाइभ प्लेटफर्म अनजिमा दासान्दि मोननो गैया ({{error}})"
+    },
+    "features": {
+      "eyebrow": "गाहाय गुनफोर",
+      "title": "चिट फान्ड राहानि थाखाय बानायनाय बाहायथाव आयजेंफोर",
+      "subtitle": "निलाम, लाभांस, सम-फारिलाइ आरो हान्जा रेकर्डनिफ्राय सन्देह बोखारनो थाखाय बानायनाय।",
+      "groupManagement": {
+        "title": "हान्जा सामलायनाय",
+        "description": "सोद्रोमा फारिलाइ, चिट पुलनि बेसेन, सम आरो दानफ्रोम किस्ति नेमफोरखौ मोनसे रोखा जायगायाव साजायना दोन।"
+      },
+      "auctionCalculator": {
+        "title": "निलाम आरो दाक केलकुलेतार",
+        "description": "दाक होनाय एबा रेकर्ड खालामनायनि सिगां निलाम रेहाय, फरमेन कमिसन आरो गाहाय बान्था रांनि साननाय नाय।"
+      },
+      "payoutSchedule": {
+        "title": "पेआउट सम-फारिलाइ ट्रेकिं",
+        "description": "नोंथांनि चिट हान्जानि गासै समाव द्र' अक्ट', देरहानाय सोद्रोमा आरो आद्रा किस्ति चक्रफोरखौ नाय।"
+      },
+      "dividendCalc": {
+        "title": "दाहार आरो लाभांस साननाय",
+        "description": "मोनफ्रोम सोद्रोमानि दानफ्रोम लाभांस बाहागो बुजि आरो जमा मुलाम्फाजों दाहार खरसानि रुजुनाय नाय।"
+      },
+      "aiAssistant": {
+        "title": "AI मददगिरि",
+        "description": "जेब्ला रोखाथि नांगौ, चिट फान्ड नेम, निलाम दाक, लाभांस साननाय आरो खैफोदनि सोमोन्दै गोरलै रावाव सों।"
+      },
+      "transparentRecords": {
+        "title": "रैखाथि आरो रोखा रेकर्ड",
+        "description": "किस्ति, देरहानाय दाक आरो राननायनि मोनसे रोखोमनि हिसाब दोन जाहाथे गासैबो एखे अनजिमा नुयो।"
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "बेयो माबोरै खामानि मावो",
+      "title": "गिबि सोंलुनिफ्राय जोबथा पेआउटसिम रोखा राहा",
+      "subtitle": "नोंथांआ गिबि खेब चिट फान्ड बुजिगासिनो दं एबा हान्जा सामलायगासिनो दं, ApnaChit आ मोनफ्रोम खामानिखौ रोखा दोनो।",
+      "step1": {
+        "title": "राहाखौ सोलों",
+        "description": "हाबनायनि सिगां निलाम, फरमेन कमिसन, लाभांस राननाय आरो गाहाय खैफोदफोरखौ बुजिनो चिट फान्ड मददगिरिजों रायज्लायनाय जागाय।"
+      },
+      "step2": {
+        "title": "नोंथांनि हान्जा साजाय",
+        "description": "चिट बेसेन, सोद्रोमा अनजिमा, सम आरो दानफ्रोम किस्ति सम-फारिलाइ लिरना दोन जाहाथे गिबि चक्रनिफ्राय गासै नेम रोखा थायो।"
+      },
+      "step3": {
+        "title": "मोनफ्रोम चक्र रोखायै ट्रेक खालाम",
+        "description": "देरहानाय निलाम दाक रेकर्ड खालाम, दानफ्रोम सोद्रोमा लाभांस सान आरो जोबथा हिसाबसिम पेआउट सम-फारिलाइ साजायना दोन।"
+      }
+    },
+    "cta": {
+      "title": "चिट फान्ड निलाम एबा लाभांसनि सोमोन्दै माबा सोंलु दं नामा?",
+      "subtitle": "साननाय बुजिनो, सरासनस्रा खैफोद नायनो एबा गिदिंलाबाय थानाय जमा हान्जा सम-फारिलाइ बानायनो ApnaChit मददगिरि खेव।"
+    },
+    "illustration": {
+      "ariaLabel": "ApnaChit चिट फान्ड चक्र सावगारि",
+      "badge": "चिट चक्र हिसाब",
+      "poolLabel": "चिट पुल",
+      "dividendLabel": "लाभांस बाहागो",
+      "payoutLabel": "गाहाय पेआउट",
+      "transparentNote": "रोखा दानफ्रोम हिसाब"
+    }
+  },
+  "assistant": {
+    "title": "चिट फान्ड मददगिरि",
+    "historyHeading": "आगोलनि सेटफोर",
+    "mobileHistoryHeading": "ApnaChit जारिमिन",
+    "newChat": "गोदान सेट",
+    "startNewChat": "गोदान सेट जागाय",
+    "hideSidebar": "आगोलनि सेट साइडबार दोनखोमा",
+    "showSidebar": "आगोलनि सेट साइडबार दिन्थि",
+    "openPastChats": "आगोलनि सेटफोर खेव",
+    "closePastChats": "आगोलनि सेट साइडबार बन्द खालाम",
+    "savedHistoryLabel": "दोनथुमनाय सेट जारिमिन",
+    "loadingChats": "दोनथुमनाय सेट लड जागासिनो",
+    "loadingConversation": "रायज्लायनाय लड जागासिनो",
+    "noSavedChatsTitle": "दासिम जेबो दोनथुमनाय सेट गैया",
+    "noSavedChatsDesc": "चिट फान्ड मददगिरिजों जागायनाय रायज्लायनायफोर बेयाव गावनोगाव नुजागोन।",
+    "welcomeTitle": "चिट फान्ड मददगिरियाव बरायबाय",
+    "welcomeDescription": "भारतनि चिट फान्ड, निलाम रेहाय, लाभांस साननाय, सोद्रोमा बिबान एबा गोदान जमा हान्जा जागायनायनि सोमोन्दै सों।",
+    "starters": {
+      "auction": "चिट फान्ड निलामआ माबोरै खामानि मावो?",
+      "dividend": "चिटनि थाखाय लाभांस (दिभिदेन्द) सानना हो",
+      "risks": "चिट हान्जायाव हाबनायनि खैफोदफोर मा मा?",
+      "setup": "गोदान हान्जा साजायनायाव आंखौ मदद खालाम"
+    },
+    "inputPlaceholder": "चिट फान्ड निलाम, लाभांस, सम-फारिलाइ एबा हान्जा साजायनायनि सोमोन्दै सों…",
+    "inputAriaLabel": "ApnaChit मददगिरिनो खौरां हर",
+    "sendAriaLabel": "खौरां हर",
+    "stopGenerating": "फिननाय दोनथ'",
+    "disclaimer": "AI आ गोरोन्थि खालामनो हागौ। गोनांथार रांआरि खौरां रोखा खालामना ला।",
+    "youLabel": "नोंथां",
+    "assistantLabel": "ApnaChit मददगिरि",
+    "yourMessageAria": "नोंथांनि खौरां",
+    "assistantResponseAria": "मददगिरिनि फिननाय",
+    "chatMessagesAria": "सेट खौरांफोर",
+    "typingLabel": "ApnaChit मददगिरिया सानगासिनो दं…",
+    "responseFailed": "फिननाय फेलें जाबाय",
+    "fallbackError": "दासान्दि फिननाय बानायनो हायाखै। अननानै फिन नाजा।",
+    "saveErrorToast": "बे सेटखौ दोनथुमनो हायाखै",
+    "renameInputAria": "रायज्लायनायनि मुं सोलाय",
+    "saveChatTitleAria": "सेट बिमुं दोनथुम",
+    "cancelRenameAria": "मुं सोलायनाय नेवसि",
+    "renameConversationAria": "{{title}} रायज्लायनायनि मुं सोलाय",
+    "deleteConversationAria": "{{title}} रायज्लायनाय हुखार",
+    "guestImport": {
+      "prompt_one": "बे दिभाइसाव {{count}} आलासि रायज्लायनाय दोनथुमनाय दं। बेखौ नोंथांनि ApnaChit एकाउन्टाव दोनथुमगोन नामा?",
+      "prompt_other": "बे दिभाइसाव {{count}} आलासि रायज्लायनायफोर दोनथुमनाय दं। बेफोरखौ नोंथांनि ApnaChit एकाउन्टाव दोनथुमगोन नामा?",
+      "saveToAccount": "एकाउन्टाव दोनथुम",
+      "importFailed": "लाबोनाय फेलें जाबाय"
+    },
+    "live": {
+      "waiting": "ApnaChit मददगिरिनि फिननाय नेगासिनो।",
+      "stopped": "फिननाय बानायनाय दोनथ'बाय।",
+      "replied": "ApnaChit मददगिरिया फिननाय होबाय।",
+      "errorPrefix": "गोरोन्थि: {{message}}"
+    }
+  },
+  "auth": {
+    "signInTitle": "ApnaChit आव साइन इन खालाम",
+    "signUpTitle": "नोंथांनि ApnaChit एकाउन्ट बानाय",
+    "resetTitle": "नोंथांनि पासवर्ड रिसेत खालाम",
+    "signInSubtitle": "नोंथांनि ApnaChit देसबर्ड आरो दोनथुमनाय रायज्लायनाय मोननो इमेइल आरो पासवर्ड एबा Google एकाउन्टजों साइन इन खालाम।",
+    "signUpSubtitle": "नोंथांनि देसबर्ड आरो चिट फान्ड मददगिरि रायज्लायनाय सिंक खालामनो इमेइल आरो पासवर्ड एबा Google एकाउन्टजों साइन अप खालाम।",
+    "resetSubtitle": "नोंथांनि एकाउन्ट इमेइल लिर आरो जों नोंथांनो Firebase पासवर्ड रिसेत लिंक हरगोन।",
+    "continueWithGoogle": "Google जों आवगाय",
+    "signingIn": "साइन इन जागासिनो…",
+    "orContinueWith": "एबा बेजों आवगाय",
+    "fullNameLabel": "आबुं मुं",
+    "fullNamePlaceholder": "नोंथांनि आबुं मुं लिर",
+    "emailLabel": "इमेइल थं",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "पासवर्ड",
+    "passwordPlaceholderSignIn": "नोंथांनि पासवर्ड लिर",
+    "passwordPlaceholderSignUp": "खमैबो 6 हांखो",
+    "passwordHint": "खमैबो 6 हांखो बाहाय।",
+    "confirmPasswordLabel": "पासवर्ड रोखा खालाम",
+    "confirmPasswordPlaceholder": "नोंथांनि पासवर्ड फिन लिर",
+    "showPassword": "पासवर्ड दिन्थि",
+    "hidePassword": "पासवर्ड दोनखोमा",
+    "showConfirmPassword": "रोखा पासवर्ड दिन्थि",
+    "hideConfirmPassword": "रोखा पासवर्ड दोनखोमा",
+    "forgotPassword": "पासवर्ड बावबाय नामा?",
+    "sendResetLink": "रिसेत लिंक हर",
+    "backToSignIn": "साइन इनाव फिन थां",
+    "createAccountBtn": "एकाउन्ट बानाय",
+    "signInBtn": "साइन इन",
+    "alreadyHaveAccount": "सिगांनिफ्रायनो एकाउन्ट दं नामा?",
+    "newToApnaChit": "ApnaChit आव गोदान नामा?",
+    "createAnAccount": "मोनसे एकाउन्ट बानाय",
+    "signedInWithGoogle": "Google जों साइन इन जाबाय",
+    "signedInWithEmail": "इमेइलजों साइन इन जाबाय",
+    "syncedDescription": "नोंथांनि देसबर्ड आरो चिट फान्ड मददगिरि रायज्लायनाय नोंथांनि एकाउन्टाव रैखाथियै सिंक दं।",
+    "openMyDashboard": "आंनि देसबर्ड खेव",
+    "openAssistant": "चिट फान्ड मददगिरि खेव",
+    "securityNotice": "फोरमाननाया Firebase Authentication जों रैखाथि गोनां। पासवर्डखौ माब्लाबाबो देताबेसाव दोना, आरो नोंथांनि प्रफाइल आरो सेट जारिमिन नोंथांनि एकाउन्टाव गावनि थायो।",
+    "resetSentNotice": "पासवर्ड रिसेत लिंक {{email}} आव हरबाय। नोंथांनि इनबक्स आरो स्पेम फल्डार नाय।",
+    "signInFailed": "साइन इन फेलें जाबाय",
+    "signUpFailed": "साइन अप फेलें जाबाय",
+    "resetFailed": "पासवर्ड रिसेत फेलें जाबाय",
+    "validation": {
+      "nameRequired": "अननानै नोंथांनि आबुं मुं लिर।",
+      "nameMinLength": "आबुं मुङा खमैबो 2 हांखो जानांगौ।",
+      "emailRequired": "अननानै नोंथांनि इमेइल थं लिर।",
+      "emailInvalid": "अननानै गोथार इमेइल थं लिर।",
+      "passwordRequired": "अननानै नोंथांनि पासवर्ड लिर।",
+      "passwordMinLength": "पासवर्डआ खमैबो 6 हांखो जानांगौ।",
+      "confirmPasswordRequired": "अननानै नोंथांनि पासवर्ड रोखा खालाम।",
+      "passwordsMismatch": "पासवर्डफोर गोरोबाखै।"
+    },
+    "firebaseErrors": {
+      "popupBlocked": "नोंथांनि ब्राउजारा Google साइन-इन पपअपखौ होबथाबाय। अननानै बे साइटाव पपअप गनायथि हो आरो फिन नाजा।",
+      "networkFailed": "फोरमाननायजों नांजाबनायाव नेटवर्क गोरोन्थि। अननानै कनेक्सन नाय आरो फिन नाजा।",
+      "unauthorizedDomain": "बे दमेइनआ दासिम साइन-इननि थाखाय गनायजायाखै। अननानै Firebase Auth गनायजानाय दमेइन नाय।",
+      "operationNotAllowed": "बे साइन-इन राहाया दासिम Firebase Console आव मावथि नङा। अननानै Authentication > Sign-in method आव Email/Password मावथि खालाम।",
+      "invalidCredential": "गोरोन्थि इमेइल एबा पासवर्ड। अननानै गुवारै नाय आरो फिन नाजा।",
+      "invalidEmail": "अननानै गोथार इमेइल थं लिर।",
+      "emailInUse": "बे इमेइलजों एकाउन्ट सिगांनिफ्रायनो दं। बेनि सोलाय साइन इन खालामनो नाजा।",
+      "weakPassword": "पासवर्डआ जोबोद गोरलै। अननानै खमैबो 6 हांखोनि पासवर्ड सायख'।",
+      "tooManyRequests": "बांद्राय फेलें नाजानाय। अननानै फिन नाजानायनि सिगां माखासे मिनित ने।",
+      "userDisabled": "बे एकाउन्टखौ बन्द खालामनाय जाबाय। अननानै ApnaChit मददजों जगाजग खालाम।",
+      "generic": "दासान्दि फोरमाननाय जोबनो हायाखै। अननानै फिन नाजा।"
+    },
+    "disabled": {
+      "title": "एकाउन्ट बन्द दं",
+      "description": "नोंथांनि ApnaChit एकाउन्टखौ सासे एदमिनआ बन्द खालामबाय। जुदि बेयो गोरोन्थि होनना सानो अब्ला अननानै मददजों जगाजग खालाम।"
+    },
+    "notAuthorized": {
+      "title": "हाबनाय सिमा गोनां",
+      "descriptionWithLabel": "नोंथांनि दासान्दिनि एकाउन्ट बिबानजों {{label}} नायनो गनायथि गैया।",
+      "descriptionGeneric": "नोंथांनि दासान्दिनि एकाउन्ट बिबानजों बे बाहागो नायनो गनायथि गैया।",
+      "goToMyDashboard": "आंनि देसबर्डआव थां",
+      "backToHome": "न' बिलायाव फिन थां"
+    }
+  },
+  "contact": {
+    "eyebrow": "जगाजग",
+    "title": "ApnaChit जों जगाजग खालाम",
+    "subtitle": "चिट फान्ड सामलायनायनि सोंलु, मददगिरिनि सायाव बोसोन एबा लोगो जानायनि सोंनाय दं नामा? जोंनो खौरां हर आरो जों गोख्रै नायगोन।",
+    "form": {
+      "nameLabel": "मुं",
+      "namePlaceholder": "नोंथांनि आबुं मुं",
+      "emailLabel": "इमेइल",
+      "emailPlaceholder": "you@example.com",
+      "subjectLabel": "आयदा",
+      "messageLabel": "खौरां",
+      "messagePlaceholder": "नोंथांनि सोंनाय, मदद आरज एबा बोसोननि गुवारै लिर…",
+      "privacyHint": "अननानै गोनां बेंक पासवर्ड, OTP एबा PAN अनजिमा सेयार दा खालाम।",
+      "cooldownNotice": "कुलदाउन मावथि दं: नोंथांआ {{seconds}} सेकेन्दनि उनाव गुबुन खौरां हरनो हागोन।",
+      "waitButton": "{{seconds}} से. ने",
+      "sendButton": "खौरां हर",
+      "submissionFailed": "जमा होनाय फेलें जाबाय",
+      "deliveryError": "जों दासान्दि नोंथांनि खौरां सौहैनो हायाखै। अननानै कनेक्सन नाय आरो फिन नाजा।"
+    },
+    "subjects": {
+      "General enquiry": "सरासनस्रा सोंनाय",
+      "Support": "मदद",
+      "Partnership": "लोगो जानाय",
+      "Feedback": "बोसोन",
+      "Other": "गुबुन"
+    },
+    "validation": {
+      "nameRequired": "अननानै नोंथांनि मुं लिर।",
+      "nameMax": "मुङा {{max}} हांखो एबा बेनिख्रुय खम जानांगौ।",
+      "emailRequired": "अननानै नोंथांनि इमेइल थं लिर।",
+      "emailInvalid": "अननानै गोथार इमेइल थं लिर।",
+      "subjectInvalid": "अननानै गोथार आयदा सायख'।",
+      "messageRequired": "अननानै नोंथांनि खौरां लिर।",
+      "messageMax": "खौराङा {{max}} हांखो एबा बेनिख्रुय खम जानांगौ।"
+    },
+    "success": {
+      "toastTitle": "खौरां हरबाय",
+      "toastDescription": "{{email}} आव मोनसे रोखा इमेइल हरबाय।",
+      "heading": "खौरां मोनबाय",
+      "body": "{{subject}} नि सोमोन्दै ApnaChit जों जगाजग खालामनायनि थाखाय साबायखर। नोंथांनि सोंनायखौ रेकर्ड खालामबाय।",
+      "confirmationSent": "{{email}} आव मोनसे रोखा इमेइल हरबाय।",
+      "sendAnother": "गुबुन खौरां हर",
+      "sendAnotherCountdown": "गुबुन खौरां हर ({{seconds}} से.)"
+    },
+    "infoPanel": {
+      "ariaLabel": "थोंजों जगाजग खौरां",
+      "heading": "जगाजग खौरां",
+      "address": "थं",
+      "phone": "फन",
+      "email": "इमेइल",
+      "workingHours": "खामानि सम",
+      "connect": "नांजाब",
+      "notPublished": "थोंजों फन, इमेइल आरो अफिस खौरां दासिम फोसावनाय जायाखै। नोंथांनि सोंनाय थोंजों हरनो बे बिलाइनि फर्म बाहाय।"
+    }
+  },
+  "about": {
+    "title": "ApnaChit नि सोमोन्दै",
+    "description": "जोंनि थांखि, राहा आरो ApnaChit आ रोखा गिदिंलाबाय थानाय जमा रेकर्डफोरखौ माबोरै मदद खालामो बेनि गुवारै थाबैनो बेयाव फोसावगोन।",
+    "notFoundTitle": "बिलाइ मोनाखै",
+    "notFoundDescription": "नोंथांआ आरज खालामनाय बिलाइआ गैया। न' बिलायाव फिन थां एबा चिट फान्ड मददगिरि खेव।",
+    "dashboardNotFoundDescription": "नोंथांआ आरज खालामनाय देसबर्ड बाहागोआ गैया।",
+    "backToLabel": "{{label}} आव फिन थां",
+    "returnHome": "न'आव फिन थां",
+    "openAssistant": "मददगिरि खेव"
+  },
+  "kyc": {
+    "title": "KYC फोरमाननाय",
+    "subtitle": "चिट फान्ड हान्जा सोद्रोमा, रां होनाय, पेआउट आरो बान्जायगिरि आयजें खेवनो सिनायथि आरो बेंक फोरमाननाय आबुं खालाम।",
+    "banner": {
+      "regionLabel": "KYC फोरमाननाय बेनार",
+      "pendingTitle": "KYC फोरमाननाय नायबिजिरनायाव दं",
+      "needsMoreInfoTitle": "खामानि नांगौ: बांद्राय KYC खौरां बिदों",
+      "rejectedTitle": "KYC फोरमाननाय गनायजायाखै",
+      "defaultTitle": "फोरमाननाय आबुं खालाम",
+      "pendingDesc": "नोंथांनि KYC बिलाइफोरखौ नायबिजिरगासिनो दं। गनायनायनि उनाव हान्जायाव हाबनाय, रां होनाय आरो हान्जा खामानि खेवगोन।",
+      "needsMoreInfoDesc": "एदमिनआ बांद्राय खौरां एबा फिन अपलद बिदों। आबुं हाबनायनि थाखाय नोंथांनि KYC अपदेत खालाम।",
+      "rejectedDesc": "अननानै एदमिननि बोसोन नाय आरो नोंथांनि KYC फोरमाननाय फिन जमा हो।",
+      "defaultDesc": "हान्जायाव हाबनाय, रां होनाय, पेआउट मोननाय एबा चिट हान्जा सामलायनायनि सिगां नांगौ KYC फोरमाननाय आबुं खालाम।",
+      "viewStatus": "थासारि नाय",
+      "viewKycStatus": "KYC थासारि नाय",
+      "updateKyc": "KYC अपदेत खालाम",
+      "updateKycDocs": "KYC बिलाइ अपदेत खालाम",
+      "resubmitKyc": "KYC फिन जमा हो",
+      "completeVerification": "फोरमाननाय आबुं खालाम"
+    },
+    "gate": {
+      "heading": "KYC फोरमाननाय नांगौ",
+      "pendingMsg": "नोंथांनि KYC फोरमाननाया दासान्दि नायबिजिरनायाव दं। एदमिनआ बिलाइफोरखौ गनायनायनि उनाव नोंथांआ {{action}} खालामनो हागोन।",
+      "needsMoreInfoMsg": "एदमिनआ बांद्राय KYC खौरां एबा रोखा बिलाइ अपलद बिदों। {{action}} नि सिगां नोंथांनि KYC अपदेत खालाम।",
+      "rejectedMsg": "नोंथांनि सिगांनि KYC जमा गनायजायाखैमोन। अननानै बोसोन नाय आरो {{action}} नि थाखाय KYC फिन जमा हो।",
+      "defaultMsg": "{{action}} नि सिगां नांगौ KYC फोरमाननाय आबुं खालाम।"
+    },
+    "steps": {
+      "personal": "गावनि खौरां",
+      "identity": "सिनायथि फोरमान",
+      "bank": "बेंक खौरां",
+      "roleDetails": "बिबान आरो नमिनी",
+      "documents": "बिलाइ अपलद खालाम",
+      "review": "नायबिजिर आरो जमा"
+    },
+    "fields": {
+      "applyingAs": "बे महरै आरज",
+      "memberRole": "चिट फान्ड सोद्रोमा",
+      "organizerRole": "चिट फान्ड बान्जायगिरि (फरमेन)",
+      "fullName": "आबुं आयेनारि मुं",
+      "dateOfBirth": "जोनोम अक्ट'",
+      "phone": "मबाइल अनजिमा",
+      "address": "थाग्रा थं",
+      "city": "नोगोर",
+      "state": "रायजो",
+      "pincode": "पिन कद",
+      "aadhaarNumber": "Aadhaar अनजिमा (12 अनजिमा)",
+      "panNumber": "PAN अनजिमा (10 हांखो)",
+      "bankHolderName": "एकाउन्ट गोमानि मुं",
+      "bankName": "बेंकनि मुं",
+      "bankAccountNumber": "बेंक एकाउन्ट अनजिमा",
+      "bankIfsc": "IFSC कद",
+      "firmName": "चिट फान्ड / फर्मनि मुं",
+      "registrationNumber": "चिट फान्ड आयेन रेजिस्ट्रेसन अनजिमा",
+      "gstNumber": "GSTIN (गोसोबादि)",
+      "officeAddress": "रेजिस्तार्द अफिस थं",
+      "yearsOfExperience": "रोंगौथिनि बोसोर",
+      "occupation": "मावनाय खामानि",
+      "incomeRange": "बोसोरारि आरजि सिमा",
+      "nomineeName": "नमिनीनि आबुं मुं",
+      "nomineeRelationship": "नमिनीजों सोमोन्दो",
+      "nomineePhone": "नमिनीनि फन अनजिमा",
+      "references": "आखाय / फालांगि सिनायथि"
+    },
+    "docs": {
+      "aadhaarPdf": "Aadhaar कार्ड (PDF)",
+      "panPdf": "PAN कार्ड (PDF)",
+      "selfiePhoto": "पासपर्ट फट' / सेल्फी (JPG/PNG)",
+      "addressProofPdf": "थं फोरमान (PDF)",
+      "bankProofPdf": "बेंक स्तेतमेन्त / नेवसिनाय सेक (PDF)",
+      "registrationCertPdf": "चिट फान्ड रेजिस्ट्रेसन फोरमान बिलाइ (PDF)"
+    },
+    "statusCards": {
+      "approvedTitle": "KYC गनायजानाय",
+      "approvedDesc": "नोंथांनि सिनायथि आरो बेंक खौरां फोरमान जाबाय। दा नोंथांनाव ApnaChit गुनफोरनि आबुं हाबनाय दं।",
+      "submittedOn": "{{date}} आव जमा होनाय",
+      "reviewedOn": "{{date}} आव नायबिजिरनाय",
+      "adminNotes": "एदमिननि बोसोन",
+      "requestedDocs": "फिन अपलदनि थाखाय बिनाय बिलाइफोर",
+      "submitKyc": "KYC फोरमाननाय जमा हो",
+      "resubmitBtn": "KYC फोरमाननाय फिन जमा हो",
+      "submittedToastTitle": "KYC जमा जाबाय",
+      "submittedToastDesc": "नोंथांनि KYC आरजखौ एदमिन नायबिजिरनायनि थाखाय हरबाय।"
+    },
+    "becomeOrganizer": {
+      "title": "चिट फान्ड बान्जायगिरि जा",
+      "subtitle": "चिट हान्जा सोरजिनो, सोद्रोमा दाजाबनो, दानफ्रोम बुथुमनाय ट्रेक खालामनो आरो निलाम सालायनो फरमेन हाबनायनि आरज हो।",
+      "submitBtn": "बान्जायगिरि आरज जमा हो",
+      "submittedToastTitle": "आरज जमा जाबाय",
+      "submittedToastDesc": "नोंथांनि बान्जायगिरि आरजआ दा एदमिन नायबिजिरनायाव दं।"
+    }
+  },
+  "dashboard": {
+    "workspaces": {
+      "memberPortal": "सोद्रोमा पर्टेल",
+      "memberDashboard": "सोद्रोमा देसबर्ड",
+      "memberOverview": "सोद्रोमा सुंद' नायनाय",
+      "organizerWorkspace": "बान्जायगिरि खामानि जायगा",
+      "organizerDashboard": "बान्जायगिरि देसबर्ड",
+      "organizerOverview": "बान्जायगिरि सुंद' नायनाय",
+      "adminConsole": "एदमिन कनसल",
+      "adminOverview": "एदमिन सुंद' नायनाय",
+      "kycVerification": "KYC फोरमाननाय",
+      "organizerApplication": "बान्जायगिरि आरज"
+    },
+    "nav": {
+      "overview": "सुंद' नायनाय",
+      "platformOverview": "प्लेटफर्म सुंद' नायनाय",
+      "myGroups": "आंनि हान्जाफोर",
+      "browseGroups": "हान्जा ब्राउज खालाम",
+      "groupDetails": "हान्जा गुवारै",
+      "manageGroup": "हान्जा सामलाय",
+      "details": "गुवारै",
+      "payments": "रां होनायफोर",
+      "payouts": "पेआउटफोर",
+      "joinRequests": "हाबनाय आरजफोर",
+      "collections": "बुथुमनाय",
+      "auctions": "निलामफोर",
+      "gmail": "Gmail",
+      "profile": "प्रफाइल",
+      "kycVerification": "KYC फोरमाननाय",
+      "users": "बाहायगिरिफोर",
+      "organizerRequests": "बान्जायगिरि आरजफोर",
+      "groups": "हान्जाफोर",
+      "allGroups": "गासै हान्जाफोर",
+      "contactMessages": "जगाजग खौरांफोर",
+      "emailLogs": "इमेइल लगफोर",
+      "assistantActivity": "मददगिरि मावथाय",
+      "siteStats": "साइट अनजिमा",
+      "becomeOrganizer": "बान्जायगिरि जा"
+    },
+    "member": {
+      "overview": {
+        "activeGroups": "मावथि हान्जाफोर",
+        "totalContributed": "गासै बाहागो",
+        "upcomingDue": "फैगौ किस्ति",
+        "payoutsReceived": "मोननाय पेआउट",
+        "myGroupsHeading": "आंनि चिट हान्जाफोर",
+        "recentPaymentsHeading": "दासान्दिनि किस्तिफोर",
+        "noGroupsTitle": "नोंथांआ दासिम जेबो चिट हान्जायाव हाबाखै",
+        "noGroupsDesc": "KYC फोरमान जाखांनायनि उनाव सोद्रोमा आरज होनो गेवलां चिट हान्जा ब्राउज खालाम।",
+        "browseGroupsCta": "गेवलां हान्जा ब्राउज खालाम",
+        "nextDue": "उननि अक्ट': {{date}}"
+      },
+      "myGroups": {
+        "heading": "आंनि चिट हान्जाफोर",
+        "subtitle": "नोंथांनि मावथि सोद्रोमा, नेनाय हाबनाय आरज आरो दानफ्रोम सम-फारिलाइ ट्रेक खालाम।",
+        "tabs": {
+          "all": "गासै",
+          "active": "मावथि",
+          "pending": "नेनाय दं"
+        },
+        "emptyTitle": "बे नुथायाव जेबो हान्जा गैया",
+        "emptyDesc": "हाबनाय आरज हरनो गेवलां चिट हान्जा नाय।",
+        "foremanLabel": "फरमेन: {{name}}",
+        "chitValue": "चिट बेसेन",
+        "monthlySubscription": "दानफ्रोम किस्ति",
+        "duration": "सम",
+        "startDate": "जागायनाय अक्ट'",
+        "openGroup": "हान्जा खेव"
+      },
+      "browse": {
+        "heading": "गेवलां चिट हान्जा ब्राउज खालाम",
+        "subtitle": "हान्जा पुल बेसेन, दानफ्रोम किस्ति, फरमेन कमिसन नाय आरो हाबनो आरज खालाम।",
+        "searchPlaceholder": "हान्जा मुं एबा फरमेनजों नागिर…",
+        "requestToJoin": "हाबनो आरज खालाम",
+        "requestSent": "आरज नेनाय दं",
+        "alreadyMember": "मावथि सोद्रोमा",
+        "requestSuccessTitle": "हाबनाय आरज जमा जाबाय",
+        "requestSuccessDesc": "फरमेनआ {{name}} नि थाखाय नोंथांनि सोद्रोमा आरजखौ नायबिजिरगोन।",
+        "kycAction": "चिट हान्जायाव हाबनो आरज खालामनाय",
+        "emptyTitle": "दासान्दि जेबो गेवलां हान्जा गैया",
+        "emptyDesc": "थाबैनो फिन नाय एबा नोंथांनि फरमेनखौ गोदान चिट हान्जा खेवनो बुं।"
+      },
+      "payments": {
+        "heading": "आंनि किस्ति रां होनायफोर",
+        "subtitle": "गासै हान्जाफोरनि नोंथांनि दानफ्रोम किस्ति बकेया, रां होनाय राहा आरो रसिद नाय।",
+        "totalPaid": "गासै होनाय",
+        "pendingAmount": "आद्रा / सम बारलांनाय",
+        "paidCount": "होखानाय किस्तिफोर",
+        "emptyTitle": "दासिम जेबो किस्ति रेकर्ड गैया",
+        "emptyDesc": "नोंथांनि हान्जा फरमेनआ रेकर्ड खालामनाय किस्तिफोर बेयाव नुजागोन।"
+      },
+      "payouts": {
+        "heading": "आंनि बान्था पेआउटफोर",
+        "subtitle": "निलाम देरहानाय, बान्था राननाय आरो पेआउट जोबनाय अक्ट' ट्रेक खालाम।",
+        "totalReceived": "गासै मोननाय पेआउट",
+        "pendingPayouts": "नेनाय / खामानियाव दं",
+        "emptyTitle": "दासिम जेबो पेआउट रेकर्ड गैया",
+        "emptyDesc": "जेब्ला नोंथांआ दानफ्रोम चिट निलाम देरहायो, नोंथांनि पेआउट थासारि बेयाव नुजागोन।"
+      },
+      "profile": {
+        "heading": "सोद्रोमा प्रफाइल गुवारै",
+        "subtitle": "नोंथांनि ApnaChit देताबेस प्रफाइलाव गावनि, थं आरो नमिनी रेकर्ड दोन।",
+        "personalSection": "गावनि आरो जगाजग गुवारै",
+        "addressSection": "थाग्रा थं",
+        "nomineeSection": "नमिनी गुवारै",
+        "fullNameLabel": "आबुं मुं",
+        "fullNamePlaceholder": "नोंथांनि आबुं मुं",
+        "phoneLabel": "फन अनजिमा",
+        "phoneHint": "किस्ति गोसोखांहोनायनि थाखाय हान्जा फरमेनआ बाहायो।",
+        "dobLabel": "जोनोम अक्ट'",
+        "occupationLabel": "मावनाय खामानि",
+        "occupationPlaceholder": "जेरै: सफ्टवेयार इनजिनियार, फालांगिरि",
+        "emailLabel": "इमेइल थं",
+        "emailHint": "फरायनो ल' हानाय एकाउन्ट इमेइल",
+        "roleLabel": "एकाउन्ट बिबान",
+        "roleHint": "बिबानखौ एदमिनआ ल' अपदेत खालामनो हायो",
+        "streetLabel": "लामा / न' थं",
+        "streetPlaceholder": "फ्लेत / न' नं., लामा, ओनसोल",
+        "cityLabel": "नोगोर",
+        "stateLabel": "रायजो",
+        "pincodeLabel": "पिन कद",
+        "nomineeNameLabel": "नमिनीनि आबुं मुं",
+        "nomineeNamePlaceholder": "नमिनीनि मुं",
+        "nomineeRelLabel": "सोमोन्दो",
+        "nomineeRelPlaceholder": "बिसि/फिसाय, बिमा-बिफा, बिदा-फंबाय",
+        "nomineePhoneLabel": "नमिनीनि फन",
+        "memberSince": "{{date}} निफ्राय सोद्रोमा",
+        "saveToDatabase": "देताबेसाव दोनथुम",
+        "savedTitle": "प्रफाइल देताबेसाव दोनथुमबाय",
+        "savedDesc": "नोंथांनि सोद्रोमा प्रफाइल गुवारै ApnaChit आव अपदेत जाबाय।",
+        "updateFailed": "अपदेत फेलें जाबाय",
+        "nameRequiredTitle": "आबुं मुं नांगौ",
+        "nameRequiredDesc": "अननानै दोनथुमनायनि सिगां नोंथांनि आबुं मुं लिर।",
+        "invalidPinTitle": "गोरोन्थि पिन कद",
+        "invalidPinDesc": "अननानै गोथार 6-अनजिमानि भारतारि पिन कद लिर एबा लांदां गार।",
+        "displayPrefsHeading": "राव आरो अनजिमा दिन्थिनाय",
+        "nativeNumeralsLabel": "ओनसोलारि अनजिमा बाहाय",
+        "nativeNumeralsDesc": "सरासनस्रा लेटिन अनजिमा (0–9) नि सोलाय नोंथांनि सायख'नाय भारतारि रावनि गावनि अनजिमाजों रां, अनजिमा आरो अक्ट' दिन्थि। बिदिन्थि: {{sample}}।",
+        "nativeNumeralsEnabled": "ओनसोलारि अनजिमा मावथि जाबाय",
+        "nativeNumeralsDisabled": "सरासनस्रा अनजिमा (0–9) मावथि जाबाय",
+        "emailNotifHeading": "इमेइल मिथिहोनाय",
+        "emailNotifDesc": "{{email}} आव किस्ति रां होनाय रसिद आरो फैगौ एबा सम बारलांनाय अक्ट' गोसोखांहोनाय मोन। गोनांथार एकाउन्ट, KYC फोरमाननाय आरो रैखाथि इमेइल अरायबो हरनाय जायो।",
+        "emailNotifToggleSr": "इमेइल मिथिहोनाय टगल खालाम",
+        "emailNotifEnabledTitle": "इमेइल मिथिहोनाय मावथि जाबाय",
+        "emailNotifEnabledDesc": "नोंथांआ इमेइलजों किस्ति रां होनाय रसिद आरो अक्ट' गोसोखांहोनाय मोनगोन।",
+        "emailNotifPausedTitle": "गोसोबादि इमेइल मिथिहोनाय दोनथ'बाय",
+        "emailNotifPausedDesc": "रां होनाय रसिद आरो गोसोखांहोनाय बन्द दं। गोनांथार एकाउन्ट आरो KYC इमेइल हरबाय थागोन।",
+        "prefUpdateFailed": "पचन्द अपदेत फेलें जाबाय",
+        "becomeOrganizerHeading": "बान्जायगिरि जा",
+        "becomeOrganizerDesc": "चिट हान्जा सोरजिनो, सोद्रोमा गनायनो, बुथुमनाय ट्रेक खालामनो, दानफ्रोम निलाम रेकर्ड खालामनो आरो हिसाब दैथायहरनो बान्जायगिरि (फरमेन) हाबनाय बि।",
+        "pendingReviewTitle": "आरज नायबिजिरनायाव दं",
+        "pendingReviewDesc": "{{businessName}} नि थाखाय {{date}} आव जमा होनाय।",
+        "applyOrganizerCta": "बान्जायगिरि जानो आरज हो"
+      }
+    },
+    "organizer": {
+      "overview": {
+        "totalGroups": "सामलायनाय हान्जाफोर",
+        "activeMembers": "मावथि सोद्रोमाफोर",
+        "pendingRequests": "नेनाय हाबनाय आरजफोर",
+        "totalCollected": "गासै बुथुमनाय",
+        "createGroup": "गोदान हान्जा सोरजि"
+      },
+      "groups": {
+        "heading": "आंनि चिट हान्जाफोर",
+        "createGroup": "हान्जा सोरजि",
+        "editGroup": "हान्जा सुजु",
+        "groupName": "हान्जानि मुं",
+        "chitValue": "चिट बेसेन (₹)",
+        "totalMembers": "गासै सोद्रोमा",
+        "durationMonths": "सम (दान)",
+        "monthlySubscription": "दानफ्रोम किस्ति (₹)",
+        "commissionPercent": "फरमेन कमिसन (%)",
+        "startDate": "जागायनाय अक्ट'",
+        "status": "थासारि",
+        "emptyTitle": "दासिम जेबो चिट हान्जा सोरजियाखै",
+        "emptyDesc": "सोद्रोमा दाजाबनो आरो दानफ्रोम निलाम ट्रेक खालामनो नोंथांनि गिबि चिट हान्जा सोरजि।"
+      },
+      "requests": {
+        "heading": "सोद्रोमा हाबनाय आरजफोर",
+        "subtitle": "नोंथांनि चिट हान्जाफोराव सोद्रोमा आरजफोरखौ नायबिजिर आरो गनाय एबा नेवसि।",
+        "emptyTitle": "जेबो नेनाय हाबनाय आरज गैया",
+        "emptyDesc": "गोदान सोद्रोमा आरजफोर बेयाव गावनोगाव नुजागोन।"
+      },
+      "collections": {
+        "heading": "दानफ्रोम बुथुमनाय",
+        "subtitle": "दानफ्रोम सोद्रोमा किस्ति रां होनाय रेकर्ड आरो गोरोबहो।",
+        "recordInstallment": "रां होनाय रेकर्ड खालाम"
+      },
+      "auctions": {
+        "heading": "चिट निलामफोर",
+        "subtitle": "दानफ्रोम निलाम दाक रेकर्ड खालाम, फरमेन कमिसन, मोनफ्रोम सोद्रोमा लाभांस आरो गाहाय पेआउट सान।",
+        "recordAuction": "निलाम रेकर्ड खालाम",
+        "winner": "देरहानाय सोद्रोमा",
+        "bidAmount": "दाक / रेहाय रां (₹)",
+        "dividendPerMember": "लाभांस / सोद्रोमा",
+        "netPayout": "गाहाय बान्था पेआउट"
+      },
+      "payouts": {
+        "heading": "बान्था पेआउटफोर",
+        "subtitle": "दानफ्रोम निलाम देरहाग्राफोरनि थाखाय बान्था रां राननाय ट्रेक आरो दागो हो।",
+        "recordPayout": "पेआउट रेकर्ड खालाम"
+      }
+    },
+    "admin": {
+      "overview": {
+        "totalUsers": "गासै बाहायगिरि",
+        "pendingKyc": "नेनाय KYC नायबिजिरनाय",
+        "pendingOrganizers": "बान्जायगिरि आरजफोर",
+        "totalGroups": "गासै चिट हान्जाफोर",
+        "contactEnquiries": "गेवलां सोंनायफोर"
+      },
+      "users": {
+        "heading": "प्लेटफर्म बाहायगिरिफोर",
+        "subtitle": "सोद्रोमा एकाउन्ट, बिबान, KYC थासारि सामलाय आरो Google Sheets जों दाइरेक्तरी रेकर्ड सिंक खालाम।"
+      },
+      "kyc": {
+        "heading": "KYC फोरमाननाय फारि",
+        "subtitle": "जमा होनाय सिनायथि फोरमान, बेंक गुवारै नायबिजिर आरो गनाय, नेवसि एबा बांद्राय अपलद बि।"
+      },
+      "organizerRequests": {
+        "heading": "बान्जायगिरि आरजफोर",
+        "subtitle": "फरमेन मोन्थायनि थाखाय आरज होग्रा फोरमानजानाय सोद्रोमाफोरखौ गनाय एबा नेवसि।"
+      },
+      "groups": {
+        "heading": "गासै चिट हान्जाफोर",
+        "subtitle": "प्लेटफर्मनि गासै चिट हान्जाफोरखौ नायबिजिर आरो नांगौ जायोब्ला नेम सिफायग्रा हान्जा दोनथ'।"
+      },
+      "contact": {
+        "heading": "जगाजग सोंनायफोर",
+        "subtitle": "फैग्रा मदद, लोगो जानाय आरो बोसोन जमाफोरखौ सामलाय।"
+      },
+      "emails": {
+        "heading": "लेनदेन इमेइल लगफोर",
+        "subtitle": "सौहैनाय थासारि नाय आरो Cloud Functions जों हरनाय फेलें मिथिहोनाय फिन नाजा।"
+      },
+      "assistant": {
+        "heading": "मददगिरि मावथाय",
+        "subtitle": "बाहायगिरिफोरनि गेजेराव दोनथुमनाय चिट फान्ड मददगिरि सेसनफोरनि सुंद' नायनाय।"
+      },
+      "stats": {
+        "heading": "रायजो न' बिलाइ अनजिमा",
+        "subtitle": "ApnaChit न' बिलायाव दिन्थिनाय लाइभ गासै अनजिमा फोसाव।",
+        "autoCompute": "Firestore निफ्राय गावनोगाव सान",
+        "saveStats": "अनजिमा फोसाव"
+      }
+    },
+    "sheets": {
+      "memberTitle": "Google Sheets प्रफाइल सिंक",
+      "memberSubtitle": "नोंथांनि सोद्रोमा प्रफाइलनि लाइभ कपि थोंजों गावनि Google Sheet आव दोनथुम।",
+      "adminTitle": "Google Sheets सोद्रोमा दाइरेक्तरी सिंक",
+      "adminSubtitle": "गासै सोद्रोमा प्रफाइल रेकर्डखौ नोंथांनि Google Drive आव थानाय मोनसे Google Sheet आव दैथायहर आरो सिंक खालाम।",
+      "connectButton": "Google Sheets नांजाब",
+      "reconnectButton": "Google फिन नांजाब",
+      "createAndSync": "Google Sheet बानाय आरो सिंक खालाम",
+      "syncNow": "Google Sheet जों सिंक खालाम",
+      "openSheet": "Google Sheet खेव",
+      "lastSynced": "जोबथा सिंक {{date}}"
+    },
+    "gmail": {
+      "heading": "Gmail खामानि जायगा",
+      "subtitle": "नोंथांनि नांजाबनाय Google एकाउन्ट बाहायना ApnaChit सोमोन्दो गोनां इमेइल फराय आरो हर।",
+      "connectButton": "Gmail नांजाब",
+      "composeButton": "इमेइल लिर",
+      "inbox": "इनबक्स",
+      "sent": "हरखानाय"
+    }
+  },
+  "errors": {
+    "genericTitle": "देता लड खालामनो हायाखै",
+    "boundaryTitle": "माबा गोरोन्थि जाबाय",
+    "boundaryDefault": "ApnaChit दिन्थिनाय समाव मोनसे मिजिंथियै गोरोन्थि जाबाय।",
+    "gemini": {
+      "notConfigured": "Gemini API की कनफिगार खालामाखै",
+      "badRequest": "आरजआ गोरोन्थिमोन",
+      "unauthorized": "Gemini API की गैया, गोरोन्थि एबा होबथानाय दं",
+      "notFound": "AI मडेल मोननो गैया",
+      "rateLimited": "बांद्राय आरज एबा कटा जोबबाय। अननानै ने आरो फिन नाजा",
+      "serverError": "AI सिबिथाया दसे समनि थाखाय मोननो गैया",
+      "networkError": "नेटवर्क गोरोन्थि"
+    }
+  }
+}

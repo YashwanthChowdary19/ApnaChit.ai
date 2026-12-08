@@ -116,7 +116,8 @@ service cloud.firestore {
           'dateOfBirth', 'address', 'city', 'state', 'pincode',
           'occupation', 'nomineeName', 'nomineeRelationship', 'nomineePhone',
           'googleSheetId', 'googleSheetUrl', 'googleSheetTab', 'googleSheetLastSyncedAt',
-          'role', 'kycStatus', 'disabled', 'emailNotifications', 'createdAt', 'lastLoginAt'
+          'role', 'kycStatus', 'disabled', 'emailNotifications',
+          'preferredLanguage', 'useNativeNumerals', 'createdAt', 'lastLoginAt'
         ])
         && data.uid is string
         && isValidId(data.uid)
@@ -148,6 +149,8 @@ service cloud.firestore {
         && isValidKycStatus(data.kycStatus)
         && data.disabled is bool
         && (!('emailNotifications' in data) || data.emailNotifications is bool)
+        && (!('preferredLanguage' in data) || (data.preferredLanguage is string && data.preferredLanguage.size() <= 10))
+        && (!('useNativeNumerals' in data) || data.useNativeNumerals is bool)
         && data.createdAt is timestamp
         && data.lastLoginAt is timestamp;
     }
@@ -562,7 +565,8 @@ service cloud.firestore {
               'dateOfBirth', 'address', 'city', 'state', 'pincode',
               'occupation', 'nomineeName', 'nomineeRelationship', 'nomineePhone',
               'googleSheetId', 'googleSheetUrl', 'googleSheetTab', 'googleSheetLastSyncedAt',
-              'emailNotifications', 'lastLoginAt', 'role', 'disabled', 'kycStatus'
+              'emailNotifications', 'preferredLanguage', 'useNativeNumerals',
+              'lastLoginAt', 'role', 'disabled', 'kycStatus'
             ])
           )
           || (

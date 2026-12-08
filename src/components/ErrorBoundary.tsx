@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { AlertCircle, RefreshCw } from 'lucide-react';
+import i18n from '../lib/i18n';
 import { Button } from './Button';
 
 interface ErrorBoundaryProps {
@@ -24,7 +25,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   }
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
-    let message = 'An unexpected error occurred while rendering ApnaChit.';
+    let message = i18n.t('errors:boundaryDefault');
     try {
       const parsed = JSON.parse(error.message) as { error?: string };
       if (parsed && typeof parsed.error === 'string') {
@@ -62,7 +63,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               <AlertCircle className="h-5 w-5" aria-hidden="true" />
             </div>
             <h1 className="font-display text-xl font-bold text-slate-950">
-              Something went wrong
+              {i18n.t('errors:boundaryTitle')}
             </h1>
             <p className="mt-2 text-sm text-slate-600 leading-relaxed">
               {this.state.errorMessage}
@@ -73,7 +74,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
                 onClick={this.handleReload}
                 leftIcon={<RefreshCw className="h-4 w-4" />}
               >
-                Reload page
+                {i18n.t('common:actions.reloadPage')}
               </Button>
             </div>
           </div>

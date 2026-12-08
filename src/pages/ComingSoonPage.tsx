@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 import { getButtonClassName } from '../components/Button';
 import { Card } from '../components/Card';
@@ -14,13 +15,15 @@ export interface ComingSoonPageProps {
 }
 
 /**
- * Clean placeholder page for upcoming routes (/about, /contact, /signin, /signup).
+ * Clean placeholder page for informational or not-found routes.
  */
 export function ComingSoonPage({
   title,
   description,
   showGoogleAuth = false,
 }: ComingSoonPageProps) {
+  const { t } = useTranslation('about');
+
   return (
     <section
       aria-labelledby="coming-soon-heading"
@@ -34,7 +37,6 @@ export function ComingSoonPage({
           <Clock className="h-5 w-5" />
         </div>
 
-        <p className="text-sm font-semibold text-accent-700">Coming soon</p>
         <h1
           id="coming-soon-heading"
           className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950"
@@ -59,8 +61,8 @@ export function ComingSoonPage({
               size: 'md',
             })}
           >
-            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>Back to Home</span>
+            <ArrowLeft className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+            <span>{t('returnHome')}</span>
           </Link>
           <Link
             to="/assistant"
@@ -69,8 +71,8 @@ export function ComingSoonPage({
               size: 'md',
             })}
           >
-            <span>Open Chit Fund Assistant</span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>{t('openAssistant')}</span>
+            <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </div>
       </Card>

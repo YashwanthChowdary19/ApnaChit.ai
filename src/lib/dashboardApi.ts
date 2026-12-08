@@ -54,6 +54,7 @@ import {
   toIsoString,
   truncateText,
 } from './firebase';
+import { formatDate } from './format';
 
 // --- Converters ---
 
@@ -125,6 +126,11 @@ export function mapUserDoc(id: string, data: Record<string, unknown>): UserProfi
     kycStatus: parseKycStatus(data.kycStatus),
     disabled: data.disabled === true,
     emailNotifications: data.emailNotifications !== false,
+    preferredLanguage:
+      typeof data.preferredLanguage === 'string' && data.preferredLanguage.trim()
+        ? data.preferredLanguage.trim()
+        : 'en',
+    useNativeNumerals: data.useNativeNumerals === true,
     createdAt: toIsoString(data.createdAt),
     lastLoginAt: toIsoString(data.lastLoginAt),
   };
@@ -386,11 +392,7 @@ export function computeNextDueDate(group: Group, monthNumber: number): string {
   const start = new Date(`${group.startDate}T00:00:00`);
   if (Number.isNaN(start.getTime())) return group.startDate;
   const due = new Date(start.getFullYear(), start.getMonth() + (monthNumber - 1), start.getDate());
-  return new Intl.DateTimeFormat('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  }).format(due);
+  return formatDate(due);
 }
 
 export interface AuctionCalculation {

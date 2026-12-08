@@ -44,6 +44,8 @@ export interface UserProfile {
   kycStatus: KycStatus;
   disabled: boolean;
   emailNotifications: boolean;
+  preferredLanguage: string;
+  useNativeNumerals: boolean;
   createdAt: string;
   lastLoginAt: string;
 }

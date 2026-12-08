@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, CheckCircle2, Edit3, Plus } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { ConfirmDialog } from '../../components/ConfirmDialog';
@@ -14,7 +15,7 @@ import { useAuth } from '../../hooks/useAuth';
 import { useKycGuard } from '../../hooks/useKycGuard';
 import { useOrganizerGroups } from '../../hooks/useOrganizerGroups';
 import { createGroup, updateGroup } from '../../lib/dashboardApi';
-import { formatDate, formatIndianCurrency } from '../../lib/format';
+import { formatDate, formatIndianCurrency, useFormatSettings } from '../../lib/format';
 import type { Group, GroupStatus } from '../../types/dashboard';
 
 interface GroupFormState {
@@ -40,6 +41,8 @@ const EMPTY_FORM: GroupFormState = {
 };
 
 export function OrganizerGroupsPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
   const { user, userProfile } = useAuth();
   const { requireKyc } = useKycGuard();
   const { showToast } = useToast();
@@ -195,7 +198,7 @@ export function OrganizerGroupsPage() {
   const columns: DataTableColumn<Group>[] = [
     {
       key: 'name',
-      header: 'Group Name',
+      header: t('dashboard:organizer.groups.groupName'),
       sortValue: (g) => g.name,
       render: (g) => (
         <div>
@@ -206,14 +209,16 @@ export function OrganizerGroupsPage() {
             {g.name}
           </Link>
           <p className="text-xs text-slate-500 font-mono tabular-nums mt-0.5">
-            {g.totalMembers} seats · {g.durationMonths} mo · {g.commissionPercent}% comm.
+            {t('common:units.members', { count: g.totalMembers })} ·{' '}
+            {t('common:units.months', { count: g.durationMonths })} ·{' '}
+            {t('common:units.percent', { value: g.commissionPercent })}
           </p>
         </div>
       ),
     },
     {
       key: 'chitValue',
-      header: 'Chit Value',
+      header: t('dashboard:organizer.groups.chitValue'),
       align: 'right',
       sortValue: (g) => g.chitValue,
       render: (g) => (
@@ -224,7 +229,7 @@ export function OrganizerGroupsPage() {
     },
     {
       key: 'monthlySubscription',
-      header: 'Monthly',
+      header: t('dashboard:organizer.groups.monthlySubscription'),
       align: 'right',
       sortValue: (g) => g.monthlySubscription,
       render: (g) => (
@@ -235,7 +240,7 @@ export function OrganizerGroupsPage() {
     },
     {
       key: 'startDate',
-      header: 'Start Date',
+      header: t('dashboard:organizer.groups.startDate'),
       sortValue: (g) => g.startDate,
       render: (g) => (
         <span className="font-mono tabular-nums text-slate-600">
@@ -245,13 +250,13 @@ export function OrganizerGroupsPage() {
     },
     {
       key: 'status',
-      header: 'Status',
+      header: t('dashboard:organizer.groups.status'),
       sortValue: (g) => g.status,
       render: (g) => <StatusBadge status={g.status} />,
     },
     {
       key: 'actions',
-      header: 'Actions',
+      header: '',
       align: 'right',
       render: (g) => (
         <div className="inline-flex items-center gap-1.5">
@@ -259,10 +264,10 @@ export function OrganizerGroupsPage() {
             variant="ghost"
             size="sm"
             onClick={() => openEditModal(g)}
-            aria-label={`Edit ${g.name}`}
+            aria-label={`${t('common:actions.edit')} ${g.name}`}
           >
             <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Edit</span>
+            <span>{t('common:actions.edit')}</span>
           </Button>
           {g.status !== 'completed' && g.status !== 'suspended' && (
             <Button
@@ -272,18 +277,18 @@ export function OrganizerGroupsPage() {
                 if (!requireKyc('close a chit group')) return;
                 setClosingGroup(g);
               }}
-              aria-label={`Mark ${g.name} completed`}
+              aria-label={`${t('common:actions.close')} ${g.name}`}
             >
               <CheckCircle2 className="h-3.5 w-3.5 text-accent-700" aria-hidden="true" />
-              <span>Close</span>
+              <span>{t('common:actions.close')}</span>
             </Button>
           )}
           <Link
             to={`/organizer/groups/${g.id}`}
             className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-700 hover:bg-brand-50 transition-colors"
           >
-            <span>Manage</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>{t('common:actions.open')}</span>
+            <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </div>
       ),
@@ -291,12 +296,12 @@ export function OrganizerGroupsPage() {
   ];
 
   return (
-    <KycGate actionLabel="create or manage chit groups">
+    <KycGate actionLabel={t('dashboard:organizer.groups.createGroup')}>
       <div className="space-y-5">
         {error && (
           <ErrorState
             compact
-            title="Unable to load groups"
+            title={t('errors:genericTitle')}
             message={error}
             onRetry={refresh}
           />
@@ -308,7 +313,7 @@ export function OrganizerGroupsPage() {
         rowKey={(g) => g.id}
         isLoading={loading}
         searchable
-        searchPlaceholder="Search groups by name or status…"
+        searchPlaceholder={t('common:table.searchPlaceholder')}
         getSearchText={(g) => `${g.name} ${g.status} ${g.startDate}`}
         headerActions={
           <Button
@@ -317,11 +322,11 @@ export function OrganizerGroupsPage() {
             leftIcon={<Plus className="h-4 w-4" />}
             onClick={openCreateModal}
           >
-            Create group
+            {t('dashboard:organizer.groups.createGroup')}
           </Button>
         }
-        emptyTitle="No chit groups yet"
-        emptyDescription="Create your first chit group to set the chit value, duration, subscription, and open enrollment."
+        emptyTitle={t('dashboard:organizer.groups.emptyTitle')}
+        emptyDescription={t('dashboard:organizer.groups.emptyDesc')}
         emptyAction={
           <Button
             variant="primary"
@@ -329,17 +334,20 @@ export function OrganizerGroupsPage() {
             leftIcon={<Plus className="h-4 w-4" />}
             onClick={openCreateModal}
           >
-            Create group
+            {t('dashboard:organizer.groups.createGroup')}
           </Button>
         }
-        caption="Organizer chit groups"
+        caption={t('dashboard:organizer.groups.heading')}
       />
 
       <Modal
         isOpen={modalOpen}
         onClose={isSaving ? () => {} : () => setModalOpen(false)}
-        title={editingGroup ? 'Edit chit group' : 'Create chit group'}
-        description="Configure the chit pool value, subscriber count, monthly subscription, and foreman commission."
+        title={
+          editingGroup
+            ? t('dashboard:organizer.groups.editGroup')
+            : t('dashboard:organizer.groups.createGroup')
+        }
         size="lg"
       >
         <form onSubmit={(e) => void handleSave(e)} className="space-y-4">
@@ -529,10 +537,10 @@ export function OrganizerGroupsPage() {
               onClick={() => setModalOpen(false)}
               disabled={isSaving}
             >
-              Cancel
+              {t('common:actions.cancel')}
             </Button>
             <Button type="submit" variant="primary" size="sm" isLoading={isSaving}>
-              {editingGroup ? 'Save changes' : 'Create group'}
+              {editingGroup ? t('common:actions.save') : t('dashboard:organizer.groups.createGroup')}
             </Button>
           </div>
         </form>

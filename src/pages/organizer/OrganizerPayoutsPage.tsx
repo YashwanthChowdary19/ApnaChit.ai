@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Download, Plus, Wallet } from 'lucide-react';
 import { Button, getButtonClassName } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -20,10 +21,12 @@ import {
   subscribeGroupMembers,
   subscribeGroupPayouts,
 } from '../../lib/dashboardApi';
-import { formatDate, formatIndianCurrency } from '../../lib/format';
+import { formatDate, formatIndianCurrency, useFormatSettings } from '../../lib/format';
 import type { Auction, Membership, Payout, PayoutStatus } from '../../types/dashboard';
 
 export function OrganizerPayoutsPage() {
+  const { t } = useTranslation(['dashboard', 'common', 'errors']);
+  useFormatSettings();
   const { requireKyc } = useKycGuard();
   const { showToast } = useToast();
   const { groups, loading: groupsLoading, error: groupsError } = useOrganizerGroups();
@@ -244,10 +247,10 @@ export function OrganizerPayoutsPage() {
 
       <Card padding="lg">
         <h2 className="font-display text-base font-semibold text-slate-950">
-          Record prize payout
+          {t('dashboard:organizer.payouts.heading')}
         </h2>
         <p className="mt-0.5 text-xs text-slate-500">
-          Disbursement details auto-fill from the recorded auction when available for the selected month.
+          {t('dashboard:organizer.payouts.subtitle')}
         </p>
 
         <form onSubmit={(e) => void handleSavePayout(e)} className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 items-end">
@@ -354,7 +357,7 @@ export function OrganizerPayoutsPage() {
               disabled={activeMembers.length === 0}
               leftIcon={<Wallet className="h-4 w-4" />}
             >
-              Save payout
+              {t('dashboard:organizer.payouts.recordPayout')}
             </Button>
           </div>
         </form>
@@ -366,7 +369,7 @@ export function OrganizerPayoutsPage() {
         rowKey={(p) => p.id}
         isLoading={groupsLoading || dataLoading}
         searchable
-        searchPlaceholder="Search payouts by recipient or status…"
+        searchPlaceholder={t('common:table.searchPlaceholder')}
         getSearchText={(p) =>
           `${memberNameById.get(p.userId) || p.userId} month ${p.month} ${p.status}`
         }
@@ -378,12 +381,12 @@ export function OrganizerPayoutsPage() {
             leftIcon={<Download className="h-4 w-4" />}
             onClick={handleExportCsv}
           >
-            Export CSV
+            {t('common:actions.exportCsv')}
           </Button>
         }
-        emptyTitle="No payouts recorded yet"
-        emptyDescription="Record payouts above once monthly auctions are completed."
-        caption="Group payouts"
+        emptyTitle={t('dashboard:member.payouts.emptyTitle')}
+        emptyDescription={t('dashboard:organizer.payouts.subtitle')}
+        caption={t('dashboard:organizer.payouts.heading')}
       />
       </div>
     </KycGate>

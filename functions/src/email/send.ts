@@ -13,6 +13,7 @@ import { getDb } from '../db';
 import { sanitizeEventKey } from './format';
 import {
   renderEmailTemplate,
+  resolveEmailTemplateKey,
   type EmailTemplateDataMap,
   type EmailTemplateId,
 } from './templates';
@@ -28,6 +29,8 @@ export interface SendEmailInput<T extends EmailTemplateId = EmailTemplateId> {
   data: EmailTemplateDataMap[T];
   /** Target ApnaChit user UID when emailing a registered user (null for guests/admin inbox). */
   userId?: string | null;
+  /** Optional explicit language override; otherwise read from users/{uid}.preferredLanguage (default 'en'). */
+  preferredLanguage?: string | null;
   /**
    * "mandatory" emails (account, KYC, security, organizer/join/payout decisions, contact ack, admin alerts)
    * always send unless the user is disabled.
@@ -83,30 +86,45 @@ function createSmtpTransport(): Transporter {
 }
 
 /**
- * Checks whether a user is eligible to receive an email:
+ * Checks whether a user is eligible to receive an email and reads their preferredLanguage:
  * - Never email users with disabled === true.
  * - Optional emails (receipts & reminders) also respect emailNotifications !== false.
+ * - Reads users/{uid}.preferredLanguage (defaults to 'en').
  */
 async function checkRecipientEligibility(
   userId: string | null | undefined,
   category: EmailCategory
-): Promise<{ allowed: boolean; reason?: string }> {
+): Promise<{ allowed: boolean; reason?: string; preferredLanguage: string }> {
   if (!userId) {
-    return { allowed: true };
+    return { allowed: true, preferredLanguage: 'en' };
   }
   const db = getDb();
   const userSnap = await db.collection('users').doc(userId).get();
   if (!userSnap.exists) {
-    return { allowed: true };
+    return { allowed: true, preferredLanguage: 'en' };
   }
   const userData = userSnap.data() ?? {};
+  const preferredLanguage =
+    typeof userData.preferredLanguage === 'string' &&
+    userData.preferredLanguage.trim().length > 0
+      ? userData.preferredLanguage.trim().toLowerCase()
+      : 'en';
+
   if (userData.disabled === true) {
-    return { allowed: false, reason: 'User account is disabled' };
+    return {
+      allowed: false,
+      reason: 'User account is disabled',
+      preferredLanguage,
+    };
   }
   if (category === 'optional' && userData.emailNotifications === false) {
-    return { allowed: false, reason: 'User opted out of optional email notifications' };
+    return {
+      allowed: false,
+      reason: 'User opted out of optional email notifications',
+      preferredLanguage,
+    };
   }
-  return { allowed: true };
+  return { allowed: true, preferredLanguage };
 }
 
 /**
@@ -129,7 +147,7 @@ export async function sendEmail<T extends EmailTemplateId>(
   }
 
   try {
-    // Respect disabled users and optional notification preferences
+    // Respect disabled users, optional notification preferences, and preferredLanguage
     const eligibility = await checkRecipientEligibility(input.userId, category);
     if (!eligibility.allowed) {
       logger.info('Skipping email due to user preference or account status', {
@@ -141,7 +159,17 @@ export async function sendEmail<T extends EmailTemplateId>(
       return { eventKey, status: 'skipped', reason: eligibility.reason };
     }
 
-    const rendered = renderEmailTemplate(input.templateId, input.data, input.subject);
+    const preferredLanguage =
+      input.preferredLanguage?.trim().toLowerCase() || eligibility.preferredLanguage;
+    const { resolvedKey: resolvedTemplateKey, language: templateLanguage } =
+      resolveEmailTemplateKey(input.templateId, preferredLanguage);
+
+    const rendered = renderEmailTemplate(
+      input.templateId,
+      input.data,
+      input.subject,
+      preferredLanguage
+    );
     const db = getDb();
     const logRef = db.collection('emailLogs').doc(eventKey);
 
@@ -157,6 +185,9 @@ export async function sendEmail<T extends EmailTemplateId>(
           to,
           subject: rendered.subject,
           templateId: input.templateId,
+          preferredLanguage,
+          resolvedTemplateKey,
+          templateLanguage,
           userId: input.userId ?? null,
           category,
           payload: input.data,
@@ -171,6 +202,9 @@ export async function sendEmail<T extends EmailTemplateId>(
         to,
         subject: rendered.subject,
         templateId: input.templateId,
+        preferredLanguage,
+        resolvedTemplateKey,
+        templateLanguage,
         userId: input.userId ?? null,
         category,
         payload: input.data,

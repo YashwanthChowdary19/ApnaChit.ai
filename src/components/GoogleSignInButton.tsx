@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { User } from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
@@ -17,9 +18,9 @@ export interface GoogleSignInButtonProps
   fullWidth?: boolean;
   /** Visual size preset matching Button. */
   size?: 'md' | 'lg';
-  /** Optional custom button label (defaults to "Continue with Google"). */
+  /** Optional custom button label. */
   label?: string;
-  /** Optional loading label (defaults to "Signing in…"). */
+  /** Optional loading label. */
   busyLabel?: string;
   /** Optional custom async action (overrides default signInWithGoogle when provided). */
   onAction?: () => Promise<unknown>;
@@ -63,16 +64,19 @@ export function GoogleSignInButton({
   disabled = false,
   fullWidth = false,
   size = 'md',
-  label = 'Continue with Google',
-  busyLabel = 'Signing in…',
+  label,
+  busyLabel,
   onAction,
   className = '',
   onClick,
   onSuccess,
   ...props
 }: GoogleSignInButtonProps) {
+  const { t } = useTranslation('auth');
   const { isSigningIn, signInWithGoogle } = useAuth();
   const busy = isLoading || isSigningIn;
+  const resolvedLabel = label ?? t('continueWithGoogle');
+  const resolvedBusyLabel = busyLabel ?? t('signingIn');
 
   const handleClick: ButtonHTMLAttributes<HTMLButtonElement>['onClick'] = async (
     event
@@ -100,7 +104,7 @@ export function GoogleSignInButton({
       aria-busy={busy || undefined}
       onClick={(event) => void handleClick(event)}
       className={[
-        'inline-flex items-center justify-center gap-2.5 rounded-xl font-medium whitespace-nowrap shrink-0',
+        'inline-flex items-center justify-center gap-2.5 rounded-xl font-medium text-center leading-snug',
         'bg-white text-slate-800 border border-slate-300 shadow-xs',
         'hover:bg-slate-50 hover:border-slate-400 active:bg-slate-100 active:scale-[0.98]',
         'transition-[background-color,border-color,transform,box-shadow] duration-150 ease-out',
@@ -122,7 +126,7 @@ export function GoogleSignInButton({
       ) : (
         <GoogleLogoSvg />
       )}
-      <span>{busy ? busyLabel : label}</span>
+      <span>{busy ? resolvedBusyLabel : resolvedLabel}</span>
     </button>
   );
 }

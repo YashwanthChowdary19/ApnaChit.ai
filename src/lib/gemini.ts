@@ -1,8 +1,10 @@
 import type { ChatMessage, ChatRequestMessage } from '../types/api';
+import i18n from './i18n';
 
 export interface StreamGeminiChatOptions {
   signal?: AbortSignal;
   onChunk?: (accumulatedText: string) => void;
+  languageName?: string;
 }
 
 export interface StreamGeminiChatResult {
@@ -71,17 +73,22 @@ export function buildRequestMessages(
 }
 
 function mapHttpStatusMessage(status: number, fallbackMessage?: string): string {
+  if (status === 400) return i18n.t('errors:gemini.badRequest');
+  if (status === 401 || status === 403) {
+    return i18n.t('errors:gemini.unauthorized');
+  }
+  if (status === 404) return i18n.t('errors:gemini.notFound');
+  if (status === 429) return i18n.t('errors:gemini.rateLimited');
+  if (status >= 500 && status < 600) {
+    if (fallbackMessage && /api key is not configured/i.test(fallbackMessage)) {
+      return i18n.t('errors:gemini.notConfigured');
+    }
+    return i18n.t('errors:gemini.serverError');
+  }
   if (fallbackMessage && fallbackMessage.trim()) {
     return fallbackMessage.trim();
   }
-  if (status === 400) return 'The request was invalid';
-  if (status === 401 || status === 403) {
-    return 'The Gemini API key is missing, invalid or restricted';
-  }
-  if (status === 404) return 'The AI model is unavailable';
-  if (status === 429) return 'Too many requests or quota reached. Please wait and retry';
-  if (status >= 500 && status < 600) return 'The AI service is temporarily unavailable';
-  return 'Unable to generate a response right now. Please try again.';
+  return i18n.t('assistant:fallbackError');
 }
 
 function isAbortError(error: unknown, signal?: AbortSignal): boolean {
@@ -105,7 +112,7 @@ export async function streamGeminiChat(
 
   const requestMessages = buildRequestMessages(messages);
   if (requestMessages.length === 0) {
-    throw new GeminiChatError('The request was invalid', {
+    throw new GeminiChatError(i18n.t('errors:gemini.badRequest'), {
       details: '400 — No valid user messages to send',
       status: 400,
     });
@@ -119,16 +126,19 @@ export async function streamGeminiChat(
           'Content-Type': 'application/json',
           Accept: 'text/event-stream, application/json',
         },
-        body: JSON.stringify({ messages: requestMessages }),
+        body: JSON.stringify({
+          messages: requestMessages,
+          languageName: options.languageName ?? 'English',
+        }),
         signal: options.signal,
       });
     } catch (error) {
       if (isAbortError(error, options.signal)) {
-        throw new GeminiChatError('Generation stopped.', { aborted: true });
+        throw new GeminiChatError(i18n.t('assistant:live.stopped'), { aborted: true });
       }
       console.error('[ApnaChit Assistant] Network error calling /api/chat:', error);
       const detailText = error instanceof Error ? error.message : 'Failed to fetch';
-      throw new GeminiChatError('Network error', { details: detailText });
+      throw new GeminiChatError(i18n.t('errors:gemini.networkError'), { details: detailText });
     }
   };
 
@@ -159,7 +169,7 @@ export async function streamGeminiChat(
   const contentType = (response.headers.get('content-type') ?? '').toLowerCase();
 
   if (contentType.includes('text/html')) {
-    const err = new GeminiChatError('The AI service is temporarily unavailable', {
+    const err = new GeminiChatError(i18n.t('errors:gemini.serverError'), {
       details: `${response.status} — Unexpected HTML response from /api/chat`,
       status: response.status,
     });
@@ -307,7 +317,7 @@ export async function streamGeminiChat(
     }
     console.error('[ApnaChit Assistant] Network error while streaming /api/chat:', error);
     const detailText = error instanceof Error ? error.message : 'Stream interrupted';
-    throw new GeminiChatError('Network error', { details: detailText });
+    throw new GeminiChatError(i18n.t('errors:gemini.networkError'), { details: detailText });
   } finally {
     reader.releaseLock();
   }
@@ -317,7 +327,7 @@ export async function streamGeminiChat(
   }
 
   if (!accumulated.trim()) {
-    throw new GeminiChatError('Unable to generate a response right now. Please try again.', {
+    throw new GeminiChatError(i18n.t('assistant:fallbackError'), {
       details: 'The AI model returned an empty response.',
     });
   }

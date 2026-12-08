@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useToast } from '../components/Toast';
+import i18n from '../lib/i18n';
 import type { KycStatus } from '../types/dashboard';
 import { useAuth } from './useAuth';
 
@@ -17,16 +18,16 @@ export interface KycGuardResult {
 }
 
 export function getKycGateMessage(kycStatus: KycStatus, actionDescription?: string): string {
-  const action = actionDescription ? `to ${actionDescription}` : 'to continue';
+  const action = actionDescription || i18n.t('common:actions.continue').toLowerCase();
   switch (kycStatus) {
     case 'pending':
-      return `Your KYC verification is under review. You must wait for approval ${action}.`;
+      return i18n.t('kyc:gate.pendingMsg', { action });
     case 'needs_more_info':
-      return `Additional KYC information was requested. Please update and resubmit your KYC ${action}.`;
+      return i18n.t('kyc:gate.needsMoreInfoMsg', { action });
     case 'rejected':
-      return `Your KYC verification was not approved. Please review the feedback and resubmit ${action}.`;
+      return i18n.t('kyc:gate.rejectedMsg', { action });
     default:
-      return `KYC verification is required ${action}. Complete verification to unlock this action.`;
+      return i18n.t('kyc:gate.defaultMsg', { action });
   }
 }
 
@@ -47,7 +48,7 @@ export function useKycGuard(): KycGuardResult {
       const redirectMessage = getKycGateMessage(kycStatus, actionDescription);
       showToast({
         variant: 'info',
-        title: 'KYC verification required',
+        title: i18n.t('kyc:gate.heading'),
         description: redirectMessage,
       });
       navigate('/kyc', {

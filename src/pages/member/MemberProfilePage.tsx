@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Bell, Briefcase, Clock, Save } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Bell, Briefcase, Clock, Languages, Save } from 'lucide-react';
 import { Button, getButtonClassName } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { FormField, INPUT_CLASS } from '../../components/FormField';
@@ -9,11 +10,22 @@ import { StatusBadge } from '../../components/StatusBadge';
 import { useToast } from '../../components/Toast';
 import { useAuth } from '../../hooks/useAuth';
 import { fetchOwnPendingOrganizerRequest } from '../../lib/dashboardApi';
-import { updateOwnEmailNotifications, updateOwnUserProfile } from '../../lib/firebase';
-import { formatDate } from '../../lib/format';
+import {
+  updateOwnEmailNotifications,
+  updateOwnNativeNumerals,
+  updateOwnUserProfile,
+} from '../../lib/firebase';
+import {
+  formatCurrency,
+  formatDate,
+  setUseNativeNumerals,
+  useFormatSettings,
+} from '../../lib/format';
 import type { OrganizerRequest, UserProfile } from '../../types/dashboard';
 
 export function MemberProfilePage() {
+  const { t } = useTranslation(['dashboard', 'common']);
+  const { useNativeNumerals } = useFormatSettings();
   const { user, userProfile, role } = useAuth();
   const { showToast } = useToast();
 
@@ -31,6 +43,7 @@ export function MemberProfilePage() {
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [isUpdatingEmailPref, setIsUpdatingEmailPref] = useState(false);
+  const [isUpdatingNumeralsPref, setIsUpdatingNumeralsPref] = useState(false);
   const [pendingRequest, setPendingRequest] = useState<OrganizerRequest | null>(null);
 
   useEffect(() => {
@@ -60,7 +73,11 @@ export function MemberProfilePage() {
     if (!user) return null;
     return {
       uid: user.uid,
-      displayName: displayName.trim() || userProfile?.displayName || user.displayName || 'ApnaChit Member',
+      displayName:
+        displayName.trim() ||
+        userProfile?.displayName ||
+        user.displayName ||
+        t('common:memberFallback'),
       email: userProfile?.email || user.email || '',
       photoURL: userProfile?.photoURL || user.photoURL || '',
       phone: phone.trim(),
@@ -77,6 +94,8 @@ export function MemberProfilePage() {
       googleSheetUrl: userProfile?.googleSheetUrl || '',
       googleSheetTab: userProfile?.googleSheetTab || '',
       googleSheetLastSyncedAt: userProfile?.googleSheetLastSyncedAt || '',
+      preferredLanguage: userProfile?.preferredLanguage || 'en',
+      useNativeNumerals,
       role: userProfile?.role ?? role,
       kycStatus: userProfile?.kycStatus ?? 'not_submitted',
       disabled: userProfile?.disabled === true,
@@ -100,6 +119,8 @@ export function MemberProfilePage() {
     nomineeRelationship,
     nomineePhone,
     emailNotifications,
+    useNativeNumerals,
+    t,
   ]);
 
   const persistProfileToDatabase = useCallback(async (): Promise<UserProfile | null> => {
@@ -108,8 +129,8 @@ export function MemberProfilePage() {
     if (!trimmedName) {
       showToast({
         variant: 'error',
-        title: 'Full name required',
-        description: 'Please enter your full name before saving.',
+        title: t('dashboard:member.profile.nameRequiredTitle'),
+        description: t('dashboard:member.profile.nameRequiredDesc'),
       });
       return null;
     }
@@ -118,8 +139,8 @@ export function MemberProfilePage() {
     if (trimmedPin && !/^[1-9][0-9]{5}$/.test(trimmedPin)) {
       showToast({
         variant: 'error',
-        title: 'Invalid PIN code',
-        description: 'Please enter a valid 6-digit Indian PIN code or leave it blank.',
+        title: t('dashboard:member.profile.invalidPinTitle'),
+        description: t('dashboard:member.profile.invalidPinDesc'),
       });
       return null;
     }
@@ -154,6 +175,7 @@ export function MemberProfilePage() {
     nomineePhone,
     showToast,
     buildCurrentProfileSnapshot,
+    t,
   ]);
 
   const handleSubmit = async (event: FormEvent) => {
@@ -164,16 +186,16 @@ export function MemberProfilePage() {
       if (saved) {
         showToast({
           variant: 'success',
-          title: 'Profile saved to database',
-          description: 'Your member profile details have been updated in ApnaChit.',
+          title: t('dashboard:member.profile.savedTitle'),
+          description: t('dashboard:member.profile.savedDesc'),
         });
       }
     } catch (err) {
       showToast({
         variant: 'error',
-        title: 'Update failed',
+        title: t('dashboard:member.profile.updateFailed'),
         description:
-          err instanceof Error ? err.message : 'Unable to save profile changes.',
+          err instanceof Error ? err.message : t('dashboard:member.profile.updateFailed'),
       });
     } finally {
       setIsSaving(false);
@@ -190,6 +212,43 @@ export function MemberProfilePage() {
     return snapshot ? [snapshot] : [];
   }, [buildCurrentProfileSnapshot]);
 
+  const handleToggleNativeNumerals = async () => {
+    if (isUpdatingNumeralsPref) return;
+    const nextValue = !useNativeNumerals;
+    setUseNativeNumerals(nextValue);
+
+    if (!user) {
+      showToast({
+        variant: 'success',
+        title: nextValue
+          ? t('dashboard:member.profile.nativeNumeralsEnabled')
+          : t('dashboard:member.profile.nativeNumeralsDisabled'),
+      });
+      return;
+    }
+
+    setIsUpdatingNumeralsPref(true);
+    try {
+      await updateOwnNativeNumerals(user.uid, nextValue);
+      showToast({
+        variant: 'success',
+        title: nextValue
+          ? t('dashboard:member.profile.nativeNumeralsEnabled')
+          : t('dashboard:member.profile.nativeNumeralsDisabled'),
+      });
+    } catch (err) {
+      setUseNativeNumerals(!nextValue);
+      showToast({
+        variant: 'error',
+        title: t('dashboard:member.profile.prefUpdateFailed'),
+        description:
+          err instanceof Error ? err.message : t('dashboard:member.profile.prefUpdateFailed'),
+      });
+    } finally {
+      setIsUpdatingNumeralsPref(false);
+    }
+  };
+
   const handleToggleEmailNotifications = async () => {
     if (!user || isUpdatingEmailPref) return;
     const nextValue = !emailNotifications;
@@ -200,26 +259,33 @@ export function MemberProfilePage() {
       showToast({
         variant: 'success',
         title: nextValue
-          ? 'Email notifications enabled'
-          : 'Optional email notifications paused',
+          ? t('dashboard:member.profile.emailNotifEnabledTitle')
+          : t('dashboard:member.profile.emailNotifPausedTitle'),
         description: nextValue
-          ? 'You will receive installment payment receipts and due date reminders by email.'
-          : 'Payment receipts and reminders are paused. Essential account and KYC emails will still be sent.',
+          ? t('dashboard:member.profile.emailNotifEnabledDesc')
+          : t('dashboard:member.profile.emailNotifPausedDesc'),
       });
     } catch (err) {
       setEmailNotifications(!nextValue);
       showToast({
         variant: 'error',
-        title: 'Preference update failed',
+        title: t('dashboard:member.profile.prefUpdateFailed'),
         description:
           err instanceof Error
             ? err.message
-            : 'Unable to update email notification preference.',
+            : t('dashboard:member.profile.prefUpdateFailed'),
       });
     } finally {
       setIsUpdatingEmailPref(false);
     }
   };
+
+  const roleLabel =
+    role === 'admin'
+      ? t('common:status.admin')
+      : role === 'organizer'
+        ? t('common:status.organizer')
+        : t('common:status.member');
 
   return (
     <div className="max-w-3xl space-y-6">
@@ -227,10 +293,10 @@ export function MemberProfilePage() {
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
             <h2 className="font-display text-lg font-semibold text-slate-950">
-              Member profile details
+              {t('dashboard:member.profile.heading')}
             </h2>
             <p className="mt-0.5 text-sm text-slate-600">
-              Maintain your personal, address, and nominee records in your ApnaChit database profile.
+              {t('dashboard:member.profile.subtitle')}
             </p>
           </div>
           <StatusBadge status={role} />
@@ -239,10 +305,14 @@ export function MemberProfilePage() {
         <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-6">
           <div className="space-y-4">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Personal &amp; contact details
+              {t('dashboard:member.profile.personalSection')}
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <FormField id="profile-name" label="Full name" required>
+              <FormField
+                id="profile-name"
+                label={t('dashboard:member.profile.fullNameLabel')}
+                required
+              >
                 <input
                   id="profile-name"
                   type="text"
@@ -251,14 +321,14 @@ export function MemberProfilePage() {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   className={INPUT_CLASS}
-                  placeholder="Your full name"
+                  placeholder={t('dashboard:member.profile.fullNamePlaceholder')}
                 />
               </FormField>
 
               <FormField
                 id="profile-phone"
-                label="Phone number"
-                hint="Used by group foremen for installment reminders."
+                label={t('dashboard:member.profile.phoneLabel')}
+                hint={t('dashboard:member.profile.phoneHint')}
               >
                 <input
                   id="profile-phone"
@@ -271,7 +341,7 @@ export function MemberProfilePage() {
                 />
               </FormField>
 
-              <FormField id="profile-dob" label="Date of birth">
+              <FormField id="profile-dob" label={t('dashboard:member.profile.dobLabel')}>
                 <input
                   id="profile-dob"
                   type="date"
@@ -281,7 +351,10 @@ export function MemberProfilePage() {
                 />
               </FormField>
 
-              <FormField id="profile-occupation" label="Occupation">
+              <FormField
+                id="profile-occupation"
+                label={t('dashboard:member.profile.occupationLabel')}
+              >
                 <input
                   id="profile-occupation"
                   type="text"
@@ -289,14 +362,14 @@ export function MemberProfilePage() {
                   value={occupation}
                   onChange={(e) => setOccupation(e.target.value)}
                   className={INPUT_CLASS}
-                  placeholder="e.g. Software Engineer, Business Owner"
+                  placeholder={t('dashboard:member.profile.occupationPlaceholder')}
                 />
               </FormField>
 
               <FormField
                 id="profile-email"
-                label="Email address"
-                hint="Read-only account email"
+                label={t('dashboard:member.profile.emailLabel')}
+                hint={t('dashboard:member.profile.emailHint')}
               >
                 <input
                   id="profile-email"
@@ -309,14 +382,14 @@ export function MemberProfilePage() {
 
               <FormField
                 id="profile-role"
-                label="Account role"
-                hint="Roles can only be updated by an administrator"
+                label={t('dashboard:member.profile.roleLabel')}
+                hint={t('dashboard:member.profile.roleHint')}
               >
                 <input
                   id="profile-role"
                   type="text"
                   disabled
-                  value={role.charAt(0).toUpperCase() + role.slice(1)}
+                  value={roleLabel}
                   className={INPUT_CLASS}
                 />
               </FormField>
@@ -325,9 +398,9 @@ export function MemberProfilePage() {
 
           <div className="space-y-4 border-t border-slate-200 pt-5">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Residential address
+              {t('dashboard:member.profile.addressSection')}
             </h3>
-            <FormField id="profile-address" label="Street address">
+            <FormField id="profile-address" label={t('dashboard:member.profile.streetLabel')}>
               <input
                 id="profile-address"
                 type="text"
@@ -335,12 +408,12 @@ export function MemberProfilePage() {
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 className={INPUT_CLASS}
-                placeholder="Flat / House No., Street, Locality"
+                placeholder={t('dashboard:member.profile.streetPlaceholder')}
               />
             </FormField>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <FormField id="profile-city" label="City">
+              <FormField id="profile-city" label={t('dashboard:member.profile.cityLabel')}>
                 <input
                   id="profile-city"
                   type="text"
@@ -352,7 +425,7 @@ export function MemberProfilePage() {
                 />
               </FormField>
 
-              <FormField id="profile-state" label="State">
+              <FormField id="profile-state" label={t('dashboard:member.profile.stateLabel')}>
                 <input
                   id="profile-state"
                   type="text"
@@ -364,7 +437,7 @@ export function MemberProfilePage() {
                 />
               </FormField>
 
-              <FormField id="profile-pincode" label="PIN code">
+              <FormField id="profile-pincode" label={t('dashboard:member.profile.pincodeLabel')}>
                 <input
                   id="profile-pincode"
                   type="text"
@@ -381,10 +454,13 @@ export function MemberProfilePage() {
 
           <div className="space-y-4 border-t border-slate-200 pt-5">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Nominee details
+              {t('dashboard:member.profile.nomineeSection')}
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-              <FormField id="profile-nominee-name" label="Nominee full name">
+              <FormField
+                id="profile-nominee-name"
+                label={t('dashboard:member.profile.nomineeNameLabel')}
+              >
                 <input
                   id="profile-nominee-name"
                   type="text"
@@ -392,11 +468,14 @@ export function MemberProfilePage() {
                   value={nomineeName}
                   onChange={(e) => setNomineeName(e.target.value)}
                   className={INPUT_CLASS}
-                  placeholder="Nominee name"
+                  placeholder={t('dashboard:member.profile.nomineeNamePlaceholder')}
                 />
               </FormField>
 
-              <FormField id="profile-nominee-rel" label="Relationship">
+              <FormField
+                id="profile-nominee-rel"
+                label={t('dashboard:member.profile.nomineeRelLabel')}
+              >
                 <input
                   id="profile-nominee-rel"
                   type="text"
@@ -404,11 +483,14 @@ export function MemberProfilePage() {
                   value={nomineeRelationship}
                   onChange={(e) => setNomineeRelationship(e.target.value)}
                   className={INPUT_CLASS}
-                  placeholder="Spouse, Parent, Sibling"
+                  placeholder={t('dashboard:member.profile.nomineeRelPlaceholder')}
                 />
               </FormField>
 
-              <FormField id="profile-nominee-phone" label="Nominee phone">
+              <FormField
+                id="profile-nominee-phone"
+                label={t('dashboard:member.profile.nomineePhoneLabel')}
+              >
                 <input
                   id="profile-nominee-phone"
                   type="tel"
@@ -424,7 +506,9 @@ export function MemberProfilePage() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
             <span className="text-xs text-slate-500 font-mono tabular-nums">
-              Member since {formatDate(userProfile?.createdAt)}
+              {t('dashboard:member.profile.memberSince', {
+                date: formatDate(userProfile?.createdAt),
+              })}
             </span>
             <Button
               type="submit"
@@ -433,10 +517,66 @@ export function MemberProfilePage() {
               isLoading={isSaving}
               leftIcon={<Save className="h-4 w-4" />}
             >
-              Save to database
+              {t('dashboard:member.profile.saveToDatabase')}
             </Button>
           </div>
         </form>
+      </Card>
+
+      {/* Language & Numeral Display Preferences */}
+      <Card padding="lg">
+        <div className="flex items-start justify-between gap-4">
+          <div className="flex items-start gap-3">
+            <div
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 border border-brand-100"
+              aria-hidden="true"
+            >
+              <Languages className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="font-display text-base font-semibold text-slate-950">
+                {t('dashboard:member.profile.displayPrefsHeading')}
+              </h2>
+              <p
+                id="native-numerals-label"
+                className="mt-1 text-sm font-medium text-slate-800"
+              >
+                {t('dashboard:member.profile.nativeNumeralsLabel')}
+              </p>
+              <p className="mt-0.5 text-sm text-slate-600 leading-relaxed">
+                {t('dashboard:member.profile.nativeNumeralsDesc', {
+                  sample: formatCurrency(500000),
+                })}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            role="switch"
+            aria-checked={useNativeNumerals}
+            aria-labelledby="native-numerals-label"
+            disabled={isUpdatingNumeralsPref}
+            onClick={() => void handleToggleNativeNumerals()}
+            className={[
+              'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border-2 border-transparent transition-colors cursor-pointer',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2',
+              'disabled:opacity-60 disabled:cursor-not-allowed',
+              useNativeNumerals ? 'bg-accent-600' : 'bg-slate-300',
+            ].join(' ')}
+          >
+            <span className="sr-only">{t('dashboard:member.profile.nativeNumeralsLabel')}</span>
+            <span
+              aria-hidden="true"
+              className={[
+                'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition-transform',
+                useNativeNumerals
+                  ? 'translate-x-5 rtl:-translate-x-5'
+                  : 'translate-x-0.5 rtl:-translate-x-0.5',
+              ].join(' ')}
+            />
+          </button>
+        </div>
       </Card>
 
       <Card padding="lg">
@@ -461,14 +601,12 @@ export function MemberProfilePage() {
                 id="email-notifications-heading"
                 className="font-display text-base font-semibold text-slate-950"
               >
-                Email notifications
+                {t('dashboard:member.profile.emailNotifHeading')}
               </h2>
               <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-                Receive installment payment receipts and upcoming or overdue due-date reminders at{' '}
-                <span className="font-medium text-slate-800">
-                  {userProfile?.email || user?.email || 'your account email'}
-                </span>
-                . Essential account, KYC verification, and security emails are always sent.
+                {t('dashboard:member.profile.emailNotifDesc', {
+                  email: userProfile?.email || user?.email || '—',
+                })}
               </p>
             </div>
           </div>
@@ -487,12 +625,14 @@ export function MemberProfilePage() {
               emailNotifications ? 'bg-accent-600' : 'bg-slate-300',
             ].join(' ')}
           >
-            <span className="sr-only">Toggle email notifications</span>
+            <span className="sr-only">{t('dashboard:member.profile.emailNotifToggleSr')}</span>
             <span
               aria-hidden="true"
               className={[
                 'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition-transform',
-                emailNotifications ? 'translate-x-5' : 'translate-x-0.5',
+                emailNotifications
+                  ? 'translate-x-5 rtl:-translate-x-5'
+                  : 'translate-x-0.5 rtl:-translate-x-0.5',
               ].join(' ')}
             />
           </button>
@@ -511,11 +651,10 @@ export function MemberProfilePage() {
               </div>
               <div>
                 <h2 className="font-display text-base font-semibold text-slate-950">
-                  Become an organizer
+                  {t('dashboard:member.profile.becomeOrganizerHeading')}
                 </h2>
                 <p className="mt-1 text-sm text-slate-600 leading-relaxed">
-                  Request Organizer (Foreman) access to create chit groups, approve subscribers,
-                  track collections, record monthly auctions, and export ledgers.
+                  {t('dashboard:member.profile.becomeOrganizerDesc')}
                 </p>
               </div>
             </div>
@@ -525,10 +664,12 @@ export function MemberProfilePage() {
             <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
               <Clock className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
               <div>
-                <p className="font-medium">Application pending review</p>
+                <p className="font-medium">{t('dashboard:member.profile.pendingReviewTitle')}</p>
                 <p className="text-xs text-amber-800 mt-0.5">
-                  Submitted for {pendingRequest.businessName} on{' '}
-                  {formatDate(pendingRequest.createdAt)}.
+                  {t('dashboard:member.profile.pendingReviewDesc', {
+                    businessName: pendingRequest.businessName,
+                    date: formatDate(pendingRequest.createdAt),
+                  })}
                 </p>
               </div>
             </div>
@@ -539,7 +680,7 @@ export function MemberProfilePage() {
                 className={getButtonClassName({ variant: 'secondary', size: 'sm' })}
               >
                 <Briefcase className="h-4 w-4 text-brand-700" aria-hidden="true" />
-                <span>Apply to become an organizer</span>
+                <span>{t('dashboard:member.profile.applyOrganizerCta')}</span>
               </Link>
             </div>
           )}

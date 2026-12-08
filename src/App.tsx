@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { getButtonClassName } from './components/Button';
 import { Card } from './components/Card';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -8,6 +9,7 @@ import { Navbar } from './components/Navbar';
 import { RoleGuard } from './components/RoleGuard';
 import { ToastProvider } from './components/Toast';
 import { AuthProvider } from './hooks/useAuth';
+import { useFormatSettings } from './lib/format';
 import { AdminAssistantActivityPage } from './pages/admin/AdminAssistantActivityPage';
 import { AdminContactMessagesPage } from './pages/admin/AdminContactMessagesPage';
 import { AdminEmailsPage } from './pages/admin/AdminEmailsPage';
@@ -52,20 +54,21 @@ function ScrollToTop() {
 }
 
 function DashboardNotFound({ backTo, label }: { backTo: string; label: string }) {
+  const { t } = useTranslation('about');
   return (
     <Card padding="lg" className="max-w-md mx-auto text-center">
       <h2 className="font-display text-lg font-semibold text-slate-950">
-        Page not found
+        {t('notFoundTitle')}
       </h2>
       <p className="mt-1.5 text-sm text-slate-600">
-        The dashboard section you requested does not exist.
+        {t('dashboardNotFoundDescription')}
       </p>
       <div className="mt-5">
         <Link
           to={backTo}
           className={getButtonClassName({ variant: 'primary', size: 'sm' })}
         >
-          Back to {label}
+          {t('backToLabel', { label })}
         </Link>
       </div>
     </Card>
@@ -73,6 +76,8 @@ function DashboardNotFound({ backTo, label }: { backTo: string; label: string })
 }
 
 function AppShell() {
+  const { t } = useTranslation(['about', 'dashboard']);
+  useFormatSettings();
   const location = useLocation();
   const isAssistantRoute = location.pathname === '/assistant';
   const isDashboardRoute =
@@ -92,7 +97,7 @@ function AppShell() {
             element={
               <RoleGuard
                 allowedRoles={['member', 'organizer', 'admin']}
-                requiredLabel="Member Dashboard"
+                requiredLabel={t('dashboard:workspaces.memberDashboard')}
               >
                 <MemberLayout />
               </RoleGuard>
@@ -108,7 +113,12 @@ function AppShell() {
             <Route path="profile" element={<MemberProfilePage />} />
             <Route
               path="*"
-              element={<DashboardNotFound backTo="/member" label="Member Overview" />}
+              element={
+                <DashboardNotFound
+                  backTo="/member"
+                  label={t('dashboard:workspaces.memberOverview')}
+                />
+              }
             />
           </Route>
 
@@ -117,7 +127,7 @@ function AppShell() {
             element={
               <RoleGuard
                 allowedRoles={['organizer', 'admin']}
-                requiredLabel="Organizer Dashboard"
+                requiredLabel={t('dashboard:workspaces.organizerDashboard')}
               >
                 <OrganizerLayout />
               </RoleGuard>
@@ -134,7 +144,10 @@ function AppShell() {
             <Route
               path="*"
               element={
-                <DashboardNotFound backTo="/organizer" label="Organizer Overview" />
+                <DashboardNotFound
+                  backTo="/organizer"
+                  label={t('dashboard:workspaces.organizerOverview')}
+                />
               }
             />
           </Route>
@@ -144,7 +157,7 @@ function AppShell() {
             element={
               <RoleGuard
                 allowedRoles={['member', 'organizer', 'admin']}
-                requiredLabel="KYC Verification"
+                requiredLabel={t('dashboard:workspaces.kycVerification')}
               >
                 <KycPage />
               </RoleGuard>
@@ -156,7 +169,7 @@ function AppShell() {
             element={
               <RoleGuard
                 allowedRoles={['member', 'organizer', 'admin']}
-                requiredLabel="Organizer Application"
+                requiredLabel={t('dashboard:workspaces.organizerApplication')}
               >
                 <BecomeOrganizerPage />
               </RoleGuard>
@@ -166,7 +179,10 @@ function AppShell() {
           <Route
             path="/admin"
             element={
-              <RoleGuard allowedRoles={['admin']} requiredLabel="Admin Console">
+              <RoleGuard
+                allowedRoles={['admin']}
+                requiredLabel={t('dashboard:workspaces.adminConsole')}
+              >
                 <AdminLayout />
               </RoleGuard>
             }
@@ -184,7 +200,12 @@ function AppShell() {
             <Route path="stats" element={<AdminSiteStatsPage />} />
             <Route
               path="*"
-              element={<DashboardNotFound backTo="/admin" label="Admin Overview" />}
+              element={
+                <DashboardNotFound
+                  backTo="/admin"
+                  label={t('dashboard:workspaces.adminOverview')}
+                />
+              }
             />
           </Route>
         </Routes>
@@ -204,8 +225,8 @@ function AppShell() {
             path="/about"
             element={
               <ComingSoonPage
-                title="About ApnaChit"
-                description="Details on our mission, methodology, and how ApnaChit supports transparent rotating savings records will be published here soon."
+                title={t('about:title')}
+                description={t('about:description')}
               />
             }
           />
@@ -216,8 +237,8 @@ function AppShell() {
             path="*"
             element={
               <ComingSoonPage
-                title="Page not found"
-                description="The page you requested does not exist. Return to the homepage or open the Chit Fund Assistant."
+                title={t('about:notFoundTitle')}
+                description={t('about:notFoundDescription')}
               />
             }
           />

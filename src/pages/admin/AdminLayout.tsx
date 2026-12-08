@@ -1,4 +1,6 @@
 import { Outlet, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import {
   BarChart3,
   Briefcase,
@@ -17,28 +19,39 @@ import {
   type DashboardNavItem,
 } from '../../components/DashboardLayout';
 
-function getAdminRouteMeta(pathname: string): {
+function getAdminRouteMeta(
+  pathname: string,
+  t: TFunction<['dashboard', 'common']>
+): {
   title: string;
   breadcrumbs: BreadcrumbItem[];
 } {
+  const adminLabel = t('common:status.admin');
+
   if (pathname === '/admin' || pathname === '/admin/') {
     return {
-      title: 'Platform Overview',
-      breadcrumbs: [{ label: 'Admin' }, { label: 'Overview' }],
+      title: t('dashboard:nav.platformOverview'),
+      breadcrumbs: [
+        { label: adminLabel },
+        { label: t('dashboard:nav.overview') },
+      ],
     };
   }
   if (pathname.startsWith('/admin/users')) {
     return {
-      title: 'Users',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'Users' }],
+      title: t('dashboard:nav.users'),
+      breadcrumbs: [
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.users') },
+      ],
     };
   }
   if (pathname.startsWith('/admin/kyc')) {
     return {
-      title: 'KYC Verification',
+      title: t('dashboard:nav.kycVerification'),
       breadcrumbs: [
-        { label: 'Admin', to: '/admin' },
-        { label: 'KYC Verification' },
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.kycVerification') },
       ],
     };
   }
@@ -47,125 +60,135 @@ function getAdminRouteMeta(pathname: string): {
     pathname.startsWith('/admin/requests')
   ) {
     return {
-      title: 'Organizer Requests',
+      title: t('dashboard:nav.organizerRequests'),
       breadcrumbs: [
-        { label: 'Admin', to: '/admin' },
-        { label: 'Organizer Requests' },
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.organizerRequests') },
       ],
     };
   }
   if (pathname.startsWith('/admin/groups')) {
     return {
-      title: 'All Groups',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'Groups' }],
+      title: t('dashboard:nav.allGroups'),
+      breadcrumbs: [
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.groups') },
+      ],
     };
   }
   if (pathname.startsWith('/admin/contact')) {
     return {
-      title: 'Contact Messages',
+      title: t('dashboard:nav.contactMessages'),
       breadcrumbs: [
-        { label: 'Admin', to: '/admin' },
-        { label: 'Contact Messages' },
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.contactMessages') },
       ],
     };
   }
   if (pathname.startsWith('/admin/emails')) {
     return {
-      title: 'Email Logs',
+      title: t('dashboard:nav.emailLogs'),
       breadcrumbs: [
-        { label: 'Admin', to: '/admin' },
-        { label: 'Email Logs' },
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.emailLogs') },
       ],
     };
   }
   if (pathname.startsWith('/admin/gmail')) {
     return {
-      title: 'Gmail',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'Gmail' }],
+      title: t('dashboard:nav.gmail'),
+      breadcrumbs: [
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.gmail') },
+      ],
     };
   }
   if (pathname.startsWith('/admin/assistant')) {
     return {
-      title: 'Assistant Activity',
+      title: t('dashboard:nav.assistantActivity'),
       breadcrumbs: [
-        { label: 'Admin', to: '/admin' },
-        { label: 'Assistant Activity' },
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.assistantActivity') },
       ],
     };
   }
   if (pathname.startsWith('/admin/stats')) {
     return {
-      title: 'Site Stats',
-      breadcrumbs: [{ label: 'Admin', to: '/admin' }, { label: 'Site Stats' }],
+      title: t('dashboard:nav.siteStats'),
+      breadcrumbs: [
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.siteStats') },
+      ],
     };
   }
   return {
-    title: 'Admin Console',
-    breadcrumbs: [{ label: 'Admin', to: '/admin' }],
+    title: t('dashboard:workspaces.adminConsole'),
+    breadcrumbs: [{ label: adminLabel, to: '/admin' }],
   };
 }
 
 export function AdminLayout() {
+  const { t } = useTranslation(['dashboard', 'common']);
   const location = useLocation();
-  const meta = getAdminRouteMeta(location.pathname);
+  const meta = getAdminRouteMeta(location.pathname, t);
 
   const navItems: DashboardNavItem[] = [
     {
       to: '/admin',
-      label: 'Overview',
+      label: t('dashboard:nav.overview'),
       icon: <LayoutDashboard className="h-4 w-4" />,
       end: true,
     },
     {
       to: '/admin/users',
-      label: 'Users',
+      label: t('dashboard:nav.users'),
       icon: <Users className="h-4 w-4" />,
     },
     {
       to: '/admin/kyc',
-      label: 'KYC Verification',
+      label: t('dashboard:nav.kycVerification'),
       icon: <ShieldCheck className="h-4 w-4" />,
     },
     {
       to: '/admin/organizer-requests',
-      label: 'Organizer Requests',
+      label: t('dashboard:nav.organizerRequests'),
       icon: <Briefcase className="h-4 w-4" />,
     },
     {
       to: '/admin/groups',
-      label: 'Groups',
+      label: t('dashboard:nav.groups'),
       icon: <FolderKanban className="h-4 w-4" />,
     },
     {
       to: '/admin/contact',
-      label: 'Contact Messages',
+      label: t('dashboard:nav.contactMessages'),
       icon: <Mail className="h-4 w-4" />,
     },
     {
       to: '/admin/emails',
-      label: 'Email Logs',
+      label: t('dashboard:nav.emailLogs'),
       icon: <Send className="h-4 w-4" />,
     },
     {
       to: '/admin/gmail',
-      label: 'Gmail',
+      label: t('dashboard:nav.gmail'),
       icon: <Inbox className="h-4 w-4" />,
     },
     {
       to: '/admin/assistant',
-      label: 'Assistant Activity',
+      label: t('dashboard:nav.assistantActivity'),
       icon: <MessageSquareText className="h-4 w-4" />,
     },
     {
       to: '/admin/stats',
-      label: 'Site Stats',
+      label: t('dashboard:nav.siteStats'),
       icon: <BarChart3 className="h-4 w-4" />,
     },
   ];
 
   return (
     <DashboardLayout
-      workspaceLabel="Admin Console"
+      workspaceLabel={t('dashboard:workspaces.adminConsole')}
       pageTitle={meta.title}
       breadcrumbs={meta.breadcrumbs}
       navItems={navItems}

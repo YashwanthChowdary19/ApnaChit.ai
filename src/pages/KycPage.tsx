@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   AlertCircle,
   ArrowLeft,
@@ -17,6 +18,7 @@ import {
 import { BrandMark } from '../components/BrandMark';
 import { FileUploadField } from '../components/FileUploadField';
 import { FormField, INPUT_CLASS } from '../components/FormField';
+import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { Skeleton } from '../components/Skeleton';
 import { StatusBadge } from '../components/StatusBadge';
 import { useToast } from '../components/Toast';
@@ -26,6 +28,7 @@ import {
   subscribeOwnKycSubmission,
 } from '../lib/dashboardApi';
 import { getDashboardPathForRole } from '../lib/firebase';
+import { formatDateTime as formatLocaleDateTime, useFormatSettings } from '../lib/format';
 import {
   INCOME_RANGES,
   INDIAN_STATES,
@@ -66,19 +69,12 @@ function inputClasses(hasError: boolean): string {
 }
 
 function formatDateTime(iso: string | null): string {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return '—';
-  return new Intl.DateTimeFormat('en-IN', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-  }).format(d);
+  return formatLocaleDateTime(iso);
 }
 
 export function KycPage() {
+  const { t } = useTranslation(['kyc', 'common']);
+  useFormatSettings();
   const { user, userProfile, role, kycStatus } = useAuth();
   const { showToast } = useToast();
   const location = useLocation();
@@ -216,21 +212,21 @@ export function KycPage() {
   const activeSteps = useMemo<Array<{ step: StepNumber; title: string }>>(() => {
     if (applyingAs === 'organizer') {
       return [
-        { step: 1, title: 'Personal Details' },
-        { step: 2, title: 'Identity Proofs' },
-        { step: 3, title: 'Address & Bank' },
-        { step: 4, title: 'Organizer Details' },
-        { step: 6, title: 'Review & Submit' },
+        { step: 1, title: t('kyc:steps.personal') },
+        { step: 2, title: t('kyc:steps.identity') },
+        { step: 3, title: t('kyc:steps.bank') },
+        { step: 4, title: t('kyc:steps.roleDetails') },
+        { step: 6, title: t('kyc:steps.review') },
       ];
     }
     return [
-      { step: 1, title: 'Personal Details' },
-      { step: 2, title: 'Identity Proofs' },
-      { step: 3, title: 'Address & Bank' },
-      { step: 5, title: 'Member Details' },
-      { step: 6, title: 'Review & Submit' },
+      { step: 1, title: t('kyc:steps.personal') },
+      { step: 2, title: t('kyc:steps.identity') },
+      { step: 3, title: t('kyc:steps.bank') },
+      { step: 5, title: t('kyc:steps.roleDetails') },
+      { step: 6, title: t('kyc:steps.review') },
     ];
-  }, [applyingAs]);
+  }, [applyingAs, t]);
 
   // Ensure currentStep stays valid if user switches applyingAs between Member and Organizer
   useEffect(() => {
@@ -487,11 +483,8 @@ export function KycPage() {
       setConfirmationEmailSentTo(user.email);
       showToast({
         variant: 'success',
-        title:
-          applyingAs === 'organizer'
-            ? 'KYC & Organizer application submitted'
-            : 'KYC verification submitted',
-        description: `A confirmation email has been sent to ${user.email}.`,
+        title: t('kyc:statusCards.submittedToastTitle'),
+        description: t('kyc:statusCards.submittedToastDesc'),
       });
     } catch (err) {
       const msg =
@@ -520,24 +513,27 @@ export function KycPage() {
     <div className="min-h-screen bg-surface-subtle text-slate-900">
       {/* Compact top navigation bar */}
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex min-h-16 max-w-4xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
           <Link
             to="/"
             className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
           >
             <BrandMark size={26} />
             <span className="font-display text-base font-bold tracking-tight text-slate-950">
-              ApnaChit
+              {t('common:brandName')}
             </span>
           </Link>
 
-          <Link
-            to={dashboardHome}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to dashboard</span>
-          </Link>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher variant="compact" />
+            <Link
+              to={dashboardHome}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+            >
+              <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              <span>{t('common:nav.dashboard')}</span>
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -545,10 +541,10 @@ export function KycPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
-              KYC Verification
+              {t('kyc:title')}
             </h1>
             <p className="mt-1 text-sm text-slate-600 max-w-2xl">
-              Mandatory identity, address, and bank verification required for both members and chit fund organizers on ApnaChit.
+              {t('kyc:subtitle')}
             </p>
           </div>
           {role !== 'admin' && <StatusBadge status={kycStatus} />}
@@ -621,17 +617,15 @@ export function KycPage() {
                   <div className="flex flex-wrap items-center gap-2">
                     <h2 className="font-display text-lg font-bold text-slate-950">
                       {submission.status === 'approved'
-                        ? 'Your KYC is verified and approved'
-                        : 'Your KYC verification is under review'}
+                        ? t('kyc:statusCards.approvedTitle')
+                        : t('kyc:banner.pendingTitle')}
                     </h2>
                     <StatusBadge status={submission.status} />
                   </div>
                   <p className="mt-1 text-sm text-slate-600">
                     {submission.status === 'approved'
-                      ? 'You can join chit groups, track installments, and participate in payouts.'
-                      : submission.applyingAs === 'organizer'
-                        ? 'Our compliance team is reviewing your KYC documents and organizer application. Your organizer request can be approved once KYC is verified.'
-                        : 'Our compliance team is reviewing your documents. Restricted actions will unlock automatically upon approval.'}
+                      ? t('kyc:statusCards.approvedDesc')
+                      : t('kyc:banner.pendingDesc')}
                   </p>
                   {submission.status === 'pending' && (confirmationEmailSentTo || submission.email || user?.email) && (
                     <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-brand-100 bg-brand-50/70 px-3 py-1.5 text-xs font-medium text-brand-900">
@@ -688,8 +682,8 @@ export function KycPage() {
                 to={dashboardHome}
                 className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 transition-colors"
               >
-                <span>Return to dashboard</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span>{t('common:nav.dashboard')}</span>
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               </Link>
 
               {submission.status === 'approved' && role === 'member' && (
@@ -698,7 +692,7 @@ export function KycPage() {
                   className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 transition-colors"
                 >
                   <Building2 className="h-4 w-4 text-brand-700" aria-hidden="true" />
-                  <span>Apply to become an organizer</span>
+                  <span>{t('kyc:becomeOrganizer.title')}</span>
                 </Link>
               )}
             </div>
@@ -746,11 +740,11 @@ export function KycPage() {
 
             {/* Role selector at top */}
             <section
-              aria-label="Choose verification role"
+              aria-label={t('kyc:fields.applyingAs')}
               className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
             >
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Select your role
+                {t('kyc:fields.applyingAs')}
               </p>
               <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
@@ -758,7 +752,7 @@ export function KycPage() {
                   onClick={() => setApplyingAs('member')}
                   aria-pressed={applyingAs === 'member'}
                   className={[
-                    'flex items-start gap-3.5 rounded-xl border p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700',
+                    'flex items-start gap-3.5 rounded-xl border p-4 text-start transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700',
                     applyingAs === 'member'
                       ? 'border-brand-700 bg-brand-50/60 ring-1 ring-brand-700'
                       : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50',
@@ -775,9 +769,11 @@ export function KycPage() {
                     <Users className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="font-display text-sm font-bold text-slate-950">I am a Member</p>
+                    <p className="font-display text-sm font-bold text-slate-950">
+                      {t('kyc:fields.memberRole')}
+                    </p>
                     <p className="mt-0.5 text-xs text-slate-600">
-                      Complete personal, identity, bank, and nominee details to join chit groups.
+                      {t('kyc:steps.personal')} · {t('kyc:steps.identity')} · {t('kyc:steps.bank')}
                     </p>
                   </div>
                 </button>
@@ -787,7 +783,7 @@ export function KycPage() {
                   onClick={() => setApplyingAs('organizer')}
                   aria-pressed={applyingAs === 'organizer'}
                   className={[
-                    'flex items-start gap-3.5 rounded-xl border p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700',
+                    'flex items-start gap-3.5 rounded-xl border p-4 text-start transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700',
                     applyingAs === 'organizer'
                       ? 'border-brand-700 bg-brand-50/60 ring-1 ring-brand-700'
                       : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50',
@@ -805,10 +801,10 @@ export function KycPage() {
                   </div>
                   <div>
                     <p className="font-display text-sm font-bold text-slate-950">
-                      I want to be an Organizer
+                      {t('kyc:fields.organizerRole')}
                     </p>
                     <p className="mt-0.5 text-xs text-slate-600">
-                      One combined KYC & organizer submission including Chit Fund registration and references.
+                      {t('kyc:becomeOrganizer.subtitle')}
                     </p>
                   </div>
                 </button>
@@ -1649,15 +1645,15 @@ export function KycPage() {
               )}
 
               {/* Footer navigation controls */}
-              <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
                 <button
                   type="button"
                   onClick={handleBack}
                   disabled={currentStepIndex === 0 || submitting}
                   className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
                 >
-                  <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                  <span>Previous</span>
+                  <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                  <span>{t('common:actions.previous')}</span>
                 </button>
 
                 {currentStep !== 6 ? (
@@ -1666,8 +1662,8 @@ export function KycPage() {
                     onClick={handleNext}
                     className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand-700 px-5 py-2 text-sm font-medium text-white hover:bg-brand-800 active:scale-[0.99] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
                   >
-                    <span>Continue</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <span>{t('common:actions.continue')}</span>
+                    <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                   </button>
                 ) : (
                   <button
@@ -1679,10 +1675,10 @@ export function KycPage() {
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     <span>
                       {submitting
-                        ? 'Submitting verification…'
-                        : applyingAs === 'organizer'
-                          ? 'Submit KYC & Organizer Application'
-                          : 'Submit KYC Verification'}
+                        ? t('common:actions.saving')
+                        : submission
+                          ? t('kyc:statusCards.resubmitBtn')
+                          : t('kyc:statusCards.submitKyc')}
                     </span>
                   </button>
                 )}

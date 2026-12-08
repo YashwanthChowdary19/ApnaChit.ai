@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   CheckCircle2,
   Clock,
@@ -22,6 +23,7 @@ import {
   submitContactMessageToFirestore,
   type ContactSubject,
 } from '../lib/firebase';
+import { formatNumber, useFormatSettings } from '../lib/format';
 import { siteConfig } from '../lib/siteConfig';
 
 const MAX_NAME_LENGTH = 120;
@@ -80,43 +82,13 @@ function isSafeExternalUrl(url: string): boolean {
   }
 }
 
-function validateContactForm(values: ContactFormValues): ContactFormErrors {
-  const errors: ContactFormErrors = {};
-
-  const trimmedName = values.name.trim();
-  if (!trimmedName) {
-    errors.name = 'Please enter your name.';
-  } else if (trimmedName.length > MAX_NAME_LENGTH) {
-    errors.name = `Name must be ${MAX_NAME_LENGTH} characters or fewer.`;
-  }
-
-  const trimmedEmail = values.email.trim();
-  if (!trimmedEmail) {
-    errors.email = 'Please enter your email address.';
-  } else if (trimmedEmail.length > MAX_EMAIL_LENGTH || !EMAIL_PATTERN.test(trimmedEmail)) {
-    errors.email = 'Please enter a valid email address.';
-  }
-
-  if (!CONTACT_SUBJECTS.includes(values.subject)) {
-    errors.subject = 'Please select a valid subject.';
-  }
-
-  const trimmedMessage = values.message.trim();
-  if (!trimmedMessage) {
-    errors.message = 'Please enter your message.';
-  } else if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
-    errors.message = `Message must be ${MAX_MESSAGE_LENGTH.toLocaleString('en-IN')} characters or fewer.`;
-  }
-
-  return errors;
-}
-
 /**
- * Ready-to-use Contact page (/contact) writing submissions to Firestore contactMessages,
- * with accessible validation, honeypot spam guard, 30-second cooldown, auth prefill,
- * and siteConfig-driven side panel.
+ * Contact page (/contact) writing submissions to Firestore contactMessages,
+ * keeping stored subject enum values in English while translating all display labels.
  */
 export function ContactPage() {
+  const { t } = useTranslation(['contact', 'common']);
+  useFormatSettings();
   const { user } = useAuth();
   const { showToast } = useToast();
 
@@ -161,10 +133,44 @@ export function ContactPage() {
     return () => window.clearInterval(timer);
   }, [cooldownSeconds]);
 
+  const validateContactForm = (formValues: ContactFormValues): ContactFormErrors => {
+    const nextErrors: ContactFormErrors = {};
+
+    const trimmedName = formValues.name.trim();
+    if (!trimmedName) {
+      nextErrors.name = t('contact:validation.nameRequired');
+    } else if (trimmedName.length > MAX_NAME_LENGTH) {
+      nextErrors.name = t('contact:validation.nameMax', {
+        max: formatNumber(MAX_NAME_LENGTH),
+      });
+    }
+
+    const trimmedEmail = formValues.email.trim();
+    if (!trimmedEmail) {
+      nextErrors.email = t('contact:validation.emailRequired');
+    } else if (trimmedEmail.length > MAX_EMAIL_LENGTH || !EMAIL_PATTERN.test(trimmedEmail)) {
+      nextErrors.email = t('contact:validation.emailInvalid');
+    }
+
+    if (!CONTACT_SUBJECTS.includes(formValues.subject)) {
+      nextErrors.subject = t('contact:validation.subjectInvalid');
+    }
+
+    const trimmedMessage = formValues.message.trim();
+    if (!trimmedMessage) {
+      nextErrors.message = t('contact:validation.messageRequired');
+    } else if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
+      nextErrors.message = t('contact:validation.messageMax', {
+        max: formatNumber(MAX_MESSAGE_LENGTH),
+      });
+    }
+
+    return nextErrors;
+  };
+
   const performSubmit = async () => {
     setSubmitError(null);
 
-    // Honeypot triggered: pretend success without writing spam to Firestore
     if (honeypot.trim().length > 0) {
       setSubmittedSubject(values.subject);
       return;
@@ -199,8 +205,8 @@ export function ContactPage() {
       setSubmittedEmail(senderEmail);
       showToast({
         variant: 'success',
-        title: 'Message sent',
-        description: `A confirmation email has been sent to ${senderEmail}.`,
+        title: t('contact:success.toastTitle'),
+        description: t('contact:success.toastDescription', { email: senderEmail }),
       });
       setValues((prev) => ({
         ...prev,
@@ -210,9 +216,7 @@ export function ContactPage() {
       setErrors({});
     } catch (error) {
       console.error('Contact form submission failed:', error);
-      setSubmitError(
-        'We could not deliver your message right now. Please check your connection and try again.'
-      );
+      setSubmitError(t('contact:form.deliveryError'));
     } finally {
       setIsSubmitting(false);
     }
@@ -223,7 +227,6 @@ export function ContactPage() {
     void performSubmit();
   };
 
-  // Build visible rows strictly from non-empty siteConfig values
   const addressValue = siteConfig.address.trim();
   const phoneValue = siteConfig.phone.trim();
   const emailValue = siteConfig.email.trim();
@@ -249,9 +252,9 @@ export function ContactPage() {
     >
       <SectionHeading
         id="contact-page-heading"
-        eyebrow="Contact"
-        title="Get in touch with ApnaChit"
-        subtitle="Have a question about chit fund management, feedback on the assistant, or a partnership enquiry? Send us a message and we will review it promptly."
+        eyebrow={t('contact:eyebrow')}
+        title={t('contact:title')}
+        subtitle={t('contact:subtitle')}
       />
 
       <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
@@ -264,19 +267,21 @@ export function ContactPage() {
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
                 <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950">
-                  Message received
+                  {t('contact:success.heading')}
                 </h2>
                 <p className="mt-2.5 mx-auto max-w-md text-sm sm:text-base text-slate-600 leading-relaxed">
-                  Thank you for contacting ApnaChit regarding{' '}
-                  <strong className="font-semibold text-slate-900">
-                    {submittedSubject}
-                  </strong>
-                  . Your enquiry has been recorded.
+                  {t('contact:success.body', {
+                    subject: t(`contact:subjects.${submittedSubject}`, {
+                      defaultValue: submittedSubject,
+                    }),
+                  })}
                 </p>
                 {submittedEmail && (
                   <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-brand-100 bg-brand-50/70 px-3 py-1.5 text-xs font-medium text-brand-900">
                     <Mail className="h-3.5 w-3.5 shrink-0 text-brand-700" aria-hidden="true" />
-                    <span>A confirmation email has been sent to {submittedEmail}.</span>
+                    <span>
+                      {t('contact:success.confirmationSent', { email: submittedEmail })}
+                    </span>
                   </p>
                 )}
 
@@ -288,14 +293,16 @@ export function ContactPage() {
                     onClick={() => setSubmittedSubject(null)}
                   >
                     {cooldownSeconds > 0
-                      ? `Send another message (${cooldownSeconds}s)`
-                      : 'Send another message'}
+                      ? t('contact:success.sendAnotherCountdown', {
+                          seconds: formatNumber(cooldownSeconds),
+                        })
+                      : t('contact:success.sendAnother')}
                   </Button>
                 </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                {/* Hidden honeypot field for basic spam filtering */}
+                {/* Hidden honeypot field */}
                 <div className="sr-only" aria-hidden="true">
                   <label htmlFor="contact-company-website">Website</label>
                   <input
@@ -312,10 +319,10 @@ export function ContactPage() {
                 {submitError && (
                   <ErrorState
                     compact
-                    title="Submission failed"
+                    title={t('contact:form.submissionFailed')}
                     message={submitError}
                     onRetry={() => void performSubmit()}
-                    retryLabel="Retry"
+                    retryLabel={t('common:actions.retry')}
                   />
                 )}
 
@@ -326,7 +333,7 @@ export function ContactPage() {
                       htmlFor="contact-name"
                       className="block text-sm font-medium text-slate-900 mb-1.5"
                     >
-                      Name
+                      {t('contact:form.nameLabel')}
                     </label>
                     <input
                       id="contact-name"
@@ -346,7 +353,7 @@ export function ContactPage() {
                           setErrors((prev) => ({ ...prev, name: undefined }));
                         }
                       }}
-                      placeholder="Your full name"
+                      placeholder={t('contact:form.namePlaceholder')}
                       className={[
                         'w-full min-h-11 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400',
                         'transition-colors focus:outline-none focus:ring-2',
@@ -372,12 +379,13 @@ export function ContactPage() {
                       htmlFor="contact-email"
                       className="block text-sm font-medium text-slate-900 mb-1.5"
                     >
-                      Email
+                      {t('contact:form.emailLabel')}
                     </label>
                     <input
                       id="contact-email"
                       name="email"
                       type="email"
+                      dir="ltr"
                       autoComplete="email"
                       required
                       maxLength={MAX_EMAIL_LENGTH}
@@ -392,7 +400,7 @@ export function ContactPage() {
                           setErrors((prev) => ({ ...prev, email: undefined }));
                         }
                       }}
-                      placeholder="you@example.com"
+                      placeholder={t('contact:form.emailPlaceholder')}
                       className={[
                         'w-full min-h-11 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400',
                         'transition-colors focus:outline-none focus:ring-2',
@@ -419,7 +427,7 @@ export function ContactPage() {
                     htmlFor="contact-subject"
                     className="block text-sm font-medium text-slate-900 mb-1.5"
                   >
-                    Subject
+                    {t('contact:form.subjectLabel')}
                   </label>
                   <select
                     id="contact-subject"
@@ -444,7 +452,9 @@ export function ContactPage() {
                   >
                     {CONTACT_SUBJECTS.map((subjectOption) => (
                       <option key={subjectOption} value={subjectOption}>
-                        {subjectOption}
+                        {t(`contact:subjects.${subjectOption}`, {
+                          defaultValue: subjectOption,
+                        })}
                       </option>
                     ))}
                   </select>
@@ -459,14 +469,14 @@ export function ContactPage() {
                   )}
                 </div>
 
-                {/* Message with 2000-character counter */}
+                {/* Message with character counter */}
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <label
                       htmlFor="contact-message"
                       className="block text-sm font-medium text-slate-900"
                     >
-                      Message
+                      {t('contact:form.messageLabel')}
                     </label>
                     <span
                       id="contact-message-counter"
@@ -477,14 +487,14 @@ export function ContactPage() {
                           : 'text-slate-500',
                       ].join(' ')}
                     >
-                      {messageLength.toLocaleString('en-IN')} /{' '}
-                      {MAX_MESSAGE_LENGTH.toLocaleString('en-IN')}
+                      {formatNumber(messageLength)} / {formatNumber(MAX_MESSAGE_LENGTH)}
                     </span>
                   </div>
                   <textarea
                     id="contact-message"
                     name="message"
                     rows={6}
+                    dir="auto"
                     required
                     maxLength={MAX_MESSAGE_LENGTH}
                     value={values.message}
@@ -501,7 +511,7 @@ export function ContactPage() {
                         setErrors((prev) => ({ ...prev, message: undefined }));
                       }
                     }}
-                    placeholder="Share details of your enquiry, support request, or feedback…"
+                    placeholder={t('contact:form.messagePlaceholder')}
                     className={[
                       'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 resize-y',
                       'transition-colors focus:outline-none focus:ring-2',
@@ -524,8 +534,10 @@ export function ContactPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
                   <p className="text-xs text-slate-500">
                     {cooldownSeconds > 0
-                      ? `Cooldown active: you can send another message in ${cooldownSeconds}s.`
-                      : 'Please avoid sharing sensitive bank passwords, OTPs, or PAN numbers.'}
+                      ? t('contact:form.cooldownNotice', {
+                          seconds: formatNumber(cooldownSeconds),
+                        })
+                      : t('contact:form.privacyHint')}
                   </p>
                   <Button
                     type="submit"
@@ -536,8 +548,10 @@ export function ContactPage() {
                     leftIcon={<Send className="h-4 w-4" />}
                   >
                     {cooldownSeconds > 0
-                      ? `Wait ${cooldownSeconds}s`
-                      : 'Send message'}
+                      ? t('contact:form.waitButton', {
+                          seconds: formatNumber(cooldownSeconds),
+                        })
+                      : t('contact:form.sendButton')}
                   </Button>
                 </div>
               </form>
@@ -545,11 +559,11 @@ export function ContactPage() {
           </Card>
         </div>
 
-        {/* Contact Details Side Panel (strictly driven by siteConfig.ts) */}
-        <aside className="lg:col-span-4" aria-label="Direct contact information">
+        {/* Contact Details Side Panel */}
+        <aside className="lg:col-span-4" aria-label={t('contact:infoPanel.ariaLabel')}>
           <Card padding="lg" className="bg-surface-subtle">
             <h2 className="font-display text-lg font-semibold text-slate-950">
-              Contact information
+              {t('contact:infoPanel.heading')}
             </h2>
 
             {hasAnyDirectContactInfo ? (
@@ -561,7 +575,9 @@ export function ContactPage() {
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold text-slate-500">Address</p>
+                      <p className="text-xs font-semibold text-slate-500">
+                        {t('contact:infoPanel.address')}
+                      </p>
                       <p className="mt-0.5 text-sm text-slate-800 whitespace-pre-line leading-relaxed">
                         {addressValue}
                       </p>
@@ -576,9 +592,12 @@ export function ContactPage() {
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold text-slate-500">Phone</p>
+                      <p className="text-xs font-semibold text-slate-500">
+                        {t('contact:infoPanel.phone')}
+                      </p>
                       <a
                         href={`tel:${phoneValue.replace(/[^\d+]/g, '')}`}
+                        dir="ltr"
                         className="mt-0.5 inline-block font-mono tabular-nums text-sm text-brand-700 hover:text-brand-800 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
                       >
                         {phoneValue}
@@ -594,9 +613,12 @@ export function ContactPage() {
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold text-slate-500">Email</p>
+                      <p className="text-xs font-semibold text-slate-500">
+                        {t('contact:infoPanel.email')}
+                      </p>
                       <a
                         href={`mailto:${emailValue}`}
+                        dir="ltr"
                         className="mt-0.5 inline-block text-sm text-brand-700 hover:text-brand-800 underline underline-offset-4 break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
                       >
                         {emailValue}
@@ -613,7 +635,7 @@ export function ContactPage() {
                     />
                     <div>
                       <p className="text-xs font-semibold text-slate-500">
-                        Working hours
+                        {t('contact:infoPanel.workingHours')}
                       </p>
                       <p className="mt-0.5 text-sm text-slate-800 leading-relaxed">
                         {hoursValue}
@@ -625,7 +647,7 @@ export function ContactPage() {
                 {socialItems.length > 0 && (
                   <div className="border-t border-slate-200 pt-5">
                     <p className="text-xs font-semibold text-slate-500 mb-3">
-                      Connect
+                      {t('contact:infoPanel.connect')}
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
                       {socialItems.map(({ label, href, icon: Icon }) => (
@@ -647,8 +669,7 @@ export function ContactPage() {
               </div>
             ) : (
               <p className="mt-3 text-sm text-slate-600 leading-relaxed">
-                Direct phone, email, and office details have not been published
-                yet. Use the form on this page to send your enquiry directly.
+                {t('contact:infoPanel.notPublished')}
               </p>
             )}
           </Card>

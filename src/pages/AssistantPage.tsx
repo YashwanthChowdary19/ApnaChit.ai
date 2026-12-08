@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowUpRight,
   Check,
@@ -22,16 +23,10 @@ import { TypingIndicator } from '../components/TypingIndicator';
 import { deriveSessionTitle, useChatStorage } from '../hooks/useChatStorage';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { sanitizeFirestoreId } from '../lib/firebase';
+import { formatNumber, formatSessionDate, useFormatSettings } from '../lib/format';
 import { GeminiChatError, streamGeminiChat } from '../lib/gemini';
-import { formatSessionDate } from '../lib/format';
+import { getLanguageConfig } from '../lib/languages';
 import type { ChatMessage, ChatSession } from '../types/api';
-
-const STARTER_PROMPTS = [
-  'How does a chit fund auction work?',
-  'Calculate dividend for a chit',
-  'What are the risks of joining a chit group?',
-  'Help me set up a new group',
-] as const;
 
 function createId(): string {
   const raw =
@@ -43,11 +38,13 @@ function createId(): string {
 
 /**
  * Full-height Chit Fund Assistant chat interface (/assistant).
- * Streams responses from Gemini via the server-side /api/chat endpoint,
+ * Streams responses from Gemini via the server-side /api/chat endpoint in the active language,
  * persists signed-in chats in Firestore (open, rename, delete + empty state),
  * and offers guest-to-account migration after sign-in.
  */
 export function AssistantPage() {
+  const { t, i18n } = useTranslation(['assistant', 'common']);
+  useFormatSettings();
   const { showToast } = useToast();
   const {
     sessions,
@@ -85,6 +82,13 @@ export function AssistantPage() {
 
   const showSidebarSupport = isSignedIn || sessions.length > 0;
   const messages = activeSession?.messages ?? [];
+
+  const starterPrompts = [
+    t('assistant:starters.auction'),
+    t('assistant:starters.dividend'),
+    t('assistant:starters.risks'),
+    t('assistant:starters.setup'),
+  ];
 
   // Auto-scroll to latest message or typing indicator
   useEffect(() => {
@@ -133,10 +137,11 @@ export function AssistantPage() {
 
       setIsLoading(true);
       setIsAwaitingFirstToken(true);
-      setLiveAnnouncement('Waiting for ApnaChit Assistant response.');
+      setLiveAnnouncement(t('assistant:live.waiting'));
 
       const assistantMessageId = createId();
       const assistantTimestamp = new Date().toISOString();
+      const activeLanguageName = getLanguageConfig(i18n.language).englishName;
 
       let completedAssistantMsg: ChatMessage | null = null;
       let stopped = false;
@@ -144,6 +149,7 @@ export function AssistantPage() {
       try {
         const result = await streamGeminiChat(baseSession.messages, {
           signal: controller.signal,
+          languageName: activeLanguageName,
           onChunk: (accumulatedText) => {
             if (!accumulatedText) return;
             setIsAwaitingFirstToken(false);
@@ -168,7 +174,7 @@ export function AssistantPage() {
 
         if (result.stopped && !result.text.trim()) {
           upsertSession(baseSession);
-          setLiveAnnouncement('Generation stopped.');
+          setLiveAnnouncement(t('assistant:live.stopped'));
           return;
         }
 
@@ -187,19 +193,17 @@ export function AssistantPage() {
         });
 
         setLiveAnnouncement(
-          stopped ? 'Generation stopped.' : 'ApnaChit Assistant replied.'
+          stopped ? t('assistant:live.stopped') : t('assistant:live.replied')
         );
       } catch (err: unknown) {
         if (err instanceof GeminiChatError && err.aborted) {
           upsertSession(baseSession);
-          setLiveAnnouncement('Generation stopped.');
+          setLiveAnnouncement(t('assistant:live.stopped'));
           return;
         }
 
         const errorMessage =
-          err instanceof Error
-            ? err.message
-            : 'Unable to generate a response right now. Please try again.';
+          err instanceof Error ? err.message : t('assistant:fallbackError');
         const errorDetails = err instanceof GeminiChatError ? err.details : undefined;
 
         const failedAssistantMsg: ChatMessage = {
@@ -217,7 +221,9 @@ export function AssistantPage() {
           updatedAt: new Date().toISOString(),
           messages: [...baseSession.messages, failedAssistantMsg],
         });
-        setLiveAnnouncement(`Error: ${errorMessage}`);
+        setLiveAnnouncement(
+          t('assistant:live.errorPrefix', { message: errorMessage })
+        );
       } finally {
         if (abortControllerRef.current === controller) {
           abortControllerRef.current = null;
@@ -251,12 +257,12 @@ export function AssistantPage() {
           console.error('[ApnaChit Assistant] Failed to save chat to Firestore:', saveErr);
           showToast({
             variant: 'error',
-            title: "Couldn't save this chat",
+            title: t('assistant:saveErrorToast'),
           });
         }
       }
     },
-    [upsertSession, persistMessageToCloud, showToast]
+    [i18n.language, upsertSession, persistMessageToCloud, showToast, t]
   );
 
   const handleSendText = useCallback(
@@ -275,7 +281,6 @@ export function AssistantPage() {
 
       const isNewChat = !activeSession;
 
-      // Filter out any prior failed assistant placeholders before appending new turn
       const priorValidMessages = (activeSession?.messages ?? []).filter(
         (msg) => msg.status !== 'error'
       );
@@ -416,21 +421,21 @@ export function AssistantPage() {
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3.5">
         <h2 className="font-display text-sm font-semibold text-slate-900">
-          Past chats
+          {t('assistant:historyHeading')}
         </h2>
         <button
           type="button"
           onClick={handleNewChat}
-          aria-label="Start new chat"
+          aria-label={t('assistant:startNewChat')}
           className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200/70 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
-      <nav aria-label="Saved chat history" className="flex-1 overflow-y-auto p-2.5">
+      <nav aria-label={t('assistant:savedHistoryLabel')} className="flex-1 overflow-y-auto p-2.5">
         {isLoadingHistory && sessions.length === 0 ? (
-          <div className="space-y-2 p-1.5" role="status" aria-label="Loading saved chats">
+          <div className="space-y-2 p-1.5" role="status" aria-label={t('assistant:loadingChats')}>
             <div className="h-12 rounded-xl bg-slate-200/70 animate-pulse" />
             <div className="h-12 rounded-xl bg-slate-200/70 animate-pulse" />
             <div className="h-12 rounded-xl bg-slate-200/70 animate-pulse" />
@@ -438,11 +443,10 @@ export function AssistantPage() {
         ) : sessions.length === 0 ? (
           <div className="px-3 py-8 text-center">
             <p className="text-sm font-medium text-slate-700">
-              No saved chats yet
+              {t('assistant:noSavedChatsTitle')}
             </p>
             <p className="mt-1 text-xs text-slate-500 leading-relaxed">
-              Conversations you start with the Chit Fund Assistant will appear
-              here automatically.
+              {t('assistant:noSavedChatsDesc')}
             </p>
           </div>
         ) : (
@@ -465,10 +469,11 @@ export function AssistantPage() {
                     <div className="flex flex-1 items-center gap-1 px-2 py-1.5 min-w-0">
                       <input
                         type="text"
+                        dir="auto"
                         value={renameDraft}
                         maxLength={120}
                         autoFocus
-                        aria-label="Rename conversation"
+                        aria-label={t('assistant:renameInputAria')}
                         onChange={(event) => setRenameDraft(event.target.value)}
                         onKeyDown={(event) => handleRenameKeyDown(event, session.id)}
                         className="flex-1 min-w-0 rounded-lg border border-brand-400 bg-white px-2.5 py-1 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
@@ -476,7 +481,7 @@ export function AssistantPage() {
                       <button
                         type="button"
                         onClick={() => void handleCommitRename(session.id)}
-                        aria-label="Save chat title"
+                        aria-label={t('assistant:saveChatTitleAria')}
                         className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-accent-700 hover:bg-accent-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
                       >
                         <Check className="h-4 w-4" aria-hidden="true" />
@@ -484,7 +489,7 @@ export function AssistantPage() {
                       <button
                         type="button"
                         onClick={handleCancelRename}
-                        aria-label="Cancel rename"
+                        aria-label={t('assistant:cancelRenameAria')}
                         className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
@@ -495,9 +500,9 @@ export function AssistantPage() {
                       <button
                         type="button"
                         onClick={() => handleSelectSession(session.id)}
-                        className="flex flex-1 min-w-0 flex-col items-start px-3 py-2.5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xl"
+                        className="flex flex-1 min-w-0 flex-col items-start px-3 py-2.5 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xl"
                       >
-                        <span className="w-full truncate text-sm font-medium">
+                        <span dir="auto" className="w-full truncate text-sm font-medium">
                           {session.title}
                         </span>
                         <span className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
@@ -505,11 +510,13 @@ export function AssistantPage() {
                         </span>
                       </button>
 
-                      <div className="mr-1 flex items-center shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                      <div className="me-1 flex items-center shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
                         <button
                           type="button"
                           onClick={() => handleStartRename(session)}
-                          aria-label={`Rename conversation ${session.title}`}
+                          aria-label={t('assistant:renameConversationAria', {
+                            title: session.title,
+                          })}
                           className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/80 hover:text-slate-800 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
                         >
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
@@ -517,7 +524,9 @@ export function AssistantPage() {
                         <button
                           type="button"
                           onClick={() => handleDeleteSession(session.id)}
-                          aria-label={`Delete conversation ${session.title}`}
+                          aria-label={t('assistant:deleteConversationAria', {
+                            title: session.title,
+                          })}
                           className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -539,8 +548,8 @@ export function AssistantPage() {
       {/* Desktop collapsible sidebar */}
       {showSidebarSupport && sidebarOpen && (
         <aside
-          aria-label="Conversation history"
-          className="hidden md:flex w-68 lg:w-72 shrink-0 flex-col border-r border-slate-200 bg-surface-subtle"
+          aria-label={t('assistant:savedHistoryLabel')}
+          className="hidden md:flex w-68 lg:w-72 shrink-0 flex-col border-e border-slate-200 bg-surface-subtle"
         >
           {renderSidebarList()}
         </aside>
@@ -552,22 +561,22 @@ export function AssistantPage() {
           className="fixed inset-0 z-50 md:hidden flex"
           role="dialog"
           aria-modal="true"
-          aria-label="Past conversations"
+          aria-label={t('assistant:historyHeading')}
         >
           <div
             className="fixed inset-0 bg-slate-950/35 backdrop-blur-[1px]"
             onClick={() => setMobileDrawerOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-72 max-w-[84vw] flex-col bg-surface-subtle border-r border-slate-200 shadow-xl">
+          <aside className="relative z-10 flex w-72 max-w-[84vw] flex-col bg-surface-subtle border-e border-slate-200 shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
               <span className="font-display text-sm font-semibold text-slate-900">
-                ApnaChit History
+                {t('assistant:mobileHistoryHeading')}
               </span>
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
-                aria-label="Close past chats sidebar"
+                aria-label={t('assistant:closePastChats')}
                 className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200/70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -589,7 +598,7 @@ export function AssistantPage() {
                   type="button"
                   onClick={() => setSidebarOpen((prev) => !prev)}
                   aria-label={
-                    sidebarOpen ? 'Hide past chats sidebar' : 'Show past chats sidebar'
+                    sidebarOpen ? t('assistant:hideSidebar') : t('assistant:showSidebar')
                   }
                   aria-expanded={sidebarOpen}
                   className="hidden md:inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
@@ -603,7 +612,7 @@ export function AssistantPage() {
                 <button
                   type="button"
                   onClick={() => setMobileDrawerOpen(true)}
-                  aria-label="Open past chats"
+                  aria-label={t('assistant:openPastChats')}
                   className="md:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
                 >
                   <PanelLeft className="h-4 w-4" aria-hidden="true" />
@@ -613,8 +622,11 @@ export function AssistantPage() {
 
             <div className="flex items-center gap-2 min-w-0">
               <MessageSquare className="h-4 w-4 text-brand-700 shrink-0" aria-hidden="true" />
-              <h1 className="font-display text-sm sm:text-base font-semibold text-slate-900 truncate">
-                {activeSession ? activeSession.title : 'Chit Fund Assistant'}
+              <h1
+                dir="auto"
+                className="font-display text-sm sm:text-base font-semibold text-slate-900 truncate"
+              >
+                {activeSession ? activeSession.title : t('assistant:title')}
               </h1>
             </div>
           </div>
@@ -625,7 +637,7 @@ export function AssistantPage() {
             onClick={handleNewChat}
             leftIcon={<Plus className="h-4 w-4" />}
           >
-            New chat
+            {t('assistant:newChat')}
           </Button>
         </div>
 
@@ -639,16 +651,10 @@ export function AssistantPage() {
                   aria-hidden="true"
                 />
                 <span>
-                  You have{' '}
-                  <strong className="font-semibold">
-                    {guestChatsPendingImport.length}{' '}
-                    {guestChatsPendingImport.length === 1
-                      ? 'guest conversation'
-                      : 'guest conversations'}
-                  </strong>{' '}
-                  saved on this device. Save{' '}
-                  {guestChatsPendingImport.length === 1 ? 'it' : 'them'} to your
-                  ApnaChit account?
+                  {t('assistant:guestImport.prompt', {
+                    count: guestChatsPendingImport.length,
+                    formattedCount: formatNumber(guestChatsPendingImport.length),
+                  })}
                 </span>
               </div>
               <div className="flex items-center gap-2 shrink-0">
@@ -658,7 +664,7 @@ export function AssistantPage() {
                   isLoading={isImportingGuestChats}
                   onClick={() => void importGuestChats()}
                 >
-                  Save to account
+                  {t('assistant:guestImport.saveToAccount')}
                 </Button>
                 <Button
                   variant="ghost"
@@ -666,7 +672,7 @@ export function AssistantPage() {
                   disabled={isImportingGuestChats}
                   onClick={dismissGuestImport}
                 >
-                  Dismiss
+                  {t('common:actions.dismiss')}
                 </Button>
               </div>
             </div>
@@ -674,7 +680,7 @@ export function AssistantPage() {
               <div className="mx-auto max-w-3xl mt-2.5">
                 <ErrorState
                   compact
-                  title="Import failed"
+                  title={t('assistant:guestImport.importFailed')}
                   message={guestImportError}
                   onRetry={() => void importGuestChats()}
                 />
@@ -692,33 +698,37 @@ export function AssistantPage() {
         <div
           className="flex-1 overflow-y-auto px-3 sm:px-6 py-6"
           role="log"
-          aria-label="Chat messages"
+          aria-label={t('assistant:chatMessagesAria')}
           aria-live="polite"
           aria-relevant="additions"
         >
           <div className="mx-auto max-w-3xl">
             {isLoadingHistory && messages.length === 0 ? (
-              <div className="space-y-4 py-6" role="status" aria-label="Loading conversation">
-                <div className="h-14 w-2/3 ml-auto rounded-xl bg-slate-200/70 animate-pulse" />
+              <div
+                className="space-y-4 py-6"
+                role="status"
+                aria-label={t('assistant:loadingConversation')}
+              >
+                <div className="h-14 w-2/3 ms-auto rounded-xl bg-slate-200/70 animate-pulse" />
                 <div className="h-24 w-3/4 rounded-xl bg-slate-200/70 animate-pulse" />
-                <div className="h-12 w-1/2 ml-auto rounded-xl bg-slate-200/70 animate-pulse" />
+                <div className="h-12 w-1/2 ms-auto rounded-xl bg-slate-200/70 animate-pulse" />
               </div>
             ) : messages.length === 0 ? (
               <EmptyState
                 icon={<BrandMark size={28} />}
-                title="Welcome to the Chit Fund Assistant"
-                description="Ask questions about Indian chit funds, auction discounts, dividend calculations, subscriber obligations, or how to organize a new savings group."
+                title={t('assistant:welcomeTitle')}
+                description={t('assistant:welcomeDescription')}
                 className="min-h-[55vh]"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left max-w-2xl mx-auto">
-                  {STARTER_PROMPTS.map((prompt) => (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-start max-w-2xl mx-auto">
+                  {starterPrompts.map((prompt) => (
                     <button
                       key={prompt}
                       type="button"
                       disabled={isLoading}
                       onClick={() => void handleSendText(prompt)}
                       className={[
-                        'group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-left',
+                        'group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-start',
                         'text-sm font-medium text-slate-800 shadow-card',
                         'hover:border-brand-300 hover:bg-brand-50/40 hover:text-brand-900 active:scale-[0.99]',
                         'transition-[border-color,background-color,color,transform] duration-150 cursor-pointer',
@@ -728,7 +738,7 @@ export function AssistantPage() {
                     >
                       <span className="leading-snug">{prompt}</span>
                       <ArrowUpRight
-                        className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-brand-700 transition-colors"
+                        className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-brand-700 transition-colors rtl:-scale-x-100"
                         aria-hidden="true"
                       />
                     </button>

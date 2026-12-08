@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { AlertTriangle } from 'lucide-react';
 import { Button } from './Button';
 import { Modal } from './Modal';
@@ -23,11 +24,13 @@ export function ConfirmDialog({
   onConfirm,
   title,
   description,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel,
+  cancelLabel,
   destructive = false,
   isLoading = false,
 }: ConfirmDialogProps) {
+  const { t } = useTranslation('common');
+
   return (
     <Modal
       isOpen={isOpen}
@@ -42,7 +45,7 @@ export function ConfirmDialog({
             onClick={onClose}
             disabled={isLoading}
           >
-            {cancelLabel}
+            {cancelLabel ?? t('actions.cancel')}
           </Button>
           <Button
             variant="primary"
@@ -55,7 +58,7 @@ export function ConfirmDialog({
                 : ''
             }
           >
-            {confirmLabel}
+            {confirmLabel ?? t('actions.confirm')}
           </Button>
         </>
       }

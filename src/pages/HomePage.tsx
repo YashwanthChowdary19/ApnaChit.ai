@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowRight,
   Calculator,
@@ -20,81 +21,81 @@ import { StatCard } from '../components/StatCard';
 import { useAuth } from '../hooks/useAuth';
 import { useStats } from '../hooks/useStats';
 import { getDashboardPathForRole } from '../lib/firebase';
-
-const KEY_FEATURES = [
-  {
-    title: 'Group management',
-    description:
-      'Organize member rosters, chit pool values, tenure lengths, and monthly contribution rules in one clear workspace.',
-    icon: Users,
-    tone: 'navy' as const,
-  },
-  {
-    title: 'Auction and bid calculator',
-    description:
-      'Estimate reverse-auction discounts, foreman commission, and net prize money before placing or recording a bid.',
-    icon: Gavel,
-    tone: 'emerald' as const,
-  },
-  {
-    title: 'Payout schedule tracking',
-    description:
-      'Follow draw dates, prized subscribers, and remaining installment cycles across the entire term of your chit group.',
-    icon: CalendarClock,
-    tone: 'navy' as const,
-  },
-  {
-    title: 'Loan and dividend calculations',
-    description:
-      'Break down monthly surplus dividends per subscriber and compare effective borrowing cost with savings return.',
-    icon: Calculator,
-    tone: 'emerald' as const,
-  },
-  {
-    title: 'AI assistant',
-    description:
-      'Ask plain-language questions about chit fund rules, auction bidding, dividend math, and risks whenever you need clarity.',
-    icon: MessageSquareText,
-    tone: 'navy' as const,
-  },
-  {
-    title: 'Secure and transparent records',
-    description:
-      'Maintain a consistent ledger of contributions, winning bids, and disbursements so every participant follows the same numbers.',
-    icon: ShieldCheck,
-    tone: 'emerald' as const,
-  },
-];
-
-const HOW_IT_WORKS_STEPS = [
-  {
-    step: '01',
-    title: 'Learn the mechanics',
-    description:
-      'Start a conversation with the Chit Fund Assistant to understand auctions, foreman commissions, dividend splits, and key risks before committing.',
-  },
-  {
-    step: '02',
-    title: 'Structure your group',
-    description:
-      'Document the chit value, number of members, tenure, and monthly contribution schedule so every rule is clear from the first cycle.',
-  },
-  {
-    step: '03',
-    title: 'Track every cycle transparently',
-    description:
-      'Log winning auction bids, calculate monthly member dividends, and keep payout schedules organized through final settlement.',
-  },
-];
+import { formatNumber, useFormatSettings } from '../lib/format';
 
 /**
- * ApnaChit Homepage: Hero, live GET /api/stats strip, 6 key features,
+ * ApnaChit Homepage: Hero, live stats strip, 6 key features,
  * 3-step How It Works sequence, and final CTA banner.
  */
 export function HomePage() {
+  const { t } = useTranslation(['home', 'common', 'auth']);
+  useFormatSettings();
   const { stats, isLoading, error, retry } = useStats();
   const { user, role, authError, clearAuthError } = useAuth();
   const navigate = useNavigate();
+
+  const keyFeatures = [
+    {
+      key: 'groupManagement',
+      title: t('home:features.groupManagement.title'),
+      description: t('home:features.groupManagement.description'),
+      icon: Users,
+      tone: 'navy' as const,
+    },
+    {
+      key: 'auctionCalculator',
+      title: t('home:features.auctionCalculator.title'),
+      description: t('home:features.auctionCalculator.description'),
+      icon: Gavel,
+      tone: 'emerald' as const,
+    },
+    {
+      key: 'payoutSchedule',
+      title: t('home:features.payoutSchedule.title'),
+      description: t('home:features.payoutSchedule.description'),
+      icon: CalendarClock,
+      tone: 'navy' as const,
+    },
+    {
+      key: 'dividendCalc',
+      title: t('home:features.dividendCalc.title'),
+      description: t('home:features.dividendCalc.description'),
+      icon: Calculator,
+      tone: 'emerald' as const,
+    },
+    {
+      key: 'aiAssistant',
+      title: t('home:features.aiAssistant.title'),
+      description: t('home:features.aiAssistant.description'),
+      icon: MessageSquareText,
+      tone: 'navy' as const,
+    },
+    {
+      key: 'transparentRecords',
+      title: t('home:features.transparentRecords.title'),
+      description: t('home:features.transparentRecords.description'),
+      icon: ShieldCheck,
+      tone: 'emerald' as const,
+    },
+  ];
+
+  const howItWorksSteps = [
+    {
+      num: 1,
+      title: t('home:howItWorks.step1.title'),
+      description: t('home:howItWorks.step1.description'),
+    },
+    {
+      num: 2,
+      title: t('home:howItWorks.step2.title'),
+      description: t('home:howItWorks.step2.description'),
+    },
+    {
+      num: 3,
+      title: t('home:howItWorks.step3.title'),
+      description: t('home:howItWorks.step3.description'),
+    },
+  ];
 
   return (
     <div>
@@ -108,18 +109,16 @@ export function HomePage() {
             {/* Hero text */}
             <div className="lg:col-span-6">
               <p className="text-sm font-semibold text-accent-700 mb-3 tracking-tight">
-                Clarity for rotating savings groups
+                {t('home:eyebrow')}
               </p>
               <h1
                 id="hero-heading"
-                className="font-display text-[clamp(2.25rem,4vw,3.35rem)] font-bold tracking-tight text-slate-950 leading-[1.1]"
+                className="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold tracking-tight text-slate-950 leading-[1.2]"
               >
-                ApnaChit: Your Chit Fund Assistant
+                {t('home:heroTitle')}
               </h1>
               <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
-                Learn how Indian chit funds work, break down auction bids and
-                monthly dividends, and keep rotating savings group records clear
-                for every member.
+                {t('home:heroSubtitle')}
               </p>
 
               <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5">
@@ -130,8 +129,8 @@ export function HomePage() {
                     size: 'lg',
                   })}
                 >
-                  <span>Chat with Assistant</span>
-                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{t('home:chatWithAssistant')}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
                 </Link>
                 {user ? (
                   <Link
@@ -141,7 +140,7 @@ export function HomePage() {
                       size: 'lg',
                     })}
                   >
-                    <span>Open dashboard</span>
+                    <span>{t('home:openDashboard')}</span>
                   </Link>
                 ) : (
                   <GoogleSignInButton
@@ -157,10 +156,10 @@ export function HomePage() {
                 <div className="mt-4 max-w-lg">
                   <ErrorState
                     compact
-                    title="Sign-in failed"
+                    title={t('auth:signInFailed')}
                     message={authError}
                     onRetry={clearAuthError}
-                    retryLabel="Dismiss"
+                    retryLabel={t('common:actions.dismiss')}
                   />
                 </div>
               )}
@@ -174,36 +173,36 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 2. Quick Stats Strip (GET /api/stats) */}
+      {/* 2. Quick Stats Strip */}
       <section
         aria-labelledby="stats-heading"
         className="border-y border-slate-200 bg-surface-subtle"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
           <h2 id="stats-heading" className="sr-only">
-            Platform statistics
+            {t('home:statsHeading')}
           </h2>
 
           <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
               <StatCard
-                label="Active Groups"
+                label={t('home:stats.activeGroups')}
                 value={stats?.activeGroups ?? null}
                 isLoading={isLoading}
               />
               <StatCard
-                label="Total Saved (₹)"
+                label={t('home:stats.totalSaved')}
                 value={stats?.totalSaved ?? null}
                 isCurrency
                 isLoading={isLoading}
               />
               <StatCard
-                label="Members"
+                label={t('home:stats.members')}
                 value={stats?.members ?? null}
                 isLoading={isLoading}
               />
               <StatCard
-                label="Payouts Completed"
+                label={t('home:stats.payoutsCompleted')}
                 value={stats?.payoutsCompleted ?? null}
                 isLoading={isLoading}
               />
@@ -215,16 +214,14 @@ export function HomePage() {
               role="status"
               className="mt-3.5 flex flex-wrap items-center justify-between gap-3 px-1 text-xs sm:text-sm text-slate-600"
             >
-              <span>
-                Live platform figures are currently unavailable ({error})
-              </span>
+              <span>{t('home:stats.unavailable', { error })}</span>
               <button
                 type="button"
                 onClick={retry}
                 className="inline-flex items-center gap-1.5 font-medium text-brand-700 hover:text-brand-800 underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Retry</span>
+                <span>{t('common:actions.retry')}</span>
               </button>
             </div>
           )}
@@ -239,16 +236,16 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             id="features-heading"
-            eyebrow="Key features"
-            title="Practical tools built around chit fund mechanics"
-            subtitle="Designed to remove guesswork from auctions, dividends, schedules, and group record-keeping."
+            eyebrow={t('home:features.eyebrow')}
+            title={t('home:features.title')}
+            subtitle={t('home:features.subtitle')}
           />
 
           <div className="mt-10 sm:mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {KEY_FEATURES.map((feature, index) => {
+            {keyFeatures.map((feature, index) => {
               const Icon = feature.icon;
               return (
-                <RevealOnScroll key={feature.title} delayMs={(index % 3) * 70}>
+                <RevealOnScroll key={feature.key} delayMs={(index % 3) * 70}>
                   <FeatureCard
                     icon={<Icon className="h-5 w-5" />}
                     title={feature.title}
@@ -270,18 +267,18 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             id="how-it-works-heading"
-            eyebrow="How it works"
-            title="A clear workflow from first question to final payout"
-            subtitle="Whether you are evaluating a chit fund for the first time or coordinating an established group, ApnaChit keeps every step transparent."
+            eyebrow={t('home:howItWorks.eyebrow')}
+            title={t('home:howItWorks.title')}
+            subtitle={t('home:howItWorks.subtitle')}
           />
 
           <ol className="mt-10 sm:mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {HOW_IT_WORKS_STEPS.map((item, index) => (
-              <li key={item.step}>
+            {howItWorksSteps.map((item, index) => (
+              <li key={item.num}>
                 <RevealOnScroll delayMs={index * 80} className="h-full">
                   <div className="h-full border-t border-slate-300 pt-6">
                     <span className="font-mono tabular-nums text-sm font-semibold text-accent-700">
-                      {item.step}
+                      0{formatNumber(item.num)}
                     </span>
                     <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-slate-900">
                       {item.title}
@@ -307,7 +304,7 @@ export function HomePage() {
             <div className="relative overflow-hidden rounded-xl bg-brand-800 px-6 py-12 sm:px-12 sm:py-14 text-white">
               {/* Subtle architectural ring motif in corner */}
               <svg
-                className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 text-white/10"
+                className="pointer-events-none absolute -end-16 -top-16 h-64 w-64 text-white/10"
                 viewBox="0 0 200 200"
                 fill="none"
                 aria-hidden="true"
@@ -323,12 +320,10 @@ export function HomePage() {
                     id="cta-heading"
                     className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white"
                   >
-                    Have a question about chit fund auctions or dividends?
+                    {t('home:cta.title')}
                   </h2>
                   <p className="mt-3 text-base text-brand-100 leading-relaxed tracking-[0.005em]">
-                    Open the ApnaChit Assistant to walk through calculations,
-                    review common risks, or map out a rotating savings group
-                    schedule.
+                    {t('home:cta.subtitle')}
                   </p>
                 </div>
 
@@ -336,14 +331,14 @@ export function HomePage() {
                   <Link
                     to="/assistant"
                     className={[
-                      'inline-flex items-center justify-center gap-2 rounded-xl font-medium whitespace-nowrap shrink-0',
+                      'inline-flex items-center justify-center gap-2 rounded-xl font-medium text-center leading-snug',
                       'min-h-12 px-6 py-3 text-base bg-accent-600 text-white hover:bg-accent-500 active:scale-[0.98]',
                       'transition-[background-color,transform] duration-150',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-800',
                     ].join(' ')}
                   >
-                    <span>Chat with Assistant</span>
-                    <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span>{t('home:chatWithAssistant')}</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
                   </Link>
                   {!user && (
                     <GoogleSignInButton

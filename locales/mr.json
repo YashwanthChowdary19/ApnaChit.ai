@@ -1,0 +1,784 @@
+{
+  "common": {
+    "brandName": "ApnaChit",
+    "appTitle": "ApnaChit — तुमचा चिट फंड सहाय्यक",
+    "skipToContent": "मुख्य मजकुरावर जा",
+    "skipToMain": "मुख्य मजकुरावर जा",
+    "nav": {
+      "primary": "मुख्य नेव्हिगेशन",
+      "mobile": "मोबाइल नेव्हिगेशन",
+      "home": "होम",
+      "assistant": "सहाय्यक",
+      "about": "आमच्याबद्दल",
+      "contact": "संपर्क",
+      "signIn": "साइन इन",
+      "signOut": "साइन आउट",
+      "getStarted": "सुरू करा",
+      "dashboard": "डॅशबोर्ड",
+      "myDashboard": "माझा डॅशबोर्ड",
+      "publicHomepage": "सार्वजनिक मुख्यपृष्ठ",
+      "account": "खाते",
+      "openAccountMenu": "खाते मेनू उघडा",
+      "openMenu": "नेव्हिगेशन मेनू उघडा",
+      "closeMenu": "नेव्हिगेशन मेनू बंद करा",
+      "openSidebar": "साइडबार नेव्हिगेशन उघडा",
+      "closeSidebar": "साइडबार नेव्हिगेशन बंद करा",
+      "breadcrumb": "ब्रेडक्रंब",
+      "switchView": "दृश्य बदला",
+      "chitFundAssistant": "चिट फंड सहाय्यक",
+      "openAssistant": "चिट फंड सहाय्यक उघडा"
+    },
+    "footer": {
+      "tagline": "भारतातील भिशी / चिट फंड गट समजून घेण्यासाठी आणि व्यवस्थापित करण्यासाठी स्पष्ट साधने.",
+      "platformHeading": "प्लॅटफॉर्म",
+      "accountHeading": "खाते",
+      "languageHeading": "भाषा",
+      "createAccount": "खाते तयार करा",
+      "disclaimer": "अस्वीकरण: ApnaChit हे केवळ माहिती व नोंद ठेवण्यासाठी सहाय्यक साधन आहे आणि परवानाधारक आर्थिक, गुंतवणूक, कर किंवा कायदेशीर सल्लागार नाही. आर्थिक निर्णय घेण्यापूर्वी लागू कायद्यानुसार चिट फंड नोंदणी व अधिकृत अटींची खात्री करा.",
+      "copyright": "© {{year}} ApnaChit",
+      "social": {
+        "website": "ApnaChit वेबसाइट",
+        "linkedin": "LinkedIn वर ApnaChit",
+        "share": "ApnaChit शेअर करा",
+        "email": "ApnaChit ला ईमेल करा"
+      }
+    },
+    "language": {
+      "changeLanguage": "भाषा बदला",
+      "selectLanguage": "भाषा निवडा",
+      "searchPlaceholder": "भाषा शोधा…",
+      "noResults": "कोणतीही जुळणारी भाषा सापडली नाही.",
+      "machineNotice": "ही भाषा स्वयंचलितपणे भाषांतरित केली आहे आणि त्यात चुका असू शकतात.",
+      "currentLanguage": "सध्याची भाषा: {{name}}",
+      "updatedToast": "भाषा बदलून {{name}} केली आहे",
+      "saveFailed": "तुमच्या खात्यात भाषा पसंती जतन करता आली नाही."
+    },
+    "actions": {
+      "save": "जतन करा",
+      "saving": "जतन करत आहे…",
+      "cancel": "रद्द करा",
+      "close": "बंद करा",
+      "confirm": "पुष्टी करा",
+      "retry": "पुन्हा प्रयत्न करा",
+      "dismiss": "काढा",
+      "refresh": "रिफ्रेश करा",
+      "back": "मागे",
+      "next": "पुढे",
+      "previous": "मागील",
+      "continue": "पुढे जा",
+      "submit": "सबमिट करा",
+      "edit": "संपादित करा",
+      "delete": "हटवा",
+      "remove": "काढा",
+      "view": "पहा",
+      "viewDetails": "तपशील पहा",
+      "open": "उघडा",
+      "approve": "मंजूर करा",
+      "reject": "नाकारा",
+      "exportCsv": "CSV निर्यात करा",
+      "reloadPage": "पृष्ठ पुन्हा लोड करा",
+      "search": "शोधा",
+      "filter": "फिल्टर",
+      "all": "सर्व",
+      "clear": "साफ करा",
+      "apply": "लागू करा",
+      "create": "तयार करा",
+      "update": "अपडेट करा",
+      "download": "डाउनलोड करा"
+    },
+    "status": {
+      "admin": "अ‍ॅडमिन",
+      "organizer": "फोरमॅन / आयोजक",
+      "member": "सदस्य",
+      "draft": "मसुदा",
+      "open": "खुला",
+      "running": "सुरू",
+      "completed": "पूर्ण",
+      "suspended": "निलंबित",
+      "pending": "प्रलंबित",
+      "active": "सक्रिय",
+      "approved": "मंजूर",
+      "rejected": "नाकारले",
+      "removed": "काढले",
+      "paid": "भरलेले",
+      "partial": "अंशतः",
+      "overdue": "थकीत",
+      "processing": "प्रक्रियेत",
+      "new": "नवीन",
+      "inProgress": "प्रगतीपथावर",
+      "resolved": "निराकरण झाले",
+      "notSubmitted": "सादर केलेले नाही",
+      "needsMoreInfo": "अधिक माहिती आवश्यक",
+      "disabled": "निष्क्रिय",
+      "sent": "पाठवले",
+      "failed": "अयशस्वी",
+      "unknown": "अज्ञात"
+    },
+    "table": {
+      "searchPlaceholder": "नोंदी शोधा…",
+      "noRecords": "कोणत्याही नोंदी सापडल्या नाहीत",
+      "noMatchingRecords": "जुळणाऱ्या नोंदी सापडल्या नाहीत.",
+      "showingRange": "{{total}} पैकी {{start}}–{{end}} दाखवत आहे",
+      "pageOf": "पृष्ठ {{page}} / {{totalPages}}"
+    },
+    "units": {
+      "months_one": "{{count}} महिना",
+      "months_other": "{{count}} महिने",
+      "members_one": "{{count}} सदस्य",
+      "members_other": "{{count}} सदस्य",
+      "monthNumber": "महिना {{month}}",
+      "seconds": "{{count}} से.",
+      "perMonth": "/ महिना",
+      "percent": "{{value}}%"
+    },
+    "memberFallback": "ApnaChit सदस्य",
+    "userFallback": "ApnaChit वापरकर्ता",
+    "foremanFallback": "फोरमॅन",
+    "notAvailable": "—",
+    "detailsPrefix": "तपशील:"
+  },
+  "home": {
+    "eyebrow": "चिट फंड / भिशी गटांसाठी स्पष्टता",
+    "heroTitle": "ApnaChit: तुमचा चिट फंड सहाय्यक",
+    "heroSubtitle": "भारतीय चिट फंड कसे चालतात ते शिका, लिलाव बोली व मासिक लाभांश मोजा आणि प्रत्येक सदस्यासाठी गटाच्या नोंदी पारदर्शक ठेवा.",
+    "chatWithAssistant": "सहाय्यकाशी चॅट करा",
+    "openDashboard": "डॅशबोर्ड उघडा",
+    "statsHeading": "प्लॅटफॉर्म आकडेवारी",
+    "stats": {
+      "activeGroups": "सक्रिय गट",
+      "totalSaved": "एकूण बचत (₹)",
+      "members": "सदस्य",
+      "payoutsCompleted": "पूर्ण देयके",
+      "unavailable": "लाइव्ह प्लॅटफॉर्म आकडेवारी सध्या उपलब्ध नाही ({{error}})"
+    },
+    "features": {
+      "eyebrow": "प्रमुख वैशिष्ट्ये",
+      "title": "चिट फंड व्यवस्थापनासाठी उपयुक्त साधने",
+      "subtitle": "लिलाव, लाभांश, वेळापत्रक आणि गटाच्या हिशोबात स्पष्टता आणण्यासाठी तयार केलेले.",
+      "groupManagement": {
+        "title": "गट व्यवस्थापन",
+        "description": "सदस्य यादी, चिट रक्कम, कालावधी आणि मासिक हप्त्यांचे नियम एकाच ठिकाणी व्यवस्थित ठेवा."
+      },
+      "auctionCalculator": {
+        "title": "लिलाव आणि बोली कॅल्क्युलेटर",
+        "description": "बोली लावण्यापूर्वी लिलाव सूट, फोरमॅन कमिशन आणि निव्वळ बक्षीस रक्कम मोजा."
+      },
+      "payoutSchedule": {
+        "title": "देयक वेळापत्रक ट्रॅकिंग",
+        "description": "संपूर्ण कालावधीत ड्रॉ तारखा, विजेते सदस्य आणि उर्वरित हप्ते ट्रॅक करा."
+      },
+      "dividendCalc": {
+        "title": "कर्ज आणि लाभांश गणना",
+        "description": "प्रति सदस्य मासिक लाभांश पहा आणि प्रभावी कर्ज खर्चाची बचत परताव्याशी तुलना करा."
+      },
+      "aiAssistant": {
+        "title": "AI सहाय्यक",
+        "description": "चिट फंड नियम, लिलाव बोली, लाभांश गणित आणि जोखमींबद्दल सोप्या भाषेत कधीही प्रश्न विचारा."
+      },
+      "transparentRecords": {
+        "title": "सुरक्षित व पारदर्शक नोंदी",
+        "description": "हप्ते, विजेत्या बोल्या आणि वाटपाचा एकसंध हिशोब ठेवा जेणेकरून सर्व सदस्यांना समान आकडे दिसतील."
+      }
+    },
+    "howItWorks": {
+      "eyebrow": "हे कसे कार्य करते",
+      "title": "पहिल्या प्रश्नापासून अंतिम देयकापर्यंत स्पष्ट प्रक्रिया",
+      "subtitle": "तुम्ही पहिल्यांदा चिट फंड समजून घेत असाल किंवा गट चालवत असाल, ApnaChit प्रत्येक टप्पा पारदर्शक ठेवते.",
+      "step1": {
+        "title": "कार्यपद्धती समजून घ्या",
+        "description": "सामील होण्यापूर्वी लिलाव, फोरमॅन कमिशन, लाभांश वाटप आणि जोखीम समजून घेण्यासाठी सहाय्यकाशी बोला."
+      },
+      "step2": {
+        "title": "तुमचा गट तयार करा",
+        "description": "चिट मूल्य, सदस्य संख्या, कालावधी आणि मासिक हप्ता वेळापत्रक नोंदवा जेणेकरून पहिल्या महिन्यापासून नियम स्पष्ट राहतील."
+      },
+      "step3": {
+        "title": "प्रत्येक महिना पारदर्शकपणे ट्रॅक करा",
+        "description": "लिलाव निकाल नोंदवा, मासिक लाभांश मोजा आणि अंतिम सेटलमेंटपर्यंत देयके व्यवस्थित ठेवा."
+      }
+    },
+    "cta": {
+      "title": "चिट फंड लिलाव किंवा लाभांशाबद्दल प्रश्न आहे का?",
+      "subtitle": "गणना समजून घेण्यासाठी, जोखमींचा आढावा घेण्यासाठी किंवा गट वेळापत्रक तयार करण्यासाठी ApnaChit सहाय्यक उघडा."
+    },
+    "illustration": {
+      "ariaLabel": "ApnaChit चिट फंड चक्र आकृती",
+      "badge": "चिट चक्र खातेवही",
+      "poolLabel": "चिट पूल",
+      "dividendLabel": "लाभांश वाटप",
+      "payoutLabel": "निव्वळ देयक",
+      "transparentNote": "पारदर्शक मासिक हिशोब"
+    }
+  },
+  "assistant": {
+    "title": "चिट फंड सहाय्यक",
+    "historyHeading": "मागील चॅट्स",
+    "mobileHistoryHeading": "ApnaChit इतिहास",
+    "newChat": "नवीन चॅट",
+    "startNewChat": "नवीन चॅट सुरू करा",
+    "hideSidebar": "मागील चॅट्स साइडबार लपवा",
+    "showSidebar": "मागील चॅट्स साइडबार दाखवा",
+    "openPastChats": "मागील चॅट्स उघडा",
+    "closePastChats": "मागील चॅट्स साइडबार बंद करा",
+    "savedHistoryLabel": "जतन केलेला चॅट इतिहास",
+    "loadingChats": "जतन केलेल्या चॅट्स लोड होत आहेत",
+    "loadingConversation": "संभाषण लोड होत आहे",
+    "noSavedChatsTitle": "अद्याप कोणत्याही जतन चॅट्स नाहीत",
+    "noSavedChatsDesc": "चिट फंड सहाय्यकासोबत सुरू केलेली संभाषणे येथे आपोआप दिसतील.",
+    "welcomeTitle": "चिट फंड सहाय्यकामध्ये स्वागत आहे",
+    "welcomeDescription": "भारतीय चिट फंड, लिलाव सूट, लाभांश गणना, सदस्य जबाबदाऱ्या किंवा नवीन गट सुरू करण्याबद्दल प्रश्न विचारा.",
+    "starters": {
+      "auction": "चिट फंड लिलाव कसा चालतो?",
+      "dividend": "चिटसाठी लाभांश मोजा",
+      "risks": "चिट गटात सामील होण्याचे कोणते धोके आहेत?",
+      "setup": "नवीन गट तयार करण्यात मला मदत करा"
+    },
+    "inputPlaceholder": "चिट फंड लिलाव, लाभांश, वेळापत्रक किंवा गट सेटअपबद्दल विचारा…",
+    "inputAriaLabel": "ApnaChit सहाय्यकाला संदेश लिहा",
+    "sendAriaLabel": "संदेश पाठवा",
+    "stopGenerating": "उत्तर थांबवा",
+    "disclaimer": "AI कडून चुका होऊ शकतात. महत्त्वाचे आर्थिक तपशील नक्की तपासा.",
+    "youLabel": "तुम्ही",
+    "assistantLabel": "ApnaChit सहाय्यक",
+    "yourMessageAria": "तुमचा संदेश",
+    "assistantResponseAria": "सहाय्यकाचे उत्तर",
+    "chatMessagesAria": "चॅट संदेश",
+    "typingLabel": "ApnaChit सहाय्यक विचार करत आहे…",
+    "responseFailed": "उत्तर अयशस्वी झाले",
+    "fallbackError": "सध्या उत्तर तयार करता आले नाही. कृपया पुन्हा प्रयत्न करा.",
+    "saveErrorToast": "ही चॅट जतन करता आली नाही",
+    "renameInputAria": "संभाषणाचे नाव बदला",
+    "saveChatTitleAria": "चॅट शीर्षक जतन करा",
+    "cancelRenameAria": "नाव बदलणे रद्द करा",
+    "renameConversationAria": "{{title}} संभाषणाचे नाव बदला",
+    "deleteConversationAria": "{{title}} संभाषण हटवा",
+    "guestImport": {
+      "prompt_one": "या डिव्हाइसवर {{count}} पाहुणे संभाषण जतन केले आहे. ते तुमच्या ApnaChit खात्यात जतन करायचे का?",
+      "prompt_other": "या डिव्हाइसवर {{count}} पाहुणे संभाषणे जतन केली आहेत. ती तुमच्या ApnaChit खात्यात जतन करायची का?",
+      "saveToAccount": "खात्यात जतन करा",
+      "importFailed": "आयात अयशस्वी झाली"
+    },
+    "live": {
+      "waiting": "ApnaChit सहाय्यकाच्या उत्तराची प्रतीक्षा करत आहे.",
+      "stopped": "उत्तर थांबवले गेले.",
+      "replied": "ApnaChit सहाय्यकाने उत्तर दिले.",
+      "errorPrefix": "त्रुटी: {{message}}"
+    }
+  },
+  "auth": {
+    "signInTitle": "ApnaChit मध्ये साइन इन करा",
+    "signUpTitle": "तुमचे ApnaChit खाते तयार करा",
+    "resetTitle": "तुमचा पासवर्ड रीसेट करा",
+    "signInSubtitle": "तुमचा डॅशबोर्ड आणि जतन केलेली संभाषणे पाहण्यासाठी ईमेल व पासवर्ड किंवा Google खात्याने साइन इन करा.",
+    "signUpSubtitle": "डॅशबोर्ड आणि चिट फंड सहाय्यक संभाषणे सिंक करण्यासाठी साइन अप करा.",
+    "resetSubtitle": "तुमचा खाते ईमेल प्रविष्ट करा; आम्ही तुम्हाला Firebase पासवर्ड रीसेट लिंक पाठवू.",
+    "continueWithGoogle": "Google सह सुरू ठेवा",
+    "signingIn": "साइन इन होत आहे…",
+    "orContinueWith": "किंवा यासह सुरू ठेवा",
+    "fullNameLabel": "पूर्ण नाव",
+    "fullNamePlaceholder": "तुमचे पूर्ण नाव प्रविष्ट करा",
+    "emailLabel": "ईमेल पत्ता",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "पासवर्ड",
+    "passwordPlaceholderSignIn": "तुमचा पासवर्ड प्रविष्ट करा",
+    "passwordPlaceholderSignUp": "किमान 6 अक्षरे",
+    "passwordHint": "किमान 6 अक्षरे वापरा.",
+    "confirmPasswordLabel": "पासवर्डची पुष्टी करा",
+    "confirmPasswordPlaceholder": "तुमचा पासवर्ड पुन्हा प्रविष्ट करा",
+    "showPassword": "पासवर्ड दाखवा",
+    "hidePassword": "पासवर्ड लपवा",
+    "showConfirmPassword": "पुष्टी पासवर्ड दाखवा",
+    "hideConfirmPassword": "पुष्टी पासवर्ड लपवा",
+    "forgotPassword": "पासवर्ड विसरलात?",
+    "sendResetLink": "रीसेट लिंक पाठवा",
+    "backToSignIn": "साइन इनवर परत जा",
+    "createAccountBtn": "खाते तयार करा",
+    "signInBtn": "साइन इन",
+    "alreadyHaveAccount": "आधीपासून खाते आहे का?",
+    "newToApnaChit": "ApnaChit वर नवीन आहात?",
+    "createAnAccount": "नवीन खाते तयार करा",
+    "signedInWithGoogle": "Google ने साइन इन केले आहे",
+    "signedInWithEmail": "ईमेलने साइन इन केले आहे",
+    "syncedDescription": "तुमचा डॅशबोर्ड आणि चिट फंड सहाय्यक संभाषणे तुमच्या खात्यात सुरक्षितपणे सिंक आहेत.",
+    "openMyDashboard": "माझा डॅशबोर्ड उघडा",
+    "openAssistant": "चिट फंड सहाय्यक उघडा",
+    "securityNotice": "प्रमाणीकरण Firebase Authentication द्वारे सुरक्षित आहे. पासवर्ड कधीही डेटाबेसमध्ये साठवले जात नाहीत.",
+    "resetSentNotice": "{{email}} वर पासवर्ड रीसेट लिंक पाठवली आहे. तुमचा इनबॉक्स आणि स्पॅम फोल्डर तपासा.",
+    "signInFailed": "साइन इन अयशस्वी",
+    "signUpFailed": "साइन अप अयशस्वी",
+    "resetFailed": "पासवर्ड रीसेट अयशस्वी",
+    "validation": {
+      "nameRequired": "कृपया तुमचे पूर्ण नाव प्रविष्ट करा.",
+      "nameMinLength": "पूर्ण नाव किमान 2 अक्षरांचे असावे.",
+      "emailRequired": "कृपया तुमचा ईमेल पत्ता प्रविष्ट करा.",
+      "emailInvalid": "कृपया वैध ईमेल पत्ता प्रविष्ट करा.",
+      "passwordRequired": "कृपया तुमचा पासवर्ड प्रविष्ट करा.",
+      "passwordMinLength": "पासवर्ड किमान 6 अक्षरांचा असावा.",
+      "confirmPasswordRequired": "कृपया तुमच्या पासवर्डची पुष्टी करा.",
+      "passwordsMismatch": "पासवर्ड जुळत नाहीत."
+    },
+    "firebaseErrors": {
+      "popupBlocked": "तुमच्या ब्राउझरने Google साइन-इन पॉपअप ब्लॉक केले. कृपया पॉपअपना परवानगी द्या आणि पुन्हा प्रयत्न करा.",
+      "networkFailed": "प्रमाणीकरणाशी जोडताना नेटवर्क त्रुटी आली.",
+      "unauthorizedDomain": "हा डोमेन अद्याप साइन-इनसाठी अधिकृत नाही.",
+      "operationNotAllowed": "ही साइन-इन पद्धत अद्याप Firebase Console मध्ये सक्षम नाही.",
+      "invalidCredential": "अवैध ईमेल किंवा पासवर्ड. कृपया तपशील तपासा.",
+      "invalidEmail": "कृपया वैध ईमेल पत्ता प्रविष्ट करा.",
+      "emailInUse": "या ईमेलसह आधीपासून खाते आहे. कृपया साइन इन करा.",
+      "weakPassword": "पासवर्ड कमकुवत आहे. किमान 6 अक्षरांचा पासवर्ड निवडा.",
+      "tooManyRequests": "बरेच अयशस्वी प्रयत्न झाले. काही मिनिटांनी पुन्हा प्रयत्न करा.",
+      "userDisabled": "हे खाते निष्क्रिय केले आहे. कृपया ApnaChit समर्थनाशी संपर्क साधा.",
+      "generic": "सध्या प्रमाणीकरण पूर्ण करता आले नाही. पुन्हा प्रयत्न करा."
+    },
+    "disabled": {
+      "title": "खाते निष्क्रिय आहे",
+      "description": "तुमचे ApnaChit खाते प्रशासकाने निष्क्रिय केले आहे. ही चूक वाटल्यास कृपया समर्थनाशी संपर्क साधा."
+    },
+    "notAuthorized": {
+      "title": "प्रवेश प्रतिबंधित",
+      "descriptionWithLabel": "तुमच्या सध्याच्या खाते भूमिकेसह {{label}} पाहण्याची परवानगी नाही.",
+      "descriptionGeneric": "तुमच्या सध्याच्या खाते भूमिकेसह हा विभाग पाहण्याची परवानगी नाही.",
+      "goToMyDashboard": "माझ्या डॅशबोर्डवर जा",
+      "backToHome": "मुख्यपृष्ठावर परत जा"
+    }
+  },
+  "contact": {
+    "eyebrow": "संपर्क",
+    "title": "ApnaChit शी संपर्क साधा",
+    "subtitle": "चिट फंड व्यवस्थापन, सहाय्यकावरील अभिप्राय किंवा भागीदारी चौकशीसाठी आम्हाला संदेश पाठवा.",
+    "form": {
+      "nameLabel": "नाव",
+      "namePlaceholder": "तुमचे पूर्ण नाव",
+      "emailLabel": "ईमेल",
+      "emailPlaceholder": "you@example.com",
+      "subjectLabel": "विषय",
+      "messageLabel": "संदेश",
+      "messagePlaceholder": "तुमची चौकशी, मदत विनंती किंवा अभिप्राय येथे लिहा…",
+      "privacyHint": "कृपया संवेदनशील बँक पासवर्ड, OTP किंवा PAN क्रमांक शेअर करू नका.",
+      "cooldownNotice": "कूलडाउन सक्रिय आहे: तुम्ही {{seconds}} सेकंदांत दुसरा संदेश पाठवू शकता.",
+      "waitButton": "{{seconds}} से. थांबा",
+      "sendButton": "संदेश पाठवा",
+      "submissionFailed": "सबमिशन अयशस्वी",
+      "deliveryError": "सध्या तुमचा संदेश पाठवता आला नाही. इंटरनेट तपासून पुन्हा प्रयत्न करा."
+    },
+    "subjects": {
+      "General enquiry": "सामान्य चौकशी",
+      "Support": "मदत / सपोर्ट",
+      "Partnership": "भागीदारी",
+      "Feedback": "अभिप्राय",
+      "Other": "इतर"
+    },
+    "validation": {
+      "nameRequired": "कृपया तुमचे नाव प्रविष्ट करा.",
+      "nameMax": "नाव {{max}} अक्षरे किंवा त्यापेक्षा कमी असावे.",
+      "emailRequired": "कृपया तुमचा ईमेल पत्ता प्रविष्ट करा.",
+      "emailInvalid": "कृपया वैध ईमेल पत्ता प्रविष्ट करा.",
+      "subjectInvalid": "कृपया वैध विषय निवडा.",
+      "messageRequired": "कृपया तुमचा संदेश प्रविष्ट करा.",
+      "messageMax": "संदेश {{max}} अक्षरे किंवा त्यापेक्षा कमी असावा."
+    },
+    "success": {
+      "toastTitle": "संदेश पाठवला",
+      "toastDescription": "{{email}} वर पुष्टीकरण ईमेल पाठवला आहे.",
+      "heading": "संदेश प्राप्त झाला",
+      "body": "{{subject}} बद्दल ApnaChit शी संपर्क साधल्याबद्दल धन्यवाद. तुमची चौकशी नोंदवली गेली आहे.",
+      "confirmationSent": "{{email}} वर पुष्टीकरण ईमेल पाठवला आहे.",
+      "sendAnother": "आणखी एक संदेश पाठवा",
+      "sendAnotherCountdown": "आणखी एक संदेश पाठवा ({{seconds}} से.)"
+    },
+    "infoPanel": {
+      "ariaLabel": "थेट संपर्क माहिती",
+      "heading": "संपर्क माहिती",
+      "address": "पत्ता",
+      "phone": "फोन",
+      "email": "ईमेल",
+      "workingHours": "कामाचे तास",
+      "connect": "जोडून घ्या",
+      "notPublished": "थेट फोन, ईमेल आणि कार्यालय तपशील अद्याप प्रकाशित झालेले नाहीत. थेट संदेश पाठवण्यासाठी या पृष्ठावरील फॉर्म वापरा."
+    }
+  },
+  "about": {
+    "title": "ApnaChit बद्दल",
+    "description": "आमचे ध्येय, कार्यपद्धती आणि ApnaChit पारदर्शक चिट फंड नोंदींना कशी मदत करते याचा तपशील लवकरच येथे प्रकाशित होईल.",
+    "notFoundTitle": "पृष्ठ सापडले नाही",
+    "notFoundDescription": "तुम्ही शोधत असलेले पृष्ठ अस्तित्वात नाही. मुख्यपृष्ठावर परत जा किंवा चिट फंड सहाय्यक उघडा.",
+    "dashboardNotFoundDescription": "तुम्ही शोधत असलेला डॅशबोर्ड विभाग अस्तित्वात नाही.",
+    "backToLabel": "{{label}} वर परत जा",
+    "returnHome": "होमवर परत जा",
+    "openAssistant": "सहाय्यक उघडा"
+  },
+  "kyc": {
+    "title": "KYC पडताळणी",
+    "subtitle": "चिट फंड गट सदस्यत्व, हप्ते, देयके आणि आयोजक साधने सुरू करण्यासाठी ओळख व बँक पडताळणी पूर्ण करा.",
+    "banner": {
+      "regionLabel": "KYC पडताळणी बॅनर",
+      "pendingTitle": "KYC पडताळणी पुनरावलोकनाधीन आहे",
+      "needsMoreInfoTitle": "कृती आवश्यक: अतिरिक्त KYC माहिती मागवली आहे",
+      "rejectedTitle": "KYC पडताळणी मंजूर झाली नाही",
+      "defaultTitle": "पडताळणी पूर्ण करा",
+      "pendingDesc": "तुमच्या KYC कागदपत्रांची तपासणी सुरू आहे. मंजुरीनंतर गट सहभाग, हप्ते व गट संचालन सुरू होईल.",
+      "needsMoreInfoDesc": "प्रशासकाने अतिरिक्त माहिती किंवा पुन्हा कागदपत्रे अपलोड करण्याची विनंती केली आहे. पूर्ण प्रवेशासाठी KYC अपडेट करा.",
+      "rejectedDesc": "कृपया प्रशासकाची टिप्पणी पहा आणि तुमची KYC पुन्हा सबमिट करा.",
+      "defaultDesc": "गटांमध्ये सामील होण्यापूर्वी, हप्ते भरण्यापूर्वी किंवा गट व्यवस्थापित करण्यापूर्वी अनिवार्य KYC पडताळणी पूर्ण करा.",
+      "viewStatus": "स्थिती पहा",
+      "viewKycStatus": "KYC स्थिती पहा",
+      "updateKyc": "KYC अपडेट करा",
+      "updateKycDocs": "KYC कागदपत्रे अपडेट करा",
+      "resubmitKyc": "KYC पुन्हा सबमिट करा",
+      "completeVerification": "पडताळणी पूर्ण करा"
+    },
+    "gate": {
+      "heading": "KYC पडताळणी आवश्यक आहे",
+      "pendingMsg": "तुमची KYC सध्या पुनरावलोकनाधीन आहे. मंजुरीनंतर तुम्ही {{action}} करू शकाल.",
+      "needsMoreInfoMsg": "प्रशासकाने अतिरिक्त KYC माहिती किंवा स्पष्ट कागदपत्रे मागितली आहेत. {{action}} करण्यापूर्वी KYC अपडेट करा.",
+      "rejectedMsg": "तुमचा मागील KYC अर्ज मंजूर झाला नाही. {{action}} साठी कृपया KYC पुन्हा सबमिट करा.",
+      "defaultMsg": "{{action}} करण्यापूर्वी अनिवार्य KYC पडताळणी पूर्ण करा."
+    },
+    "steps": {
+      "personal": "वैयक्तिक तपशील",
+      "identity": "ओळख पुरावे",
+      "bank": "बँक तपशील",
+      "roleDetails": "भूमिका व नामनिर्देशित",
+      "documents": "कागदपत्रे अपलोड",
+      "review": "पुनरावलोकन व सबमिट"
+    },
+    "fields": {
+      "applyingAs": "अर्ज प्रकार",
+      "memberRole": "चिट फंड सदस्य",
+      "organizerRole": "चिट फंड आयोजक (फोरमॅन)",
+      "fullName": "पूर्ण कायदेशीर नाव",
+      "dateOfBirth": "जन्म तारीख",
+      "phone": "मोबाइल क्रमांक",
+      "address": "निवासी पत्ता",
+      "city": "शहर",
+      "state": "राज्य",
+      "pincode": "पिन कोड",
+      "aadhaarNumber": "Aadhaar क्रमांक (12 अंक)",
+      "panNumber": "PAN क्रमांक (10 अक्षरे)",
+      "bankHolderName": "खातेधारकाचे नाव",
+      "bankName": "बँकेचे नाव",
+      "bankAccountNumber": "बँक खाते क्रमांक",
+      "bankIfsc": "IFSC कोड",
+      "firmName": "चिट फंड / संस्थेचे नाव",
+      "registrationNumber": "चिट फंड कायदा नोंदणी क्रमांक",
+      "gstNumber": "GSTIN (ऐच्छिक)",
+      "officeAddress": "नोंदणीकृत कार्यालयाचा पत्ता",
+      "yearsOfExperience": "अनुभवाची वर्षे",
+      "occupation": "व्यवसाय",
+      "incomeRange": "वार्षिक उत्पन्न मर्यादा",
+      "nomineeName": "नामनिर्देशित व्यक्तीचे पूर्ण नाव",
+      "nomineeRelationship": "नामनिर्देशित व्यक्तीशी नाते",
+      "nomineePhone": "नामनिर्देशित व्यक्तीचा फोन",
+      "references": "ओळख / व्यवसाय संदर्भ"
+    },
+    "docs": {
+      "aadhaarPdf": "Aadhaar कार्ड (PDF)",
+      "panPdf": "PAN कार्ड (PDF)",
+      "selfiePhoto": "पासपोर्ट फोटो / सेल्फी (JPG/PNG)",
+      "addressProofPdf": "पत्त्याचा पुरावा (PDF)",
+      "bankProofPdf": "बँक स्टेटमेंट / कॅन्सल्ड चेक (PDF)",
+      "registrationCertPdf": "चिट फंड नोंदणी प्रमाणपत्र (PDF)"
+    },
+    "statusCards": {
+      "approvedTitle": "KYC मंजूर झाले",
+      "approvedDesc": "तुमची ओळख आणि बँक तपशील पडताळले गेले आहेत. आता तुम्हाला ApnaChit च्या सर्व सुविधा उपलब्ध आहेत.",
+      "submittedOn": "{{date}} रोजी सादर केले",
+      "reviewedOn": "{{date}} रोजी पुनरावलोकन केले",
+      "adminNotes": "प्रशासकाची टिप्पणी",
+      "requestedDocs": "पुन्हा अपलोडसाठी मागितलेली कागदपत्रे",
+      "submitKyc": "KYC पडताळणी सबमिट करा",
+      "resubmitBtn": "KYC पडताळणी पुन्हा सबमिट करा",
+      "submittedToastTitle": "KYC सादर झाले",
+      "submittedToastDesc": "तुमचा KYC अर्ज प्रशासकाच्या तपासणीसाठी पाठवला आहे."
+    },
+    "becomeOrganizer": {
+      "title": "चिट फंड आयोजक (फोरमॅन) व्हा",
+      "subtitle": "चिट गट तयार करण्यासाठी, सदस्य जोडण्यासाठी, मासिक संकलन व लिलाव व्यवस्थापित करण्यासाठी अर्ज करा.",
+      "submitBtn": "आयोजक अर्ज सबमिट करा",
+      "submittedToastTitle": "अर्ज सादर झाला",
+      "submittedToastDesc": "तुमची आयोजक विनंती आता प्रशासकाकडे तपासणीसाठी आहे."
+    }
+  },
+  "dashboard": {
+    "workspaces": {
+      "memberPortal": "सदस्य पोर्टल",
+      "memberDashboard": "सदस्य डॅशबोर्ड",
+      "memberOverview": "सदस्य सारांश",
+      "organizerWorkspace": "आयोजक कार्यक्षेत्र",
+      "organizerDashboard": "आयोजक डॅशबोर्ड",
+      "organizerOverview": "आयोजक सारांश",
+      "adminConsole": "अ‍ॅडमिन कन्सोल",
+      "adminOverview": "अ‍ॅडमिन सारांश",
+      "kycVerification": "KYC पडताळणी",
+      "organizerApplication": "आयोजक अर्ज"
+    },
+    "nav": {
+      "overview": "सारांश",
+      "platformOverview": "प्लॅटफॉर्म सारांश",
+      "myGroups": "माझे गट",
+      "browseGroups": "गट पहा",
+      "groupDetails": "गट तपशील",
+      "manageGroup": "गट व्यवस्थापन",
+      "details": "तपशील",
+      "payments": "हप्ते",
+      "payouts": "देयके",
+      "joinRequests": "सामील विनंत्या",
+      "collections": "संकलन",
+      "auctions": "लिलाव",
+      "gmail": "Gmail",
+      "profile": "प्रोफाइल",
+      "kycVerification": "KYC पडताळणी",
+      "users": "वापरकर्ते",
+      "organizerRequests": "आयोजक विनंत्या",
+      "groups": "गट",
+      "allGroups": "सर्व गट",
+      "contactMessages": "संपर्क संदेश",
+      "emailLogs": "ईमेल नोंदी",
+      "assistantActivity": "सहाय्यक क्रियाकलाप",
+      "siteStats": "साइट आकडेवारी",
+      "becomeOrganizer": "आयोजक व्हा"
+    },
+    "member": {
+      "overview": {
+        "activeGroups": "सक्रिय गट",
+        "totalContributed": "एकूण योगदान",
+        "upcomingDue": "आगामी देय",
+        "payoutsReceived": "मिळालेली देयके",
+        "myGroupsHeading": "माझे चिट गट",
+        "recentPaymentsHeading": "अलीकडील हप्ते",
+        "noGroupsTitle": "तुम्ही अद्याप कोणत्याही चिट गटात सामील झालेले नाही",
+        "noGroupsDesc": "KYC मंजूर झाल्यानंतर खुले चिट गट पहा आणि सामील होण्याची विनंती पाठवा.",
+        "browseGroupsCta": "खुले गट पहा",
+        "nextDue": "पुढील देय तारीख: {{date}}"
+      },
+      "myGroups": {
+        "heading": "माझे चिट गट",
+        "subtitle": "तुमचे सक्रिय सदस्यत्व, प्रलंबित विनंत्या आणि मासिक वेळापत्रक ट्रॅक करा.",
+        "tabs": {
+          "all": "सर्व",
+          "active": "सक्रिय",
+          "pending": "प्रलंबित"
+        },
+        "emptyTitle": "या विभागात कोणतेही गट नाहीत",
+        "emptyDesc": "सामील होण्याची विनंती पाठवण्यासाठी खुले चिट गट पहा.",
+        "foremanLabel": "फोरमॅन: {{name}}",
+        "chitValue": "चिट मूल्य",
+        "monthlySubscription": "मासिक हप्ता",
+        "duration": "कालावधी",
+        "startDate": "सुरुवातीची तारीख",
+        "openGroup": "गट उघडा"
+      },
+      "browse": {
+        "heading": "खुले चिट गट पहा",
+        "subtitle": "चिट मूल्य, मासिक हप्ता, फोरमॅन कमिशन तपासा आणि सामील होण्याची विनंती करा.",
+        "searchPlaceholder": "गटाचे नाव किंवा फोरमॅनने शोधा…",
+        "requestToJoin": "सामील होण्याची विनंती करा",
+        "requestSent": "विनंती प्रलंबित",
+        "alreadyMember": "सक्रिय सदस्य",
+        "requestSuccessTitle": "विनंती पाठवली गेली",
+        "requestSuccessDesc": "फोरमॅन {{name}} साठी तुमच्या सदस्यत्व विनंतीची तपासणी करतील.",
+        "kycAction": "चिट गटात सामील होण्याची विनंती करणे",
+        "emptyTitle": "सध्या कोणतेही खुले गट नाहीत",
+        "emptyDesc": "नंतर पुन्हा पहा किंवा नवीन चिट गट सुरू करण्यासाठी फोरमॅनला सांगा."
+      },
+      "payments": {
+        "heading": "माझे हप्ते भरणा",
+        "subtitle": "सर्व गटांमधील तुमचे मासिक हप्ते, पेमेंट पद्धती आणि पावत्या पहा.",
+        "totalPaid": "एकूण भरलेले",
+        "pendingAmount": "प्रलंबित / थकीत",
+        "paidCount": "भरलेले हप्ते",
+        "emptyTitle": "अद्याप कोणत्याही हप्त्याची नोंद नाही",
+        "emptyDesc": "तुमच्या गट फोरमॅनने नोंदवलेले हप्ते येथे दिसतील."
+      },
+      "payouts": {
+        "heading": "माझी बक्षीस देयके",
+        "subtitle": "लिलाव विजय, रक्कम वितरण आणि सेटलमेंट तारखा ट्रॅक करा.",
+        "totalReceived": "एकूण मिळालेली रक्कम",
+        "pendingPayouts": "प्रलंबित / प्रक्रियेत",
+        "emptyTitle": "अद्याप कोणत्याही देयकाची नोंद नाही",
+        "emptyDesc": "तुम्ही मासिक चिट लिलाव जिंकल्यावर तुमची देयक स्थिती येथे दिसेल."
+      },
+      "profile": {
+        "heading": "सदस्य प्रोफाइल तपशील",
+        "subtitle": "तुमच्या ApnaChit डेटाबेस प्रोफाइलमध्ये वैयक्तिक, पत्ता आणि नामनिर्देशित नोंदी जतन करा.",
+        "personalSection": "वैयक्तिक व संपर्क तपशील",
+        "addressSection": "निवासी पत्ता",
+        "nomineeSection": "नामनिर्देशित तपशील",
+        "fullNameLabel": "पूर्ण नाव",
+        "fullNamePlaceholder": "तुमचे पूर्ण नाव",
+        "phoneLabel": "फोन नंबर",
+        "phoneHint": "हप्त्याच्या स्मरणपत्रांसाठी गट फोरमॅन वापरतात.",
+        "dobLabel": "जन्म तारीख",
+        "occupationLabel": "व्यवसाय",
+        "occupationPlaceholder": "उदा. सॉफ्टवेअर अभियंता, व्यावसायिक",
+        "emailLabel": "ईमेल पत्ता",
+        "emailHint": "खाते ईमेल (बदलता येत नाही)",
+        "roleLabel": "खाते भूमिका",
+        "roleHint": "भूमिका फक्त प्रशासक बदलू शकतात",
+        "streetLabel": "रस्ता / घराचा पत्ता",
+        "streetPlaceholder": "फ्लॅट / घर क्र., रस्ता, परिसर",
+        "cityLabel": "शहर",
+        "stateLabel": "राज्य",
+        "pincodeLabel": "पिन कोड",
+        "nomineeNameLabel": "नामनिर्देशित व्यक्तीचे पूर्ण नाव",
+        "nomineeNamePlaceholder": "नामनिर्देशित व्यक्तीचे नाव",
+        "nomineeRelLabel": "नाते",
+        "nomineeRelPlaceholder": "जोडीदार, आई-वडील, भावंडे",
+        "nomineePhoneLabel": "नामनिर्देशित व्यक्तीचा फोन",
+        "memberSince": "{{date}} पासून सदस्य",
+        "saveToDatabase": "डेटाबेसमध्ये जतन करा",
+        "savedTitle": "प्रोफाइल डेटाबेसमध्ये जतन झाले",
+        "savedDesc": "तुमचे सदस्य प्रोफाइल तपशील ApnaChit मध्ये अपडेट झाले आहेत.",
+        "updateFailed": "अपडेट अयशस्वी",
+        "nameRequiredTitle": "पूर्ण नाव आवश्यक आहे",
+        "nameRequiredDesc": "जतन करण्यापूर्वी कृपया तुमचे पूर्ण नाव प्रविष्ट करा.",
+        "invalidPinTitle": "अवैध पिन कोड",
+        "invalidPinDesc": "कृपया वैध 6-अंकी भारतीय पिन कोड प्रविष्ट करा किंवा रिकामा ठेवा.",
+        "displayPrefsHeading": "भाषा आणि अंक प्रदर्शन",
+        "nativeNumeralsLabel": "स्थानिक अंक वापरा",
+        "nativeNumeralsDesc": "मानक अंकांऐवजी (0–9) तुमच्या निवडलेल्या भारतीय भाषेतील स्थानिक अंकांमध्ये चलन, संख्या आणि तारखा दाखवा. उदाहरण: {{sample}}.",
+        "nativeNumeralsEnabled": "स्थानिक अंक सुरू केले",
+        "nativeNumeralsDisabled": "मानक अंक (0–9) सुरू केले",
+        "emailNotifHeading": "ईमेल सूचना",
+        "emailNotifDesc": "{{email}} वर हप्त्याच्या पावत्या आणि देय तारीख स्मरणपत्रे मिळवा. आवश्यक खाते, KYC आणि सुरक्षा ईमेल नेहमी पाठवले जातात.",
+        "emailNotifToggleSr": "ईमेल सूचना बदला",
+        "emailNotifEnabledTitle": "ईमेल सूचना सुरू केल्या",
+        "emailNotifEnabledDesc": "तुम्हाला ईमेलद्वारे हप्त्याच्या पावत्या आणि स्मरणपत्रे मिळतील.",
+        "emailNotifPausedTitle": "ऐच्छिक ईमेल सूचना थांबवल्या",
+        "emailNotifPausedDesc": "पावत्या आणि स्मरणपत्रे थांबवली आहेत. आवश्यक खाते आणि KYC ईमेल येत राहतील.",
+        "prefUpdateFailed": "पसंती अपडेट अयशस्वी",
+        "becomeOrganizerHeading": "आयोजक (फोरमॅन) व्हा",
+        "becomeOrganizerDesc": "चिट गट तयार करण्यासाठी, सदस्य मंजूर करण्यासाठी, संकलन व मासिक लिलाव व्यवस्थापित करण्यासाठी आयोजक प्रवेशाची विनंती करा.",
+        "pendingReviewTitle": "अर्ज तपासणीत आहे",
+        "pendingReviewDesc": "{{businessName}} साठी {{date}} रोजी सादर केले.",
+        "applyOrganizerCta": "आयोजक होण्यासाठी अर्ज करा"
+      }
+    },
+    "organizer": {
+      "overview": {
+        "totalGroups": "व्यवस्थापित गट",
+        "activeMembers": "सक्रिय सदस्य",
+        "pendingRequests": "प्रलंबित विनंत्या",
+        "totalCollected": "एकूण संकलन",
+        "createGroup": "नवीन गट तयार करा"
+      },
+      "groups": {
+        "heading": "माझे चिट गट",
+        "createGroup": "गट तयार करा",
+        "editGroup": "गट संपादित करा",
+        "groupName": "गटाचे नाव",
+        "chitValue": "चिट मूल्य (₹)",
+        "totalMembers": "एकूण सदस्य",
+        "durationMonths": "कालावधी (महिने)",
+        "monthlySubscription": "मासिक हप्ता (₹)",
+        "commissionPercent": "फोरमॅन कमिशन (%)",
+        "startDate": "सुरुवातीची तारीख",
+        "status": "स्थिती",
+        "emptyTitle": "अद्याप कोणतेही चिट गट तयार केलेले नाहीत",
+        "emptyDesc": "सदस्य जोडण्यासाठी आणि मासिक लिलाव ट्रॅक करण्यासाठी तुमचा पहिला चिट गट तयार करा."
+      },
+      "requests": {
+        "heading": "सदस्य सामील विनंत्या",
+        "subtitle": "तुमच्या चिट गटांतील सदस्यत्व अर्जांचे पुनरावलोकन करून मंजूर किंवा नाकारा.",
+        "emptyTitle": "कोणत्याही प्रलंबित विनंत्या नाहीत",
+        "emptyDesc": "नवीन सदस्य अर्ज येथे आपोआप दिसतील."
+      },
+      "collections": {
+        "heading": "मासिक संकलन",
+        "subtitle": "सदस्यांचे मासिक हप्ते नोंदवा आणि जुळवून घ्या.",
+        "recordInstallment": "पेमेंट नोंदवा"
+      },
+      "auctions": {
+        "heading": "चिट लिलाव",
+        "subtitle": "मासिक लिलाव बोल्या नोंदवा, फोरमॅन कमिशन, प्रति सदस्य लाभांश आणि निव्वळ देयक मोजा.",
+        "recordAuction": "लिलाव नोंदवा",
+        "winner": "विजेता सदस्य",
+        "bidAmount": "बोली / सूट रक्कम (₹)",
+        "dividendPerMember": "लाभांश / सदस्य",
+        "netPayout": "निव्वळ बक्षीस देयक"
+      },
+      "payouts": {
+        "heading": "बक्षीस देयके",
+        "subtitle": "मासिक लिलाव विजेत्यांचे बक्षीस वाटप ट्रॅक व नोंदवा.",
+        "recordPayout": "देयक नोंदवा"
+      }
+    },
+    "admin": {
+      "overview": {
+        "totalUsers": "एकूण वापरकर्ते",
+        "pendingKyc": "प्रलंबित KYC तपासणी",
+        "pendingOrganizers": "आयोजक विनंत्या",
+        "totalGroups": "एकूण चिट गट",
+        "contactEnquiries": "खुल्या चौकश्या"
+      },
+      "users": {
+        "heading": "प्लॅटफॉर्म वापरकर्ते",
+        "subtitle": "सदस्य खाती, भूमिका, KYC स्थिती व्यवस्थापित करा आणि Google Sheets वर सिंक करा."
+      },
+      "kyc": {
+        "heading": "KYC पडताळणी रांग",
+        "subtitle": "सादर केलेले ओळख पुरावे व बँक तपशील तपासून मंजूर, नाकारा किंवा अधिक माहिती मागा."
+      },
+      "organizerRequests": {
+        "heading": "आयोजक अर्ज",
+        "subtitle": "फोरमॅन अधिकारांसाठी अर्ज केलेल्या सत्यापित सदस्यांना मंजूर किंवा नाकारा."
+      },
+      "groups": {
+        "heading": "सर्व चिट गट",
+        "subtitle": "प्लॅटफॉर्मवरील सर्व चिट गटांवर लक्ष ठेवा आणि आवश्यक असल्यास निलंबित करा."
+      },
+      "contact": {
+        "heading": "संपर्क चौकश्या",
+        "subtitle": "येणाऱ्या मदत, भागीदारी आणि अभिप्राय संदेशांचे व्यवस्थापन करा."
+      },
+      "emails": {
+        "heading": "ट्रान्झॅक्शनल ईमेल नोंदी",
+        "subtitle": "Cloud Functions द्वारे पाठवलेल्या ईमेलची स्थिती तपासा आणि अयशस्वी ईमेल पुन्हा पाठवा."
+      },
+      "assistant": {
+        "heading": "सहाय्यक क्रियाकलाप",
+        "subtitle": "वापरकर्त्यांच्या जतन केलेल्या चिट फंड सहाय्यक सत्रांचा आढावा."
+      },
+      "stats": {
+        "heading": "सार्वजनिक मुख्यपृष्ठ आकडेवारी",
+        "subtitle": "ApnaChit मुख्यपृष्ठावर दिसणारे लाइव्ह आकडे प्रकाशित करा.",
+        "autoCompute": "Firestore मधून स्वयंचलित मोजणी",
+        "saveStats": "आकडेवारी प्रकाशित करा"
+      }
+    },
+    "sheets": {
+      "memberTitle": "Google Sheets प्रोफाइल सिंक",
+      "memberSubtitle": "तुमच्या सदस्य प्रोफाइलची लाइव्ह प्रत थेट तुमच्या Google Sheet मध्ये जतन करा.",
+      "adminTitle": "Google Sheets सदस्य निर्देशिका सिंक",
+      "adminSubtitle": "सर्व सदस्य प्रोफाइल नोंदी तुमच्या Google Drive मधील Google Sheet मध्ये निर्यात आणि सिंक करा.",
+      "connectButton": "Google Sheets जोडा",
+      "reconnectButton": "Google पुन्हा जोडा",
+      "createAndSync": "Google Sheet तयार करा आणि सिंक करा",
+      "syncNow": "Google Sheet मध्ये सिंक करा",
+      "openSheet": "Google Sheet उघडा",
+      "lastSynced": "शेवटचे सिंक {{date}}"
+    },
+    "gmail": {
+      "heading": "Gmail कार्यक्षेत्र",
+      "subtitle": "तुमच्या जोडलेल्या Google खात्यावरून ApnaChit संबंधित ईमेल वाचा आणि पाठवा.",
+      "connectButton": "Gmail जोडा",
+      "composeButton": "ईमेल लिहा",
+      "inbox": "इनबॉक्स",
+      "sent": "पाठवलेले"
+    }
+  },
+  "errors": {
+    "genericTitle": "डेटा लोड करता आला नाही",
+    "boundaryTitle": "काहीतरी चुकले",
+    "boundaryDefault": "ApnaChit लोड करताना अनपेक्षित त्रुटी आली.",
+    "gemini": {
+      "notConfigured": "Gemini API की कॉन्फिगर केलेली नाही",
+      "badRequest": "विनंती अवैध होती",
+      "unauthorized": "Gemini API की गहाळ, अवैध किंवा प्रतिबंधित आहे",
+      "notFound": "AI मॉडेल उपलब्ध नाही",
+      "rateLimited": "खूप जास्त विनंत्या किंवा कोटा संपला आहे. कृपया थांबा आणि पुन्हा प्रयत्न करा",
+      "serverError": "AI सेवा तात्पुरती अनुपलब्ध आहे",
+      "networkError": "नेटवर्क त्रुटी"
+    }
+  }
+}

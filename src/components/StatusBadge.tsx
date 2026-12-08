@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import {
   AlertCircle,
   CheckCircle2,
@@ -38,134 +39,134 @@ export type StatusValue =
   | 'failed';
 
 interface StatusStyle {
-  label: string;
+  i18nKey: string;
   classes: string;
   icon: typeof CheckCircle2;
 }
 
 const STATUS_STYLES: Record<StatusValue, StatusStyle> = {
   admin: {
-    label: 'Admin',
+    i18nKey: 'status.admin',
     classes: 'bg-brand-50 text-brand-800 border-brand-200',
     icon: Shield,
   },
   organizer: {
-    label: 'Organizer',
+    i18nKey: 'status.organizer',
     classes: 'bg-accent-50 text-accent-800 border-accent-200',
     icon: UserCheck,
   },
   member: {
-    label: 'Member',
+    i18nKey: 'status.member',
     classes: 'bg-slate-100 text-slate-700 border-slate-200',
     icon: Users,
   },
   draft: {
-    label: 'Draft',
+    i18nKey: 'status.draft',
     classes: 'bg-slate-100 text-slate-700 border-slate-200',
     icon: Clock,
   },
   open: {
-    label: 'Open',
+    i18nKey: 'status.open',
     classes: 'bg-brand-50 text-brand-800 border-brand-200',
     icon: CheckCircle2,
   },
   running: {
-    label: 'Running',
+    i18nKey: 'status.running',
     classes: 'bg-accent-50 text-accent-800 border-accent-200',
     icon: CheckCircle2,
   },
   completed: {
-    label: 'Completed',
+    i18nKey: 'status.completed',
     classes: 'bg-slate-100 text-slate-700 border-slate-200',
     icon: CheckCircle2,
   },
   suspended: {
-    label: 'Suspended',
+    i18nKey: 'status.suspended',
     classes: 'bg-red-50 text-red-800 border-red-200',
     icon: PauseCircle,
   },
   pending: {
-    label: 'Pending',
+    i18nKey: 'status.pending',
     classes: 'bg-amber-50 text-amber-800 border-amber-200',
     icon: Clock,
   },
   active: {
-    label: 'Active',
+    i18nKey: 'status.active',
     classes: 'bg-accent-50 text-accent-800 border-accent-200',
     icon: CheckCircle2,
   },
   approved: {
-    label: 'Approved',
+    i18nKey: 'status.approved',
     classes: 'bg-accent-50 text-accent-800 border-accent-200',
     icon: CheckCircle2,
   },
   rejected: {
-    label: 'Rejected',
+    i18nKey: 'status.rejected',
     classes: 'bg-red-50 text-red-800 border-red-200',
     icon: XCircle,
   },
   removed: {
-    label: 'Removed',
+    i18nKey: 'status.removed',
     classes: 'bg-slate-100 text-slate-600 border-slate-200',
     icon: Slash,
   },
   paid: {
-    label: 'Paid',
+    i18nKey: 'status.paid',
     classes: 'bg-accent-50 text-accent-800 border-accent-200',
     icon: CheckCircle2,
   },
   partial: {
-    label: 'Partial',
+    i18nKey: 'status.partial',
     classes: 'bg-amber-50 text-amber-800 border-amber-200',
     icon: Clock,
   },
   overdue: {
-    label: 'Overdue',
+    i18nKey: 'status.overdue',
     classes: 'bg-red-50 text-red-800 border-red-200',
     icon: AlertCircle,
   },
   processing: {
-    label: 'Processing',
+    i18nKey: 'status.processing',
     classes: 'bg-brand-50 text-brand-800 border-brand-200',
     icon: Clock,
   },
   new: {
-    label: 'New',
+    i18nKey: 'status.new',
     classes: 'bg-brand-50 text-brand-800 border-brand-200',
     icon: AlertCircle,
   },
   'in-progress': {
-    label: 'In progress',
+    i18nKey: 'status.inProgress',
     classes: 'bg-amber-50 text-amber-800 border-amber-200',
     icon: Clock,
   },
   resolved: {
-    label: 'Resolved',
+    i18nKey: 'status.resolved',
     classes: 'bg-accent-50 text-accent-800 border-accent-200',
     icon: CheckCircle2,
   },
   not_submitted: {
-    label: 'Not submitted',
+    i18nKey: 'status.notSubmitted',
     classes: 'bg-slate-100 text-slate-700 border-slate-200',
     icon: AlertCircle,
   },
   needs_more_info: {
-    label: 'More info needed',
+    i18nKey: 'status.needsMoreInfo',
     classes: 'bg-amber-50 text-amber-800 border-amber-200',
     icon: AlertCircle,
   },
   disabled: {
-    label: 'Disabled',
+    i18nKey: 'status.disabled',
     classes: 'bg-red-50 text-red-800 border-red-200',
     icon: Slash,
   },
   sent: {
-    label: 'Sent',
+    i18nKey: 'status.sent',
     classes: 'bg-accent-50 text-accent-800 border-accent-200',
     icon: CheckCircle2,
   },
   failed: {
-    label: 'Failed',
+    i18nKey: 'status.failed',
     classes: 'bg-red-50 text-red-800 border-red-200',
     icon: XCircle,
   },
@@ -178,30 +179,29 @@ export interface StatusBadgeProps {
 }
 
 /**
- * Semantic status indicator pairing an icon and explicit text label
- * (never relying on color alone for WCAG AA accessibility).
+ * Semantic status indicator pairing an icon and translated text label
+ * while keeping underlying Firestore status values in English.
  */
 export function StatusBadge({ status, label, className = '' }: StatusBadgeProps) {
+  const { t } = useTranslation('common');
   const key = status as StatusValue;
-  const config = STATUS_STYLES[key] ?? {
-    label: status || 'Unknown',
-    classes: 'bg-slate-100 text-slate-700 border-slate-200',
-    icon: Clock,
-  };
-  const Icon = config.icon;
+  const config = STATUS_STYLES[key];
+  const Icon = config?.icon ?? Clock;
+  const resolvedLabel =
+    label ?? (config ? t(config.i18nKey) : status || t('status.unknown'));
 
   return (
     <span
       className={[
-        'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap',
-        config.classes,
+        'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-xs font-medium leading-snug',
+        config?.classes ?? 'bg-slate-100 text-slate-700 border-slate-200',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
     >
       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-      <span>{label ?? config.label}</span>
+      <span>{resolvedLabel}</span>
     </span>
   );
 }

@@ -52,18 +52,40 @@
 
 @layer base {
   html {
-    font-family: var(--font-sans);
+    font-family: var(--font-sans-active, var(--font-sans));
     scroll-behavior: smooth;
     color: #0f172a;
     background-color: var(--color-surface-canvas);
+  }
+
+  html[data-indic="true"] body {
+    line-height: 1.68;
+  }
+
+  html[data-script="nastaliq"] body {
+    line-height: 1.9;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
+    font-family: var(--font-display-active, var(--font-display));
     text-wrap: balance;
+  }
+
+  html[data-indic="true"] h1,
+  html[data-indic="true"] h2,
+  html[data-indic="true"] h3,
+  html[data-indic="true"] h4 {
+    line-height: 1.38;
+  }
+
+  html[data-script="nastaliq"] h1,
+  html[data-script="nastaliq"] h2,
+  html[data-script="nastaliq"] h3,
+  html[data-script="nastaliq"] h4 {
+    line-height: 1.65;
   }
 
   @media (prefers-reduced-motion: reduce) {

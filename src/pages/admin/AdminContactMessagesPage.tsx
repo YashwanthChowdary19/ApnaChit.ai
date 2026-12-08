@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Eye, Mail } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { DataTable, type DataTableColumn } from '../../components/DataTable';
@@ -12,13 +13,16 @@ import {
   adminUpdateContactMessageStatus,
   subscribeContactMessages,
 } from '../../lib/dashboardApi';
-import { formatDateTime } from '../../lib/format';
+import { formatDateTime, useFormatSettings } from '../../lib/format';
 import type {
   ContactMessageRecord,
   ContactMessageStatus,
 } from '../../types/dashboard';
 
 export function AdminContactMessagesPage() {
+  const { t } = useTranslation(['dashboard', 'contact', 'common', 'errors']);
+  useFormatSettings();
+
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [messages, setMessages] = useState<ContactMessageRecord[]>([]);
@@ -49,6 +53,9 @@ export function AdminContactMessagesPage() {
     return messages.filter((m) => m.status === statusFilter);
   }, [messages, statusFilter]);
 
+  const statusLabelKey = (status: ContactMessageStatus) =>
+    status === 'in-progress' ? 'common:status.inProgress' : `common:status.${status}`;
+
   const handleStatusChange = async (
     record: ContactMessageRecord,
     nextStatus: ContactMessageStatus
@@ -62,15 +69,14 @@ export function AdminContactMessagesPage() {
       }
       showToast({
         variant: 'success',
-        title: 'Status updated',
-        description: `Message marked as ${nextStatus}.`,
+        title: t('common:actions.update'),
+        description: t(statusLabelKey(nextStatus)),
       });
     } catch (err) {
       showToast({
         variant: 'error',
-        title: 'Update failed',
-        description:
-          err instanceof Error ? err.message : 'Unable to update message status.',
+        title: t('dashboard:member.profile.updateFailed'),
+        description: err instanceof Error ? err.message : t('errors:genericTitle'),
       });
     } finally {
       setUpdatingId(null);
@@ -80,7 +86,7 @@ export function AdminContactMessagesPage() {
   const columns: DataTableColumn<ContactMessageRecord>[] = [
     {
       key: 'sender',
-      header: 'Sender',
+      header: t('contact:form.nameLabel'),
       sortValue: (m) => m.name,
       render: (m) => (
         <div>
@@ -91,18 +97,22 @@ export function AdminContactMessagesPage() {
     },
     {
       key: 'subject',
-      header: 'Subject & Excerpt',
+      header: t('contact:form.subjectLabel'),
       sortValue: (m) => m.subject,
       render: (m) => (
         <div className="max-w-sm">
-          <p className="font-medium text-slate-900">{m.subject}</p>
-          <p className="text-xs text-slate-500 truncate mt-0.5">{m.message}</p>
+          <p className="font-medium text-slate-900">
+            {t(`contact:subjects.${m.subject}`, { defaultValue: m.subject })}
+          </p>
+          <p className="text-xs text-slate-500 truncate mt-0.5" dir="auto">
+            {m.message}
+          </p>
         </div>
       ),
     },
     {
       key: 'createdAt',
-      header: 'Received',
+      header: t('dashboard:organizer.groups.startDate'),
       sortValue: (m) => m.createdAt,
       render: (m) => (
         <span className="font-mono tabular-nums text-xs text-slate-600 whitespace-nowrap">
@@ -112,11 +122,11 @@ export function AdminContactMessagesPage() {
     },
     {
       key: 'status',
-      header: 'Status',
+      header: t('dashboard:organizer.groups.status'),
       sortValue: (m) => m.status,
       render: (m) => (
         <select
-          aria-label={`Status for message from ${m.name}`}
+          aria-label={`${t('dashboard:organizer.groups.status')}: ${m.name}`}
           disabled={updatingId === m.id}
           value={m.status}
           onChange={(e) =>
@@ -124,9 +134,9 @@ export function AdminContactMessagesPage() {
           }
           className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20"
         >
-          <option value="new">New</option>
-          <option value="in-progress">In progress</option>
-          <option value="resolved">Resolved</option>
+          <option value="new">{t('common:status.new')}</option>
+          <option value="in-progress">{t('common:status.inProgress')}</option>
+          <option value="resolved">{t('common:status.resolved')}</option>
         </select>
       ),
     },
@@ -141,7 +151,7 @@ export function AdminContactMessagesPage() {
           leftIcon={<Eye className="h-3.5 w-3.5" />}
           onClick={() => setSelectedMessage(m)}
         >
-          View
+          {t('common:actions.view')}
         </Button>
       ),
     },
@@ -149,10 +159,19 @@ export function AdminContactMessagesPage() {
 
   return (
     <div className="space-y-5">
+      <div>
+        <h2 className="font-display text-lg font-semibold text-slate-950">
+          {t('dashboard:admin.contact.heading')}
+        </h2>
+        <p className="mt-1 text-sm text-slate-600">
+          {t('dashboard:admin.contact.subtitle')}
+        </p>
+      </div>
+
       {error && (
         <ErrorState
           compact
-          title="Unable to load contact messages"
+          title={t('errors:genericTitle')}
           message={error}
         />
       )}
@@ -163,12 +182,12 @@ export function AdminContactMessagesPage() {
         rowKey={(m) => m.id}
         isLoading={loading}
         searchable
-        searchPlaceholder="Search by sender, subject, or message…"
+        searchPlaceholder={t('common:table.searchPlaceholder')}
         getSearchText={(m) => `${m.name} ${m.email} ${m.subject} ${m.message}`}
         headerActions={
           <div className="flex items-center gap-2">
             <label htmlFor="contact-status-filter" className="text-xs font-medium text-slate-600">
-              Status:
+              {t('dashboard:organizer.groups.status')}:
             </label>
             <select
               id="contact-status-filter"
@@ -176,27 +195,33 @@ export function AdminContactMessagesPage() {
               onChange={(e) =>
                 setStatusFilter(e.target.value as 'all' | ContactMessageStatus)
               }
-              className={`${SELECT_CLASS} w-36 py-1.5 text-xs`}
+              className={`${SELECT_CLASS} min-w-[8.5rem] w-auto py-1.5 text-xs`}
             >
-              <option value="all">All</option>
-              <option value="new">New</option>
-              <option value="in-progress">In progress</option>
-              <option value="resolved">Resolved</option>
+              <option value="all">{t('common:actions.all')}</option>
+              <option value="new">{t('common:status.new')}</option>
+              <option value="in-progress">{t('common:status.inProgress')}</option>
+              <option value="resolved">{t('common:status.resolved')}</option>
             </select>
           </div>
         }
-        emptyTitle="No contact messages"
-        emptyDescription="Enquiries submitted through the public Contact page will appear here."
-        caption="Contact enquiries"
+        emptyTitle={t('common:table.noRecords')}
+        emptyDescription={t('dashboard:admin.contact.subtitle')}
+        caption={t('dashboard:admin.contact.heading')}
       />
 
       <Modal
         isOpen={Boolean(selectedMessage)}
         onClose={() => setSelectedMessage(null)}
-        title={selectedMessage?.subject ?? 'Contact message'}
+        title={
+          selectedMessage
+            ? t(`contact:subjects.${selectedMessage.subject}`, {
+                defaultValue: selectedMessage.subject,
+              })
+            : t('dashboard:nav.contactMessages')
+        }
         description={
           selectedMessage
-            ? `From ${selectedMessage.name} (${selectedMessage.email}) · ${formatDateTime(selectedMessage.createdAt)}`
+            ? `${selectedMessage.name} (${selectedMessage.email}) · ${formatDateTime(selectedMessage.createdAt)}`
             : undefined
         }
         size="lg"
@@ -206,7 +231,7 @@ export function AdminContactMessagesPage() {
               <div className="flex items-center gap-2">
                 <StatusBadge status={selectedMessage.status} />
                 <select
-                  aria-label="Update message status"
+                  aria-label={t('dashboard:organizer.groups.status')}
                   disabled={updatingId === selectedMessage.id}
                   value={selectedMessage.status}
                   onChange={(e) =>
@@ -217,12 +242,12 @@ export function AdminContactMessagesPage() {
                   }
                   className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
                 >
-                  <option value="new">New</option>
-                  <option value="in-progress">In progress</option>
-                  <option value="resolved">Resolved</option>
+                  <option value="new">{t('common:status.new')}</option>
+                  <option value="in-progress">{t('common:status.inProgress')}</option>
+                  <option value="resolved">{t('common:status.resolved')}</option>
                 </select>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Button
                   variant="primary"
                   size="sm"
@@ -241,14 +266,14 @@ export function AdminContactMessagesPage() {
                     });
                   }}
                 >
-                  Reply via Gmail
+                  {t('dashboard:gmail.composeButton')}
                 </Button>
                 <Button
                   variant="secondary"
                   size="sm"
                   onClick={() => setSelectedMessage(null)}
                 >
-                  Close
+                  {t('common:actions.close')}
                 </Button>
               </div>
             </div>
@@ -256,7 +281,10 @@ export function AdminContactMessagesPage() {
         }
       >
         {selectedMessage && (
-          <div className="rounded-xl border border-slate-200 bg-surface-subtle p-4 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
+          <div
+            dir="auto"
+            className="rounded-xl border border-slate-200 bg-surface-subtle p-4 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"
+          >
             {selectedMessage.message}
           </div>
         )}

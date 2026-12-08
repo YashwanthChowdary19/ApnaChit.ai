@@ -41,7 +41,7 @@ export function getButtonClassName({
   className = '',
 }: Pick<ButtonProps, 'variant' | 'size' | 'fullWidth' | 'className'>): string {
   return [
-    'inline-flex items-center justify-center font-medium rounded-xl whitespace-nowrap shrink-0',
+    'inline-flex items-center justify-center font-medium rounded-xl text-center leading-snug',
     'transition-[background-color,border-color,color,transform,box-shadow] duration-150 ease-out',
     'active:scale-[0.98] disabled:opacity-55 disabled:pointer-events-none disabled:active:scale-100',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white',

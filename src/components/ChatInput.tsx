@@ -1,4 +1,5 @@
 import { useEffect, useRef, type FormEvent, type KeyboardEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ArrowUp, Square } from 'lucide-react';
 import { Button } from './Button';
 
@@ -20,8 +21,9 @@ export interface ChatInputProps {
 const MAX_TEXTAREA_HEIGHT = 160;
 
 /**
- * Auto-growing chat composer with Enter-to-send, Shift+Enter newline,
- * explicit "Stop generating" button while streaming, and financial verification footer.
+ * Auto-growing chat composer with dir="auto" for mixed-script/RTL input,
+ * Enter-to-send, Shift+Enter newline, explicit "Stop generating" button,
+ * and translated financial verification footer.
  */
 export function ChatInput({
   value,
@@ -29,10 +31,12 @@ export function ChatInput({
   onSend,
   onStop,
   isLoading,
-  placeholder = 'Ask about chit fund auctions, dividends, schedules, or group setup…',
+  placeholder,
 }: ChatInputProps) {
+  const { t } = useTranslation('assistant');
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const canSend = value.trim().length > 0 && !isLoading;
+  const resolvedPlaceholder = placeholder ?? t('inputPlaceholder');
 
   useEffect(() => {
     const el = textareaRef.current;
@@ -68,7 +72,7 @@ export function ChatInput({
               onClick={onStop}
               leftIcon={<Square className="h-3.5 w-3.5 fill-current" />}
             >
-              Stop generating
+              {t('stopGenerating')}
             </Button>
           </div>
         )}
@@ -78,25 +82,26 @@ export function ChatInput({
           className="relative flex items-end gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 shadow-xs transition-colors focus-within:border-brand-700 focus-within:ring-2 focus-within:ring-brand-700/15"
         >
           <label htmlFor="apnachit-chat-input" className="sr-only">
-            Message ApnaChit Assistant
+            {t('inputAriaLabel')}
           </label>
           <textarea
             id="apnachit-chat-input"
             ref={textareaRef}
             rows={1}
+            dir="auto"
             value={value}
             onChange={(event) => onChange(event.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={placeholder}
+            placeholder={resolvedPlaceholder}
             disabled={isLoading}
-            aria-label="Message ApnaChit Assistant"
-            className="flex-1 resize-none bg-transparent py-2 pl-1 text-[15px] leading-6 text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60 max-h-40"
+            aria-label={t('inputAriaLabel')}
+            className="flex-1 resize-none bg-transparent py-2 ps-1 text-[15px] leading-6 text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60 max-h-40"
           />
 
           <button
             type="submit"
             disabled={!canSend}
-            aria-label="Send message"
+            aria-label={t('sendAriaLabel')}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-white hover:bg-brand-800 active:scale-95 transition-[background-color,transform,opacity] duration-150 disabled:bg-slate-200 disabled:text-slate-400 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 cursor-pointer"
           >
             <ArrowUp className="h-5 w-5" aria-hidden="true" />
@@ -104,7 +109,7 @@ export function ChatInput({
         </form>
 
         <p className="mt-2 text-center text-xs text-slate-500">
-          AI can make mistakes. Verify important financial details.
+          {t('disclaimer')}
         </p>
       </div>
     </div>
