@@ -207,6 +207,7 @@ export function AdminLayout() {
       pageTitle={meta.title}
       breadcrumbs={meta.breadcrumbs}
       navItems={navItems}
+      showAccountSummaryInHeader
     >
       <Outlet />
     </DashboardLayout>

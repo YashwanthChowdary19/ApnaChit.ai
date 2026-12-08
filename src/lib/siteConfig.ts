@@ -4,6 +4,17 @@
  * Fill in your real business contact details below.
  * Any field left as an empty string ("") will automatically stay hidden on the Contact page.
  */
+export const ADMIN_EMAILS = [
+  'kothapalliyashwanth2005@gmail.com',
+  'yashkothapalli19@gmail.com',
+] as const;
+
+export function isBootstrapAdminEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  const normalized = email.trim().toLowerCase();
+  return (ADMIN_EMAILS as readonly string[]).includes(normalized);
+}
+
 export interface SiteSocialLinks {
   website: string;
   linkedin: string;

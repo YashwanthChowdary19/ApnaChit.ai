@@ -33,8 +33,8 @@ service cloud.firestore {
       return isVerifiedUser() && request.auth.uid == uid;
     }
 
-    // Reads trusted role, kycStatus, and disabled status directly from users/{request.auth.uid}.
-    // Note: The first admin is set manually in the Firebase Console by editing users/{uid}.role to "admin".
+    // Reads trusted role, kycStatus, and disabled status directly from users/{request.auth.uid},
+    // and grants admin privileges to verified bootstrap admin emails.
     function currentUserDoc() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
@@ -47,16 +47,30 @@ service cloud.firestore {
       return !hasUserDoc() || currentUserDoc().get('disabled', false) != true;
     }
 
+    function isBootstrapAdmin() {
+      return isSignedIn()
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          'kothapalliyashwanth2005@gmail.com',
+          'yashkothapalli19@gmail.com'
+        ];
+    }
+
     function isAdmin() {
-      return hasUserDoc()
+      return isBootstrapAdmin() || (
+        hasUserDoc()
         && currentUserDoc().get('disabled', false) != true
-        && currentUserDoc().get('role', 'member') == 'admin';
+        && currentUserDoc().get('role', 'member') == 'admin'
+      );
     }
 
     function isOrganizer() {
-      return hasUserDoc()
+      return isAdmin() || (
+        hasUserDoc()
         && currentUserDoc().get('disabled', false) != true
-        && (currentUserDoc().get('role', 'member') == 'organizer' || currentUserDoc().get('role', 'member') == 'admin');
+        && currentUserDoc().get('role', 'member') == 'organizer'
+      );
     }
 
     // Mandatory KYC enforcement gate: admins are exempt; all other users require kycStatus == "approved".
@@ -408,7 +422,11 @@ service cloud.firestore {
 
     function isValidOrganizerRequest(data, uid) {
       return data.keys().hasAll(['userId', 'name', 'email', 'phone', 'businessName', 'registrationNumber', 'status', 'createdAt'])
-        && data.keys().hasOnly(['userId', 'name', 'email', 'phone', 'businessName', 'registrationNumber', 'gstNumber', 'officeAddress', 'yearsOfExperience', 'references', 'status', 'createdAt'])
+        && data.keys().hasOnly([
+          'userId', 'name', 'email', 'phone', 'businessName', 'registrationNumber',
+          'gstNumber', 'officeAddress', 'yearsOfExperience', 'references',
+          'status', 'createdAt', 'updatedAt', 'reviewedAt', 'reviewedBy', 'adminMessage'
+        ])
         && data.userId is string
         && isValidId(data.userId)
         && data.userId == uid
@@ -437,7 +455,11 @@ service cloud.firestore {
           && (data.references.size() < 2 || data.references[1] is map)
         ))
         && isValidOrganizerRequestStatus(data.status)
-        && data.createdAt is timestamp;
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp)
+        && (!('reviewedAt' in data) || data.reviewedAt == null || data.reviewedAt is timestamp)
+        && (!('reviewedBy' in data) || data.reviewedBy == null || (data.reviewedBy is string && data.reviewedBy.size() <= 128))
+        && (!('adminMessage' in data) || (data.adminMessage is string && data.adminMessage.size() <= 1000));
     }
 
     function isValidChatSession(data) {
@@ -602,37 +624,116 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidKycRecord(data, uid) {
+      return data.keys().hasAll(['status'])
+        && data.keys().hasOnly([
+          'userId', 'email', 'applyingAs', 'status',
+          'fullName', 'dateOfBirth', 'phone', 'address', 'city', 'state', 'pincode',
+          'aadhaarNumber', 'panNumber',
+          'bankAccountHolderName', 'bankName', 'bankAccountNumber', 'bankIfsc',
+          'firmName', 'registrationNumber', 'gstNumber', 'officeAddress', 'yearsOfExperience', 'references',
+          'occupation', 'incomeRange', 'nomineeName', 'nomineeRelationship', 'nomineePhone',
+          'uploadedDocuments', 'requestedDocuments', 'adminMessage', 'rejectionReason',
+          'submittedAt', 'updatedAt', 'reviewedAt', 'reviewedBy'
+        ])
+        && isValidKycStatus(data.status)
+        && (!('userId' in data) || (data.userId is string && data.userId == uid))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 254))
+        && (!('adminMessage' in data) || (data.adminMessage is string && data.adminMessage.size() <= 1000))
+        && (!('rejectionReason' in data) || (data.rejectionReason is string && data.rejectionReason.size() <= 1000))
+        && (!('reviewedBy' in data) || data.reviewedBy == null || (data.reviewedBy is string && data.reviewedBy.size() <= 128))
+        && (!('reviewedAt' in data) || data.reviewedAt == null || data.reviewedAt is timestamp)
+        && (!('updatedAt' in data) || data.updatedAt is timestamp)
+        && (!('submittedAt' in data) || data.submittedAt is timestamp);
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['action'])
+        && data.keys().hasOnly([
+          'action', 'actorUid', 'actorId', 'actorEmail', 'actorRole',
+          'targetType', 'targetId', 'targetUid', 'summary', 'details',
+          'metadata', 'createdAt', 'timestamp'
+        ])
+        && data.action is string && data.action.size() >= 1 && data.action.size() <= 120
+        && (!('actorUid' in data) || (data.actorUid is string && data.actorUid.size() <= 128))
+        && (!('actorId' in data) || (data.actorId is string && data.actorId.size() <= 128))
+        && (!('actorEmail' in data) || (data.actorEmail is string && data.actorEmail.size() <= 254))
+        && (!('actorRole' in data) || (data.actorRole is string && data.actorRole.size() <= 40))
+        && (!('targetType' in data) || (data.targetType is string && data.targetType.size() <= 80))
+        && (!('targetId' in data) || (data.targetId is string && data.targetId.size() <= 128))
+        && (!('targetUid' in data) || (data.targetUid is string && data.targetUid.size() <= 128))
+        && (!('summary' in data) || (data.summary is string && data.summary.size() <= 500))
+        && (!('details' in data) || (data.details is string && data.details.size() <= 5000) || data.details is map)
+        && (!('metadata' in data) || data.metadata is map)
+        && (!('createdAt' in data) || data.createdAt is timestamp)
+        && (!('timestamp' in data) || data.timestamp is timestamp);
+    }
+
+    function isValidMailDoc(data) {
+      return data.keys().hasAll(['to'])
+        && data.keys().hasOnly([
+          'to', 'cc', 'bcc', 'from', 'replyTo', 'message', 'template',
+          'subject', 'text', 'html', 'createdBy', 'createdAt'
+        ])
+        && (
+          (data.to is string && data.to.size() >= 3 && data.to.size() <= 254)
+          || (data.to is list && data.to.size() >= 1 && data.to.size() <= 20)
+        )
+        && (!('from' in data) || (data.from is string && data.from.size() <= 254))
+        && (!('replyTo' in data) || (data.replyTo is string && data.replyTo.size() <= 254))
+        && (!('message' in data) || data.message is map)
+        && (!('template' in data) || data.template is map)
+        && (!('subject' in data) || (data.subject is string && data.subject.size() <= 300))
+        && (!('text' in data) || (data.text is string && data.text.size() <= 50000))
+        && (!('html' in data) || (data.html is string && data.html.size() <= 50000))
+        && (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 128))
+        && (!('createdAt' in data) || data.createdAt is timestamp);
+    }
+
     // --- Collection: /users/{uid} ---
     match /users/{uid} {
       allow get: if isValidId(uid) && (isVerifiedOwner(uid) || isAdmin());
       allow list: if isAdmin();
 
-      // New users always initialize with role == "member", kycStatus == "not_submitted", disabled == false
-      allow create: if isVerifiedOwner(uid)
-        && isValidId(uid)
+      // New users initialize with role == "member" and kycStatus == "not_submitted",
+      // while verified bootstrap admins initialize with role == "admin" and kycStatus == "approved".
+      allow create: if isValidId(uid)
         && isValidUserProfile(incoming(), uid)
-        && incoming().email == request.auth.token.email
-        && incoming().role == 'member'
-        && incoming().kycStatus == 'not_submitted'
         && incoming().disabled == false
         && incoming().createdAt == request.time
-        && incoming().lastLoginAt == request.time;
-
-      // Users update their own profile fields without changing role or disabled,
-      // and may transition kycStatus ONLY to "pending" atomically with a pending kycSubmissions/{uid} doc.
-      // Admins may update role, disabled, and kycStatus.
-      allow update: if isValidId(uid)
-        && isValidUserProfile(incoming(), uid)
-        && incoming().uid == existing().uid
-        && incoming().createdAt == existing().createdAt
+        && incoming().lastLoginAt == request.time
         && (
           (
             isVerifiedOwner(uid)
             && incoming().email == request.auth.token.email
-            && incoming().role == existing().get('role', 'member')
+            && (
+              (incoming().role == 'member' && incoming().kycStatus == 'not_submitted')
+              || (isBootstrapAdmin() && incoming().role == 'admin' && incoming().kycStatus == 'approved')
+            )
+          )
+          || isAdmin()
+        );
+
+      // Users update their own profile fields without changing role or disabled,
+      // and may transition kycStatus ONLY to "pending" atomically with a pending kycSubmissions/{uid} doc.
+      // Bootstrap admins may promote their own doc to role == "admin" and kycStatus == "approved".
+      // Admins are exempt from owner-only restrictions and may update role, disabled, and kycStatus.
+      allow update: if isValidId(uid)
+        && (
+          (
+            isVerifiedOwner(uid)
+            && isValidUserProfile(incoming(), uid)
+            && incoming().uid == existing().uid
+            && incoming().createdAt == existing().createdAt
+            && incoming().email == request.auth.token.email
+            && (
+              incoming().role == existing().get('role', 'member')
+              || (isBootstrapAdmin() && incoming().role == 'admin')
+            )
             && incoming().disabled == existing().get('disabled', false)
             && (
               incoming().kycStatus == existing().get('kycStatus', 'not_submitted')
+              || (isBootstrapAdmin() && incoming().kycStatus == 'approved')
               || (
                 incoming().kycStatus == 'pending'
                 && existing().get('kycStatus', 'not_submitted') != 'approved'
@@ -652,7 +753,33 @@ service cloud.firestore {
           || (
             isAdmin()
             && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'disabled', 'kycStatus'])
+            && (!('role' in incoming()) || isValidRole(incoming().role))
+            && (!('kycStatus' in incoming()) || isValidKycStatus(incoming().kycStatus))
+            && (!('disabled' in incoming()) || incoming().disabled is bool)
           )
+        );
+
+      allow delete: if false;
+    }
+
+    // --- Collection: /kyc/{uid} ---
+    // Owner-scoped KYC record with full admin review/update exemption.
+    match /kyc/{uid} {
+      allow get: if isValidId(uid) && (isVerifiedOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(uid)
+        && isValidKycRecord(incoming(), uid)
+        && (
+          (isVerifiedOwner(uid) && isNotDisabled() && incoming().status == 'pending')
+          || isAdmin()
+        );
+
+      allow update: if isValidId(uid)
+        && isValidKycRecord(incoming(), uid)
+        && (
+          (isVerifiedOwner(uid) && isNotDisabled() && incoming().status == 'pending')
+          || isAdmin()
         );
 
       allow delete: if false;
@@ -663,30 +790,35 @@ service cloud.firestore {
       allow get: if isValidId(uid) && (isVerifiedOwner(uid) || isAdmin());
       allow list: if isAdmin();
 
-      // Owner submits initial KYC (must be status == "pending")
-      allow create: if isVerifiedOwner(uid)
-        && isNotDisabled()
-        && isValidId(uid)
+      // Owner submits initial KYC (must be status == "pending"); admins are exempt from owner-only restrictions.
+      allow create: if isValidId(uid)
         && isValidKycSubmission(incoming(), uid)
-        && incoming().email == request.auth.token.email
-        && incoming().status == 'pending'
-        && incoming().requestedDocuments.size() == 0
-        && incoming().adminMessage == ''
-        && incoming().reviewedAt == null
-        && incoming().reviewedBy == null
-        && incoming().submittedAt == request.time
-        && incoming().updatedAt == request.time;
-
-      // Owner may resubmit when rejected / needs_more_info / pending, OR attach organizer Step 4 details after approval.
-      // Admin may approve, reject, or request more info.
-      allow update: if isValidId(uid)
-        && isValidKycSubmission(incoming(), uid)
-        && incoming().userId == existing().userId
-        && incoming().submittedAt == existing().submittedAt
         && (
           (
             isVerifiedOwner(uid)
             && isNotDisabled()
+            && incoming().email == request.auth.token.email
+            && incoming().status == 'pending'
+            && incoming().requestedDocuments.size() == 0
+            && incoming().adminMessage == ''
+            && incoming().reviewedAt == null
+            && incoming().reviewedBy == null
+            && incoming().submittedAt == request.time
+            && incoming().updatedAt == request.time
+          )
+          || isAdmin()
+        );
+
+      // Owner may resubmit when rejected / needs_more_info / pending, OR attach organizer Step 4 details after approval.
+      // Admin may approve, reject, or request more info (exempt from owner-only checks).
+      allow update: if isValidId(uid)
+        && (
+          (
+            isVerifiedOwner(uid)
+            && isNotDisabled()
+            && isValidKycSubmission(incoming(), uid)
+            && incoming().userId == existing().userId
+            && incoming().submittedAt == existing().submittedAt
             && incoming().email == request.auth.token.email
             && incoming().updatedAt == request.time
             && (
@@ -714,12 +846,19 @@ service cloud.firestore {
           )
           || (
             isAdmin()
-            && incoming().updatedAt == request.time
-            && incoming().reviewedAt == request.time
-            && incoming().reviewedBy == request.auth.uid
+            && isValidKycSubmissionStatus(incoming().status)
             && incoming().diff(existing()).affectedKeys().hasOnly([
               'status', 'requestedDocuments', 'adminMessage', 'updatedAt', 'reviewedAt', 'reviewedBy'
             ])
+            && (!('requestedDocuments' in incoming()) || (
+              incoming().requestedDocuments is list
+              && incoming().requestedDocuments.size() <= 6
+              && incoming().requestedDocuments.hasOnly(['aadhaarPdf', 'panPdf', 'selfiePhoto', 'addressProofPdf', 'bankProofPdf', 'registrationCertPdf'])
+            ))
+            && (!('adminMessage' in incoming()) || (incoming().adminMessage is string && incoming().adminMessage.size() <= 1000))
+            && (!('reviewedBy' in incoming()) || incoming().reviewedBy == null || (incoming().reviewedBy is string && incoming().reviewedBy.size() <= 128))
+            && (!('reviewedAt' in incoming()) || incoming().reviewedAt == null || incoming().reviewedAt is timestamp)
+            && (!('updatedAt' in incoming()) || incoming().updatedAt is timestamp)
           )
         );
 
@@ -730,26 +869,36 @@ service cloud.firestore {
         allow get: if isValidId(uid) && isValidKycDocKey(docKey) && (isVerifiedOwner(uid) || isAdmin());
         allow list: if isValidId(uid) && (isVerifiedOwner(uid) || isAdmin());
 
-        allow create: if isVerifiedOwner(uid)
-          && isNotDisabled()
-          && isValidId(uid)
+        allow create: if isValidId(uid)
           && isValidKycDocument(incoming(), docKey)
-          && incoming().uploadedAt == request.time
           && (
-            !exists(/databases/$(database)/documents/kycSubmissions/$(uid))
-            || get(/databases/$(database)/documents/kycSubmissions/$(uid)).data.status != 'approved'
-            || docKey == 'registrationCertPdf'
+            (
+              isVerifiedOwner(uid)
+              && isNotDisabled()
+              && incoming().uploadedAt == request.time
+              && (
+                !exists(/databases/$(database)/documents/kycSubmissions/$(uid))
+                || get(/databases/$(database)/documents/kycSubmissions/$(uid)).data.status != 'approved'
+                || docKey == 'registrationCertPdf'
+              )
+            )
+            || isAdmin()
           );
 
-        allow update: if isVerifiedOwner(uid)
-          && isNotDisabled()
-          && isValidId(uid)
+        allow update: if isValidId(uid)
           && isValidKycDocument(incoming(), docKey)
-          && incoming().uploadedAt == request.time
           && (
-            !exists(/databases/$(database)/documents/kycSubmissions/$(uid))
-            || get(/databases/$(database)/documents/kycSubmissions/$(uid)).data.status != 'approved'
-            || docKey == 'registrationCertPdf'
+            (
+              isVerifiedOwner(uid)
+              && isNotDisabled()
+              && incoming().uploadedAt == request.time
+              && (
+                !exists(/databases/$(database)/documents/kycSubmissions/$(uid))
+                || get(/databases/$(database)/documents/kycSubmissions/$(uid)).data.status != 'approved'
+                || docKey == 'registrationCertPdf'
+              )
+            )
+            || isAdmin()
           );
 
         allow delete: if false;
@@ -963,37 +1112,50 @@ service cloud.firestore {
 
       allow list: if isAdmin();
 
-      // Allowed when owner already has approved KYC OR is atomically submitting a combined organizer KYC
-      allow create: if isVerifiedOwner(uid)
-        && isNotDisabled()
-        && isValidId(uid)
+      // Allowed when owner already has approved KYC OR is atomically submitting a combined organizer KYC;
+      // admins are exempt from owner-only restrictions.
+      allow create: if isValidId(uid)
         && isValidOrganizerRequest(incoming(), uid)
-        && incoming().status == 'pending'
-        && incoming().createdAt == request.time
         && (
-          isKycApproved()
-          || (
-            existsAfter(/databases/$(database)/documents/kycSubmissions/$(uid))
-            && getAfter(/databases/$(database)/documents/kycSubmissions/$(uid)).data.applyingAs == 'organizer'
+          (
+            isVerifiedOwner(uid)
+            && isNotDisabled()
+            && incoming().status == 'pending'
+            && incoming().createdAt == request.time
+            && (
+              isKycApproved()
+              || (
+                existsAfter(/databases/$(database)/documents/kycSubmissions/$(uid))
+                && getAfter(/databases/$(database)/documents/kycSubmissions/$(uid)).data.applyingAs == 'organizer'
+              )
+            )
           )
+          || isAdmin()
         );
 
       allow update: if isValidId(uid)
-        && isValidOrganizerRequest(incoming(), uid)
-        && incoming().userId == existing().userId
         && (
           (
             isAdmin()
-            && incoming().createdAt == existing().createdAt
-            && incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+            && isValidOrganizerRequestStatus(incoming().status)
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'updatedAt', 'reviewedAt', 'reviewedBy', 'adminMessage'
+            ])
+            && (!('updatedAt' in incoming()) || incoming().updatedAt is timestamp)
+            && (!('reviewedAt' in incoming()) || incoming().reviewedAt == null || incoming().reviewedAt is timestamp)
+            && (!('reviewedBy' in incoming()) || incoming().reviewedBy == null || (incoming().reviewedBy is string && incoming().reviewedBy.size() <= 128))
+            && (!('adminMessage' in incoming()) || (incoming().adminMessage is string && incoming().adminMessage.size() <= 1000))
             && (
               incoming().status != 'approved'
-              || get(/databases/$(database)/documents/users/$(uid)).data.get('kycStatus', 'not_submitted') == 'approved'
+              || !exists(/databases/$(database)/documents/users/$(uid))
+              || getAfter(/databases/$(database)/documents/users/$(uid)).data.get('kycStatus', 'not_submitted') == 'approved'
             )
           )
           || (
             isVerifiedOwner(uid)
             && isNotDisabled()
+            && isValidOrganizerRequest(incoming(), uid)
+            && incoming().userId == existing().userId
             && existing().status != 'approved'
             && incoming().status == 'pending'
             && incoming().createdAt == request.time
@@ -1140,6 +1302,24 @@ service cloud.firestore {
       allow get: if isValidId(eventKey) && isAdmin();
       allow list: if isAdmin();
       allow create, update, delete: if false;
+    }
+
+    // --- Collection: /auditLogs/{logId} ---
+    // Append-only administrative audit logs readable and creatable only by admins.
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(logId) && isAdmin() && isValidAuditLog(incoming());
+      allow update, delete: if false;
+    }
+
+    // --- Collection: /mail/{mailId} ---
+    // Outgoing transactional mail queue documents readable and creatable only by admins.
+    match /mail/{mailId} {
+      allow get: if isValidId(mailId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(mailId) && isAdmin() && isValidMailDoc(incoming());
+      allow update, delete: if false;
     }
   }
 }

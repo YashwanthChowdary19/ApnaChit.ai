@@ -2,6 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   type ReactNode,
@@ -20,11 +21,17 @@ export interface ToastInput {
 interface ToastItem extends Required<Pick<ToastInput, 'title' | 'variant'>> {
   id: string;
   description?: string;
+  durationMs: number;
 }
 
 interface ToastContextValue {
   showToast: (toast: ToastInput) => void;
   dismissToast: (id: string) => void;
+}
+
+interface ParsedToastDescription {
+  message?: string;
+  details?: string;
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null);
@@ -50,6 +57,215 @@ const VARIANT_CONFIG: Record<
   },
 };
 
+function toReadableErrorMessage(
+  rawErrorText: string,
+  operationType?: string,
+  path?: string | null
+): string {
+  const normalized = rawErrorText.toLowerCase();
+
+  if (
+    normalized.includes('missing or insufficient permissions') ||
+    normalized.includes('permission-denied') ||
+    normalized.includes('permission_denied')
+  ) {
+    if (path) {
+      return `Permission denied while trying to ${operationType || 'access'} ${path}.`;
+    }
+    return 'You do not have permission to perform this action.';
+  }
+  if (
+    normalized.includes('unauthenticated') ||
+    normalized.includes('auth/') ||
+    normalized.includes('requires recent login')
+  ) {
+    return 'Your session has expired or you are not signed in. Please sign in again.';
+  }
+  if (
+    normalized.includes('unavailable') ||
+    normalized.includes('client is offline') ||
+    normalized.includes('network')
+  ) {
+    return 'Unable to reach the server right now. Check your connection and try again.';
+  }
+  if (
+    normalized.includes('not-found') ||
+    normalized.includes('no document to update')
+  ) {
+    return 'The requested record could not be found.';
+  }
+  if (normalized.includes('already-exists')) {
+    return 'This record already exists.';
+  }
+  if (normalized.includes('failed-precondition')) {
+    return 'This action cannot be completed right now due to a missing prerequisite.';
+  }
+  if (
+    normalized.includes('resource-exhausted') ||
+    normalized.includes('quota')
+  ) {
+    return 'Too many requests. Please wait a moment and try again.';
+  }
+  if (
+    normalized.includes('deadline-exceeded') ||
+    normalized.includes('timed out')
+  ) {
+    return 'The request timed out. Please try again.';
+  }
+
+  const cleaned = rawErrorText
+    .replace(/^FirebaseError:\s*/i, '')
+    .replace(/\s*\([a-z0-9/_-]+\)\.?$/i, '')
+    .trim();
+
+  if (cleaned && cleaned.length <= 180 && !cleaned.startsWith('{')) {
+    return cleaned;
+  }
+
+  return 'Something went wrong while completing your request.';
+}
+
+function parseToastDescription(
+  description: string | undefined,
+  variant: ToastVariant
+): ParsedToastDescription {
+  if (!description) {
+    return {};
+  }
+
+  const trimmed = description.trim();
+  if (!trimmed) {
+    return {};
+  }
+
+  // Detect JSON error payloads (e.g. FirestoreErrorInfo from handleFirestoreError)
+  const jsonStart = trimmed.indexOf('{');
+  const jsonEnd = trimmed.lastIndexOf('}');
+  if (jsonStart !== -1 && jsonEnd > jsonStart) {
+    const candidate = trimmed.slice(jsonStart, jsonEnd + 1);
+    try {
+      const parsed = JSON.parse(candidate) as Record<string, unknown>;
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        const rawError =
+          typeof parsed.error === 'string'
+            ? parsed.error
+            : typeof parsed.message === 'string'
+              ? parsed.message
+              : typeof parsed.error === 'object' &&
+                  parsed.error !== null &&
+                  typeof (parsed.error as { message?: unknown }).message === 'string'
+                ? (parsed.error as { message: string }).message
+                : '';
+        const operationType =
+          typeof parsed.operationType === 'string'
+            ? parsed.operationType
+            : undefined;
+        const path = typeof parsed.path === 'string' ? parsed.path : null;
+
+        return {
+          message: toReadableErrorMessage(
+            rawError || trimmed,
+            operationType,
+            path
+          ),
+          details: JSON.stringify(parsed, null, 2),
+        };
+      }
+    } catch {
+      // Not valid JSON; continue to plain-text handling
+    }
+  }
+
+  if (
+    variant === 'error' &&
+    (/FirebaseError:/i.test(trimmed) ||
+      /Missing or insufficient permissions/i.test(trimmed) ||
+      /\([a-z-]+\/[a-z-]+\)/i.test(trimmed))
+  ) {
+    return {
+      message: toReadableErrorMessage(trimmed),
+      details: trimmed,
+    };
+  }
+
+  return { message: description };
+}
+
+function ToastCard({
+  toast,
+  onDismiss,
+}: {
+  toast: ToastItem;
+  onDismiss: (id: string) => void;
+}) {
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const config = VARIANT_CONFIG[toast.variant];
+  const Icon = config.icon;
+  const parsed = useMemo(
+    () => parseToastDescription(toast.description, toast.variant),
+    [toast.description, toast.variant]
+  );
+
+  useEffect(() => {
+    if (toast.durationMs <= 0 || detailsOpen) {
+      return;
+    }
+    const effectiveDuration = parsed.details
+      ? Math.max(toast.durationMs, 8000)
+      : toast.durationMs;
+    const timer = window.setTimeout(() => {
+      onDismiss(toast.id);
+    }, effectiveDuration);
+    return () => window.clearTimeout(timer);
+  }, [toast.id, toast.durationMs, parsed.details, detailsOpen, onDismiss]);
+
+  return (
+    <div
+      role={toast.variant === 'error' ? 'alert' : 'status'}
+      className={[
+        'pointer-events-auto flex items-start gap-3 rounded-xl border p-4 shadow-lg transition-all duration-150',
+        config.container,
+      ].join(' ')}
+    >
+      <Icon
+        className={`mt-0.5 h-4 w-4 shrink-0 ${config.iconColor}`}
+        aria-hidden="true"
+      />
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold text-slate-950">{toast.title}</p>
+        {parsed.message && (
+          <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
+            {parsed.message}
+          </p>
+        )}
+        {parsed.details && (
+          <details
+            className="mt-1.5"
+            onToggle={(event) => {
+              setDetailsOpen(event.currentTarget.open);
+            }}
+          >
+            <summary className="cursor-pointer select-none text-[11px] font-medium text-slate-500 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded">
+              Details
+            </summary>
+            <pre className="mt-1.5 max-h-36 overflow-auto rounded-lg border border-slate-200 bg-slate-50 p-2 text-[10px] leading-relaxed text-slate-700 whitespace-pre-wrap break-all font-mono">
+              {parsed.details}
+            </pre>
+          </details>
+        )}
+      </div>
+      <button
+        type="button"
+        onClick={() => onDismiss(toast.id)}
+        aria-label="Dismiss notification"
+        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 cursor-pointer"
+      >
+        <X className="h-4 w-4" aria-hidden="true" />
+      </button>
+    </div>
+  );
+}
+
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
 
@@ -64,15 +280,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           ? crypto.randomUUID()
           : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
-      setToasts((prev) => [...prev.slice(-3), { id, title, description, variant }]);
-
-      if (durationMs > 0) {
-        window.setTimeout(() => {
-          dismissToast(id);
-        }, durationMs);
-      }
+      setToasts((prev) => [
+        ...prev.slice(-3),
+        { id, title, description, variant, durationMs },
+      ]);
     },
-    [dismissToast]
+    []
   );
 
   const value = useMemo(
@@ -88,41 +301,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         aria-atomic="false"
         className="pointer-events-none fixed right-4 bottom-4 z-50 flex w-full max-w-sm flex-col gap-2.5 sm:right-6 sm:bottom-6"
       >
-        {toasts.map((toast) => {
-          const config = VARIANT_CONFIG[toast.variant];
-          const Icon = config.icon;
-          return (
-            <div
-              key={toast.id}
-              role={toast.variant === 'error' ? 'alert' : 'status'}
-              className={[
-                'pointer-events-auto flex items-start gap-3 rounded-xl border p-4 shadow-lg transition-all duration-150',
-                config.container,
-              ].join(' ')}
-            >
-              <Icon
-                className={`mt-0.5 h-4 w-4 shrink-0 ${config.iconColor}`}
-                aria-hidden="true"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-slate-950">{toast.title}</p>
-                {toast.description && (
-                  <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
-                    {toast.description}
-                  </p>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={() => dismissToast(toast.id)}
-                aria-label="Dismiss notification"
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 cursor-pointer"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-          );
-        })}
+        {toasts.map((toast) => (
+          <ToastCard key={toast.id} toast={toast} onDismiss={dismissToast} />
+        ))}
       </div>
     </ToastContext.Provider>
   );

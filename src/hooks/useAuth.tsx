@@ -30,6 +30,7 @@ import {
   getGmailAccessToken,
   googleProvider,
   handleFirestoreError,
+  isVerifiedGoogleBootstrapAdmin,
   OperationType,
   setGmailAccessToken as storeGmailToken,
   syncUserProfile,
@@ -117,7 +118,7 @@ function mapFirebaseAuthError(error: unknown): string {
 /**
  * Provides Firebase Auth user state plus real-time Firestore role/profile synchronization
  * and in-memory Google Workspace Gmail OAuth token management.
- * Note: The first admin is set manually in the Firebase console by editing users/{uid}.role to "admin".
+ * Verified Google accounts matching ADMIN_EMAILS are promoted to admin with approved KYC on login.
  */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -355,10 +356,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setAuthError(null);
   }, []);
 
-  const role: Role = userProfile?.role ?? 'member';
-  const kycStatus: KycStatus = userProfile?.kycStatus ?? 'not_submitted';
+  const isBootstrapAdmin = isVerifiedGoogleBootstrapAdmin(user);
+  const role: Role = isBootstrapAdmin ? 'admin' : (userProfile?.role ?? 'member');
+  const kycStatus: KycStatus = isBootstrapAdmin
+    ? 'approved'
+    : (userProfile?.kycStatus ?? 'not_submitted');
   const isKycApproved = role === 'admin' || kycStatus === 'approved';
-  const disabled = userProfile?.disabled === true;
+  const disabled = !isBootstrapAdmin && userProfile?.disabled === true;
   const loading = !authReady || (Boolean(user) && !profileReady) || isSigningIn;
 
   const value = useMemo<AuthContextValue>(

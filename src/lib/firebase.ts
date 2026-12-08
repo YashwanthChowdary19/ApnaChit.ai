@@ -25,6 +25,7 @@ import type { ChatMessage, ChatSession } from '../types/api';
 import type { Role } from '../types/dashboard';
 import { getActiveFormatLanguage, getUseNativeNumerals } from './format';
 import { normalizeLanguageCode } from './languages';
+import { isBootstrapAdminEmail } from './siteConfig';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -236,9 +237,27 @@ export function getDashboardPathForRole(role: Role): string {
 }
 
 /**
+ * Returns true when the Firebase user signed in with Google using a verified
+ * email address listed in ADMIN_EMAILS (case-insensitive).
+ */
+export function isVerifiedGoogleBootstrapAdmin(
+  user: User | null | undefined
+): boolean {
+  if (!user?.email || !user.emailVerified) {
+    return false;
+  }
+  if (!isBootstrapAdminEmail(user.email)) {
+    return false;
+  }
+  return (user.providerData ?? []).some(
+    (provider) => provider.providerId === 'google.com'
+  );
+}
+
+/**
  * Creates or updates users/{uid} with { uid, displayName, email, photoURL, phone, role, kycStatus, disabled, createdAt, lastLoginAt }.
- * Every new user defaults to role: "member", kycStatus: "not_submitted", and disabled: false.
- * Note: The first admin is set manually in the Firebase console by editing users/{uid}.role to "admin".
+ * Regular new users default to role: "member", kycStatus: "not_submitted", and disabled: false.
+ * Verified Google accounts matching ADMIN_EMAILS are promoted to role: "admin" and kycStatus: "approved" on every login.
  */
 export async function syncUserProfile(
   user: User,
@@ -251,6 +270,7 @@ export async function syncUserProfile(
 
   const userPath = `users/${user.uid}`;
   const userRef = doc(db, 'users', user.uid);
+  const isBootstrapAdmin = isVerifiedGoogleBootstrapAdmin(user);
 
   const fallbackName = user.email.split('@')[0] || 'ApnaChit Member';
   const displayName =
@@ -264,14 +284,16 @@ export async function syncUserProfile(
   try {
     const existingSnap = await getDoc(userRef);
     if (!existingSnap.exists()) {
+      const initialRole: Role = isBootstrapAdmin ? 'admin' : 'member';
+      const initialKycStatus = isBootstrapAdmin ? 'approved' : 'not_submitted';
       await setDoc(userRef, {
         uid: user.uid,
         displayName,
         email,
         photoURL,
         phone: '',
-        role: 'member',
-        kycStatus: 'not_submitted',
+        role: initialRole,
+        kycStatus: initialKycStatus,
         disabled: false,
         emailNotifications: true,
         preferredLanguage: getActiveFormatLanguage(),
@@ -279,7 +301,7 @@ export async function syncUserProfile(
         createdAt: serverTimestamp(),
         lastLoginAt: serverTimestamp(),
       });
-      return 'member';
+      return initialRole;
     }
 
     const existingData = existingSnap.data();
@@ -295,13 +317,18 @@ export async function syncUserProfile(
       existingData.kycStatus === 'needs_more_info';
     const hasDisabled = typeof existingData.disabled === 'boolean';
     const hasPhone = typeof existingData.phone === 'string';
-    const resolvedRole: Role =
-      existingData.role === 'admin' || existingData.role === 'organizer'
+    const needsBootstrapPromotion =
+      isBootstrapAdmin &&
+      (existingData.role !== 'admin' || existingData.kycStatus !== 'approved');
+    const resolvedRole: Role = isBootstrapAdmin
+      ? 'admin'
+      : existingData.role === 'admin' || existingData.role === 'organizer'
         ? existingData.role
         : 'member';
 
     if (
       forceUpdateLoginTimestamp ||
+      needsBootstrapPromotion ||
       !hasRole ||
       !hasKycStatus ||
       !hasDisabled ||
@@ -317,11 +344,16 @@ export async function syncUserProfile(
         phone: hasPhone ? existingData.phone : '',
         lastLoginAt: serverTimestamp(),
       };
-      if (!hasRole) {
-        updates.role = 'member';
-      }
-      if (!hasKycStatus) {
-        updates.kycStatus = 'not_submitted';
+      if (isBootstrapAdmin) {
+        updates.role = 'admin';
+        updates.kycStatus = 'approved';
+      } else {
+        if (!hasRole) {
+          updates.role = 'member';
+        }
+        if (!hasKycStatus) {
+          updates.kycStatus = 'not_submitted';
+        }
       }
       if (!hasDisabled) {
         updates.disabled = false;

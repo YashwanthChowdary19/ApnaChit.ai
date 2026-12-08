@@ -6,12 +6,24 @@ service firebase.storage {
       allow read, write: if false;
     }
 
-    function isAdmin() {
+    function isBootstrapAdmin() {
       return request.auth != null
+        && request.auth.token.email is string
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in [
+          'kothapalliyashwanth2005@gmail.com',
+          'yashkothapalli19@gmail.com'
+        ];
+    }
+
+    function isAdmin() {
+      return isBootstrapAdmin() || (
+        request.auth != null
         && request.auth.token.email is string
         && firestore.exists(/databases/ai-studio-apnachit-658ff1ea-4340-4b00-9eee-b59ccb09b685/documents/users/$(request.auth.uid))
         && firestore.get(/databases/ai-studio-apnachit-658ff1ea-4340-4b00-9eee-b59ccb09b685/documents/users/$(request.auth.uid)).data.disabled != true
-        && firestore.get(/databases/ai-studio-apnachit-658ff1ea-4340-4b00-9eee-b59ccb09b685/documents/users/$(request.auth.uid)).data.role == 'admin';
+        && firestore.get(/databases/ai-studio-apnachit-658ff1ea-4340-4b00-9eee-b59ccb09b685/documents/users/$(request.auth.uid)).data.role == 'admin'
+      );
     }
 
     function isValidSiteContentImage() {

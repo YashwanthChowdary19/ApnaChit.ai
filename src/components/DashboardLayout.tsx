@@ -41,6 +41,7 @@ export interface DashboardLayoutProps {
   breadcrumbs: BreadcrumbItem[];
   navItems: DashboardNavItem[];
   sidebarFooter?: ReactNode;
+  showAccountSummaryInHeader?: boolean;
   children: ReactNode;
 }
 
@@ -55,6 +56,7 @@ export function DashboardLayout({
   breadcrumbs,
   navItems,
   sidebarFooter,
+  showAccountSummaryInHeader = false,
   children,
 }: DashboardLayoutProps) {
   const { t } = useTranslation(['common', 'dashboard', 'kyc']);
@@ -300,10 +302,30 @@ export function DashboardLayout({
               >
                 {pageTitle}
               </h1>
+              {showAccountSummaryInHeader && email && (
+                <div className="mt-0.5 flex md:hidden items-center gap-1.5 text-xs text-slate-600 min-w-0">
+                  <span className="truncate" title={email}>
+                    {email}
+                  </span>
+                  <StatusBadge status={role} />
+                </div>
+              )}
             </div>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {showAccountSummaryInHeader && email && (
+              <div className="hidden md:flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs">
+                <span
+                  className="max-w-56 truncate font-medium text-slate-700"
+                  title={email}
+                >
+                  {email}
+                </span>
+                <StatusBadge status={role} />
+              </div>
+            )}
+
             <LanguageSwitcher variant="compact" />
 
             <Link

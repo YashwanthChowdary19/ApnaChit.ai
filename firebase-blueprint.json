@@ -604,12 +604,62 @@
         "updatedAt": { "type": "string", "format": "date-time" }
       },
       "required": ["story", "mission", "vision", "values", "team", "trust", "faqs", "updatedAt"]
+    },
+    "KycRecord": {
+      "title": "KycRecord",
+      "description": "Owner-scoped KYC status and verification details with admin review permissions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "status": { "type": "string", "enum": ["not_submitted", "pending", "approved", "rejected", "needs_more_info"] },
+        "adminMessage": { "type": "string" },
+        "rejectionReason": { "type": "string" },
+        "reviewedBy": { "type": ["string", "null"] },
+        "reviewedAt": { "type": ["string", "null"], "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["status"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative audit log entry.",
+      "type": "object",
+      "properties": {
+        "action": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorEmail": { "type": "string", "format": "email" },
+        "targetType": { "type": "string" },
+        "targetId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["action"]
+    },
+    "MailDocument": {
+      "title": "MailDocument",
+      "description": "Outgoing mail queue document created by admins.",
+      "type": "object",
+      "properties": {
+        "to": { "type": ["string", "array"] },
+        "message": { "type": "object" },
+        "subject": { "type": "string" },
+        "text": { "type": "string" },
+        "html": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["to"]
     }
   },
   "firestore": {
     "/users/{uid}": {
       "schema": { "$ref": "#/entities/UserProfile" },
       "description": "User profiles including role, kycStatus, and disabled flag."
+    },
+    "/kyc/{uid}": {
+      "schema": { "$ref": "#/entities/KycRecord" },
+      "description": "Owner-scoped KYC records with admin update access."
     },
     "/kycSubmissions/{uid}": {
       "schema": { "$ref": "#/entities/KycSubmission" },
@@ -666,6 +716,14 @@
     "/emailLogs/{eventKey}": {
       "schema": { "$ref": "#/entities/EmailLog" },
       "description": "Server-only transactional email delivery logs readable only by admins; no client writes."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only administrative audit logs readable and creatable only by admins."
+    },
+    "/mail/{mailId}": {
+      "schema": { "$ref": "#/entities/MailDocument" },
+      "description": "Outgoing mail queue documents readable and creatable only by admins."
     }
   }
 }
