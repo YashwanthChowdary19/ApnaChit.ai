@@ -48,6 +48,8 @@ export interface AuthContextValue {
   authError: string | null;
   gmailAccessToken: string | null;
   hasGmailAccess: boolean;
+  googleAccessToken: string | null;
+  hasGoogleSheetsAccess: boolean;
   signIn: () => Promise<{ user: User; role: Role } | null>;
   signInWithGoogle: () => Promise<{ user: User; role: Role } | null>;
   signInWithEmail: (
@@ -61,7 +63,9 @@ export interface AuthContextValue {
   }) => Promise<{ user: User; role: Role } | null>;
   sendPasswordReset: (email: string) => Promise<boolean>;
   connectGmail: () => Promise<string | null>;
+  connectGoogleSheets: () => Promise<string | null>;
   clearGmailAccessToken: () => void;
+  clearGoogleAccessToken: () => void;
   signOut: () => Promise<void>;
   clearAuthError: () => void;
 }
@@ -357,13 +361,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       authError,
       gmailAccessToken,
       hasGmailAccess: Boolean(gmailAccessToken),
+      googleAccessToken: gmailAccessToken,
+      hasGoogleSheetsAccess: Boolean(gmailAccessToken),
       signIn: signInWithGoogle,
       signInWithGoogle,
       signInWithEmail,
       signUpWithEmail,
       sendPasswordReset,
       connectGmail,
+      connectGoogleSheets: connectGmail,
       clearGmailAccessToken,
+      clearGoogleAccessToken: clearGmailAccessToken,
       signOut,
       clearAuthError,
     }),

@@ -111,7 +111,13 @@ service cloud.firestore {
 
     function isValidUserProfile(data, uid) {
       return data.keys().hasAll(['uid', 'displayName', 'email', 'photoURL', 'phone', 'role', 'kycStatus', 'disabled', 'createdAt', 'lastLoginAt'])
-        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'phone', 'role', 'kycStatus', 'disabled', 'emailNotifications', 'createdAt', 'lastLoginAt'])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL', 'phone',
+          'dateOfBirth', 'address', 'city', 'state', 'pincode',
+          'occupation', 'nomineeName', 'nomineeRelationship', 'nomineePhone',
+          'googleSheetId', 'googleSheetUrl', 'googleSheetTab', 'googleSheetLastSyncedAt',
+          'role', 'kycStatus', 'disabled', 'emailNotifications', 'createdAt', 'lastLoginAt'
+        ])
         && data.uid is string
         && isValidId(data.uid)
         && data.uid == uid
@@ -125,6 +131,19 @@ service cloud.firestore {
         && data.photoURL.size() <= 500
         && data.phone is string
         && data.phone.size() <= 30
+        && (!('dateOfBirth' in data) || (data.dateOfBirth is string && data.dateOfBirth.size() <= 20))
+        && (!('address' in data) || (data.address is string && data.address.size() <= 300))
+        && (!('city' in data) || (data.city is string && data.city.size() <= 80))
+        && (!('state' in data) || (data.state is string && data.state.size() <= 80))
+        && (!('pincode' in data) || (data.pincode is string && data.pincode.size() <= 10))
+        && (!('occupation' in data) || (data.occupation is string && data.occupation.size() <= 120))
+        && (!('nomineeName' in data) || (data.nomineeName is string && data.nomineeName.size() <= 120))
+        && (!('nomineeRelationship' in data) || (data.nomineeRelationship is string && data.nomineeRelationship.size() <= 60))
+        && (!('nomineePhone' in data) || (data.nomineePhone is string && data.nomineePhone.size() <= 30))
+        && (!('googleSheetId' in data) || (data.googleSheetId is string && data.googleSheetId.size() <= 128))
+        && (!('googleSheetUrl' in data) || (data.googleSheetUrl is string && data.googleSheetUrl.size() <= 300))
+        && (!('googleSheetTab' in data) || (data.googleSheetTab is string && data.googleSheetTab.size() <= 100))
+        && (!('googleSheetLastSyncedAt' in data) || (data.googleSheetLastSyncedAt is string && data.googleSheetLastSyncedAt.size() <= 40))
         && isValidRole(data.role)
         && isValidKycStatus(data.kycStatus)
         && data.disabled is bool
@@ -538,7 +557,13 @@ service cloud.firestore {
                 && getAfter(/databases/$(database)/documents/kycSubmissions/$(uid)).data.status == 'pending'
               )
             )
-            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'phone', 'emailNotifications', 'lastLoginAt', 'role', 'disabled', 'kycStatus'])
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'email', 'photoURL', 'phone',
+              'dateOfBirth', 'address', 'city', 'state', 'pincode',
+              'occupation', 'nomineeName', 'nomineeRelationship', 'nomineePhone',
+              'googleSheetId', 'googleSheetUrl', 'googleSheetTab', 'googleSheetLastSyncedAt',
+              'emailNotifications', 'lastLoginAt', 'role', 'disabled', 'kycStatus'
+            ])
           )
           || (
             isAdmin()

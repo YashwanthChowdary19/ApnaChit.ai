@@ -33,6 +33,71 @@
           "minLength": 0,
           "maxLength": 30
         },
+        "dateOfBirth": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "address": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "city": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "state": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "pincode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "occupation": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "nomineeName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "nomineeRelationship": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "nomineePhone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "googleSheetId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "googleSheetUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "googleSheetTab": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "googleSheetLastSyncedAt": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
         "role": {
           "type": "string",
           "enum": ["admin", "organizer", "member"]

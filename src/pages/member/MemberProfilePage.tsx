@@ -1,16 +1,17 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { Bell, Briefcase, Clock, Save } from 'lucide-react';
 import { Button, getButtonClassName } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { FormField, INPUT_CLASS } from '../../components/FormField';
+import { GoogleSheetsSyncPanel } from '../../components/GoogleSheetsSyncPanel';
 import { StatusBadge } from '../../components/StatusBadge';
 import { useToast } from '../../components/Toast';
 import { useAuth } from '../../hooks/useAuth';
 import { fetchOwnPendingOrganizerRequest } from '../../lib/dashboardApi';
 import { updateOwnEmailNotifications, updateOwnUserProfile } from '../../lib/firebase';
 import { formatDate } from '../../lib/format';
-import type { OrganizerRequest } from '../../types/dashboard';
+import type { OrganizerRequest, UserProfile } from '../../types/dashboard';
 
 export function MemberProfilePage() {
   const { user, userProfile, role } = useAuth();
@@ -18,6 +19,15 @@ export function MemberProfilePage() {
 
   const [displayName, setDisplayName] = useState('');
   const [phone, setPhone] = useState('');
+  const [dateOfBirth, setDateOfBirth] = useState('');
+  const [occupation, setOccupation] = useState('');
+  const [address, setAddress] = useState('');
+  const [city, setCity] = useState('');
+  const [stateName, setStateName] = useState('');
+  const [pincode, setPincode] = useState('');
+  const [nomineeName, setNomineeName] = useState('');
+  const [nomineeRelationship, setNomineeRelationship] = useState('');
+  const [nomineePhone, setNomineePhone] = useState('');
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [isUpdatingEmailPref, setIsUpdatingEmailPref] = useState(false);
@@ -26,6 +36,15 @@ export function MemberProfilePage() {
   useEffect(() => {
     setDisplayName(userProfile?.displayName || user?.displayName || '');
     setPhone(userProfile?.phone || '');
+    setDateOfBirth(userProfile?.dateOfBirth || '');
+    setOccupation(userProfile?.occupation || '');
+    setAddress(userProfile?.address || '');
+    setCity(userProfile?.city || '');
+    setStateName(userProfile?.state || '');
+    setPincode(userProfile?.pincode || '');
+    setNomineeName(userProfile?.nomineeName || '');
+    setNomineeRelationship(userProfile?.nomineeRelationship || '');
+    setNomineePhone(userProfile?.nomineePhone || '');
     setEmailNotifications(userProfile?.emailNotifications !== false);
   }, [userProfile, user]);
 
@@ -37,30 +56,118 @@ export function MemberProfilePage() {
     void fetchOwnPendingOrganizerRequest(user.uid).then(setPendingRequest);
   }, [user, role]);
 
-  const handleSubmit = async (event: FormEvent) => {
-    event.preventDefault();
-    if (!user) return;
+  const buildCurrentProfileSnapshot = useCallback((): UserProfile | null => {
+    if (!user) return null;
+    return {
+      uid: user.uid,
+      displayName: displayName.trim() || userProfile?.displayName || user.displayName || 'ApnaChit Member',
+      email: userProfile?.email || user.email || '',
+      photoURL: userProfile?.photoURL || user.photoURL || '',
+      phone: phone.trim(),
+      dateOfBirth: dateOfBirth.trim(),
+      address: address.trim(),
+      city: city.trim(),
+      state: stateName.trim(),
+      pincode: pincode.trim(),
+      occupation: occupation.trim(),
+      nomineeName: nomineeName.trim(),
+      nomineeRelationship: nomineeRelationship.trim(),
+      nomineePhone: nomineePhone.trim(),
+      googleSheetId: userProfile?.googleSheetId || '',
+      googleSheetUrl: userProfile?.googleSheetUrl || '',
+      googleSheetTab: userProfile?.googleSheetTab || '',
+      googleSheetLastSyncedAt: userProfile?.googleSheetLastSyncedAt || '',
+      role: userProfile?.role ?? role,
+      kycStatus: userProfile?.kycStatus ?? 'not_submitted',
+      disabled: userProfile?.disabled === true,
+      emailNotifications,
+      createdAt: userProfile?.createdAt || new Date().toISOString(),
+      lastLoginAt: userProfile?.lastLoginAt || new Date().toISOString(),
+    };
+  }, [
+    user,
+    userProfile,
+    role,
+    displayName,
+    phone,
+    dateOfBirth,
+    occupation,
+    address,
+    city,
+    stateName,
+    pincode,
+    nomineeName,
+    nomineeRelationship,
+    nomineePhone,
+    emailNotifications,
+  ]);
+
+  const persistProfileToDatabase = useCallback(async (): Promise<UserProfile | null> => {
+    if (!user) return null;
     const trimmedName = displayName.trim();
     if (!trimmedName) {
       showToast({
         variant: 'error',
-        title: 'Display name required',
-        description: 'Please enter your name before saving.',
+        title: 'Full name required',
+        description: 'Please enter your full name before saving.',
       });
-      return;
+      return null;
     }
 
+    const trimmedPin = pincode.trim();
+    if (trimmedPin && !/^[1-9][0-9]{5}$/.test(trimmedPin)) {
+      showToast({
+        variant: 'error',
+        title: 'Invalid PIN code',
+        description: 'Please enter a valid 6-digit Indian PIN code or leave it blank.',
+      });
+      return null;
+    }
+
+    await updateOwnUserProfile(user.uid, {
+      displayName: trimmedName,
+      phone: phone.trim(),
+      dateOfBirth: dateOfBirth.trim(),
+      occupation: occupation.trim(),
+      address: address.trim(),
+      city: city.trim(),
+      state: stateName.trim(),
+      pincode: trimmedPin,
+      nomineeName: nomineeName.trim(),
+      nomineeRelationship: nomineeRelationship.trim(),
+      nomineePhone: nomineePhone.trim(),
+    });
+
+    return buildCurrentProfileSnapshot();
+  }, [
+    user,
+    displayName,
+    phone,
+    dateOfBirth,
+    occupation,
+    address,
+    city,
+    stateName,
+    pincode,
+    nomineeName,
+    nomineeRelationship,
+    nomineePhone,
+    showToast,
+    buildCurrentProfileSnapshot,
+  ]);
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
     setIsSaving(true);
     try {
-      await updateOwnUserProfile(user.uid, {
-        displayName: trimmedName,
-        phone: phone.trim(),
-      });
-      showToast({
-        variant: 'success',
-        title: 'Profile updated',
-        description: 'Your contact details have been saved.',
-      });
+      const saved = await persistProfileToDatabase();
+      if (saved) {
+        showToast({
+          variant: 'success',
+          title: 'Profile saved to database',
+          description: 'Your member profile details have been updated in ApnaChit.',
+        });
+      }
     } catch (err) {
       showToast({
         variant: 'error',
@@ -72,6 +179,16 @@ export function MemberProfilePage() {
       setIsSaving(false);
     }
   };
+
+  const handleBeforeSheetSync = useCallback(async (): Promise<UserProfile[] | null> => {
+    const saved = await persistProfileToDatabase();
+    return saved ? [saved] : null;
+  }, [persistProfileToDatabase]);
+
+  const currentProfileList = useMemo(() => {
+    const snapshot = buildCurrentProfileSnapshot();
+    return snapshot ? [snapshot] : [];
+  }, [buildCurrentProfileSnapshot]);
 
   const handleToggleEmailNotifications = async () => {
     if (!user || isUpdatingEmailPref) return;
@@ -105,69 +222,207 @@ export function MemberProfilePage() {
   };
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-3xl space-y-6">
       <Card padding="lg">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
             <h2 className="font-display text-lg font-semibold text-slate-950">
-              Account profile
+              Member profile details
             </h2>
             <p className="mt-0.5 text-sm text-slate-600">
-              Update your name and phone number. Your email and role are managed securely by ApnaChit.
+              Maintain your personal, address, and nominee records in your ApnaChit database profile.
             </p>
           </div>
           <StatusBadge status={role} />
         </div>
 
-        <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-4">
-          <FormField id="profile-name" label="Full name" required>
-            <input
-              id="profile-name"
-              type="text"
-              required
-              maxLength={120}
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-              className={INPUT_CLASS}
-              placeholder="Your name"
-            />
-          </FormField>
+        <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-6">
+          <div className="space-y-4">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Personal &amp; contact details
+            </h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <FormField id="profile-name" label="Full name" required>
+                <input
+                  id="profile-name"
+                  type="text"
+                  required
+                  maxLength={120}
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  className={INPUT_CLASS}
+                  placeholder="Your full name"
+                />
+              </FormField>
 
-          <FormField id="profile-phone" label="Phone number" hint="Used by group foremen for installment reminders.">
-            <input
-              id="profile-phone"
-              type="tel"
-              maxLength={30}
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              className={INPUT_CLASS}
-              placeholder="+91 98765 43210"
-            />
-          </FormField>
+              <FormField
+                id="profile-phone"
+                label="Phone number"
+                hint="Used by group foremen for installment reminders."
+              >
+                <input
+                  id="profile-phone"
+                  type="tel"
+                  maxLength={30}
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className={INPUT_CLASS}
+                  placeholder="+91 98765 43210"
+                />
+              </FormField>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField id="profile-email" label="Email address" hint="Read-only Google account email">
-              <input
+              <FormField id="profile-dob" label="Date of birth">
+                <input
+                  id="profile-dob"
+                  type="date"
+                  value={dateOfBirth}
+                  onChange={(e) => setDateOfBirth(e.target.value)}
+                  className={INPUT_CLASS}
+                />
+              </FormField>
+
+              <FormField id="profile-occupation" label="Occupation">
+                <input
+                  id="profile-occupation"
+                  type="text"
+                  maxLength={120}
+                  value={occupation}
+                  onChange={(e) => setOccupation(e.target.value)}
+                  className={INPUT_CLASS}
+                  placeholder="e.g. Software Engineer, Business Owner"
+                />
+              </FormField>
+
+              <FormField
                 id="profile-email"
-                type="email"
-                disabled
-                value={userProfile?.email || user?.email || '—'}
-                className={INPUT_CLASS}
-              />
-            </FormField>
+                label="Email address"
+                hint="Read-only account email"
+              >
+                <input
+                  id="profile-email"
+                  type="email"
+                  disabled
+                  value={userProfile?.email || user?.email || '—'}
+                  className={INPUT_CLASS}
+                />
+              </FormField>
 
-            <FormField id="profile-role" label="Account role" hint="Roles can only be updated by an administrator">
-              <input
+              <FormField
                 id="profile-role"
-                type="text"
-                disabled
-                value={role.charAt(0).toUpperCase() + role.slice(1)}
-                className={INPUT_CLASS}
-              />
-            </FormField>
+                label="Account role"
+                hint="Roles can only be updated by an administrator"
+              >
+                <input
+                  id="profile-role"
+                  type="text"
+                  disabled
+                  value={role.charAt(0).toUpperCase() + role.slice(1)}
+                  className={INPUT_CLASS}
+                />
+              </FormField>
+            </div>
           </div>
 
-          <div className="flex items-center justify-between pt-4 border-t border-slate-200">
+          <div className="space-y-4 border-t border-slate-200 pt-5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Residential address
+            </h3>
+            <FormField id="profile-address" label="Street address">
+              <input
+                id="profile-address"
+                type="text"
+                maxLength={300}
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                className={INPUT_CLASS}
+                placeholder="Flat / House No., Street, Locality"
+              />
+            </FormField>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <FormField id="profile-city" label="City">
+                <input
+                  id="profile-city"
+                  type="text"
+                  maxLength={80}
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  className={INPUT_CLASS}
+                  placeholder="Hyderabad"
+                />
+              </FormField>
+
+              <FormField id="profile-state" label="State">
+                <input
+                  id="profile-state"
+                  type="text"
+                  maxLength={80}
+                  value={stateName}
+                  onChange={(e) => setStateName(e.target.value)}
+                  className={INPUT_CLASS}
+                  placeholder="Telangana"
+                />
+              </FormField>
+
+              <FormField id="profile-pincode" label="PIN code">
+                <input
+                  id="profile-pincode"
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={6}
+                  value={pincode}
+                  onChange={(e) => setPincode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  className={INPUT_CLASS}
+                  placeholder="500081"
+                />
+              </FormField>
+            </div>
+          </div>
+
+          <div className="space-y-4 border-t border-slate-200 pt-5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              Nominee details
+            </h3>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <FormField id="profile-nominee-name" label="Nominee full name">
+                <input
+                  id="profile-nominee-name"
+                  type="text"
+                  maxLength={120}
+                  value={nomineeName}
+                  onChange={(e) => setNomineeName(e.target.value)}
+                  className={INPUT_CLASS}
+                  placeholder="Nominee name"
+                />
+              </FormField>
+
+              <FormField id="profile-nominee-rel" label="Relationship">
+                <input
+                  id="profile-nominee-rel"
+                  type="text"
+                  maxLength={60}
+                  value={nomineeRelationship}
+                  onChange={(e) => setNomineeRelationship(e.target.value)}
+                  className={INPUT_CLASS}
+                  placeholder="Spouse, Parent, Sibling"
+                />
+              </FormField>
+
+              <FormField id="profile-nominee-phone" label="Nominee phone">
+                <input
+                  id="profile-nominee-phone"
+                  type="tel"
+                  maxLength={30}
+                  value={nomineePhone}
+                  onChange={(e) => setNomineePhone(e.target.value)}
+                  className={INPUT_CLASS}
+                  placeholder="+91 98765 00000"
+                />
+              </FormField>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
             <span className="text-xs text-slate-500 font-mono tabular-nums">
               Member since {formatDate(userProfile?.createdAt)}
             </span>
@@ -178,10 +433,18 @@ export function MemberProfilePage() {
               isLoading={isSaving}
               leftIcon={<Save className="h-4 w-4" />}
             >
-              Save changes
+              Save to database
             </Button>
           </div>
         </form>
+      </Card>
+
+      <Card padding="lg">
+        <GoogleSheetsSyncPanel
+          mode="member"
+          profiles={currentProfileList}
+          onBeforeSync={handleBeforeSheetSync}
+        />
       </Card>
 
       <Card padding="lg">

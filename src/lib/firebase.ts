@@ -45,8 +45,18 @@ export const GMAIL_SCOPES = [
   'https://www.googleapis.com/auth/gmail.settings.sharing',
 ] as const;
 
+export const SHEETS_SCOPES = [
+  'https://www.googleapis.com/auth/drive',
+  'https://www.googleapis.com/auth/drive.file',
+  'https://www.googleapis.com/auth/drive.readonly',
+  'https://www.googleapis.com/auth/spreadsheets',
+  'https://www.googleapis.com/auth/spreadsheets.readonly',
+] as const;
+
+export const WORKSPACE_SCOPES = [...GMAIL_SCOPES, ...SHEETS_SCOPES] as const;
+
 export const googleProvider = new GoogleAuthProvider();
-for (const scope of GMAIL_SCOPES) {
+for (const scope of WORKSPACE_SCOPES) {
   googleProvider.addScope(scope);
 }
 googleProvider.setCustomParameters({
@@ -54,12 +64,12 @@ googleProvider.setCustomParameters({
 });
 
 /**
- * Builds a GoogleAuthProvider configured with all Gmail scopes and explicit consent prompt
- * for connecting or re-authorizing Gmail access.
+ * Builds a GoogleAuthProvider configured with all Workspace scopes (Gmail + Google Sheets/Drive)
+ * and explicit consent prompt for connecting or re-authorizing Google Workspace access.
  */
-export function createGmailConsentProvider(loginHint?: string | null): GoogleAuthProvider {
+export function createWorkspaceConsentProvider(loginHint?: string | null): GoogleAuthProvider {
   const provider = new GoogleAuthProvider();
-  for (const scope of GMAIL_SCOPES) {
+  for (const scope of WORKSPACE_SCOPES) {
     provider.addScope(scope);
   }
   const params: Record<string, string> = {
@@ -71,6 +81,8 @@ export function createGmailConsentProvider(loginHint?: string | null): GoogleAut
   provider.setCustomParameters(params);
   return provider;
 }
+
+export const createGmailConsentProvider = createWorkspaceConsentProvider;
 
 // In-memory storage for the Google OAuth Gmail access token.
 // Intentionally never persisted to localStorage or sessionStorage.
@@ -168,6 +180,18 @@ const MAX_DISPLAY_NAME_LEN = 120;
 const MAX_EMAIL_LEN = 254;
 const MAX_PHOTO_URL_LEN = 500;
 const MAX_PHONE_LEN = 30;
+const MAX_DOB_LEN = 20;
+const MAX_ADDRESS_LEN = 300;
+const MAX_CITY_LEN = 80;
+const MAX_STATE_LEN = 80;
+const MAX_PINCODE_LEN = 10;
+const MAX_OCCUPATION_LEN = 120;
+const MAX_NOMINEE_NAME_LEN = 120;
+const MAX_NOMINEE_RELATIONSHIP_LEN = 60;
+const MAX_SHEET_ID_LEN = 128;
+const MAX_SHEET_URL_LEN = 300;
+const MAX_SHEET_TAB_LEN = 100;
+const MAX_SYNCED_AT_LEN = 40;
 const MAX_CHAT_TITLE_LEN = 120;
 const MAX_MESSAGE_CONTENT_LEN = 20000;
 const MAX_CONTACT_NAME_LEN = 120;
@@ -305,13 +329,27 @@ export async function syncUserProfile(
   }
 }
 
+export interface MemberProfileUpdateInput {
+  displayName: string;
+  phone: string;
+  dateOfBirth?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  pincode?: string;
+  occupation?: string;
+  nomineeName?: string;
+  nomineeRelationship?: string;
+  nomineePhone?: string;
+}
+
 /**
- * Allows a signed-in user to update their own editable profile fields (displayName and phone).
- * Never touches role or disabled.
+ * Allows a signed-in user to update their own editable member profile details in Firestore.
+ * Never touches role, disabled, or kycStatus.
  */
 export async function updateOwnUserProfile(
   uid: string,
-  updates: { displayName: string; phone: string }
+  updates: MemberProfileUpdateInput
 ): Promise<void> {
   const safeUid = sanitizeFirestoreId(uid);
   const userPath = `users/${safeUid}`;
@@ -322,11 +360,78 @@ export async function updateOwnUserProfile(
     throw new Error('Display name cannot be empty.');
   }
 
+  const payload: Record<string, string> = {
+    displayName,
+    phone,
+  };
+
+  if (updates.dateOfBirth !== undefined) {
+    payload.dateOfBirth = truncateText(updates.dateOfBirth, MAX_DOB_LEN);
+  }
+  if (updates.address !== undefined) {
+    payload.address = truncateText(updates.address, MAX_ADDRESS_LEN);
+  }
+  if (updates.city !== undefined) {
+    payload.city = truncateText(updates.city, MAX_CITY_LEN);
+  }
+  if (updates.state !== undefined) {
+    payload.state = truncateText(updates.state, MAX_STATE_LEN);
+  }
+  if (updates.pincode !== undefined) {
+    payload.pincode = truncateText(updates.pincode, MAX_PINCODE_LEN);
+  }
+  if (updates.occupation !== undefined) {
+    payload.occupation = truncateText(updates.occupation, MAX_OCCUPATION_LEN);
+  }
+  if (updates.nomineeName !== undefined) {
+    payload.nomineeName = truncateText(updates.nomineeName, MAX_NOMINEE_NAME_LEN);
+  }
+  if (updates.nomineeRelationship !== undefined) {
+    payload.nomineeRelationship = truncateText(
+      updates.nomineeRelationship,
+      MAX_NOMINEE_RELATIONSHIP_LEN
+    );
+  }
+  if (updates.nomineePhone !== undefined) {
+    payload.nomineePhone = truncateText(updates.nomineePhone, MAX_PHONE_LEN);
+  }
+
   try {
-    await updateDoc(doc(db, 'users', safeUid), {
-      displayName,
-      phone,
-    });
+    await updateDoc(doc(db, 'users', safeUid), payload);
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, userPath);
+  }
+}
+
+/**
+ * Persists the user's connected Google Sheet link and last sync timestamp in users/{uid}.
+ */
+export async function updateOwnGoogleSheetLink(
+  uid: string,
+  meta: {
+    googleSheetId: string;
+    googleSheetUrl: string;
+    googleSheetTab: string;
+    googleSheetLastSyncedAt?: string;
+  }
+): Promise<void> {
+  const safeUid = sanitizeFirestoreId(uid);
+  const userPath = `users/${safeUid}`;
+
+  const payload: Record<string, string> = {
+    googleSheetId: truncateText(meta.googleSheetId, MAX_SHEET_ID_LEN),
+    googleSheetUrl: truncateText(meta.googleSheetUrl, MAX_SHEET_URL_LEN),
+    googleSheetTab: truncateText(meta.googleSheetTab, MAX_SHEET_TAB_LEN),
+  };
+  if (meta.googleSheetLastSyncedAt !== undefined) {
+    payload.googleSheetLastSyncedAt = truncateText(
+      meta.googleSheetLastSyncedAt,
+      MAX_SYNCED_AT_LEN
+    );
+  }
+
+  try {
+    await updateDoc(doc(db, 'users', safeUid), payload);
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, userPath);
   }
