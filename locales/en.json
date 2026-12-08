@@ -399,13 +399,142 @@
   },
   "about": {
     "title": "About ApnaChit",
-    "description": "Details on our mission, methodology, and how ApnaChit supports transparent rotating savings records will be published here soon.",
+    "description": "A simple, transparent way to understand and manage chit funds.",
     "notFoundTitle": "Page not found",
     "notFoundDescription": "The page you requested does not exist. Return to the homepage or open the Chit Fund Assistant.",
     "dashboardNotFoundDescription": "The dashboard section you requested does not exist.",
     "backToLabel": "Back to {{label}}",
     "returnHome": "Return home",
-    "openAssistant": "Open Assistant"
+    "openAssistant": "Open Assistant",
+    "seo": {
+      "title": "About ApnaChit — Transparent Chit Fund Management",
+      "description": "Learn about ApnaChit's mission, values, security practices, and tools for understanding and managing chit funds in India."
+    },
+    "hero": {
+      "eyebrow": "About us",
+      "subtitle": "A simple, transparent way to understand and manage chit funds."
+    },
+    "stats": {
+      "heading": "Live platform activity"
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "Why we built ApnaChit",
+      "defaultBody": "Chit funds have helped families save and borrow together for generations, but most groups still run on paper registers and phone calls. ApnaChit brings the records, schedules and questions into one clear place."
+    },
+    "missionVision": {
+      "eyebrow": "Purpose",
+      "title": "Mission and vision",
+      "missionTitle": "Our mission",
+      "defaultMission": "To make chit funds easier to understand, track and trust.",
+      "visionTitle": "Our vision",
+      "defaultVision": "A community-savings experience where every member can see where their money stands."
+    },
+    "values": {
+      "eyebrow": "Principles",
+      "title": "Our values",
+      "subtitle": "The principles that guide how we build records, calculators, and guidance for every chit group.",
+      "defaults": {
+        "transparency": {
+          "title": "Transparency",
+          "description": "Clear records every member can check."
+        },
+        "security": {
+          "title": "Security",
+          "description": "Careful handling of personal and KYC data."
+        },
+        "simplicity": {
+          "title": "Simplicity",
+          "description": "Plain language, in your own language."
+        },
+        "accountability": {
+          "title": "Accountability",
+          "description": "Every action is logged."
+        }
+      }
+    },
+    "offer": {
+      "eyebrow": "Platform",
+      "title": "What we offer",
+      "subtitle": "Practical tools built around the real mechanics of Indian chit funds.",
+      "groupManagement": {
+        "title": "Group management",
+        "description": "Organize member rosters, chit pool values, tenures, and monthly contribution rules in one place.",
+        "cta": "Explore groups"
+      },
+      "auctionCalculator": {
+        "title": "Auction and dividend calculator",
+        "description": "Work through reverse-auction bids, foreman commission, and per-member dividends step by step.",
+        "cta": "Try calculator"
+      },
+      "paymentTracking": {
+        "title": "Payment tracking and reminders",
+        "description": "Follow monthly subscriptions, payment statuses, receipts, and upcoming due dates clearly.",
+        "cta": "View payments"
+      },
+      "aiAssistant": {
+        "title": "AI assistant",
+        "description": "Ask plain-language questions about chit fund rules, auction math, dividends, and group setup.",
+        "cta": "Open Assistant"
+      }
+    },
+    "safety": {
+      "eyebrow": "Safety",
+      "title": "How we keep you safe",
+      "subtitle": "Concrete safeguards active across ApnaChit today.",
+      "kyc": {
+        "title": "KYC verification for members and organizers",
+        "description": "Members and organizers complete identity and bank verification before participating in or managing chit groups."
+      },
+      "aadhaarMasked": {
+        "title": "Aadhaar shown masked",
+        "description": "Aadhaar numbers are displayed in masked form across interfaces so full identity numbers stay protected."
+      },
+      "auditLogs": {
+        "title": "Admin actions recorded in audit logs",
+        "description": "Administrative reviews, verification decisions, and transactional notifications are logged for accountability."
+      },
+      "restrictedDocs": {
+        "title": "Documents stored with restricted access",
+        "description": "Uploaded KYC documents are stored in private paths accessible only to the document owner and authorized administrators."
+      }
+    },
+    "trust": {
+      "eyebrow": "Compliance",
+      "title": "Trust and compliance",
+      "registrationNumberLabel": "Registration number",
+      "registeredAddressLabel": "Registered address",
+      "certificationsHeading": "Certifications",
+      "partnersHeading": "Partners",
+      "visitWebsite": "Visit website",
+      "certAlt": "{{name}} certification badge",
+      "partnerAlt": "{{name}} logo",
+      "disclaimerLabel": "Important notice",
+      "disclaimer": "ApnaChit is a software platform. It is not a licensed chit fund foreman, financial advisor or legal advisor. Chit funds in India are regulated by the Chit Funds Act, 1982 and state rules."
+    },
+    "team": {
+      "eyebrow": "People",
+      "title": "Meet the team",
+      "subtitle": "The people building and supporting ApnaChit.",
+      "linkedinLabel": "LinkedIn profile",
+      "photoAlt": "Photo of {{name}}"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Frequently asked questions",
+      "subtitle": "Answers to common questions about ApnaChit and chit fund record-keeping."
+    },
+    "cta": {
+      "title": "Have a question?",
+      "subtitle": "Reach out to our team directly or chat with the ApnaChit Assistant for step-by-step chit fund guidance.",
+      "contactButton": "Contact us",
+      "assistantButton": "Chat with Assistant"
+    },
+    "states": {
+      "loading": "Loading About page content",
+      "loadErrorTitle": "Unable to load About page content",
+      "loadErrorMessage": "We could not load the latest About page details right now. Please try again."
+    }
   },
   "kyc": {
     "title": "KYC Verification",
@@ -536,6 +665,7 @@
       "emailLogs": "Email Logs",
       "assistantActivity": "Assistant Activity",
       "siteStats": "Site Stats",
+      "aboutContent": "About Content",
       "becomeOrganizer": "Become an organizer"
     },
     "member": {
@@ -744,6 +874,79 @@
         "subtitle": "Publish live aggregate figures displayed on the ApnaChit homepage.",
         "autoCompute": "Auto-compute from Firestore",
         "saveStats": "Publish stats"
+      },
+      "aboutContent": {
+        "heading": "About page content",
+        "subtitle": "Edit the story, mission, vision, values, team, trust details, and FAQs shown on the public About page.",
+        "translationNotice": "Content entered here is not translated automatically.",
+        "viewPublicPage": "View About page",
+        "saveButton": "Save changes",
+        "savingButton": "Saving…",
+        "savedToastTitle": "About content saved",
+        "savedToastDesc": "Your changes are now live on the About page.",
+        "saveErrorTitle": "Could not save About content",
+        "validationErrorTitle": "Please review form errors",
+        "lastUpdated": "Last updated {{date}}",
+        "notPublishedYet": "No custom content saved yet. Default translated copy is currently displayed.",
+        "sections": {
+          "story": "Our story",
+          "missionVision": "Mission and vision",
+          "values": "Our values",
+          "trust": "Trust and compliance",
+          "certifications": "Certifications",
+          "partners": "Partners",
+          "team": "Meet the team",
+          "faqs": "Frequently asked questions"
+        },
+        "fields": {
+          "story": "Story",
+          "storyHint": "Leave blank to display the default translated story (max {{max}} characters).",
+          "mission": "Mission",
+          "missionHint": "Leave blank to display the default translated mission.",
+          "vision": "Vision",
+          "visionHint": "Leave blank to display the default translated vision.",
+          "icon": "Icon",
+          "title": "Title",
+          "description": "Description",
+          "registrationNumber": "Registration number",
+          "registeredAddress": "Registered address",
+          "certName": "Certification name",
+          "certIssuer": "Issuing authority",
+          "certImage": "Certification badge image",
+          "partnerName": "Partner name",
+          "partnerUrl": "Website URL (https://)",
+          "partnerLogo": "Partner logo",
+          "memberName": "Full name",
+          "memberRole": "Role",
+          "memberBio": "Short bio",
+          "memberPhoto": "Profile photo",
+          "memberLinkedin": "LinkedIn URL (https://)",
+          "faqQuestion": "Question",
+          "faqAnswer": "Answer"
+        },
+        "actions": {
+          "addValue": "Add value",
+          "addTeamMember": "Add team member",
+          "addCertification": "Add certification",
+          "addPartner": "Add partner",
+          "addFaq": "Add FAQ",
+          "moveUp": "Move up",
+          "moveDown": "Move down",
+          "uploadImage": "Upload image",
+          "replaceImage": "Replace image",
+          "removeImage": "Remove image",
+          "uploading": "Uploading…"
+        },
+        "imageHint": "JPG, PNG, or WebP up to 2 MB.",
+        "uploadSuccessTitle": "Image uploaded",
+        "uploadErrorTitle": "Image upload failed",
+        "emptyList": {
+          "values": "No custom values added. Leave empty to display the 4 default translated values.",
+          "team": "No team members added. The Team section remains hidden on /about until at least one member is added.",
+          "certifications": "No certifications added. Hidden on /about when empty.",
+          "partners": "No partners added. Hidden on /about when empty.",
+          "faqs": "No FAQs added. The FAQ section remains hidden on /about until at least one item is added."
+        }
       }
     },
     "sheets": {

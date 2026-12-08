@@ -19,6 +19,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
+import { getStorage } from 'firebase/storage';
 import firebaseConfig from '../../firebase-applet-config.json';
 import type { ChatMessage, ChatSession } from '../types/api';
 import type { Role } from '../types/dashboard';
@@ -29,6 +30,7 @@ const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 export const functions = getFunctions(app, 'us-central1');
+export const storage = getStorage(app);
 
 export const GMAIL_SCOPES = [
   'https://mail.google.com/',

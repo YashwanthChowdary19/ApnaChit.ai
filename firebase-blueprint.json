@@ -588,6 +588,22 @@
         "sentAt": { "type": "string", "format": "date-time" }
       },
       "required": ["to", "templateId", "status", "error", "createdAt"]
+    },
+    "SiteAboutContent": {
+      "title": "SiteAboutContent",
+      "description": "Publicly readable About page content (story, mission, vision, values, team, trust metadata, and FAQs) editable only by administrators.",
+      "type": "object",
+      "properties": {
+        "story": { "type": "string", "minLength": 0, "maxLength": 5000 },
+        "mission": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "vision": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "values": { "type": "array", "description": "Up to 12 value items with icon, title (max 200), and description (max 600)." },
+        "team": { "type": "array", "description": "Up to 30 team members with name (max 200), role (max 200), bio (max 1000), photoPath (max 500), and https linkedinUrl." },
+        "trust": { "type": "object", "description": "Trust and compliance details: registrationNumber (max 200), registeredAddress (max 500), certifications (max 20), and partners (max 20)." },
+        "faqs": { "type": "array", "description": "Up to 30 FAQ items with question (max 200) and answer (max 5000)." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["story", "mission", "vision", "values", "team", "trust", "faqs", "updatedAt"]
     }
   },
   "firestore": {
@@ -642,6 +658,10 @@
     "/stats/summary": {
       "schema": { "$ref": "#/entities/SiteStatsSummary" },
       "description": "Public homepage statistics summary editable only by admins."
+    },
+    "/siteContent/{docId}": {
+      "schema": { "$ref": "#/entities/SiteAboutContent" },
+      "description": "Public site content documents (such as siteContent/about) readable by anyone and editable only by admins."
     },
     "/emailLogs/{eventKey}": {
       "schema": { "$ref": "#/entities/EmailLog" },

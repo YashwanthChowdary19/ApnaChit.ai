@@ -10,6 +10,7 @@ import { RoleGuard } from './components/RoleGuard';
 import { ToastProvider } from './components/Toast';
 import { AuthProvider } from './hooks/useAuth';
 import { useFormatSettings } from './lib/format';
+import { AdminAboutContentPage } from './pages/admin/AdminAboutContentPage';
 import { AdminAssistantActivityPage } from './pages/admin/AdminAssistantActivityPage';
 import { AdminContactMessagesPage } from './pages/admin/AdminContactMessagesPage';
 import { AdminEmailsPage } from './pages/admin/AdminEmailsPage';
@@ -20,6 +21,7 @@ import { AdminOrganizerRequestsPage } from './pages/admin/AdminOrganizerRequests
 import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
 import { AdminSiteStatsPage } from './pages/admin/AdminSiteStatsPage';
 import { AdminUsersPage } from './pages/admin/AdminUsersPage';
+import { AboutPage } from './pages/AboutPage';
 import { AssistantPage } from './pages/AssistantPage';
 import { AuthPage } from './pages/AuthPage';
 import { BecomeOrganizerPage } from './pages/BecomeOrganizerPage';
@@ -198,6 +200,7 @@ function AppShell() {
             <Route path="gmail" element={<GmailPage />} />
             <Route path="assistant" element={<AdminAssistantActivityPage />} />
             <Route path="stats" element={<AdminSiteStatsPage />} />
+            <Route path="about-content" element={<AdminAboutContentPage />} />
             <Route
               path="*"
               element={
@@ -221,15 +224,7 @@ function AppShell() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/assistant" element={<AssistantPage />} />
-          <Route
-            path="/about"
-            element={
-              <ComingSoonPage
-                title={t('about:title')}
-                description={t('about:description')}
-              />
-            }
-          />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/signin" element={<AuthPage mode="signin" />} />
           <Route path="/signup" element={<AuthPage mode="signup" />} />

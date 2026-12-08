@@ -4,6 +4,7 @@ import type { TFunction } from 'i18next';
 import {
   BarChart3,
   Briefcase,
+  FileText,
   FolderKanban,
   Inbox,
   LayoutDashboard,
@@ -121,6 +122,15 @@ function getAdminRouteMeta(
       ],
     };
   }
+  if (pathname.startsWith('/admin/about-content')) {
+    return {
+      title: t('dashboard:nav.aboutContent'),
+      breadcrumbs: [
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.aboutContent') },
+      ],
+    };
+  }
   return {
     title: t('dashboard:workspaces.adminConsole'),
     breadcrumbs: [{ label: adminLabel, to: '/admin' }],
@@ -183,6 +193,11 @@ export function AdminLayout() {
       to: '/admin/stats',
       label: t('dashboard:nav.siteStats'),
       icon: <BarChart3 className="h-4 w-4" />,
+    },
+    {
+      to: '/admin/about-content',
+      label: t('dashboard:nav.aboutContent'),
+      icon: <FileText className="h-4 w-4" />,
     },
   ];
 

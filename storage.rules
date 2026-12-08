@@ -1,0 +1,32 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Global default-deny safety net
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email is string
+        && firestore.exists(/databases/ai-studio-apnachit-658ff1ea-4340-4b00-9eee-b59ccb09b685/documents/users/$(request.auth.uid))
+        && firestore.get(/databases/ai-studio-apnachit-658ff1ea-4340-4b00-9eee-b59ccb09b685/documents/users/$(request.auth.uid)).data.disabled != true
+        && firestore.get(/databases/ai-studio-apnachit-658ff1ea-4340-4b00-9eee-b59ccb09b685/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isValidSiteContentImage() {
+      return request.resource != null
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    // Public read for siteContent/* assets (team photos, certification badges, partner logos).
+    // Admin-only write restricted to JPG, PNG, or WebP images up to 2 MB (or deletion).
+    match /siteContent/{assetType}/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+        && (assetType == 'team' || assetType == 'certifications' || assetType == 'partners')
+        && (request.resource == null || isValidSiteContentImage());
+    }
+  }
+}

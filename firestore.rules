@@ -522,6 +522,86 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidOptionalHttpsUrl(url) {
+      return url is string
+        && url.size() <= 500
+        && (url == '' || url.matches('^https://[^\\s]+$'));
+    }
+
+    function isValidAboutValueItem(item) {
+      return item is map
+        && item.keys().hasAll(['icon', 'title', 'description'])
+        && item.keys().hasOnly(['icon', 'title', 'description'])
+        && item.icon is string && item.icon.size() >= 1 && item.icon.size() <= 40
+        && item.title is string && item.title.size() >= 1 && item.title.size() <= 200
+        && item.description is string && item.description.size() <= 600;
+    }
+
+    function isValidAboutTeamMember(item) {
+      return item is map
+        && item.keys().hasAll(['name', 'role', 'bio', 'photoPath', 'linkedinUrl'])
+        && item.keys().hasOnly(['name', 'role', 'bio', 'photoPath', 'linkedinUrl'])
+        && item.name is string && item.name.size() >= 1 && item.name.size() <= 200
+        && item.role is string && item.role.size() <= 200
+        && item.bio is string && item.bio.size() <= 1000
+        && item.photoPath is string && item.photoPath.size() <= 500
+        && isValidOptionalHttpsUrl(item.linkedinUrl);
+    }
+
+    function isValidAboutCertification(item) {
+      return item is map
+        && item.keys().hasAll(['name', 'issuer', 'imagePath'])
+        && item.keys().hasOnly(['name', 'issuer', 'imagePath'])
+        && item.name is string && item.name.size() >= 1 && item.name.size() <= 200
+        && item.issuer is string && item.issuer.size() <= 200
+        && item.imagePath is string && item.imagePath.size() <= 500;
+    }
+
+    function isValidAboutPartner(item) {
+      return item is map
+        && item.keys().hasAll(['name', 'logoPath', 'url'])
+        && item.keys().hasOnly(['name', 'logoPath', 'url'])
+        && item.name is string && item.name.size() >= 1 && item.name.size() <= 200
+        && item.logoPath is string && item.logoPath.size() <= 500
+        && isValidOptionalHttpsUrl(item.url);
+    }
+
+    function isValidAboutFaq(item) {
+      return item is map
+        && item.keys().hasAll(['question', 'answer'])
+        && item.keys().hasOnly(['question', 'answer'])
+        && item.question is string && item.question.size() >= 1 && item.question.size() <= 200
+        && item.answer is string && item.answer.size() >= 1 && item.answer.size() <= 5000;
+    }
+
+    function isValidAboutTrust(trust) {
+      return trust is map
+        && trust.keys().hasAll(['registrationNumber', 'registeredAddress', 'certifications', 'partners'])
+        && trust.keys().hasOnly(['registrationNumber', 'registeredAddress', 'certifications', 'partners'])
+        && trust.registrationNumber is string && trust.registrationNumber.size() <= 200
+        && trust.registeredAddress is string && trust.registeredAddress.size() <= 500
+        && trust.certifications is list && trust.certifications.size() <= 20
+        && (trust.certifications.size() == 0 || isValidAboutCertification(trust.certifications[0]))
+        && trust.partners is list && trust.partners.size() <= 20
+        && (trust.partners.size() == 0 || isValidAboutPartner(trust.partners[0]));
+    }
+
+    function isValidSiteAboutContent(data) {
+      return data.keys().hasAll(['story', 'mission', 'vision', 'values', 'team', 'trust', 'faqs', 'updatedAt'])
+        && data.keys().hasOnly(['story', 'mission', 'vision', 'values', 'team', 'trust', 'faqs', 'updatedAt'])
+        && data.story is string && data.story.size() <= 5000
+        && data.mission is string && data.mission.size() <= 1000
+        && data.vision is string && data.vision.size() <= 1000
+        && data.values is list && data.values.size() <= 12
+        && (data.values.size() == 0 || isValidAboutValueItem(data.values[0]))
+        && data.team is list && data.team.size() <= 30
+        && (data.team.size() == 0 || isValidAboutTeamMember(data.team[0]))
+        && isValidAboutTrust(data.trust)
+        && data.faqs is list && data.faqs.size() <= 30
+        && (data.faqs.size() == 0 || isValidAboutFaq(data.faqs[0]))
+        && data.updatedAt is timestamp;
+    }
+
     // --- Collection: /users/{uid} ---
     match /users/{uid} {
       allow get: if isValidId(uid) && (isVerifiedOwner(uid) || isAdmin());
@@ -1025,6 +1105,30 @@ service cloud.firestore {
       allow update: if isAdmin()
         && isValidStatsSummary(incoming())
         && incoming().updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // --- Collection: /siteContent/{docId} ---
+    // Publicly readable site content (e.g. siteContent/about), writable only by administrators.
+    match /siteContent/{docId} {
+      allow get: if isValidId(docId) && docId == 'about';
+      allow list: if false;
+
+      allow create: if isValidId(docId)
+        && docId == 'about'
+        && isValidSiteAboutContent(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isValidId(docId)
+        && docId == 'about'
+        && isValidSiteAboutContent(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'story', 'mission', 'vision', 'values', 'team', 'trust', 'faqs', 'updatedAt'
+        ])
+        && isAdmin();
 
       allow delete: if false;
     }

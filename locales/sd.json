@@ -399,13 +399,142 @@
   },
   "about": {
     "title": "ApnaChit بابت",
-    "description": "اسان جي مشن، طريقيڪار ۽ ApnaChit ڪيئن شفاف روٽيٽنگ سيونگز رڪارڊ جي حمايت ڪري ٿو، جا تفصيل جلد هتي شايع ڪيا ويندا.",
+    "description": "چٽ فنڊ سمجھڻ ۽ هلائڻ جو سادو ۽ شفاف طريقو.",
     "notFoundTitle": "صفحو نه مليو",
     "notFoundDescription": "توهان جي درخواست ڪيل صفحو موجود ناهي. هوم پيج ڏانهن واپس وڃو يا چٽ فنڊ مددگار کوليو.",
     "dashboardNotFoundDescription": "توهان جي درخواست ڪيل ڊيش بورڊ حصو موجود ناهي.",
     "backToLabel": "{{label}} ڏانهن واپس",
     "returnHome": "هوم ڏانهن واپس",
-    "openAssistant": "مددگار کوليو"
+    "openAssistant": "مددگار کوليو",
+    "seo": {
+      "title": "ApnaChit بابت — شفاف چٽ فنڊ انتظام",
+      "description": "ڀارت ۾ چٽ فنڊ سمجھڻ ۽ هلائڻ لاءِ ApnaChit جي مشن، قدرن، حفاظتي قدمن ۽ اوزارن بابت ڄاڻو."
+    },
+    "hero": {
+      "eyebrow": "اسان بابت",
+      "subtitle": "چٽ فنڊ سمجھڻ ۽ هلائڻ جو سادو ۽ شفاف طريقو."
+    },
+    "stats": {
+      "heading": "لائيو پليٽ فارم سرگرمي"
+    },
+    "story": {
+      "eyebrow": "اسان جي ڪهاڻي",
+      "title": "اسان ApnaChit ڇو ٺاهيو",
+      "defaultBody": "نسلن کان چٽ فنڊ خاندانن کي گڏجي بچت ڪرڻ ۽ قرض وٺڻ ۾ مدد ڏني آهي، پر گهڻا گروپ اڃا به ڪاغذ جي رجسٽرن ۽ فون ڪالن تي هلن ٿا. ApnaChit سڀ رڪارڊ، شيڊول ۽ سوال هڪ صاف هنڌ تي آڻي ٿو."
+    },
+    "missionVision": {
+      "eyebrow": "مقصد",
+      "title": "مشن ۽ ويزن",
+      "missionTitle": "اسان جو مشن",
+      "defaultMission": "چٽ فنڊ کي سمجھڻ، ٽريڪ ڪرڻ ۽ ان تي ڀروسو ڪرڻ آسان بڻائڻ.",
+      "visionTitle": "اسان جو ويزن",
+      "defaultVision": "هڪ اهڙو گڏيل بچت وارو تجربو جتي هر ميمبر ڏسي سگهي ته سندس پئسو ڪٿي بيٺو آهي."
+    },
+    "values": {
+      "eyebrow": "اصول",
+      "title": "اسان جا قدر",
+      "subtitle": "اهي اصول جيڪي هر چٽ گروپ لاءِ رڪارڊ، ڪيلڪيوليٽر ۽ رهنمائي ٺاهڻ ۾ اسان جي رهنمائي ڪن ٿا.",
+      "defaults": {
+        "transparency": {
+          "title": "شفافيت",
+          "description": "صاف رڪارڊ جيڪي هر ميمبر چيڪ ڪري سگهي."
+        },
+        "security": {
+          "title": "سلامتي",
+          "description": "ذاتي ۽ KYC ڊيٽا جي احتياط سان حفاظت."
+        },
+        "simplicity": {
+          "title": "سادگي",
+          "description": "توهان جي پنهنجي ٻوليءَ ۾ سادي وضاحت."
+        },
+        "accountability": {
+          "title": "جوابدهي",
+          "description": "هر عمل جو رڪارڊ محفوظ ڪيو وڃي ٿو."
+        }
+      }
+    },
+    "offer": {
+      "eyebrow": "پليٽ فارم",
+      "title": "اسان ڇا فراهم ڪريون ٿا",
+      "subtitle": "ڀارتي چٽ فنڊ جي اصل طريقيڪار تي ٻڌل عملي اوزار.",
+      "groupManagement": {
+        "title": "گروپ انتظام",
+        "description": "ميمبرن جي فهرست، چٽ ماليت، مدو ۽ ماهوار قسط جا قاعدا هڪ هنڌ منظم رکو.",
+        "cta": "گروپ ڏسو"
+      },
+      "auctionCalculator": {
+        "title": "نيلامي ۽ منافعو ڪيلڪيوليٽر",
+        "description": "ريورس نيلامي ٻولي، فورمين ڪميشن ۽ في ميمبر منافعي جو مرحليوار حساب لڳايو.",
+        "cta": "ڪيلڪيوليٽر آزمايو"
+      },
+      "paymentTracking": {
+        "title": "ادائيگي ٽريڪنگ ۽ ياددهانيون",
+        "description": "ماهوار قسطن، ادائيگي جي حالت، رسيدن ۽ ايندڙ تاريخن کي صاف طور ٽريڪ ڪريو.",
+        "cta": "ادائيگيون ڏسو"
+      },
+      "aiAssistant": {
+        "title": "AI مددگار",
+        "description": "چٽ فنڊ قاعدن، نيلامي حساب، منافعي ۽ گروپ سيٽ اپ بابت سادي ٻوليءَ ۾ سوال پڇو.",
+        "cta": "مددگار کوليو"
+      }
+    },
+    "safety": {
+      "eyebrow": "حفاظت",
+      "title": "اسان توهان کي ڪيئن محفوظ رکون ٿا",
+      "subtitle": "ApnaChit تي هن وقت لاڳو مضبوط حفاظتي قدم.",
+      "kyc": {
+        "title": "ميمبرن ۽ منتظمن لاءِ KYC تصديق",
+        "description": "چٽ گروپن ۾ شامل ٿيڻ يا هلائڻ کان اڳ ميمبر ۽ منتظم سڃاڻپ ۽ بئنڪ تصديق مڪمل ڪن ٿا."
+      },
+      "aadhaarMasked": {
+        "title": "Aadhaar ماسڪ صورت ۾ ڏيکاريو وڃي ٿو",
+        "description": "مڪمل سڃاڻپ نمبر محفوظ رکڻ لاءِ انٽرفيس ۾ Aadhaar نمبر ماسڪ ڪري ڏيکاريو وڃي ٿو."
+      },
+      "auditLogs": {
+        "title": "ايڊمن عمل آڊٽ لاگ ۾ درج ٿين ٿا",
+        "description": "جوابدهي لاءِ انتظامي جائزا، تصديقي فيصلا ۽ اطلاع لاگ ڪيا وڃن ٿا."
+      },
+      "restrictedDocs": {
+        "title": "دستاويز محدود رسائي سان محفوظ آهن",
+        "description": "اپ لوڊ ڪيل KYC دستاويز خانگي هنڌ تي رکيا وڃن ٿا جتي رڳو مالڪ ۽ مجاز ايڊمن رسائي ڪري سگهن ٿا."
+      }
+    },
+    "trust": {
+      "eyebrow": "تعميل",
+      "title": "اعتماد ۽ تعميل",
+      "registrationNumberLabel": "رجسٽريشن نمبر",
+      "registeredAddressLabel": "رجسٽرڊ پتو",
+      "certificationsHeading": "سرٽيفڪيٽس",
+      "partnersHeading": "شراڪت دار",
+      "visitWebsite": "ويب سائيٽ ڏسو",
+      "certAlt": "{{name}} سرٽيفڪيٽ بيج",
+      "partnerAlt": "{{name}} لوگو",
+      "disclaimerLabel": "اهم اطلاع",
+      "disclaimer": "ApnaChit هڪ سافٽ ويئر پليٽ فارم آهي. هي لائسنس يافته چٽ فنڊ فورمين، مالي صلاحڪار يا قانوني صلاحڪار ناهي. ڀارت ۾ چٽ فنڊ Chit Funds Act, 1982 ۽ رياستي قاعدن هيٺ هلن ٿا."
+    },
+    "team": {
+      "eyebrow": "ٽيم",
+      "title": "اسان جي ٽيم سان ملو",
+      "subtitle": "اهي ماڻهو جيڪي ApnaChit ٺاهي ۽ هلائي رهيا آهن.",
+      "linkedinLabel": "LinkedIn پروفائيل",
+      "photoAlt": "{{name}} جي تصوير"
+    },
+    "faq": {
+      "eyebrow": "عام سوال",
+      "title": "اڪثر پڇيا ويندڙ سوال",
+      "subtitle": "ApnaChit ۽ چٽ فنڊ رڪارڊ رکڻ بابت عام سوالن جا صاف جواب."
+    },
+    "cta": {
+      "title": "ڪو سوال آهي؟",
+      "subtitle": "اسان جي ٽيم سان سڌو رابطو ڪريو يا مرحليوار رهنمائي لاءِ ApnaChit مددگار سان چيٽ ڪريو.",
+      "contactButton": "اسان سان رابطو ڪريو",
+      "assistantButton": "مددگار سان چيٽ ڪريو"
+    },
+    "states": {
+      "loading": "About صفحي جو مواد لوڊ ٿي رهيو آهي",
+      "loadErrorTitle": "About صفحو لوڊ نه ٿي سگهيو",
+      "loadErrorMessage": "هن وقت تازو About تفصيل لوڊ نه ٿي سگهيو. مهرباني ڪري ٻيهر ڪوشش ڪريو."
+    }
   },
   "kyc": {
     "title": "KYC تصديق",
@@ -536,7 +665,8 @@
       "emailLogs": "اي ميل لاگز",
       "assistantActivity": "مددگار سرگرمي",
       "siteStats": "سائيٽ انگ اکر",
-      "becomeOrganizer": "آرگنائيزر بڻجو"
+      "becomeOrganizer": "آرگنائيزر بڻجو",
+      "aboutContent": "About مواد"
     },
     "member": {
       "overview": {
@@ -744,6 +874,79 @@
         "subtitle": "ApnaChit هوم پيج تي ڏيکاريل لائيو مجموعي انگ اکر شايع ڪريو.",
         "autoCompute": "Firestore مان خودڪار حساب ڪريو",
         "saveStats": "انگ اکر شايع ڪريو"
+      },
+      "aboutContent": {
+        "heading": "About صفحي جو مواد",
+        "subtitle": "عوامي About صفحي تي ڏيکاريل ڪهاڻي، مشن، ويزن، قدر، ٽيم، اعتماد جا تفصيل ۽ FAQ سنواريو.",
+        "translationNotice": "هتي لکيل مواد پاڻمرادو ترجمو نٿو ٿئي.",
+        "viewPublicPage": "About صفحو ڏسو",
+        "saveButton": "تبديليون محفوظ ڪريو",
+        "savingButton": "محفوظ ٿي رهيو آهي…",
+        "savedToastTitle": "About مواد محفوظ ٿي ويو",
+        "savedToastDesc": "توهان جون تبديليون هاڻي About صفحي تي لائيو آهن.",
+        "saveErrorTitle": "About مواد محفوظ نه ٿي سگهيو",
+        "validationErrorTitle": "مهرباني ڪري فارم جون غلطيون چيڪ ڪريو",
+        "lastUpdated": "آخري اپڊيٽ {{date}}",
+        "notPublishedYet": "اڃا ڪو به ڪسٽم مواد محفوظ ناهي ڪيو ويو. في الحال ڊفالٽ ترجمو ٿيل متن ڏيکاريو پيو وڃي.",
+        "sections": {
+          "story": "اسان جي ڪهاڻي",
+          "missionVision": "مشن ۽ ويزن",
+          "values": "اسان جا قدر",
+          "trust": "اعتماد ۽ تعميل",
+          "certifications": "سرٽيفڪيٽس",
+          "partners": "شراڪت دار",
+          "team": "اسان جي ٽيم",
+          "faqs": "اڪثر پڇيا ويندڙ سوال"
+        },
+        "fields": {
+          "story": "ڪهاڻي",
+          "storyHint": "ڊفالٽ ترجمو ٿيل ڪهاڻي ڏيکارڻ لاءِ خالي ڇڏيو (وڌ ۾ وڌ {{max}} اکر).",
+          "mission": "مشن",
+          "missionHint": "ڊفالٽ ترجمو ٿيل مشن ڏيکارڻ لاءِ خالي ڇڏيو.",
+          "vision": "ويزن",
+          "visionHint": "ڊفالٽ ترجمو ٿيل ويزن ڏيکارڻ لاءِ خالي ڇڏيو.",
+          "icon": "آئڪن",
+          "title": "عنوان",
+          "description": "تفصيل",
+          "registrationNumber": "رجسٽريشن نمبر",
+          "registeredAddress": "رجسٽرڊ پتو",
+          "certName": "سرٽيفڪيٽ جو نالو",
+          "certIssuer": "جاري ڪندڙ ادارو",
+          "certImage": "سرٽيفڪيٽ تصوير",
+          "partnerName": "شراڪت دار جو نالو",
+          "partnerUrl": "ويب سائيٽ URL (https://)",
+          "partnerLogo": "شراڪت دار لوگو",
+          "memberName": "پورو نالو",
+          "memberRole": "عهدو",
+          "memberBio": "مختصر تعارف",
+          "memberPhoto": "پروفائيل فوٽو",
+          "memberLinkedin": "LinkedIn URL (https://)",
+          "faqQuestion": "سوال",
+          "faqAnswer": "جواب"
+        },
+        "actions": {
+          "addValue": "قدر شامل ڪريو",
+          "addTeamMember": "ٽيم ميمبر شامل ڪريو",
+          "addCertification": "سرٽيفڪيٽ شامل ڪريو",
+          "addPartner": "شراڪت دار شامل ڪريو",
+          "addFaq": "FAQ شامل ڪريو",
+          "moveUp": "مٿي نيو",
+          "moveDown": "هيٺ نيو",
+          "uploadImage": "تصوير اپ لوڊ ڪريو",
+          "replaceImage": "تصوير تبديل ڪريو",
+          "removeImage": "تصوير هٽايو",
+          "uploading": "اپ لوڊ ٿي رهيو آهي…"
+        },
+        "imageHint": "JPG، PNG يا WebP، وڌ ۾ وڌ 2 MB.",
+        "uploadSuccessTitle": "تصوير اپ لوڊ ٿي وئي",
+        "uploadErrorTitle": "تصوير اپ لوڊ ناڪام ٿي وئي",
+        "emptyList": {
+          "values": "ڪو ڪسٽم قدر شامل ناهي. 4 ڊفالٽ قدر ڏيکارڻ لاءِ خالي ڇڏيو.",
+          "team": "ڪو ٽيم ميمبر شامل ناهي. گهٽ ۾ گهٽ هڪ ميمبر شامل ڪرڻ تائين /about تي ٽيم سيڪشن لڪل رهندو.",
+          "certifications": "ڪو سرٽيفڪيٽ شامل ناهي. خالي هجڻ تي /about تي لڪل رهندو.",
+          "partners": "ڪو شراڪت دار شامل ناهي. خالي هجڻ تي /about تي لڪل رهندو.",
+          "faqs": "ڪو FAQ شامل ناهي. گهٽ ۾ گهٽ هڪ سوال شامل ڪرڻ تائين /about تي FAQ سيڪشن لڪل رهندو."
+        }
       }
     },
     "sheets": {
