@@ -1,0 +1,321 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Check, ExternalLink, X } from 'lucide-react';
+import { Button } from '../../components/Button';
+import { ConfirmDialog } from '../../components/ConfirmDialog';
+import { DataTable, type DataTableColumn } from '../../components/DataTable';
+import { ErrorState } from '../../components/ErrorState';
+import { SELECT_CLASS } from '../../components/FormField';
+import { StatusBadge } from '../../components/StatusBadge';
+import { useToast } from '../../components/Toast';
+import {
+  adminReviewOrganizerRequest,
+  subscribeAllUsers,
+  subscribeOrganizerRequests,
+} from '../../lib/dashboardApi';
+import { formatDate } from '../../lib/format';
+import type {
+  KycStatus,
+  OrganizerRequest,
+  OrganizerRequestStatus,
+  UserProfile,
+} from '../../types/dashboard';
+
+export function AdminOrganizerRequestsPage() {
+  const { showToast } = useToast();
+  const [requests, setRequests] = useState<OrganizerRequest[]>([]);
+  const [users, setUsers] = useState<UserProfile[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState<'all' | OrganizerRequestStatus>('pending');
+  const [pendingDecision, setPendingDecision] = useState<{
+    request: OrganizerRequest;
+    decision: 'approved' | 'rejected';
+  } | null>(null);
+  const [isUpdating, setIsUpdating] = useState(false);
+
+  useEffect(() => {
+    setLoading(true);
+    let reqReady = false;
+    let usersReady = false;
+    const checkDone = () => {
+      if (reqReady && usersReady) setLoading(false);
+    };
+
+    const unsubReqs = subscribeOrganizerRequests(
+      (list) => {
+        setRequests(list);
+        reqReady = true;
+        checkDone();
+      },
+      (err) => {
+        setError(err.message);
+        setLoading(false);
+      }
+    );
+
+    const unsubUsers = subscribeAllUsers(
+      (list) => {
+        setUsers(list);
+        usersReady = true;
+        checkDone();
+      },
+      () => {
+        usersReady = true;
+        checkDone();
+      }
+    );
+
+    return () => {
+      unsubReqs();
+      unsubUsers();
+    };
+  }, []);
+
+  const kycStatusByUid = useMemo(() => {
+    const map = new Map<string, KycStatus>();
+    for (const u of users) {
+      map.set(u.uid, u.kycStatus);
+    }
+    return map;
+  }, [users]);
+
+  const filteredRequests = useMemo(() => {
+    if (statusFilter === 'all') return requests;
+    return requests.filter((r) => r.status === statusFilter);
+  }, [requests, statusFilter]);
+
+  const handleConfirm = async () => {
+    if (!pendingDecision) return;
+    setIsUpdating(true);
+    try {
+      await adminReviewOrganizerRequest(
+        pendingDecision.request.userId,
+        pendingDecision.decision
+      );
+      showToast({
+        variant: 'success',
+        title:
+          pendingDecision.decision === 'approved'
+            ? 'Organizer approved'
+            : 'Application rejected',
+        description:
+          pendingDecision.decision === 'approved'
+            ? `${pendingDecision.request.name} now has the Organizer role.`
+            : `${pendingDecision.request.name}'s organizer request was rejected.`,
+      });
+      setPendingDecision(null);
+    } catch (err) {
+      showToast({
+        variant: 'error',
+        title: 'Action failed',
+        description:
+          err instanceof Error ? err.message : 'Unable to review request.',
+      });
+    } finally {
+      setIsUpdating(false);
+    }
+  };
+
+  const columns: DataTableColumn<OrganizerRequest>[] = [
+    {
+      key: 'applicant',
+      header: 'Applicant',
+      sortValue: (r) => r.name,
+      render: (r) => (
+        <div>
+          <p className="font-medium text-slate-950">{r.name}</p>
+          <p className="text-xs text-slate-500">{r.email}</p>
+          <p className="text-xs text-slate-500 font-mono tabular-nums">{r.phone}</p>
+        </div>
+      ),
+    },
+    {
+      key: 'business',
+      header: 'Business / Chit Firm',
+      sortValue: (r) => r.businessName,
+      render: (r) => (
+        <div>
+          <p className="font-medium text-slate-900">{r.businessName}</p>
+          <p className="text-xs text-slate-500 font-mono">
+            Reg: {r.registrationNumber || '—'}
+          </p>
+          {r.yearsOfExperience !== null && (
+            <p className="text-xs text-slate-500">
+              {r.yearsOfExperience} yrs exp{r.gstNumber ? ` · GST ${r.gstNumber}` : ''}
+            </p>
+          )}
+        </div>
+      ),
+    },
+    {
+      key: 'kyc',
+      header: 'KYC Status',
+      sortValue: (r) => kycStatusByUid.get(r.userId) ?? 'not_submitted',
+      render: (r) => {
+        const kycStatus = kycStatusByUid.get(r.userId) ?? 'not_submitted';
+        return (
+          <div className="space-y-1">
+            <StatusBadge status={kycStatus} />
+            <div>
+              <Link
+                to={`/admin/kyc?uid=${encodeURIComponent(r.userId)}`}
+                className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 hover:text-brand-800 hover:underline underline-offset-2"
+              >
+                <span>View KYC</span>
+                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      key: 'createdAt',
+      header: 'Submitted',
+      sortValue: (r) => r.createdAt,
+      render: (r) => (
+        <span className="font-mono tabular-nums text-xs text-slate-600">
+          {formatDate(r.createdAt)}
+        </span>
+      ),
+    },
+    {
+      key: 'status',
+      header: 'Request Status',
+      sortValue: (r) => r.status,
+      render: (r) => <StatusBadge status={r.status} />,
+    },
+    {
+      key: 'actions',
+      header: 'Decision',
+      align: 'right',
+      render: (r) => {
+        if (r.status !== 'pending') {
+          return <span className="text-xs text-slate-400">Reviewed</span>;
+        }
+        const applicantKycStatus = kycStatusByUid.get(r.userId) ?? 'not_submitted';
+        const kycApproved = applicantKycStatus === 'approved';
+        const disabledTooltip =
+          "Applicant's KYC must be approved before approving this organizer request.";
+
+        return (
+          <div className="flex flex-col items-end gap-1">
+            <div className="inline-flex items-center gap-2">
+              <span
+                title={kycApproved ? undefined : disabledTooltip}
+                className="inline-block"
+              >
+                <Button
+                  variant="primary"
+                  size="sm"
+                  disabled={!kycApproved}
+                  aria-label={
+                    kycApproved
+                      ? `Approve ${r.name} as organizer`
+                      : `Approve disabled: ${disabledTooltip}`
+                  }
+                  leftIcon={<Check className="h-3.5 w-3.5" />}
+                  onClick={() =>
+                    setPendingDecision({ request: r, decision: 'approved' })
+                  }
+                >
+                  Approve
+                </Button>
+              </span>
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={<X className="h-3.5 w-3.5 text-red-600" />}
+                onClick={() =>
+                  setPendingDecision({ request: r, decision: 'rejected' })
+                }
+              >
+                Reject
+              </Button>
+            </div>
+            {!kycApproved && (
+              <span className="text-[11px] text-amber-800">
+                Approve KYC first to enable
+              </span>
+            )}
+          </div>
+        );
+      },
+    },
+  ];
+
+  return (
+    <div className="space-y-5">
+      {error && (
+        <ErrorState
+          compact
+          title="Unable to load organizer requests"
+          message={error}
+        />
+      )}
+
+      <DataTable
+        columns={columns}
+        data={filteredRequests}
+        rowKey={(r) => r.id}
+        isLoading={loading}
+        searchable
+        searchPlaceholder="Search by applicant, business, or reg. no…"
+        getSearchText={(r) =>
+          `${r.name} ${r.email} ${r.phone} ${r.businessName} ${r.registrationNumber}`
+        }
+        headerActions={
+          <div className="flex items-center gap-2">
+            <label htmlFor="org-req-filter" className="text-xs font-medium text-slate-600">
+              Status:
+            </label>
+            <select
+              id="org-req-filter"
+              value={statusFilter}
+              onChange={(e) =>
+                setStatusFilter(e.target.value as 'all' | OrganizerRequestStatus)
+              }
+              className={`${SELECT_CLASS} w-36 py-1.5 text-xs`}
+            >
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        }
+        emptyTitle="No organizer requests"
+        emptyDescription={
+          statusFilter === 'pending'
+            ? 'There are no pending organizer applications waiting for approval.'
+            : 'No organizer applications match the current filter.'
+        }
+        caption="Organizer role applications"
+      />
+
+      <ConfirmDialog
+        isOpen={Boolean(pendingDecision)}
+        onClose={() => setPendingDecision(null)}
+        onConfirm={() => void handleConfirm()}
+        isLoading={isUpdating}
+        destructive={pendingDecision?.decision === 'rejected'}
+        title={
+          pendingDecision?.decision === 'approved'
+            ? 'Approve organizer request?'
+            : 'Reject organizer request?'
+        }
+        description={
+          pendingDecision?.decision === 'approved'
+            ? `Approving ${pendingDecision.request.name} (${pendingDecision.request.businessName}) will set their role to "organizer", allowing them to create and manage chit groups.`
+            : pendingDecision
+              ? `Reject ${pendingDecision.request.name}'s application? Their role will remain "member".`
+              : ''
+        }
+        confirmLabel={
+          pendingDecision?.decision === 'approved' ? 'Approve & promote' : 'Reject'
+        }
+      />
+    </div>
+  );
+}

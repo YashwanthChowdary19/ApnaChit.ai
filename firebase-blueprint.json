@@ -2,130 +2,575 @@
   "entities": {
     "UserProfile": {
       "title": "UserProfile",
-      "description": "Private user account profile created upon Google Sign-In or Sign-Up.",
+      "description": "Private user account profile with role, KYC verification status, and disabled flag.",
       "type": "object",
       "properties": {
         "uid": {
           "type": "string",
-          "description": "Firebase Authentication user UID matching the document ID.",
+          "description": "Firebase Auth UID matching document ID.",
           "minLength": 1,
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_\\-]+$"
         },
         "displayName": {
           "type": "string",
-          "description": "User full name from Google profile.",
           "minLength": 1,
           "maxLength": 120
         },
         "email": {
           "type": "string",
           "format": "email",
-          "description": "Verified Google account email address (PII).",
           "minLength": 3,
           "maxLength": 254
         },
         "photoURL": {
           "type": "string",
-          "description": "Optional Google profile avatar URL.",
           "minLength": 0,
           "maxLength": 500
         },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "organizer", "member"]
+        },
+        "kycStatus": {
+          "type": "string",
+          "enum": ["not_submitted", "pending", "approved", "rejected", "needs_more_info"]
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "emailNotifications": {
+          "type": "boolean",
+          "description": "Controls optional payment reminder and installment receipt emails (default true)."
+        },
         "createdAt": {
           "type": "string",
-          "format": "date-time",
-          "description": "Server timestamp when the account profile was first created."
+          "format": "date-time"
         },
-        "updatedAt": {
+        "lastLoginAt": {
           "type": "string",
-          "format": "date-time",
-          "description": "Server timestamp of the latest sign-in or profile update."
+          "format": "date-time"
         }
       },
-      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "updatedAt"]
+      "required": ["uid", "displayName", "email", "photoURL", "phone", "role", "kycStatus", "disabled", "createdAt", "lastLoginAt"]
+    },
+    "KycSubmission": {
+      "title": "KycSubmission",
+      "description": "Mandatory KYC verification record for both members and organizers.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "applyingAs": {
+          "type": "string",
+          "enum": ["member", "organizer"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected", "needs_more_info"]
+        },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "dateOfBirth": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 30 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pincode": { "type": "string", "minLength": 6, "maxLength": 6, "pattern": "^[1-9][0-9]{5}$" },
+        "aadhaarNumber": { "type": "string", "minLength": 12, "maxLength": 12, "pattern": "^[2-9][0-9]{11}$" },
+        "panNumber": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]$" },
+        "bankAccountHolderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "bankName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "bankAccountNumber": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "bankIfsc": { "type": "string", "minLength": 11, "maxLength": 11, "pattern": "^[A-Z]{4}0[A-Z0-9]{6}$" },
+        "firmName": { "type": "string", "minLength": 0, "maxLength": 150 },
+        "registrationNumber": { "type": "string", "minLength": 0, "maxLength": 100 },
+        "gstNumber": { "type": "string", "minLength": 0, "maxLength": 15 },
+        "officeAddress": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "yearsOfExperience": { "type": "number" },
+        "references": { "type": "array" },
+        "occupation": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "incomeRange": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "nomineeName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "nomineeRelationship": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "nomineePhone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "uploadedDocuments": { "type": "array" },
+        "requestedDocuments": { "type": "array" },
+        "adminMessage": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "submittedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "reviewedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": [
+        "userId", "email", "applyingAs", "status",
+        "fullName", "dateOfBirth", "phone", "address", "city", "state", "pincode",
+        "aadhaarNumber", "panNumber",
+        "bankAccountHolderName", "bankName", "bankAccountNumber", "bankIfsc",
+        "firmName", "registrationNumber", "gstNumber", "officeAddress", "yearsOfExperience", "references",
+        "occupation", "incomeRange", "nomineeName", "nomineeRelationship", "nomineePhone",
+        "uploadedDocuments", "requestedDocuments", "adminMessage",
+        "submittedAt", "updatedAt", "reviewedAt", "reviewedBy"
+      ]
+    },
+    "KycDocument": {
+      "title": "KycDocument",
+      "description": "Private uploaded KYC proof document (PDF or JPG/PNG) isolated in a subcollection.",
+      "type": "object",
+      "properties": {
+        "docKey": {
+          "type": "string",
+          "enum": ["aadhaarPdf", "panPdf", "selfiePhoto", "addressProofPdf", "bankProofPdf", "registrationCertPdf"]
+        },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "mimeType": { "type": "string", "enum": ["application/pdf", "image/jpeg", "image/png"] },
+        "sizeBytes": { "type": "number" },
+        "dataUrl": { "type": "string", "minLength": 20, "maxLength": 920000 },
+        "uploadedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docKey", "fileName", "mimeType", "sizeBytes", "dataUrl", "uploadedAt"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "A rotating savings chit fund group created by an organizer.",
+      "type": "object",
+      "properties": {
+        "organizerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "organizerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "chitValue": {
+          "type": "number"
+        },
+        "totalMembers": {
+          "type": "integer"
+        },
+        "durationMonths": {
+          "type": "integer"
+        },
+        "monthlySubscription": {
+          "type": "number"
+        },
+        "commissionPercent": {
+          "type": "number"
+        },
+        "startDate": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "open", "running", "completed", "suspended"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["organizerId", "organizerName", "name", "chitValue", "totalMembers", "durationMonths", "monthlySubscription", "commissionPercent", "startDate", "status", "createdAt"]
+    },
+    "Membership": {
+      "title": "Membership",
+      "description": "A user's membership or join request for a chit group.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "active", "rejected", "removed"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "status", "joinedAt"]
+    },
+    "Installment": {
+      "title": "Installment",
+      "description": "Monthly subscription payment record for a group member.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "month": {
+          "type": "integer"
+        },
+        "amountDue": {
+          "type": "number"
+        },
+        "amountPaid": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "paid", "partial", "overdue"]
+        },
+        "paymentMode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "paidAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "month", "amountDue", "amountPaid", "status", "paymentMode", "note", "paidAt"]
+    },
+    "Auction": {
+      "title": "Auction",
+      "description": "Monthly chit auction result including dividend and net payout calculations.",
+      "type": "object",
+      "properties": {
+        "month": {
+          "type": "integer"
+        },
+        "winnerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "winnerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "bidAmount": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "dividendPerMember": {
+          "type": "number"
+        },
+        "netPayout": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32
+        }
+      },
+      "required": ["month", "winnerId", "winnerName", "bidAmount", "discount", "dividendPerMember", "netPayout", "date"]
+    },
+    "Payout": {
+      "title": "Payout",
+      "description": "Prize payout disbursement record for a winning member.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "month": {
+          "type": "integer"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "processing", "paid"]
+        },
+        "paidAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "month", "amount", "status", "paidAt"]
+    },
+    "OrganizerRequest": {
+      "title": "OrganizerRequest",
+      "description": "Application to become a chit fund organizer with firm and registration details.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "businessName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "registrationNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "gstNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 15
+        },
+        "officeAddress": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "yearsOfExperience": {
+          "type": "number"
+        },
+        "references": {
+          "type": "array"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "name", "email", "phone", "businessName", "registrationNumber", "status", "createdAt"]
     },
     "ChatSession": {
       "title": "ChatSession",
-      "description": "A saved Chit Fund Assistant conversation owned by a signed-in user.",
+      "description": "Saved Chit Fund Assistant conversation.",
       "type": "object",
       "properties": {
-        "ownerId": {
+        "userId": {
           "type": "string",
-          "description": "Owner Firebase Auth UID.",
           "minLength": 1,
           "maxLength": 128,
           "pattern": "^[a-zA-Z0-9_\\-]+$"
         },
         "title": {
           "type": "string",
-          "description": "Short conversation title derived from the first user prompt.",
           "minLength": 1,
           "maxLength": 120
         },
         "createdAt": {
           "type": "string",
-          "format": "date-time",
-          "description": "Server timestamp when the conversation was created."
+          "format": "date-time"
         },
         "updatedAt": {
           "type": "string",
-          "format": "date-time",
-          "description": "Server timestamp of the latest message in the conversation."
+          "format": "date-time"
         }
       },
-      "required": ["ownerId", "title", "createdAt", "updatedAt"]
+      "required": ["userId", "title", "createdAt", "updatedAt"]
     },
     "ChatMessage": {
       "title": "ChatMessage",
-      "description": "An individual message within a user's Chit Fund Assistant conversation.",
+      "description": "Message inside a saved Chit Fund Assistant conversation.",
       "type": "object",
       "properties": {
-        "ownerId": {
-          "type": "string",
-          "description": "Owner Firebase Auth UID.",
-          "minLength": 1,
-          "maxLength": 128,
-          "pattern": "^[a-zA-Z0-9_\\-]+$"
-        },
-        "chatId": {
-          "type": "string",
-          "description": "Parent ChatSession document ID.",
-          "minLength": 1,
-          "maxLength": 128,
-          "pattern": "^[a-zA-Z0-9_\\-]+$"
-        },
         "role": {
           "type": "string",
-          "description": "Sender role in the conversation.",
           "enum": ["user", "assistant"]
         },
         "content": {
           "type": "string",
-          "description": "Markdown or plain-text message content.",
           "minLength": 1,
           "maxLength": 20000
         },
         "createdAt": {
           "type": "string",
-          "format": "date-time",
-          "description": "Server timestamp when the message was recorded."
+          "format": "date-time"
         }
       },
-      "required": ["ownerId", "chatId", "role", "content", "createdAt"]
+      "required": ["role", "content", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact enquiry submitted via /contact.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "subject": {
+          "type": "string",
+          "enum": ["General enquiry", "Support", "Partnership", "Feedback", "Other"]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "in-progress", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "email", "subject", "message", "userId", "status", "createdAt"]
+    },
+    "SiteStatsSummary": {
+      "title": "SiteStatsSummary",
+      "description": "Homepage aggregate platform statistics managed by admins.",
+      "type": "object",
+      "properties": {
+        "activeGroups": { "type": "number" },
+        "totalSaved": { "type": "number" },
+        "members": { "type": "number" },
+        "payoutsCompleted": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activeGroups", "totalSaved", "members", "payoutsCompleted", "updatedAt"]
+    },
+    "EmailLog": {
+      "title": "EmailLog",
+      "description": "Server-generated idempotency and delivery audit record for transactional emails written only by Cloud Functions.",
+      "type": "object",
+      "properties": {
+        "to": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "subject": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "templateId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["mandatory", "optional"] },
+        "status": { "type": "string", "enum": ["pending", "sent", "failed"] },
+        "error": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "attempts": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "sentAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["to", "templateId", "status", "error", "createdAt"]
     }
   },
   "firestore": {
-    "/users/{userId}": {
+    "/users/{uid}": {
       "schema": { "$ref": "#/entities/UserProfile" },
-      "description": "Private user account profiles indexed by Firebase Auth UID."
+      "description": "User profiles including role, kycStatus, and disabled flag."
     },
-    "/users/{userId}/chats/{chatId}": {
+    "/kycSubmissions/{uid}": {
+      "schema": { "$ref": "#/entities/KycSubmission" },
+      "description": "Private KYC verification records for members and organizers."
+    },
+    "/kycSubmissions/{uid}/documents/{docKey}": {
+      "schema": { "$ref": "#/entities/KycDocument" },
+      "description": "Private uploaded KYC proof files (PDF/JPG/PNG) scoped strictly to owner and admin."
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/Group" },
+      "description": "Chit fund groups managed by KYC-approved organizers."
+    },
+    "/groups/{groupId}/members/{userId}": {
+      "schema": { "$ref": "#/entities/Membership" },
+      "description": "Memberships and pending join requests for a group (requires approved KYC)."
+    },
+    "/groups/{groupId}/installments/{id}": {
+      "schema": { "$ref": "#/entities/Installment" },
+      "description": "Member monthly installment records (writes require approved KYC)."
+    },
+    "/groups/{groupId}/auctions/{month}": {
+      "schema": { "$ref": "#/entities/Auction" },
+      "description": "Monthly auction outcomes and dividend calculations."
+    },
+    "/groups/{groupId}/payouts/{id}": {
+      "schema": { "$ref": "#/entities/Payout" },
+      "description": "Member payout disbursements (writes require approved KYC)."
+    },
+    "/organizerRequests/{uid}": {
+      "schema": { "$ref": "#/entities/OrganizerRequest" },
+      "description": "Applications to become an organizer linked to KYC."
+    },
+    "/chats/{chatId}": {
       "schema": { "$ref": "#/entities/ChatSession" },
-      "description": "Saved Chit Fund Assistant conversation threads scoped to a user."
+      "description": "Saved Chit Fund Assistant conversation threads."
     },
-    "/users/{userId}/chats/{chatId}/messages/{messageId}": {
+    "/chats/{chatId}/messages/{messageId}": {
       "schema": { "$ref": "#/entities/ChatMessage" },
-      "description": "Ordered message subcollection for a saved Chit Fund Assistant conversation."
+      "description": "Messages inside a saved conversation."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact enquiries with admin triage status."
+    },
+    "/stats/summary": {
+      "schema": { "$ref": "#/entities/SiteStatsSummary" },
+      "description": "Public homepage statistics summary editable only by admins."
+    },
+    "/emailLogs/{eventKey}": {
+      "schema": { "$ref": "#/entities/EmailLog" },
+      "description": "Server-only transactional email delivery logs readable only by admins; no client writes."
     }
   }
 }

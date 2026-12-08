@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   deleteUserChatFromFirestore,
+  importGuestChatsToFirestore,
   loadChatMessagesFromFirestore,
   loadUserChatsFromFirestore,
+  renameUserChatInFirestore,
   saveMessageToFirestore,
-  syncUserProfile,
 } from '../lib/firebase';
 import type { ChatMessage, ChatSession } from '../types/api';
 import { useAuth } from './useAuth';
@@ -44,7 +45,7 @@ function loadSessionsFromStorage(): ChatSession[] {
     if (!Array.isArray(parsed)) return [];
     return parsed
       .filter(isValidChatSession)
-      .filter((session) => session.messages.length > 0)
+      .filter((session) => session.messages.some((m) => m.status !== 'error'))
       .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
   } catch {
     return [];
@@ -61,10 +62,19 @@ function saveSessionsToStorage(sessions: ChatSession[]): void {
   }
 }
 
+function clearGuestStorage(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
 export function deriveSessionTitle(firstUserMessage: string): string {
   const cleaned = firstUserMessage.replace(/\s+/g, ' ').trim();
   if (!cleaned) return 'Conversation';
-  return cleaned.length > 48 ? `${cleaned.slice(0, 48).trim()}…` : cleaned;
+  return cleaned.length > 56 ? `${cleaned.slice(0, 56).trim()}…` : cleaned;
 }
 
 export interface UseChatStorageResult {
@@ -72,6 +82,10 @@ export interface UseChatStorageResult {
   activeSessionId: string | null;
   activeSession: ChatSession | null;
   isLoadingHistory: boolean;
+  isSignedIn: boolean;
+  guestChatsPendingImport: ChatSession[];
+  isImportingGuestChats: boolean;
+  guestImportError: string | null;
   selectSession: (sessionId: string) => void;
   startNewChat: () => void;
   upsertSession: (session: ChatSession) => void;
@@ -81,18 +95,21 @@ export interface UseChatStorageResult {
     isNewChat: boolean;
     message: Pick<ChatMessage, 'id' | 'role' | 'content'>;
   }) => Promise<void>;
+  renameSession: (sessionId: string, newTitle: string) => Promise<void>;
   deleteSession: (sessionId: string) => void;
+  importGuestChats: () => Promise<void>;
+  dismissGuestImport: () => void;
 }
 
 /**
  * Persists real user chat conversations:
- * - Signed-in verified Google users: synced securely in Firestore under /users/{uid}/chats
- * - Guests: stored locally in localStorage
- * Starts completely empty until real conversations exist.
+ * - Signed-in verified Google users: stored in Firestore under chats/{chatId} + messages/{messageId}
+ * - Guests: stored in localStorage, with an opt-in banner to save them to Firestore after sign-in
  */
 export function useChatStorage(): UseChatStorageResult {
   const { user, authReady } = useAuth();
   const uid = user?.emailVerified ? user.uid : null;
+  const isSignedIn = Boolean(uid);
 
   const [sessions, setSessions] = useState<ChatSession[]>(() => loadSessionsFromStorage());
   const [activeSessionId, setActiveSessionId] = useState<string | null>(() => {
@@ -100,6 +117,10 @@ export function useChatStorage(): UseChatStorageResult {
     return loaded.length > 0 ? loaded[0].id : null;
   });
   const [isLoadingHistory, setIsLoadingHistory] = useState<boolean>(false);
+  const [guestChatsPendingImport, setGuestChatsPendingImport] = useState<ChatSession[]>([]);
+  const [isImportingGuestChats, setIsImportingGuestChats] = useState<boolean>(false);
+  const [guestImportError, setGuestImportError] = useState<string | null>(null);
+
   const loadedMessageChatsRef = useRef<Set<string>>(new Set());
 
   // Sync between guest localStorage and authenticated Firestore chats when auth changes
@@ -108,6 +129,8 @@ export function useChatStorage(): UseChatStorageResult {
 
     if (!uid) {
       loadedMessageChatsRef.current.clear();
+      setGuestChatsPendingImport([]);
+      setGuestImportError(null);
       const localSessions = loadSessionsFromStorage();
       setSessions(localSessions);
       setActiveSessionId(localSessions.length > 0 ? localSessions[0].id : null);
@@ -118,6 +141,11 @@ export function useChatStorage(): UseChatStorageResult {
     let isActive = true;
     loadedMessageChatsRef.current.clear();
     setIsLoadingHistory(true);
+    setGuestImportError(null);
+
+    // Check if guest had real chats saved in localStorage before signing in
+    const localGuestSessions = loadSessionsFromStorage();
+    setGuestChatsPendingImport(localGuestSessions);
 
     loadUserChatsFromFirestore(uid)
       .then(async (cloudSessions) => {
@@ -130,7 +158,7 @@ export function useChatStorage(): UseChatStorageResult {
         }
 
         const firstChat = cloudSessions[0];
-        const firstMessages = await loadChatMessagesFromFirestore(uid, firstChat.id);
+        const firstMessages = await loadChatMessagesFromFirestore(firstChat.id);
         if (!isActive) return;
 
         loadedMessageChatsRef.current.add(firstChat.id);
@@ -154,7 +182,7 @@ export function useChatStorage(): UseChatStorageResult {
     };
   }, [authReady, uid]);
 
-  // Persist guest sessions to localStorage when not signed in
+  // Persist guest sessions to localStorage when signed out
   useEffect(() => {
     if (!authReady || uid) return;
     saveSessionsToStorage(sessions);
@@ -171,7 +199,7 @@ export function useChatStorage(): UseChatStorageResult {
 
       if (uid && !loadedMessageChatsRef.current.has(sessionId)) {
         setIsLoadingHistory(true);
-        loadChatMessagesFromFirestore(uid, sessionId)
+        loadChatMessagesFromFirestore(sessionId)
           .then((messages) => {
             loadedMessageChatsRef.current.add(sessionId);
             setSessions((prev) =>
@@ -217,11 +245,8 @@ export function useChatStorage(): UseChatStorageResult {
       isNewChat: boolean;
       message: Pick<ChatMessage, 'id' | 'role' | 'content'>;
     }): Promise<void> => {
-      if (!uid || !user) return;
+      if (!uid) return;
       try {
-        if (params.isNewChat) {
-          await syncUserProfile(user);
-        }
         await saveMessageToFirestore({
           userId: uid,
           chatId: params.chatId,
@@ -233,7 +258,28 @@ export function useChatStorage(): UseChatStorageResult {
         console.error('Cloud chat sync error:', err);
       }
     },
-    [uid, user]
+    [uid]
+  );
+
+  const renameSession = useCallback(
+    async (sessionId: string, newTitle: string): Promise<void> => {
+      const cleaned = newTitle.trim().slice(0, 120);
+      if (!cleaned) return;
+
+      const updatedAt = new Date().toISOString();
+      setSessions((prev) =>
+        prev.map((session) =>
+          session.id === sessionId
+            ? { ...session, title: cleaned, updatedAt }
+            : session
+        )
+      );
+
+      if (uid) {
+        await renameUserChatInFirestore(sessionId, cleaned);
+      }
+    },
+    [uid]
   );
 
   const deleteSession = useCallback(
@@ -249,7 +295,7 @@ export function useChatStorage(): UseChatStorageResult {
       });
 
       if (uid) {
-        void deleteUserChatFromFirestore(uid, sessionId).catch((err) => {
+        void deleteUserChatFromFirestore(sessionId).catch((err) => {
           console.error('Failed to delete cloud chat:', err);
         });
       }
@@ -257,15 +303,65 @@ export function useChatStorage(): UseChatStorageResult {
     [uid]
   );
 
+  const importGuestChats = useCallback(async () => {
+    if (!uid || guestChatsPendingImport.length === 0 || isImportingGuestChats) {
+      return;
+    }
+
+    setIsImportingGuestChats(true);
+    setGuestImportError(null);
+    try {
+      const imported = await importGuestChatsToFirestore(uid, guestChatsPendingImport);
+      clearGuestStorage();
+      setGuestChatsPendingImport([]);
+
+      if (imported.length > 0) {
+        for (const item of imported) {
+          loadedMessageChatsRef.current.add(item.id);
+        }
+        setSessions((prev) => {
+          const existingIds = new Set(prev.map((s) => s.id));
+          const merged = [
+            ...imported.filter((s) => !existingIds.has(s.id)),
+            ...prev,
+          ];
+          return merged.sort(
+            (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+          );
+        });
+        setActiveSessionId(imported[0].id);
+      }
+    } catch (error) {
+      console.error('Guest chat import failed:', error);
+      setGuestImportError(
+        'Could not save your guest conversations right now. Please try again.'
+      );
+    } finally {
+      setIsImportingGuestChats(false);
+    }
+  }, [uid, guestChatsPendingImport, isImportingGuestChats]);
+
+  const dismissGuestImport = useCallback(() => {
+    setGuestChatsPendingImport([]);
+    setGuestImportError(null);
+  }, []);
+
   return {
     sessions,
     activeSessionId,
     activeSession,
     isLoadingHistory,
+    isSignedIn,
+    guestChatsPendingImport,
+    isImportingGuestChats,
+    guestImportError,
     selectSession,
     startNewChat,
     upsertSession,
     persistMessageToCloud,
+    renameSession,
     deleteSession,
+    importGuestChats,
+    dismissGuestImport,
   };
 }

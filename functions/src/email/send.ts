@@ -1,0 +1,268 @@
+import { FieldValue } from 'firebase-admin/firestore';
+import * as logger from 'firebase-functions/logger';
+import nodemailer, { type Transporter } from 'nodemailer';
+import {
+  EMAIL_FROM,
+  REPLY_TO,
+  SMTP_HOST,
+  SMTP_PASS,
+  SMTP_PORT,
+  SMTP_USER,
+} from '../config';
+import { getDb } from '../db';
+import { sanitizeEventKey } from './format';
+import {
+  renderEmailTemplate,
+  type EmailTemplateDataMap,
+  type EmailTemplateId,
+} from './templates';
+
+export type EmailCategory = 'mandatory' | 'optional';
+
+export interface SendEmailInput<T extends EmailTemplateId = EmailTemplateId> {
+  /** Unique idempotency key stored at emailLogs/{eventKey}. */
+  eventKey: string;
+  to: string;
+  subject?: string;
+  templateId: T;
+  data: EmailTemplateDataMap[T];
+  /** Target ApnaChit user UID when emailing a registered user (null for guests/admin inbox). */
+  userId?: string | null;
+  /**
+   * "mandatory" emails (account, KYC, security, organizer/join/payout decisions, contact ack, admin alerts)
+   * always send unless the user is disabled.
+   * "optional" emails (installment receipts, payment due reminders) also respect users/{uid}.emailNotifications.
+   */
+  category?: EmailCategory;
+  /** Used exclusively by the admin resend callable to retry a previously failed email. */
+  forceResend?: boolean;
+}
+
+export interface SendEmailResult {
+  eventKey: string;
+  status: 'sent' | 'failed' | 'skipped';
+  reason?: string;
+  error?: string;
+}
+
+const MAX_ATTEMPTS = 3;
+const BASE_BACKOFF_MS = 500;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function createSmtpTransport(): Transporter {
+  const host = SMTP_HOST.value().trim();
+  const portRaw = SMTP_PORT.value().trim();
+  const user = SMTP_USER.value().trim();
+  const pass = SMTP_PASS.value();
+
+  if (!host || !user || !pass) {
+    throw new Error(
+      'SMTP secrets are not fully configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, and SMTP_PASS.'
+    );
+  }
+
+  const port = Number(portRaw) || 587;
+  const secure = port === 465;
+
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure,
+    auth: {
+      user,
+      pass,
+    },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
+  });
+}
+
+/**
+ * Checks whether a user is eligible to receive an email:
+ * - Never email users with disabled === true.
+ * - Optional emails (receipts & reminders) also respect emailNotifications !== false.
+ */
+async function checkRecipientEligibility(
+  userId: string | null | undefined,
+  category: EmailCategory
+): Promise<{ allowed: boolean; reason?: string }> {
+  if (!userId) {
+    return { allowed: true };
+  }
+  const db = getDb();
+  const userSnap = await db.collection('users').doc(userId).get();
+  if (!userSnap.exists) {
+    return { allowed: true };
+  }
+  const userData = userSnap.data() ?? {};
+  if (userData.disabled === true) {
+    return { allowed: false, reason: 'User account is disabled' };
+  }
+  if (category === 'optional' && userData.emailNotifications === false) {
+    return { allowed: false, reason: 'User opted out of optional email notifications' };
+  }
+  return { allowed: true };
+}
+
+/**
+ * Reusable idempotent transactional email sender with 3 retry attempts,
+ * exponential backoff, Firestore logging to emailLogs/{eventKey}, and non-blocking error handling.
+ */
+export async function sendEmail<T extends EmailTemplateId>(
+  input: SendEmailInput<T>
+): Promise<SendEmailResult> {
+  const eventKey = sanitizeEventKey(input.eventKey);
+  const to = (input.to ?? '').trim();
+  const category: EmailCategory = input.category ?? 'mandatory';
+
+  if (!to || !EMAIL_REGEX.test(to)) {
+    logger.warn('Skipping email: invalid recipient address', {
+      eventKey,
+      templateId: input.templateId,
+    });
+    return { eventKey, status: 'skipped', reason: 'Invalid recipient email address' };
+  }
+
+  try {
+    // Respect disabled users and optional notification preferences
+    const eligibility = await checkRecipientEligibility(input.userId, category);
+    if (!eligibility.allowed) {
+      logger.info('Skipping email due to user preference or account status', {
+        eventKey,
+        templateId: input.templateId,
+        userId: input.userId,
+        reason: eligibility.reason,
+      });
+      return { eventKey, status: 'skipped', reason: eligibility.reason };
+    }
+
+    const rendered = renderEmailTemplate(input.templateId, input.data, input.subject);
+    const db = getDb();
+    const logRef = db.collection('emailLogs').doc(eventKey);
+
+    // Atomic idempotency check & reservation
+    const reservation = await db.runTransaction(async (tx) => {
+      const existingSnap = await tx.get(logRef);
+      if (existingSnap.exists) {
+        const existing = existingSnap.data() ?? {};
+        if (existing.status === 'sent' && !input.forceResend) {
+          return { shouldSend: false as const, reason: 'Already sent' };
+        }
+        tx.update(logRef, {
+          to,
+          subject: rendered.subject,
+          templateId: input.templateId,
+          userId: input.userId ?? null,
+          category,
+          payload: input.data,
+          status: 'pending',
+          error: '',
+          updatedAt: FieldValue.serverTimestamp(),
+        });
+        return { shouldSend: true as const };
+      }
+
+      tx.set(logRef, {
+        to,
+        subject: rendered.subject,
+        templateId: input.templateId,
+        userId: input.userId ?? null,
+        category,
+        payload: input.data,
+        status: 'pending',
+        error: '',
+        attempts: 0,
+        createdAt: FieldValue.serverTimestamp(),
+        sentAt: null,
+      });
+      return { shouldSend: true as const };
+    });
+
+    if (!reservation.shouldSend) {
+      logger.info('Skipping duplicate email event', {
+        eventKey,
+        templateId: input.templateId,
+      });
+      return { eventKey, status: 'skipped', reason: reservation.reason };
+    }
+
+    const from = EMAIL_FROM.value().trim() || 'ApnaChit <no-reply@yourdomain.com>';
+    const replyTo = REPLY_TO.value().trim() || undefined;
+
+    let lastError = 'Unknown email delivery error';
+    let attempt = 0;
+
+    for (attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+      try {
+        const transporter = createSmtpTransport();
+        await transporter.sendMail({
+          from,
+          replyTo,
+          to,
+          subject: rendered.subject,
+          html: rendered.html,
+          text: rendered.text,
+        });
+
+        await logRef.update({
+          status: 'sent',
+          error: '',
+          attempts: attempt,
+          sentAt: FieldValue.serverTimestamp(),
+        });
+
+        logger.info('Transactional email sent', {
+          eventKey,
+          templateId: input.templateId,
+          attempts: attempt,
+        });
+
+        return { eventKey, status: 'sent' };
+      } catch (err) {
+        lastError =
+          err instanceof Error
+            ? err.message.slice(0, 500)
+            : String(err).slice(0, 500);
+        logger.warn(`Email delivery attempt ${attempt}/${MAX_ATTEMPTS} failed`, {
+          eventKey,
+          templateId: input.templateId,
+          error: lastError,
+        });
+
+        if (attempt < MAX_ATTEMPTS) {
+          const backoffMs = BASE_BACKOFF_MS * Math.pow(3, attempt - 1);
+          await sleep(backoffMs);
+        }
+      }
+    }
+
+    await logRef.update({
+      status: 'failed',
+      error: lastError,
+      attempts: MAX_ATTEMPTS,
+      sentAt: null,
+    });
+
+    logger.error('Transactional email failed after retries', {
+      eventKey,
+      templateId: input.templateId,
+      error: lastError,
+    });
+
+    return { eventKey, status: 'failed', error: lastError };
+  } catch (err) {
+    const message =
+      err instanceof Error ? err.message.slice(0, 500) : String(err).slice(0, 500);
+    logger.error('Unexpected error in sendEmail (non-blocking)', {
+      eventKey,
+      templateId: input.templateId,
+      error: message,
+    });
+    return { eventKey, status: 'failed', error: message };
+  }
+}

@@ -23,40 +23,405 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isVerifiedOwner(userId) {
-      return isSignedIn()
-        && request.auth.token.email_verified == true
-        && request.auth.uid == userId;
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isVerifiedOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    // Reads trusted role, kycStatus, and disabled status directly from users/{request.auth.uid}.
+    // Note: The first admin is set manually in the Firebase Console by editing users/{uid}.role to "admin".
+    function currentUserDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function hasUserDoc() {
+      return isVerifiedUser() && exists(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function isNotDisabled() {
+      return !hasUserDoc() || currentUserDoc().get('disabled', false) != true;
+    }
+
+    function isAdmin() {
+      return hasUserDoc()
+        && currentUserDoc().get('disabled', false) != true
+        && currentUserDoc().get('role', 'member') == 'admin';
+    }
+
+    function isOrganizer() {
+      return hasUserDoc()
+        && currentUserDoc().get('disabled', false) != true
+        && (currentUserDoc().get('role', 'member') == 'organizer' || currentUserDoc().get('role', 'member') == 'admin');
+    }
+
+    // Mandatory KYC enforcement gate: admins are exempt; all other users require kycStatus == "approved".
+    function isKycApproved() {
+      return isAdmin() || (
+        hasUserDoc()
+        && currentUserDoc().get('disabled', false) != true
+        && currentUserDoc().get('kycStatus', 'not_submitted') == 'approved'
+      );
+    }
+
+    function isGroupOrganizer(groupId) {
+      return isVerifiedUser()
+        && isNotDisabled()
+        && exists(/databases/$(database)/documents/groups/$(groupId))
+        && get(/databases/$(database)/documents/groups/$(groupId)).data.organizerId == request.auth.uid;
+    }
+
+    function isActiveGroupMember(groupId) {
+      return isVerifiedUser()
+        && isNotDisabled()
+        && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)).data.status == 'active';
+    }
+
+    function isChatOwner(chatId) {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/chats/$(chatId))
+        && get(/databases/$(database)/documents/chats/$(chatId)).data.userId == request.auth.uid;
+    }
+
+    function isChatOwnerAfter(chatId) {
+      return isVerifiedUser()
+        && existsAfter(/databases/$(database)/documents/chats/$(chatId))
+        && getAfter(/databases/$(database)/documents/chats/$(chatId)).data.userId == request.auth.uid;
     }
 
     // --- Validation Blueprints (Synced with firebase-blueprint.json) ---
-    function isValidUserProfile(data, userId) {
-      return data.keys().hasAll(['uid', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'createdAt', 'updatedAt'])
+    function isValidRole(role) {
+      return role is string && (role == 'admin' || role == 'organizer' || role == 'member');
+    }
+
+    function isValidKycStatus(status) {
+      return status is string && (
+        status == 'not_submitted'
+        || status == 'pending'
+        || status == 'approved'
+        || status == 'rejected'
+        || status == 'needs_more_info'
+      );
+    }
+
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'photoURL', 'phone', 'role', 'kycStatus', 'disabled', 'createdAt', 'lastLoginAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoURL', 'phone', 'role', 'kycStatus', 'disabled', 'emailNotifications', 'createdAt', 'lastLoginAt'])
         && data.uid is string
         && isValidId(data.uid)
-        && data.uid == userId
-        && data.uid == request.auth.uid
+        && data.uid == uid
         && data.displayName is string
         && data.displayName.size() >= 1
         && data.displayName.size() <= 120
         && data.email is string
         && data.email.size() >= 3
         && data.email.size() <= 254
-        && data.email == request.auth.token.email
         && data.photoURL is string
         && data.photoURL.size() <= 500
+        && data.phone is string
+        && data.phone.size() <= 30
+        && isValidRole(data.role)
+        && isValidKycStatus(data.kycStatus)
+        && data.disabled is bool
+        && (!('emailNotifications' in data) || data.emailNotifications is bool)
         && data.createdAt is timestamp
-        && data.updatedAt is timestamp;
+        && data.lastLoginAt is timestamp;
     }
 
-    function isValidChatSession(data, userId) {
-      return data.keys().hasAll(['ownerId', 'title', 'createdAt', 'updatedAt'])
-        && data.keys().hasOnly(['ownerId', 'title', 'createdAt', 'updatedAt'])
-        && data.ownerId is string
-        && isValidId(data.ownerId)
-        && data.ownerId == userId
-        && data.ownerId == request.auth.uid
+    function isValidKycDocKey(docKey) {
+      return docKey is string && (
+        docKey == 'aadhaarPdf'
+        || docKey == 'panPdf'
+        || docKey == 'selfiePhoto'
+        || docKey == 'addressProofPdf'
+        || docKey == 'bankProofPdf'
+        || docKey == 'registrationCertPdf'
+      );
+    }
+
+    function isValidKycSubmissionStatus(status) {
+      return status is string && (
+        status == 'pending'
+        || status == 'approved'
+        || status == 'rejected'
+        || status == 'needs_more_info'
+      );
+    }
+
+    function isValidKycSubmission(data, uid) {
+      return data.keys().hasAll([
+          'userId', 'email', 'applyingAs', 'status',
+          'fullName', 'dateOfBirth', 'phone', 'address', 'city', 'state', 'pincode',
+          'aadhaarNumber', 'panNumber',
+          'bankAccountHolderName', 'bankName', 'bankAccountNumber', 'bankIfsc',
+          'firmName', 'registrationNumber', 'gstNumber', 'officeAddress', 'yearsOfExperience', 'references',
+          'occupation', 'incomeRange', 'nomineeName', 'nomineeRelationship', 'nomineePhone',
+          'uploadedDocuments', 'requestedDocuments', 'adminMessage',
+          'submittedAt', 'updatedAt', 'reviewedAt', 'reviewedBy'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'email', 'applyingAs', 'status',
+          'fullName', 'dateOfBirth', 'phone', 'address', 'city', 'state', 'pincode',
+          'aadhaarNumber', 'panNumber',
+          'bankAccountHolderName', 'bankName', 'bankAccountNumber', 'bankIfsc',
+          'firmName', 'registrationNumber', 'gstNumber', 'officeAddress', 'yearsOfExperience', 'references',
+          'occupation', 'incomeRange', 'nomineeName', 'nomineeRelationship', 'nomineePhone',
+          'uploadedDocuments', 'requestedDocuments', 'adminMessage',
+          'submittedAt', 'updatedAt', 'reviewedAt', 'reviewedBy'
+        ])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.userId == uid
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && (data.applyingAs == 'member' || data.applyingAs == 'organizer')
+        && isValidKycSubmissionStatus(data.status)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+        && data.dateOfBirth is string && data.dateOfBirth.size() >= 8 && data.dateOfBirth.size() <= 20
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 30
+        && data.address is string && data.address.size() >= 5 && data.address.size() <= 300
+        && data.city is string && data.city.size() >= 2 && data.city.size() <= 80
+        && data.state is string && data.state.size() >= 2 && data.state.size() <= 80
+        && data.pincode is string && data.pincode.size() == 6 && data.pincode.matches('^[1-9][0-9]{5}$')
+        && data.aadhaarNumber is string && data.aadhaarNumber.size() == 12 && data.aadhaarNumber.matches('^[2-9][0-9]{11}$')
+        && data.panNumber is string && data.panNumber.size() == 10 && data.panNumber.matches('^[A-Z]{5}[0-9]{4}[A-Z]$')
+        && data.bankAccountHolderName is string && data.bankAccountHolderName.size() >= 2 && data.bankAccountHolderName.size() <= 120
+        && data.bankName is string && data.bankName.size() >= 2 && data.bankName.size() <= 120
+        && data.bankAccountNumber is string && data.bankAccountNumber.size() >= 6 && data.bankAccountNumber.size() <= 30
+        && data.bankIfsc is string && data.bankIfsc.size() == 11 && data.bankIfsc.matches('^[A-Z]{4}0[A-Z0-9]{6}$')
+        && data.firmName is string && data.firmName.size() <= 150
+        && data.registrationNumber is string && data.registrationNumber.size() <= 100
+        && data.gstNumber is string && data.gstNumber.size() <= 15
+        && data.officeAddress is string && data.officeAddress.size() <= 300
+        && (data.yearsOfExperience == null || (data.yearsOfExperience is number && data.yearsOfExperience >= 0 && data.yearsOfExperience <= 80))
+        && data.references is list
+        && data.references.size() <= 2
+        && (data.references.size() == 0 || data.references[0] is map)
+        && (data.references.size() < 2 || data.references[1] is map)
+        && data.occupation is string && data.occupation.size() <= 120
+        && data.incomeRange is string && data.incomeRange.size() <= 60
+        && data.nomineeName is string && data.nomineeName.size() <= 120
+        && data.nomineeRelationship is string && data.nomineeRelationship.size() <= 60
+        && data.nomineePhone is string && data.nomineePhone.size() <= 30
+        && data.uploadedDocuments is list
+        && data.uploadedDocuments.size() <= 6
+        && data.uploadedDocuments.hasOnly(['aadhaarPdf', 'panPdf', 'selfiePhoto', 'addressProofPdf', 'bankProofPdf', 'registrationCertPdf'])
+        && data.requestedDocuments is list
+        && data.requestedDocuments.size() <= 6
+        && data.requestedDocuments.hasOnly(['aadhaarPdf', 'panPdf', 'selfiePhoto', 'addressProofPdf', 'bankProofPdf', 'registrationCertPdf'])
+        && data.adminMessage is string && data.adminMessage.size() <= 1000
+        && data.submittedAt is timestamp
+        && data.updatedAt is timestamp
+        && (data.reviewedAt == null || data.reviewedAt is timestamp)
+        && (data.reviewedBy == null || (data.reviewedBy is string && data.reviewedBy.size() <= 128));
+    }
+
+    function isValidKycDocument(data, docKey) {
+      return data.keys().hasAll(['docKey', 'fileName', 'mimeType', 'sizeBytes', 'dataUrl', 'uploadedAt'])
+        && data.keys().hasOnly(['docKey', 'fileName', 'mimeType', 'sizeBytes', 'dataUrl', 'uploadedAt'])
+        && isValidKycDocKey(docKey)
+        && data.docKey == docKey
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 200
+        && (
+          (docKey == 'selfiePhoto' && (data.mimeType == 'image/jpeg' || data.mimeType == 'image/png'))
+          || (docKey != 'selfiePhoto' && data.mimeType == 'application/pdf')
+        )
+        && data.sizeBytes is number && data.sizeBytes > 0 && data.sizeBytes <= 665600
+        && data.dataUrl is string && data.dataUrl.size() >= 20 && data.dataUrl.size() <= 920000
+        && data.uploadedAt is timestamp;
+    }
+
+    function isValidGroupStatus(status) {
+      return status is string && (
+        status == 'draft'
+        || status == 'open'
+        || status == 'running'
+        || status == 'completed'
+        || status == 'suspended'
+      );
+    }
+
+    function isValidGroup(data) {
+      return data.keys().hasAll([
+          'organizerId', 'organizerName', 'name', 'chitValue', 'totalMembers',
+          'durationMonths', 'monthlySubscription', 'commissionPercent',
+          'startDate', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'organizerId', 'organizerName', 'name', 'chitValue', 'totalMembers',
+          'durationMonths', 'monthlySubscription', 'commissionPercent',
+          'startDate', 'status', 'createdAt'
+        ])
+        && data.organizerId is string
+        && isValidId(data.organizerId)
+        && data.organizerName is string
+        && data.organizerName.size() >= 1
+        && data.organizerName.size() <= 120
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 120
+        && data.chitValue is number
+        && data.chitValue > 0
+        && data.chitValue <= 1000000000
+        && data.totalMembers is int
+        && data.totalMembers >= 2
+        && data.totalMembers <= 500
+        && data.durationMonths is int
+        && data.durationMonths >= 1
+        && data.durationMonths <= 240
+        && data.monthlySubscription is number
+        && data.monthlySubscription > 0
+        && data.commissionPercent is number
+        && data.commissionPercent >= 0
+        && data.commissionPercent <= 100
+        && data.startDate is string
+        && data.startDate.size() >= 4
+        && data.startDate.size() <= 32
+        && isValidGroupStatus(data.status)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidMembershipStatus(status) {
+      return status is string && (
+        status == 'pending'
+        || status == 'active'
+        || status == 'rejected'
+        || status == 'removed'
+      );
+    }
+
+    function isValidMembership(data, memberId) {
+      return data.keys().hasAll(['userId', 'name', 'status', 'joinedAt'])
+        && data.keys().hasOnly(['userId', 'name', 'status', 'joinedAt'])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.userId == memberId
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && isValidMembershipStatus(data.status)
+        && data.joinedAt is timestamp;
+    }
+
+    function isValidInstallmentStatus(status) {
+      return status is string && (
+        status == 'pending'
+        || status == 'paid'
+        || status == 'partial'
+        || status == 'overdue'
+      );
+    }
+
+    function isValidInstallment(data) {
+      return data.keys().hasAll(['userId', 'month', 'amountDue', 'amountPaid', 'status', 'paymentMode', 'note', 'paidAt'])
+        && data.keys().hasOnly(['userId', 'month', 'amountDue', 'amountPaid', 'status', 'paymentMode', 'note', 'paidAt'])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.month is int
+        && data.month >= 1
+        && data.month <= 240
+        && data.amountDue is number
+        && data.amountDue >= 0
+        && data.amountPaid is number
+        && data.amountPaid >= 0
+        && isValidInstallmentStatus(data.status)
+        && data.paymentMode is string
+        && data.paymentMode.size() <= 60
+        && data.note is string
+        && data.note.size() <= 500
+        && (data.paidAt == null || data.paidAt is timestamp);
+    }
+
+    function isValidAuction(data) {
+      return data.keys().hasAll(['month', 'winnerId', 'winnerName', 'bidAmount', 'discount', 'dividendPerMember', 'netPayout', 'date'])
+        && data.keys().hasOnly(['month', 'winnerId', 'winnerName', 'bidAmount', 'discount', 'dividendPerMember', 'netPayout', 'date'])
+        && data.month is int
+        && data.month >= 1
+        && data.month <= 240
+        && data.winnerId is string
+        && isValidId(data.winnerId)
+        && data.winnerName is string
+        && data.winnerName.size() >= 1
+        && data.winnerName.size() <= 120
+        && data.bidAmount is number
+        && data.bidAmount >= 0
+        && data.discount is number
+        && data.discount >= 0
+        && data.dividendPerMember is number
+        && data.dividendPerMember >= 0
+        && data.netPayout is number
+        && data.netPayout >= 0
+        && data.date is string
+        && data.date.size() >= 4
+        && data.date.size() <= 32;
+    }
+
+    function isValidPayoutStatus(status) {
+      return status is string && (status == 'pending' || status == 'processing' || status == 'paid');
+    }
+
+    function isValidPayout(data) {
+      return data.keys().hasAll(['userId', 'month', 'amount', 'status', 'paidAt'])
+        && data.keys().hasOnly(['userId', 'month', 'amount', 'status', 'paidAt'])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.month is int
+        && data.month >= 1
+        && data.month <= 240
+        && data.amount is number
+        && data.amount >= 0
+        && isValidPayoutStatus(data.status)
+        && (data.paidAt == null || data.paidAt is timestamp);
+    }
+
+    function isValidOrganizerRequestStatus(status) {
+      return status is string && (status == 'pending' || status == 'approved' || status == 'rejected');
+    }
+
+    function isValidOrganizerRequest(data, uid) {
+      return data.keys().hasAll(['userId', 'name', 'email', 'phone', 'businessName', 'registrationNumber', 'status', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'name', 'email', 'phone', 'businessName', 'registrationNumber', 'gstNumber', 'officeAddress', 'yearsOfExperience', 'references', 'status', 'createdAt'])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.userId == uid
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.phone is string
+        && data.phone.size() >= 5
+        && data.phone.size() <= 30
+        && data.businessName is string
+        && data.businessName.size() >= 1
+        && data.businessName.size() <= 150
+        && data.registrationNumber is string
+        && data.registrationNumber.size() >= 1
+        && data.registrationNumber.size() <= 100
+        && (!('gstNumber' in data) || (data.gstNumber is string && data.gstNumber.size() <= 15))
+        && (!('officeAddress' in data) || (data.officeAddress is string && data.officeAddress.size() <= 300))
+        && (!('yearsOfExperience' in data) || data.yearsOfExperience == null || (data.yearsOfExperience is number && data.yearsOfExperience >= 0 && data.yearsOfExperience <= 80))
+        && (!('references' in data) || (
+          data.references is list
+          && data.references.size() <= 2
+          && (data.references.size() == 0 || data.references[0] is map)
+          && (data.references.size() < 2 || data.references[1] is map)
+        ))
+        && isValidOrganizerRequestStatus(data.status)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidChatSession(data) {
+      return data.keys().hasAll(['userId', 'title', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'title', 'createdAt', 'updatedAt'])
+        && data.userId is string
+        && isValidId(data.userId)
+        && data.userId == request.auth.uid
         && data.title is string
         && data.title.size() >= 1
         && data.title.size() <= 120
@@ -64,16 +429,9 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
-    function isValidChatMessage(data, userId, chatId) {
-      return data.keys().hasAll(['ownerId', 'chatId', 'role', 'content', 'createdAt'])
-        && data.keys().hasOnly(['ownerId', 'chatId', 'role', 'content', 'createdAt'])
-        && data.ownerId is string
-        && isValidId(data.ownerId)
-        && data.ownerId == userId
-        && data.ownerId == request.auth.uid
-        && data.chatId is string
-        && isValidId(data.chatId)
-        && data.chatId == chatId
+    function isValidChatMessage(data) {
+      return data.keys().hasAll(['role', 'content', 'createdAt'])
+        && data.keys().hasOnly(['role', 'content', 'createdAt'])
         && data.role is string
         && (data.role == 'user' || data.role == 'assistant')
         && data.content is string
@@ -82,91 +440,571 @@ service cloud.firestore {
         && data.createdAt is timestamp;
     }
 
-    // --- Collection: /users/{userId} (Strict PII Isolation) ---
-    match /users/{userId} {
-      allow get: if isVerifiedOwner(userId) && isValidId(userId);
-      allow list: if false;
+    function isValidContactSubject(subject) {
+      return subject is string && (
+        subject == 'General enquiry'
+        || subject == 'Support'
+        || subject == 'Partnership'
+        || subject == 'Feedback'
+        || subject == 'Other'
+      );
+    }
 
-      allow create: if isVerifiedOwner(userId)
-        && isValidId(userId)
-        && isValidUserProfile(incoming(), userId)
+    function isValidContactStatus(status) {
+      return status is string && (
+        status == 'new'
+        || status == 'in-progress'
+        || status == 'resolved'
+      );
+    }
+
+    function isValidContactMessageCreate(data) {
+      return data.keys().hasAll(['name', 'email', 'subject', 'message', 'userId', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'email', 'subject', 'message', 'userId', 'status', 'createdAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && data.email is string
+        && data.email.size() >= 3
+        && data.email.size() <= 254
+        && data.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
+        && isValidContactSubject(data.subject)
+        && data.message is string
+        && data.message.size() >= 1
+        && data.message.size() <= 2000
+        && data.status is string
+        && data.status == 'new'
+        && data.createdAt is timestamp
+        && (
+          (request.auth == null && data.userId == null)
+          || (
+            request.auth != null
+            && (data.userId == null || (data.userId is string && isValidId(data.userId) && data.userId == request.auth.uid))
+          )
+        );
+    }
+
+    function isValidStatsSummary(data) {
+      return data.keys().hasAll(['activeGroups', 'totalSaved', 'members', 'payoutsCompleted', 'updatedAt'])
+        && data.keys().hasOnly(['activeGroups', 'totalSaved', 'members', 'payoutsCompleted', 'updatedAt'])
+        && data.activeGroups is number
+        && data.activeGroups >= 0
+        && data.totalSaved is number
+        && data.totalSaved >= 0
+        && data.members is number
+        && data.members >= 0
+        && data.payoutsCompleted is number
+        && data.payoutsCompleted >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: /users/{uid} ---
+    match /users/{uid} {
+      allow get: if isValidId(uid) && (isVerifiedOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+
+      // New users always initialize with role == "member", kycStatus == "not_submitted", disabled == false
+      allow create: if isVerifiedOwner(uid)
+        && isValidId(uid)
+        && isValidUserProfile(incoming(), uid)
+        && incoming().email == request.auth.token.email
+        && incoming().role == 'member'
+        && incoming().kycStatus == 'not_submitted'
+        && incoming().disabled == false
         && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time;
+        && incoming().lastLoginAt == request.time;
 
-      allow update: if isVerifiedOwner(userId)
-        && isValidId(userId)
-        && isValidUserProfile(incoming(), userId)
+      // Users update their own profile fields without changing role or disabled,
+      // and may transition kycStatus ONLY to "pending" atomically with a pending kycSubmissions/{uid} doc.
+      // Admins may update role, disabled, and kycStatus.
+      allow update: if isValidId(uid)
+        && isValidUserProfile(incoming(), uid)
         && incoming().uid == existing().uid
         && incoming().createdAt == existing().createdAt
-        && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'updatedAt']);
+        && (
+          (
+            isVerifiedOwner(uid)
+            && incoming().email == request.auth.token.email
+            && incoming().role == existing().get('role', 'member')
+            && incoming().disabled == existing().get('disabled', false)
+            && (
+              incoming().kycStatus == existing().get('kycStatus', 'not_submitted')
+              || (
+                incoming().kycStatus == 'pending'
+                && existing().get('kycStatus', 'not_submitted') != 'approved'
+                && existsAfter(/databases/$(database)/documents/kycSubmissions/$(uid))
+                && getAfter(/databases/$(database)/documents/kycSubmissions/$(uid)).data.status == 'pending'
+              )
+            )
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'photoURL', 'phone', 'emailNotifications', 'lastLoginAt', 'role', 'disabled', 'kycStatus'])
+          )
+          || (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'disabled', 'kycStatus'])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // --- Collection: /kycSubmissions/{uid} ---
+    match /kycSubmissions/{uid} {
+      allow get: if isValidId(uid) && (isVerifiedOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+
+      // Owner submits initial KYC (must be status == "pending")
+      allow create: if isVerifiedOwner(uid)
+        && isNotDisabled()
+        && isValidId(uid)
+        && isValidKycSubmission(incoming(), uid)
+        && incoming().email == request.auth.token.email
+        && incoming().status == 'pending'
+        && incoming().requestedDocuments.size() == 0
+        && incoming().adminMessage == ''
+        && incoming().reviewedAt == null
+        && incoming().reviewedBy == null
+        && incoming().submittedAt == request.time
+        && incoming().updatedAt == request.time;
+
+      // Owner may resubmit when rejected / needs_more_info / pending, OR attach organizer Step 4 details after approval.
+      // Admin may approve, reject, or request more info.
+      allow update: if isValidId(uid)
+        && isValidKycSubmission(incoming(), uid)
+        && incoming().userId == existing().userId
+        && incoming().submittedAt == existing().submittedAt
+        && (
+          (
+            isVerifiedOwner(uid)
+            && isNotDisabled()
+            && incoming().email == request.auth.token.email
+            && incoming().updatedAt == request.time
+            && (
+              (
+                existing().status != 'approved'
+                && incoming().status == 'pending'
+                && incoming().requestedDocuments.size() == 0
+                && incoming().adminMessage == ''
+                && incoming().reviewedAt == existing().reviewedAt
+                && incoming().reviewedBy == existing().reviewedBy
+              )
+              || (
+                existing().status == 'approved'
+                && incoming().status == 'approved'
+                && incoming().applyingAs == 'organizer'
+                && incoming().reviewedAt == existing().reviewedAt
+                && incoming().reviewedBy == existing().reviewedBy
+                && incoming().diff(existing()).affectedKeys().hasOnly([
+                  'applyingAs', 'firmName', 'registrationNumber', 'gstNumber',
+                  'officeAddress', 'yearsOfExperience', 'references',
+                  'uploadedDocuments', 'updatedAt'
+                ])
+              )
+            )
+          )
+          || (
+            isAdmin()
+            && incoming().updatedAt == request.time
+            && incoming().reviewedAt == request.time
+            && incoming().reviewedBy == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'requestedDocuments', 'adminMessage', 'updatedAt', 'reviewedAt', 'reviewedBy'
+            ])
+          )
+        );
 
       allow delete: if false;
 
-      // --- Subcollection: /users/{userId}/chats/{chatId} ---
-      match /chats/{chatId} {
-        allow get: if isVerifiedOwner(userId)
-          && isValidId(userId)
-          && isValidId(chatId)
-          && existing().ownerId == request.auth.uid;
+      // --- Subcollection: /kycSubmissions/{uid}/documents/{docKey} ---
+      match /documents/{docKey} {
+        allow get: if isValidId(uid) && isValidKycDocKey(docKey) && (isVerifiedOwner(uid) || isAdmin());
+        allow list: if isValidId(uid) && (isVerifiedOwner(uid) || isAdmin());
 
-        allow list: if isVerifiedOwner(userId)
-          && existing().ownerId == request.auth.uid;
-
-        allow create: if isVerifiedOwner(userId)
-          && isValidId(userId)
-          && isValidId(chatId)
-          && isValidChatSession(incoming(), userId)
-          && incoming().createdAt == request.time
-          && incoming().updatedAt == request.time
-          && existsAfter(/databases/$(database)/documents/users/$(userId));
-
-        allow update: if isVerifiedOwner(userId)
-          && isValidId(userId)
-          && isValidId(chatId)
-          && isValidChatSession(incoming(), userId)
-          && incoming().ownerId == existing().ownerId
-          && incoming().createdAt == existing().createdAt
-          && incoming().updatedAt == request.time
+        allow create: if isVerifiedOwner(uid)
+          && isNotDisabled()
+          && isValidId(uid)
+          && isValidKycDocument(incoming(), docKey)
+          && incoming().uploadedAt == request.time
           && (
-            incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt'])
-            || incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt'])
-          )
-          && exists(/databases/$(database)/documents/users/$(userId));
+            !exists(/databases/$(database)/documents/kycSubmissions/$(uid))
+            || get(/databases/$(database)/documents/kycSubmissions/$(uid)).data.status != 'approved'
+            || docKey == 'registrationCertPdf'
+          );
 
-        allow delete: if isVerifiedOwner(userId)
-          && isValidId(userId)
-          && isValidId(chatId)
-          && existing().ownerId == request.auth.uid;
+        allow update: if isVerifiedOwner(uid)
+          && isNotDisabled()
+          && isValidId(uid)
+          && isValidKycDocument(incoming(), docKey)
+          && incoming().uploadedAt == request.time
+          && (
+            !exists(/databases/$(database)/documents/kycSubmissions/$(uid))
+            || get(/databases/$(database)/documents/kycSubmissions/$(uid)).data.status != 'approved'
+            || docKey == 'registrationCertPdf'
+          );
 
-        // --- Subcollection: /users/{userId}/chats/{chatId}/messages/{messageId} ---
-        match /messages/{messageId} {
-          allow get: if isVerifiedOwner(userId)
-            && isValidId(userId)
-            && isValidId(chatId)
-            && isValidId(messageId)
-            && existing().ownerId == request.auth.uid;
-
-          allow list: if isVerifiedOwner(userId)
-            && existing().ownerId == request.auth.uid;
-
-          allow create: if isVerifiedOwner(userId)
-            && isValidId(userId)
-            && isValidId(chatId)
-            && isValidId(messageId)
-            && isValidChatMessage(incoming(), userId, chatId)
-            && incoming().createdAt == request.time
-            && getAfter(/databases/$(database)/documents/users/$(userId)/chats/$(chatId)).data.ownerId == request.auth.uid;
-
-          allow update: if false;
-
-          allow delete: if isVerifiedOwner(userId)
-            && isValidId(userId)
-            && isValidId(chatId)
-            && isValidId(messageId)
-            && existing().ownerId == request.auth.uid;
-        }
+        allow delete: if false;
       }
+    }
+
+    // --- Collection: /groups/{groupId} ---
+    match /groups/{groupId} {
+      allow get: if isValidId(groupId) && (
+        isAdmin()
+        || (isVerifiedUser() && existing().organizerId == request.auth.uid)
+        || (isVerifiedUser() && (existing().status == 'open' || existing().status == 'running'))
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/groups/$(groupId)/members/$(request.auth.uid)))
+      );
+
+      allow list: if isVerifiedUser() && (
+        isAdmin()
+        || existing().organizerId == request.auth.uid
+        || existing().status == 'open'
+        || existing().status == 'running'
+      );
+
+      // Group creation requires Organizer role AND approved KYC (admins exempt)
+      allow create: if isOrganizer()
+        && isKycApproved()
+        && isValidId(groupId)
+        && isValidGroup(incoming())
+        && incoming().organizerId == request.auth.uid
+        && incoming().status != 'suspended'
+        && incoming().createdAt == request.time;
+
+      allow update: if isValidId(groupId)
+        && isValidGroup(incoming())
+        && incoming().organizerId == existing().organizerId
+        && incoming().createdAt == existing().createdAt
+        && (
+          (
+            isGroupOrganizer(groupId)
+            && isKycApproved()
+            && incoming().status != 'suspended'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'organizerName', 'name', 'chitValue', 'totalMembers',
+              'durationMonths', 'monthlySubscription', 'commissionPercent',
+              'startDate', 'status'
+            ])
+          )
+          || (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'organizerName', 'name', 'chitValue', 'totalMembers',
+              'durationMonths', 'monthlySubscription', 'commissionPercent',
+              'startDate', 'status'
+            ])
+          )
+        );
+
+      allow delete: if isValidId(groupId) && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin());
+
+      // --- Subcollection: /groups/{groupId}/members/{memberId} ---
+      match /members/{memberId} {
+        allow get: if isValidId(groupId)
+          && isValidId(memberId)
+          && (
+            isAdmin()
+            || isGroupOrganizer(groupId)
+            || (isVerifiedOwner(memberId) && existing().userId == request.auth.uid)
+          );
+
+        allow list: if isVerifiedUser() && (
+          isAdmin()
+          || isGroupOrganizer(groupId)
+          || existing().userId == request.auth.uid
+        );
+
+        // Join request strictly requires approved KYC (admins exempt)
+        allow create: if isValidId(groupId)
+          && isValidId(memberId)
+          && isValidMembership(incoming(), memberId)
+          && incoming().joinedAt == request.time
+          && exists(/databases/$(database)/documents/groups/$(groupId))
+          && (
+            (
+              isVerifiedOwner(memberId)
+              && isKycApproved()
+              && incoming().status == 'pending'
+              && get(/databases/$(database)/documents/groups/$(groupId)).data.status == 'open'
+            )
+            || (isGroupOrganizer(groupId) && isKycApproved())
+            || isAdmin()
+          );
+
+        allow update: if isValidId(groupId)
+          && isValidId(memberId)
+          && isValidMembership(incoming(), memberId)
+          && incoming().userId == existing().userId
+          && incoming().joinedAt == existing().joinedAt
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'status']);
+
+        allow delete: if isValidId(groupId)
+          && isValidId(memberId)
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin());
+      }
+
+      // --- Subcollection: /groups/{groupId}/installments/{installmentId} ---
+      match /installments/{installmentId} {
+        allow get: if isValidId(groupId)
+          && isValidId(installmentId)
+          && (
+            isAdmin()
+            || isGroupOrganizer(groupId)
+            || (isVerifiedUser() && existing().userId == request.auth.uid)
+          );
+
+        allow list: if isVerifiedUser() && (
+          isAdmin()
+          || isGroupOrganizer(groupId)
+          || existing().userId == request.auth.uid
+        );
+
+        allow create: if isValidId(groupId)
+          && isValidId(installmentId)
+          && isValidInstallment(incoming())
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin());
+
+        allow update: if isValidId(groupId)
+          && isValidId(installmentId)
+          && isValidInstallment(incoming())
+          && incoming().userId == existing().userId
+          && incoming().month == existing().month
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['amountDue', 'amountPaid', 'status', 'paymentMode', 'note', 'paidAt']);
+
+        allow delete: if isValidId(groupId)
+          && isValidId(installmentId)
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin());
+      }
+
+      // --- Subcollection: /groups/{groupId}/auctions/{auctionMonth} ---
+      match /auctions/{auctionMonth} {
+        allow get: if isValidId(groupId)
+          && isValidId(auctionMonth)
+          && (
+            isAdmin()
+            || isGroupOrganizer(groupId)
+            || isActiveGroupMember(groupId)
+          );
+
+        allow list: if isAdmin()
+          || isGroupOrganizer(groupId)
+          || isActiveGroupMember(groupId);
+
+        allow create: if isValidId(groupId)
+          && isValidId(auctionMonth)
+          && isValidAuction(incoming())
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin());
+
+        allow update: if isValidId(groupId)
+          && isValidId(auctionMonth)
+          && isValidAuction(incoming())
+          && incoming().month == existing().month
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['winnerId', 'winnerName', 'bidAmount', 'discount', 'dividendPerMember', 'netPayout', 'date']);
+
+        allow delete: if isValidId(groupId)
+          && isValidId(auctionMonth)
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin());
+      }
+
+      // --- Subcollection: /groups/{groupId}/payouts/{payoutId} ---
+      match /payouts/{payoutId} {
+        allow get: if isValidId(groupId)
+          && isValidId(payoutId)
+          && (
+            isAdmin()
+            || isGroupOrganizer(groupId)
+            || (isVerifiedUser() && existing().userId == request.auth.uid)
+          );
+
+        allow list: if isVerifiedUser() && (
+          isAdmin()
+          || isGroupOrganizer(groupId)
+          || existing().userId == request.auth.uid
+        );
+
+        allow create: if isValidId(groupId)
+          && isValidId(payoutId)
+          && isValidPayout(incoming())
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin());
+
+        allow update: if isValidId(groupId)
+          && isValidId(payoutId)
+          && isValidPayout(incoming())
+          && incoming().userId == existing().userId
+          && incoming().month == existing().month
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['amount', 'status', 'paidAt']);
+
+        allow delete: if isValidId(groupId)
+          && isValidId(payoutId)
+          && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin());
+      }
+    }
+
+    // --- Collection: /organizerRequests/{uid} ---
+    match /organizerRequests/{uid} {
+      allow get: if isValidId(uid) && (
+        isAdmin()
+        || isVerifiedOwner(uid)
+      );
+
+      allow list: if isAdmin();
+
+      // Allowed when owner already has approved KYC OR is atomically submitting a combined organizer KYC
+      allow create: if isVerifiedOwner(uid)
+        && isNotDisabled()
+        && isValidId(uid)
+        && isValidOrganizerRequest(incoming(), uid)
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && (
+          isKycApproved()
+          || (
+            existsAfter(/databases/$(database)/documents/kycSubmissions/$(uid))
+            && getAfter(/databases/$(database)/documents/kycSubmissions/$(uid)).data.applyingAs == 'organizer'
+          )
+        );
+
+      allow update: if isValidId(uid)
+        && isValidOrganizerRequest(incoming(), uid)
+        && incoming().userId == existing().userId
+        && (
+          (
+            isAdmin()
+            && incoming().createdAt == existing().createdAt
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status'])
+            && (
+              incoming().status != 'approved'
+              || get(/databases/$(database)/documents/users/$(uid)).data.get('kycStatus', 'not_submitted') == 'approved'
+            )
+          )
+          || (
+            isVerifiedOwner(uid)
+            && isNotDisabled()
+            && existing().status != 'approved'
+            && incoming().status == 'pending'
+            && incoming().createdAt == request.time
+            && (
+              isKycApproved()
+              || (
+                existsAfter(/databases/$(database)/documents/kycSubmissions/$(uid))
+                && getAfter(/databases/$(database)/documents/kycSubmissions/$(uid)).data.applyingAs == 'organizer'
+              )
+            )
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // --- Collection: /chats/{chatId} ---
+    match /chats/{chatId} {
+      allow get: if isValidId(chatId) && (
+        isAdmin()
+        || (isVerifiedUser() && existing().userId == request.auth.uid)
+      );
+
+      allow list: if isVerifiedUser() && (
+        isAdmin()
+        || existing().userId == request.auth.uid
+      );
+
+      allow create: if isVerifiedUser()
+        && isNotDisabled()
+        && isValidId(chatId)
+        && isValidChatSession(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isNotDisabled()
+        && isValidId(chatId)
+        && isValidChatSession(incoming())
+        && existing().userId == request.auth.uid
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt'])
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(chatId)
+        && existing().userId == request.auth.uid;
+
+      // --- Subcollection: /chats/{chatId}/messages/{messageId} ---
+      match /messages/{messageId} {
+        allow get: if isValidId(chatId)
+          && isValidId(messageId)
+          && (isAdmin() || isChatOwner(chatId));
+
+        allow list: if isAdmin() || isChatOwner(chatId);
+
+        allow create: if isValidId(chatId)
+          && isValidId(messageId)
+          && isNotDisabled()
+          && isValidChatMessage(incoming())
+          && incoming().createdAt == request.time
+          && isChatOwnerAfter(chatId);
+
+        allow update: if false;
+
+        allow delete: if isValidId(chatId)
+          && isValidId(messageId)
+          && isChatOwner(chatId);
+      }
+    }
+
+    // --- Collection: /contactMessages/{messageId} ---
+    match /contactMessages/{messageId} {
+      allow create: if isValidId(messageId)
+        && isValidContactMessageCreate(incoming())
+        && incoming().createdAt == request.time;
+
+      allow get: if isValidId(messageId) && (
+        isAdmin()
+        || (isVerifiedUser() && existing().userId == request.auth.uid)
+      );
+
+      allow list: if isVerifiedUser() && (
+        isAdmin()
+        || existing().userId == request.auth.uid
+      );
+
+      allow update: if isAdmin()
+        && isValidId(messageId)
+        && isValidContactStatus(incoming().status)
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+
+      allow delete: if false;
+    }
+
+    // --- Document: /stats/summary ---
+    match /stats/summary {
+      allow get: if true;
+      allow list: if false;
+
+      allow create: if isAdmin()
+        && isValidStatsSummary(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && isValidStatsSummary(incoming())
+        && incoming().updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // --- Collection: /emailLogs/{eventKey} ---
+    // Server-generated transactional email logs written exclusively by Cloud Functions.
+    // No client writes allowed; admins can read.
+    match /emailLogs/{eventKey} {
+      allow get: if isValidId(eventKey) && isAdmin();
+      allow list: if isAdmin();
+      allow create, update, delete: if false;
     }
   }
 }

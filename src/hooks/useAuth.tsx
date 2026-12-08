@@ -8,19 +8,45 @@ import {
   type ReactNode,
 } from 'react';
 import {
+  GoogleAuthProvider,
   onAuthStateChanged,
   signInWithPopup,
   signOut as firebaseSignOut,
   type User,
 } from 'firebase/auth';
-import { auth, googleProvider, syncUserProfile } from '../lib/firebase';
+import { doc, onSnapshot } from 'firebase/firestore';
+import { mapUserDoc } from '../lib/dashboardApi';
+import {
+  auth,
+  clearGmailAccessToken as clearStoredGmailToken,
+  createGmailConsentProvider,
+  db,
+  getGmailAccessToken,
+  googleProvider,
+  handleFirestoreError,
+  OperationType,
+  setGmailAccessToken as storeGmailToken,
+  syncUserProfile,
+} from '../lib/firebase';
+import type { KycStatus, Role, UserProfile } from '../types/dashboard';
 
 export interface AuthContextValue {
   user: User | null;
+  userProfile: UserProfile | null;
+  role: Role;
+  kycStatus: KycStatus;
+  isKycApproved: boolean;
+  disabled: boolean;
+  loading: boolean;
   authReady: boolean;
   isSigningIn: boolean;
   authError: string | null;
-  signInWithGoogle: () => Promise<User | null>;
+  gmailAccessToken: string | null;
+  hasGmailAccess: boolean;
+  signIn: () => Promise<{ user: User; role: Role } | null>;
+  signInWithGoogle: () => Promise<{ user: User; role: Role } | null>;
+  connectGmail: () => Promise<string | null>;
+  clearGmailAccessToken: () => void;
   signOut: () => Promise<void>;
   clearAuthError: () => void;
 }
@@ -52,34 +78,99 @@ function mapFirebaseAuthError(error: unknown): string {
   }
 }
 
+/**
+ * Provides Firebase Auth user state plus real-time Firestore role/profile synchronization
+ * and in-memory Google Workspace Gmail OAuth token management.
+ * Note: The first admin is set manually in the Firebase console by editing users/{uid}.role to "admin".
+ */
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [profileReady, setProfileReady] = useState(false);
   const [isSigningIn, setIsSigningIn] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [gmailAccessToken, setGmailAccessTokenState] = useState<string | null>(() =>
+    getGmailAccessToken()
+  );
+
+  const updateGmailToken = useCallback((token: string | null) => {
+    storeGmailToken(token);
+    setGmailAccessTokenState(getGmailAccessToken());
+  }, []);
+
+  const clearGmailAccessToken = useCallback(() => {
+    clearStoredGmailToken();
+    setGmailAccessTokenState(null);
+  }, []);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
       setUser(nextUser);
       setAuthReady(true);
 
-      if (nextUser) {
-        void syncUserProfile(nextUser).catch((err) => {
-          console.error('Profile sync failed:', err);
-        });
+      if (!nextUser) {
+        setUserProfile(null);
+        setProfileReady(true);
+        clearStoredGmailToken();
+        setGmailAccessTokenState(null);
+        return;
       }
+
+      setProfileReady(false);
+      void syncUserProfile(nextUser, false).catch((err) => {
+        console.error('Profile sync failed:', err);
+      });
     });
 
     return unsubscribe;
   }, []);
 
-  const signInWithGoogle = useCallback(async (): Promise<User | null> => {
+  // Real-time listener on users/{uid} so role changes and disable flags take effect immediately
+  const uid = user?.uid ?? null;
+  useEffect(() => {
+    if (!authReady || !uid) {
+      return;
+    }
+
+    const userDocRef = doc(db, 'users', uid);
+    const unsubscribe = onSnapshot(
+      userDocRef,
+      (snapshot) => {
+        if (snapshot.exists()) {
+          setUserProfile(mapUserDoc(snapshot.id, snapshot.data()));
+        } else {
+          setUserProfile(null);
+        }
+        setProfileReady(true);
+      },
+      (error) => {
+        setProfileReady(true);
+        try {
+          handleFirestoreError(error, OperationType.GET, `users/${uid}`);
+        } catch (err) {
+          console.error('Failed to watch user profile:', err);
+        }
+      }
+    );
+
+    return unsubscribe;
+  }, [authReady, uid]);
+
+  const signInWithGoogle = useCallback(async (): Promise<{
+    user: User;
+    role: Role;
+  } | null> => {
     setAuthError(null);
     setIsSigningIn(true);
     try {
       const credential = await signInWithPopup(auth, googleProvider);
-      await syncUserProfile(credential.user);
-      return credential.user;
+      const oauthCred = GoogleAuthProvider.credentialFromResult(credential);
+      if (oauthCred?.accessToken) {
+        updateGmailToken(oauthCred.accessToken);
+      }
+      const resolvedRole = await syncUserProfile(credential.user, true);
+      return { user: credential.user, role: resolvedRole };
     } catch (error) {
       const friendly = mapFirebaseAuthError(error);
       if (friendly) {
@@ -89,28 +180,85 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setIsSigningIn(false);
     }
-  }, []);
+  }, [updateGmailToken]);
+
+  const connectGmail = useCallback(async (): Promise<string | null> => {
+    setAuthError(null);
+    setIsSigningIn(true);
+    try {
+      const provider = createGmailConsentProvider(auth.currentUser?.email);
+      const credential = await signInWithPopup(auth, provider);
+      const oauthCred = GoogleAuthProvider.credentialFromResult(credential);
+      const token = oauthCred?.accessToken ?? null;
+      updateGmailToken(token);
+      await syncUserProfile(credential.user, true);
+      return token;
+    } catch (error) {
+      const friendly = mapFirebaseAuthError(error);
+      if (friendly) {
+        setAuthError(friendly);
+      }
+      return null;
+    } finally {
+      setIsSigningIn(false);
+    }
+  }, [updateGmailToken]);
 
   const signOut = useCallback(async (): Promise<void> => {
     setAuthError(null);
+    clearGmailAccessToken();
     await firebaseSignOut(auth);
-  }, []);
+  }, [clearGmailAccessToken]);
 
   const clearAuthError = useCallback(() => {
     setAuthError(null);
   }, []);
 
+  const role: Role = userProfile?.role ?? 'member';
+  const kycStatus: KycStatus = userProfile?.kycStatus ?? 'not_submitted';
+  const isKycApproved = role === 'admin' || kycStatus === 'approved';
+  const disabled = userProfile?.disabled === true;
+  const loading = !authReady || (Boolean(user) && !profileReady) || isSigningIn;
+
   const value = useMemo<AuthContextValue>(
     () => ({
       user,
+      userProfile,
+      role,
+      kycStatus,
+      isKycApproved,
+      disabled,
+      loading,
       authReady,
       isSigningIn,
       authError,
+      gmailAccessToken,
+      hasGmailAccess: Boolean(gmailAccessToken),
+      signIn: signInWithGoogle,
       signInWithGoogle,
+      connectGmail,
+      clearGmailAccessToken,
       signOut,
       clearAuthError,
     }),
-    [user, authReady, isSigningIn, authError, signInWithGoogle, signOut, clearAuthError]
+    [
+      user,
+      userProfile,
+      role,
+      kycStatus,
+      isKycApproved,
+      disabled,
+      loading,
+      authReady,
+      isSigningIn,
+      authError,
+      gmailAccessToken,
+      signInWithGoogle,
+      connectGmail,
+      clearGmailAccessToken,
+      signOut,
+      clearAuthError,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

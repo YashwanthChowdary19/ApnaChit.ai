@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, LogOut, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CheckCircle2, LayoutDashboard, LogOut, ShieldCheck } from 'lucide-react';
 import { BrandMark } from '../components/BrandMark';
 import { Button, getButtonClassName } from '../components/Button';
 import { Card } from '../components/Card';
@@ -7,6 +7,7 @@ import { ErrorState } from '../components/ErrorState';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
 import { Skeleton } from '../components/Skeleton';
 import { useAuth } from '../hooks/useAuth';
+import { getDashboardPathForRole } from '../lib/firebase';
 
 export interface AuthPageProps {
   mode: 'signin' | 'signup';
@@ -16,14 +17,15 @@ export interface AuthPageProps {
  * Real Google Sign-In and Sign-Up page powered by Firebase Authentication.
  */
 export function AuthPage({ mode }: AuthPageProps) {
-  const { user, authReady, authError, clearAuthError, signOut } = useAuth();
+  const { user, role, authReady, authError, clearAuthError, signOut } = useAuth();
   const navigate = useNavigate();
 
+  const dashboardPath = getDashboardPathForRole(role);
   const isSignUp = mode === 'signup';
   const heading = isSignUp ? 'Create your ApnaChit account' : 'Sign in to ApnaChit';
   const subtitle = isSignUp
-    ? 'Use your Google account to create your ApnaChit profile and sync your Chit Fund Assistant conversations across sessions.'
-    : 'Sign in with your Google account to access your saved Chit Fund Assistant conversations and account profile.';
+    ? 'Use your Google account to create your ApnaChit profile, access your dashboard, and sync your Chit Fund Assistant conversations.'
+    : 'Sign in with your Google account to access your ApnaChit dashboard and saved Chit Fund Assistant conversations.';
 
   const userInitials = (user?.displayName || user?.email || 'A')
     .split(/\s+/)
@@ -76,24 +78,35 @@ export function AuthPage({ mode }: AuthPageProps) {
             <p className="mt-1 text-sm text-slate-600">{user.email}</p>
 
             <p className="mt-4 text-sm text-slate-600 leading-relaxed">
-              Your Chit Fund Assistant conversations are synced securely to your
+              Your dashboard and Chit Fund Assistant conversations are synced securely to your
               account.
             </p>
 
             <div className="mt-7 flex flex-col gap-3">
               <Link
-                to="/assistant"
+                to={dashboardPath}
                 className={getButtonClassName({
                   variant: 'primary',
                   size: 'lg',
                   fullWidth: true,
                 })}
               >
-                <span>Open Chit Fund Assistant</span>
+                <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Open my dashboard</span>
                 <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
               </Link>
+              <Link
+                to="/assistant"
+                className={getButtonClassName({
+                  variant: 'secondary',
+                  size: 'md',
+                  fullWidth: true,
+                })}
+              >
+                <span>Open Chit Fund Assistant</span>
+              </Link>
               <Button
-                variant="secondary"
+                variant="ghost"
                 size="md"
                 fullWidth
                 leftIcon={<LogOut className="h-4 w-4" />}
@@ -137,7 +150,9 @@ export function AuthPage({ mode }: AuthPageProps) {
               <GoogleSignInButton
                 fullWidth
                 size="lg"
-                onSuccess={() => navigate('/assistant')}
+                onSuccess={({ role: nextRole }) =>
+                  navigate(getDashboardPathForRole(nextRole))
+                }
               />
             </div>
 

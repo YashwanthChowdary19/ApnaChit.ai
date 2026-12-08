@@ -1,13 +1,47 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom';
+import { getButtonClassName } from './components/Button';
+import { Card } from './components/Card';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
+import { RoleGuard } from './components/RoleGuard';
+import { ToastProvider } from './components/Toast';
 import { AuthProvider } from './hooks/useAuth';
+import { AdminAssistantActivityPage } from './pages/admin/AdminAssistantActivityPage';
+import { AdminContactMessagesPage } from './pages/admin/AdminContactMessagesPage';
+import { AdminEmailsPage } from './pages/admin/AdminEmailsPage';
+import { AdminGroupsPage } from './pages/admin/AdminGroupsPage';
+import { AdminKycPage } from './pages/admin/AdminKycPage';
+import { AdminLayout } from './pages/admin/AdminLayout';
+import { AdminOrganizerRequestsPage } from './pages/admin/AdminOrganizerRequestsPage';
+import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
+import { AdminSiteStatsPage } from './pages/admin/AdminSiteStatsPage';
+import { AdminUsersPage } from './pages/admin/AdminUsersPage';
 import { AssistantPage } from './pages/AssistantPage';
 import { AuthPage } from './pages/AuthPage';
+import { BecomeOrganizerPage } from './pages/BecomeOrganizerPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
+import { ContactPage } from './pages/ContactPage';
+import { GmailPage } from './pages/GmailPage';
 import { HomePage } from './pages/HomePage';
+import { KycPage } from './pages/KycPage';
+import { MemberBrowseGroupsPage } from './pages/member/MemberBrowseGroupsPage';
+import { MemberGroupDetailPage } from './pages/member/MemberGroupDetailPage';
+import { MemberLayout } from './pages/member/MemberLayout';
+import { MemberMyGroupsPage } from './pages/member/MemberMyGroupsPage';
+import { MemberOverviewPage } from './pages/member/MemberOverviewPage';
+import { MemberPaymentsPage } from './pages/member/MemberPaymentsPage';
+import { MemberPayoutsPage } from './pages/member/MemberPayoutsPage';
+import { MemberProfilePage } from './pages/member/MemberProfilePage';
+import { OrganizerAuctionsPage } from './pages/organizer/OrganizerAuctionsPage';
+import { OrganizerCollectionsPage } from './pages/organizer/OrganizerCollectionsPage';
+import { OrganizerGroupDetailPage } from './pages/organizer/OrganizerGroupDetailPage';
+import { OrganizerGroupsPage } from './pages/organizer/OrganizerGroupsPage';
+import { OrganizerJoinRequestsPage } from './pages/organizer/OrganizerJoinRequestsPage';
+import { OrganizerLayout } from './pages/organizer/OrganizerLayout';
+import { OrganizerOverviewPage } from './pages/organizer/OrganizerOverviewPage';
+import { OrganizerPayoutsPage } from './pages/organizer/OrganizerPayoutsPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -17,9 +51,146 @@ function ScrollToTop() {
   return null;
 }
 
+function DashboardNotFound({ backTo, label }: { backTo: string; label: string }) {
+  return (
+    <Card padding="lg" className="max-w-md mx-auto text-center">
+      <h2 className="font-display text-lg font-semibold text-slate-950">
+        Page not found
+      </h2>
+      <p className="mt-1.5 text-sm text-slate-600">
+        The dashboard section you requested does not exist.
+      </p>
+      <div className="mt-5">
+        <Link
+          to={backTo}
+          className={getButtonClassName({ variant: 'primary', size: 'sm' })}
+        >
+          Back to {label}
+        </Link>
+      </div>
+    </Card>
+  );
+}
+
 function AppShell() {
   const location = useLocation();
   const isAssistantRoute = location.pathname === '/assistant';
+  const isDashboardRoute =
+    location.pathname.startsWith('/member') ||
+    location.pathname.startsWith('/organizer') ||
+    location.pathname.startsWith('/admin') ||
+    location.pathname === '/kyc' ||
+    location.pathname === '/become-organizer';
+
+  if (isDashboardRoute) {
+    return (
+      <>
+        <ScrollToTop />
+        <Routes>
+          <Route
+            path="/member"
+            element={
+              <RoleGuard
+                allowedRoles={['member', 'organizer', 'admin']}
+                requiredLabel="Member Dashboard"
+              >
+                <MemberLayout />
+              </RoleGuard>
+            }
+          >
+            <Route index element={<MemberOverviewPage />} />
+            <Route path="groups" element={<MemberMyGroupsPage />} />
+            <Route path="groups/:groupId" element={<MemberGroupDetailPage />} />
+            <Route path="browse" element={<MemberBrowseGroupsPage />} />
+            <Route path="payments" element={<MemberPaymentsPage />} />
+            <Route path="payouts" element={<MemberPayoutsPage />} />
+            <Route path="gmail" element={<GmailPage />} />
+            <Route path="profile" element={<MemberProfilePage />} />
+            <Route
+              path="*"
+              element={<DashboardNotFound backTo="/member" label="Member Overview" />}
+            />
+          </Route>
+
+          <Route
+            path="/organizer"
+            element={
+              <RoleGuard
+                allowedRoles={['organizer', 'admin']}
+                requiredLabel="Organizer Dashboard"
+              >
+                <OrganizerLayout />
+              </RoleGuard>
+            }
+          >
+            <Route index element={<OrganizerOverviewPage />} />
+            <Route path="groups" element={<OrganizerGroupsPage />} />
+            <Route path="groups/:groupId" element={<OrganizerGroupDetailPage />} />
+            <Route path="requests" element={<OrganizerJoinRequestsPage />} />
+            <Route path="collections" element={<OrganizerCollectionsPage />} />
+            <Route path="auctions" element={<OrganizerAuctionsPage />} />
+            <Route path="payouts" element={<OrganizerPayoutsPage />} />
+            <Route path="gmail" element={<GmailPage />} />
+            <Route
+              path="*"
+              element={
+                <DashboardNotFound backTo="/organizer" label="Organizer Overview" />
+              }
+            />
+          </Route>
+
+          <Route
+            path="/kyc"
+            element={
+              <RoleGuard
+                allowedRoles={['member', 'organizer', 'admin']}
+                requiredLabel="KYC Verification"
+              >
+                <KycPage />
+              </RoleGuard>
+            }
+          />
+
+          <Route
+            path="/become-organizer"
+            element={
+              <RoleGuard
+                allowedRoles={['member', 'organizer', 'admin']}
+                requiredLabel="Organizer Application"
+              >
+                <BecomeOrganizerPage />
+              </RoleGuard>
+            }
+          />
+
+          <Route
+            path="/admin"
+            element={
+              <RoleGuard allowedRoles={['admin']} requiredLabel="Admin Console">
+                <AdminLayout />
+              </RoleGuard>
+            }
+          >
+            <Route index element={<AdminOverviewPage />} />
+            <Route path="users" element={<AdminUsersPage />} />
+            <Route path="kyc" element={<AdminKycPage />} />
+            <Route path="organizer-requests" element={<AdminOrganizerRequestsPage />} />
+            <Route path="requests" element={<AdminOrganizerRequestsPage />} />
+            <Route path="groups" element={<AdminGroupsPage />} />
+            <Route path="contact" element={<AdminContactMessagesPage />} />
+            <Route path="emails" element={<AdminEmailsPage />} />
+            <Route path="gmail" element={<GmailPage />} />
+            <Route path="assistant" element={<AdminAssistantActivityPage />} />
+            <Route path="stats" element={<AdminSiteStatsPage />} />
+            <Route
+              path="*"
+              element={<DashboardNotFound backTo="/admin" label="Admin Overview" />}
+            />
+          </Route>
+        </Routes>
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-surface-canvas text-slate-900">
@@ -38,15 +209,7 @@ function AppShell() {
               />
             }
           />
-          <Route
-            path="/contact"
-            element={
-              <ComingSoonPage
-                title="Contact Us"
-                description="Support channels and inquiry forms for group organizers and members are currently in progress."
-              />
-            }
-          />
+          <Route path="/contact" element={<ContactPage />} />
           <Route path="/signin" element={<AuthPage mode="signin" />} />
           <Route path="/signup" element={<AuthPage mode="signup" />} />
           <Route
@@ -69,9 +232,11 @@ export default function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <BrowserRouter>
-          <AppShell />
-        </BrowserRouter>
+        <ToastProvider>
+          <BrowserRouter>
+            <AppShell />
+          </BrowserRouter>
+        </ToastProvider>
       </AuthProvider>
     </ErrorBoundary>
   );

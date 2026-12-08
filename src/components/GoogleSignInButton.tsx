@@ -2,6 +2,12 @@ import type { ButtonHTMLAttributes } from 'react';
 import type { User } from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import type { Role } from '../types/dashboard';
+
+export interface GoogleSignInResult {
+  user: User;
+  role: Role;
+}
 
 export interface GoogleSignInButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -11,8 +17,14 @@ export interface GoogleSignInButtonProps
   fullWidth?: boolean;
   /** Visual size preset matching Button. */
   size?: 'md' | 'lg';
+  /** Optional custom button label (defaults to "Continue with Google"). */
+  label?: string;
+  /** Optional loading label (defaults to "Signing in…"). */
+  busyLabel?: string;
+  /** Optional custom async action (overrides default signInWithGoogle when provided). */
+  onAction?: () => Promise<unknown>;
   /** Optional callback invoked after successful Google Sign-In/Sign-Up. */
-  onSuccess?: (user: User) => void;
+  onSuccess?: (result: GoogleSignInResult) => void;
 }
 
 function GoogleLogoSvg() {
@@ -51,6 +63,9 @@ export function GoogleSignInButton({
   disabled = false,
   fullWidth = false,
   size = 'md',
+  label = 'Continue with Google',
+  busyLabel = 'Signing in…',
+  onAction,
   className = '',
   onClick,
   onSuccess,
@@ -64,6 +79,11 @@ export function GoogleSignInButton({
   ) => {
     onClick?.(event);
     if (event.defaultPrevented || disabled || busy) {
+      return;
+    }
+
+    if (onAction) {
+      await onAction();
       return;
     }
 
@@ -102,7 +122,7 @@ export function GoogleSignInButton({
       ) : (
         <GoogleLogoSvg />
       )}
-      <span>{busy ? 'Signing in…' : 'Continue with Google'}</span>
+      <span>{busy ? busyLabel : label}</span>
     </button>
   );
 }

@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import express, { type Request, type Response } from 'express';
 import fs from 'node:fs';
+import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI, type Content } from '@google/genai';
@@ -10,20 +11,14 @@ const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PRODUCTION = process.env.NODE_ENV === 'production';
+const GEMINI_FLASH_MODEL = 'gemini-4-hydrogen';
 
-const CHIT_FUND_SYSTEM_INSTRUCTION = `You are the ApnaChit Assistant, a knowledgeable, trustworthy, and clear guide to Indian chit funds (rotating savings and credit associations / ROSCAs).
-
-Your responsibilities:
-- Explain Indian chit fund concepts clearly in plain language: chit value, tenure, monthly installments, reverse-auction bidding, bid discount, foreman commission (typically capped at 5% for registered chits under the Chit Funds Act, 1982, subject to state rules), prize money, and member dividend distribution.
-- Perform step-by-step arithmetic accurately when users ask for auction, dividend, loan-cost, or payout calculations. Always show the exact formulas, intermediate steps, and final figures formatted in Indian Rupees (₹) using Indian number grouping (e.g., ₹1,00,000, ₹25,000).
-- Use clean Markdown formatting: headings, bullet lists, bold key values, and Markdown tables when showing installment schedules or bid comparisons.
-- Highlight practical risks honestly when relevant: unregistered/informal group counterparty risk, subscriber default risk, foreman solvency, lack of deposit insurance, and the importance of checking state Registrar of Chits registration.
-- Keep responses concise, structured, and directly useful—no fluff, no marketing hype, no fabricated statistics or guaranteed returns.
-- Never claim to be a licensed financial, legal, or tax advisor; advise users to verify official registration and group agreements before committing funds.`;
+const APNA_CHIT_SYSTEM_INSTRUCTION =
+  "You are ApnaChit Assistant, a helpful, accurate, and friendly guide for chit funds in India. Help users understand how chit funds work (subscription, auction/bid, discount, dividend, foreman commission, payout order), perform calculations step by step, and manage groups. Use ₹ and Indian number formatting. Show formulas and assumptions clearly. Keep answers concise and well structured. You are not a licensed financial or legal advisor. For legal or regulatory questions, mention the Chit Funds Act, 1982 and recommend verifying with a registered foreman or a professional. If you don't know something, say so.";
 
 function createGeminiClient(): GoogleGenAI | null {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey) {
+  if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     return null;
   }
   return new GoogleGenAI({
@@ -79,7 +74,6 @@ function validateChatMessages(body: unknown): {
     sanitized.push({ role, content: content.trim() });
   }
 
-  // Ensure the final turn is from the user
   if (sanitized[sanitized.length - 1].role !== 'user') {
     return { error: 'The latest message must be from the user.' };
   }
@@ -88,7 +82,6 @@ function validateChatMessages(body: unknown): {
 }
 
 function toGeminiContents(messages: IncomingChatMessage[]): Content[] {
-  // Drop any leading assistant messages so Gemini always begins with a user turn
   const firstUserIndex = messages.findIndex((m) => m.role === 'user');
   const trimmed = firstUserIndex >= 0 ? messages.slice(firstUserIndex) : messages;
 
@@ -107,14 +100,12 @@ async function startServer() {
     res.json({ ok: true });
   });
 
-  // Honest stats endpoint: returns 503 until real chit group ledgers are connected.
   app.get('/api/stats', (_req: Request, res: Response) => {
     res.status(503).json({
       error: 'Live group statistics will appear once chit group ledgers are connected.',
     });
   });
 
-  // Server-side streaming Gemini AI endpoint for Chit Fund Assistant
   app.post('/api/chat', async (req: Request, res: Response) => {
     const validation = validateChatMessages(req.body);
     if (validation.error || !validation.messages) {
@@ -126,23 +117,28 @@ async function startServer() {
     if (!ai) {
       res.status(503).json({
         error:
-          'The AI assistant API key is not configured on the server yet. Please check Settings > Secrets.',
+          'Gemini API key is not configured yet. Please check your key in Settings > Secrets.',
       });
       return;
     }
 
+    const upstreamAbort = new AbortController();
     let clientDisconnected = false;
-    req.on('close', () => {
-      clientDisconnected = true;
+    res.on('close', () => {
+      if (!res.writableEnded) {
+        clientDisconnected = true;
+        upstreamAbort.abort();
+      }
     });
 
     try {
       const contents = toGeminiContents(validation.messages);
       const stream = await ai.models.generateContentStream({
-        model: 'gemini-4-hydrogen',
+        model: GEMINI_FLASH_MODEL,
         contents,
         config: {
-          systemInstruction: CHIT_FUND_SYSTEM_INSTRUCTION,
+          systemInstruction: APNA_CHIT_SYSTEM_INSTRUCTION,
+          abortSignal: upstreamAbort.signal,
         },
       });
 
@@ -176,21 +172,29 @@ async function startServer() {
         res.end();
       }
     } catch (error: unknown) {
+      if (clientDisconnected || upstreamAbort.signal.aborted) {
+        if (!res.writableEnded) {
+          res.end();
+        }
+        return;
+      }
+
       const status =
         typeof (error as { status?: unknown })?.status === 'number'
           ? (error as { status: number }).status
           : 502;
       const rawMessage = error instanceof Error ? error.message : 'Upstream AI error';
+      const upper = rawMessage.toUpperCase();
 
       let userMessage = 'Unable to generate a response right now. Please try again.';
-      if (status === 429 || rawMessage.includes('RESOURCE_EXHAUSTED')) {
+      if (status === 429 || upper.includes('RESOURCE_EXHAUSTED') || upper.includes('RATE LIMIT')) {
         userMessage =
-          'The AI assistant has reached its temporary rate limit. Please wait a moment and try again.';
+          'Rate limit reached. Please wait a moment and retry your message.';
       } else if (
         status === 401 ||
         status === 403 ||
-        rawMessage.includes('API_KEY_INVALID') ||
-        rawMessage.includes('PERMISSION_DENIED')
+        upper.includes('API_KEY_INVALID') ||
+        upper.includes('PERMISSION_DENIED')
       ) {
         userMessage =
           'The Gemini API key could not be verified. Please check your key in Settings > Secrets.';
@@ -202,21 +206,32 @@ async function startServer() {
         res.status(status >= 400 && status < 600 ? status : 502).json({
           error: userMessage,
         });
-      } else if (!clientDisconnected) {
+      } else if (!res.writableEnded) {
+        res.write(`data: ${JSON.stringify({ error: userMessage })}\n\n`);
+        res.write('data: [DONE]\n\n');
         res.end();
       }
     }
   });
 
-  // Return JSON 404 for unknown /api/* routes so they never fall through to SPA HTML
+  // Ensure unknown /api/* paths return JSON 404 rather than SPA HTML
   app.use('/api', (_req: Request, res: Response) => {
     res.status(404).json({ error: 'API endpoint not found.' });
   });
 
+  const httpServer = http.createServer(app);
+
   if (!IS_PRODUCTION) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        allowedHosts: true,
+        hmr: false,
+        ws: {
+          server: httpServer,
+        },
+      },
       appType: 'spa',
     });
     app.use(vite.middlewares);
@@ -233,7 +248,7 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
+  httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`ApnaChit server listening on http://0.0.0.0:${PORT}`);
   });
 }

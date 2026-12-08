@@ -1,23 +1,26 @@
-# ApnaChit Firestore Security Specification
+# ApnaChit Security Specification (Role-Based Dashboards + Mandatory KYC)
 
-## Data Invariants
+## 1. Data & Access Invariants
+1. **Self-Approval Ban**: No non-admin user may ever set `users/{uid}.kycStatus = "approved"` or `kycSubmissions/{uid}.status = "approved"`. Only an admin can approve/reject KYC or request more info.
+2. **KYC-Gated Financial & Group Writes**: Creating a group (`groups/{groupId}`), requesting to join a group (`groups/{groupId}/members/{uid}`), recording installments (`groups/{groupId}/installments/{id}`), recording auctions (`groups/{groupId}/auctions/{month}`), and recording payouts (`groups/{groupId}/payouts/{id}`) all require `get(users/{request.auth.uid}).kycStatus == "approved"`. Admins are exempt.
+3. **Strict PII Isolation**: `users/{uid}`, `kycSubmissions/{uid}`, and `kycSubmissions/{uid}/documents/{docKey}` are readable strictly by the owning verified user or an admin. No blanket list or cross-user read is allowed.
+4. **Organizer Request Integrity**: An organizer request (`organizerRequests/{uid}`) can only be created by the verified owner if they already have `kycStatus == "approved"` OR are atomically submitting a combined organizer KYC (`kycSubmissions/{uid}` with `applyingAs == "organizer"` and `status == "pending"`). Approving an organizer request requires admin privileges and requires the applicant's KYC to already be approved.
+5. **Document & Array Boundaries**: Every string and array in `kycSubmissions/{uid}` and `kycSubmissions/{uid}/documents/{docKey}` enforces explicit size limits, strict allowlists (`docKey`, `mimeType`, `applyingAs`, `status`), and pattern validation (`PAN`, `Aadhaar`, `IFSC`, `pincode`).
 
-1. **Private PII Isolation**: A `/users/{userId}` document contains PII (`email`, `displayName`, `photoURL`) and may only be read (`get`), created, or updated by the verified authenticated owner (`request.auth.uid == userId && request.auth.token.email_verified == true`). Blanket `list` on `/users` is forbidden.
-2. **Relational Ownership (Master Gate)**: Every `/users/{userId}/chats/{chatId}` document requires the parent `/users/{userId}` document to exist and `ownerId == request.auth.uid`. Every `/users/{userId}/chats/{chatId}/messages/{messageId}` document requires the parent chat document to exist and belong to `request.auth.uid`.
-3. **Strict Schema & Size Boundaries**: No extra/ghost fields are accepted on `create` or `update`. Every string field enforces exact `maxLength` bounds synced with `firebase-blueprint.json`. Document IDs match `^[a-zA-Z0-9_\-]+$` (<= 128 chars).
-4. **Immutability & Temporal Integrity**: `uid`, `ownerId`, `chatId`, and `createdAt` cannot be modified after creation. `createdAt` (on create) and `updatedAt` (on create/update) must equal `request.time`.
+## 2. Adversarial "Dirty Dozen" Payloads (All Must Return `PERMISSION_DENIED`)
+1. **Self-approve KYC on user profile**: Non-admin updates `users/{uid}` with `{ kycStatus: "approved" }`.
+2. **Self-approve KYC submission**: Non-admin creates/updates `kycSubmissions/{uid}` with `{ status: "approved" }`.
+3. **Join group without approved KYC**: Member with `kycStatus: "pending"` or `"not_submitted"` creates `groups/{gid}/members/{uid}`.
+4. **Create group without approved KYC**: Organizer with `kycStatus: "not_submitted"` creates `groups/{gid}`.
+5. **Record installment without approved KYC**: Organizer with `kycStatus: "needs_more_info"` writes `groups/{gid}/installments/{id}`.
+6. **Record payout without approved KYC**: Organizer with `kycStatus: "pending"` writes `groups/{gid}/payouts/{id}`.
+7. **Cross-user KYC PII read**: Member A attempts `get` on `kycSubmissions/{memberB}` or `kycSubmissions/{memberB}/documents/aadhaarPdf`.
+8. **Invalid PAN / Aadhaar format injection**: User submits `kycSubmissions/{uid}` with `panNumber: "INVALID"` or `aadhaarNumber: "000011112222"`.
+9. **Unauthorized document MIME type**: User writes `kycSubmissions/{uid}/documents/aadhaarPdf` with `mimeType: "text/html"`.
+10. **Shadow field injection on KYC**: User writes `kycSubmissions/{uid}` including `{ isVerified: true }`.
+11. **Role self-escalation**: Member updates `users/{uid}` with `{ role: "organizer" }` or `{ role: "admin" }`.
+12. **Unverified email write**: Caller with `email_verified: false` attempts to create `kycSubmissions/{uid}` or `groups/{gid}`.
+13. **Client write to emailLogs**: Any authenticated user (including an admin) attempts `create`, `update`, or `delete` on `emailLogs/{eventKey}` from the client SDK -> must return `PERMISSION_DENIED`.
+14. **Non-admin read of emailLogs**: Non-admin user attempts `get` or `list` on `emailLogs` -> must return `PERMISSION_DENIED`.
+15. **Invalid emailNotifications type**: Owner updates `users/{uid}` with `{ emailNotifications: "yes" }` -> must return `PERMISSION_DENIED` (boolean only).
 
-## The "Dirty Dozen" Adversarial Payloads (All Must Yield PERMISSION_DENIED)
-
-1. **Unauthenticated Profile Read**: `GET /users/user_1` with `auth == null`.
-2. **Cross-User PII Read**: `GET /users/victim_1` authenticated as `attacker_2` (`email_verified: true`).
-3. **Unverified Email Spoof**: `CREATE /users/user_1` authenticated as `user_1` with `email_verified: false`.
-4. **Shadow/Ghost Field Injection (Privilege Escalation)**: `CREATE /users/user_1` with `{ uid: "user_1", displayName: "A", email: "a@b.com", photoURL: "", createdAt: SERVER_TIME, updatedAt: SERVER_TIME, role: "admin" }`.
-5. **Identity Spoofing on Chat Create**: `CREATE /users/user_1/chats/chat_1` with `{ ownerId: "victim_2", title: "Hi", createdAt: SERVER_TIME, updatedAt: SERVER_TIME }`.
-6. **Orphaned Chat Without Parent User**: `CREATE /users/user_1/chats/chat_1` when `/users/user_1` does not exist.
-7. **Immutable Field Tampering (`createdAt`)**: `UPDATE /users/user_1` modifying `createdAt` or `uid`.
-8. **Client-Forged Timestamp**: `CREATE /users/user_1/chats/chat_1` with `createdAt: "2020-01-01T00:00:00Z"` instead of `request.time`.
-9. **ID Poisoning (Resource Exhaustion)**: `CREATE /users/user_1/chats/<200-char-invalid-id!@#>` with disallowed characters/length.
-10. **Value Poisoning on Update**: `UPDATE /users/user_1/chats/chat_1` setting `title: 12345` or a 500-character string (> 120 maxLength).
-11. **Invalid Role Enum in Message**: `CREATE /users/user_1/chats/chat_1/messages/msg_1` with `role: "system"`.
-12. **User Collection Scraping (`list`)**: `LIST /users` as any signed-in user.

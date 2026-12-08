@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, LogOut, Menu, User, X } from 'lucide-react';
+import { ChevronDown, LayoutDashboard, LogOut, Menu, User, X } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
+import { getDashboardPathForRole } from '../lib/firebase';
 import { BrandMark } from './BrandMark';
 import { getButtonClassName } from './Button';
 
@@ -17,11 +18,13 @@ const BASE_NAV_ITEMS = [
  * accessible mobile drawer, and skip-to-content link.
  */
 export function Navbar() {
-  const { user, authReady, signOut } = useAuth();
+  const { user, role, authReady, signOut } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
   const location = useLocation();
+
+  const dashboardPath = getDashboardPathForRole(role);
 
   const navItems = user
     ? BASE_NAV_ITEMS
@@ -160,9 +163,17 @@ export function Navbar() {
                       <p className="text-xs text-slate-500 truncate">{user.email}</p>
                     </div>
                     <Link
+                      to={dashboardPath}
+                      role="menuitem"
+                      className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-brand-800 hover:bg-brand-50 transition-colors"
+                    >
+                      <LayoutDashboard className="h-4 w-4 text-brand-700" aria-hidden="true" />
+                      <span>Dashboard</span>
+                    </Link>
+                    <Link
                       to="/signin"
                       role="menuitem"
-                      className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors"
+                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors"
                     >
                       <User className="h-4 w-4 text-slate-500" aria-hidden="true" />
                       <span>Account</span>
@@ -241,6 +252,17 @@ export function Navbar() {
               <div className="pt-3 mt-2 border-t border-slate-100">
                 {authReady && user ? (
                   <div className="space-y-2">
+                    <Link
+                      to={dashboardPath}
+                      className={getButtonClassName({
+                        variant: 'primary',
+                        size: 'md',
+                        fullWidth: true,
+                      })}
+                    >
+                      <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
+                      <span>Dashboard</span>
+                    </Link>
                     <Link
                       to="/signin"
                       className="flex items-center gap-3 rounded-xl bg-surface-subtle border border-slate-200 px-3.5 py-2.5"

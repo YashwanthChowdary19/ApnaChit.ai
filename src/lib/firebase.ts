@@ -18,17 +18,85 @@ import {
   where,
   writeBatch,
 } from 'firebase/firestore';
+import { getFunctions } from 'firebase/functions';
 import firebaseConfig from '../../firebase-applet-config.json';
 import type { ChatMessage, ChatSession } from '../types/api';
+import type { Role } from '../types/dashboard';
 
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+const configuredDatabaseId =
+  'firestoreDatabaseId' in firebaseConfig &&
+  typeof (firebaseConfig as { firestoreDatabaseId?: unknown }).firestoreDatabaseId === 'string' &&
+  (firebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId
+    ? (firebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId
+    : undefined;
+
+export const db = configuredDatabaseId
+  ? getFirestore(app, configuredDatabaseId)
+  : getFirestore(app);
 export const auth = getAuth(app);
+export const functions = getFunctions(app, 'us-central1');
+
+export const GMAIL_SCOPES = [
+  'https://mail.google.com/',
+  'https://www.googleapis.com/auth/gmail.addons.current.action.compose',
+  'https://www.googleapis.com/auth/gmail.addons.current.message.action',
+  'https://www.googleapis.com/auth/gmail.addons.current.message.metadata',
+  'https://www.googleapis.com/auth/gmail.addons.current.message.readonly',
+  'https://www.googleapis.com/auth/gmail.compose',
+  'https://www.googleapis.com/auth/gmail.insert',
+  'https://www.googleapis.com/auth/gmail.labels',
+  'https://www.googleapis.com/auth/gmail.metadata',
+  'https://www.googleapis.com/auth/gmail.modify',
+  'https://www.googleapis.com/auth/gmail.readonly',
+  'https://www.googleapis.com/auth/gmail.send',
+  'https://www.googleapis.com/auth/gmail.settings.basic',
+  'https://www.googleapis.com/auth/gmail.settings.sharing',
+] as const;
 
 export const googleProvider = new GoogleAuthProvider();
+for (const scope of GMAIL_SCOPES) {
+  googleProvider.addScope(scope);
+}
 googleProvider.setCustomParameters({
   prompt: 'select_account',
 });
+
+/**
+ * Builds a GoogleAuthProvider configured with all Gmail scopes and explicit consent prompt
+ * for connecting or re-authorizing Gmail access.
+ */
+export function createGmailConsentProvider(loginHint?: string | null): GoogleAuthProvider {
+  const provider = new GoogleAuthProvider();
+  for (const scope of GMAIL_SCOPES) {
+    provider.addScope(scope);
+  }
+  const params: Record<string, string> = {
+    prompt: 'consent select_account',
+  };
+  if (loginHint) {
+    params.login_hint = loginHint;
+  }
+  provider.setCustomParameters(params);
+  return provider;
+}
+
+// In-memory storage for the Google OAuth Gmail access token.
+// Intentionally never persisted to localStorage or sessionStorage.
+let inMemoryGmailAccessToken: string | null = null;
+
+export function getGmailAccessToken(): string | null {
+  return inMemoryGmailAccessToken;
+}
+
+export function setGmailAccessToken(token: string | null): void {
+  inMemoryGmailAccessToken = token && token.trim().length > 0 ? token.trim() : null;
+}
+
+export function clearGmailAccessToken(): void {
+  inMemoryGmailAccessToken = null;
+}
+
 
 export enum OperationType {
   CREATE = 'create',
@@ -95,24 +163,39 @@ async function testConnection(): Promise<void> {
 
 void testConnection();
 
-// Blueprint-synced field constraints (see firebase-blueprint.json)
+export const CONTACT_SUBJECTS = [
+  'General enquiry',
+  'Support',
+  'Partnership',
+  'Feedback',
+  'Other',
+] as const;
+
+export type ContactSubject = (typeof CONTACT_SUBJECTS)[number];
+
 const MAX_DISPLAY_NAME_LEN = 120;
 const MAX_EMAIL_LEN = 254;
 const MAX_PHOTO_URL_LEN = 500;
+const MAX_PHONE_LEN = 30;
 const MAX_CHAT_TITLE_LEN = 120;
 const MAX_MESSAGE_CONTENT_LEN = 20000;
+const MAX_CONTACT_NAME_LEN = 120;
+const MAX_CONTACT_MESSAGE_LEN = 2000;
 const VALID_ID_REGEX = /^[a-zA-Z0-9_-]{1,128}$/;
 
-function sanitizeId(raw: string): string {
+export function sanitizeFirestoreId(raw: string): string {
   const cleaned = raw.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 128);
-  return VALID_ID_REGEX.test(cleaned) ? cleaned : `id_${Date.now()}`;
+  if (VALID_ID_REGEX.test(cleaned)) {
+    return cleaned;
+  }
+  return `doc_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function truncateText(value: string, maxLength: number): string {
+export function truncateText(value: string, maxLength: number): string {
   return value.trim().slice(0, maxLength);
 }
 
-function toIsoString(value: unknown): string {
+export function toIsoString(value: unknown): string {
   if (value instanceof Timestamp) {
     return value.toDate().toISOString();
   }
@@ -122,19 +205,37 @@ function toIsoString(value: unknown): string {
   return new Date().toISOString();
 }
 
+export function getDashboardPathForRole(role: Role): string {
+  switch (role) {
+    case 'admin':
+      return '/admin';
+    case 'organizer':
+      return '/organizer';
+    default:
+      return '/member';
+  }
+}
+
 /**
- * Ensures the signed-in user's private profile exists and stays synced in /users/{uid}.
+ * Creates or updates users/{uid} with { uid, displayName, email, photoURL, phone, role, kycStatus, disabled, createdAt, lastLoginAt }.
+ * Every new user defaults to role: "member", kycStatus: "not_submitted", and disabled: false.
+ * Note: The first admin is set manually in the Firebase console by editing users/{uid}.role to "admin".
  */
-export async function syncUserProfile(user: User): Promise<void> {
+export async function syncUserProfile(
+  user: User,
+  forceUpdateLoginTimestamp = false
+): Promise<Role> {
   if (!user.uid || !user.email || !user.emailVerified) {
-    return;
+    return 'member';
   }
 
   const userPath = `users/${user.uid}`;
   const userRef = doc(db, 'users', user.uid);
 
   const fallbackName = user.email.split('@')[0] || 'ApnaChit Member';
-  const displayName = truncateText(user.displayName || fallbackName, MAX_DISPLAY_NAME_LEN) || 'ApnaChit Member';
+  const displayName =
+    truncateText(user.displayName || fallbackName, MAX_DISPLAY_NAME_LEN) ||
+    'ApnaChit Member';
   const email = truncateText(user.email, MAX_EMAIL_LEN);
   const photoURL = truncateText(user.photoURL ?? '', MAX_PHOTO_URL_LEN);
 
@@ -146,43 +247,128 @@ export async function syncUserProfile(user: User): Promise<void> {
         displayName,
         email,
         photoURL,
+        phone: '',
+        role: 'member',
+        kycStatus: 'not_submitted',
+        disabled: false,
+        emailNotifications: true,
         createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp(),
+        lastLoginAt: serverTimestamp(),
       });
-    } else {
-      const existingData = existingSnap.data();
-      if (
-        existingData.displayName !== displayName ||
-        existingData.email !== email ||
-        existingData.photoURL !== photoURL
-      ) {
-        await updateDoc(userRef, {
-          displayName,
-          email,
-          photoURL,
-          updatedAt: serverTimestamp(),
-        });
-      }
+      return 'member';
     }
+
+    const existingData = existingSnap.data();
+    const hasRole =
+      existingData.role === 'admin' ||
+      existingData.role === 'organizer' ||
+      existingData.role === 'member';
+    const hasKycStatus =
+      existingData.kycStatus === 'not_submitted' ||
+      existingData.kycStatus === 'pending' ||
+      existingData.kycStatus === 'approved' ||
+      existingData.kycStatus === 'rejected' ||
+      existingData.kycStatus === 'needs_more_info';
+    const hasDisabled = typeof existingData.disabled === 'boolean';
+    const hasPhone = typeof existingData.phone === 'string';
+    const resolvedRole: Role =
+      existingData.role === 'admin' || existingData.role === 'organizer'
+        ? existingData.role
+        : 'member';
+
+    if (
+      forceUpdateLoginTimestamp ||
+      !hasRole ||
+      !hasKycStatus ||
+      !hasDisabled ||
+      !hasPhone ||
+      existingData.displayName !== displayName ||
+      existingData.email !== email ||
+      existingData.photoURL !== photoURL
+    ) {
+      const updates: Record<string, unknown> = {
+        displayName: existingData.displayName || displayName,
+        email,
+        photoURL,
+        phone: hasPhone ? existingData.phone : '',
+        lastLoginAt: serverTimestamp(),
+      };
+      if (!hasRole) {
+        updates.role = 'member';
+      }
+      if (!hasKycStatus) {
+        updates.kycStatus = 'not_submitted';
+      }
+      if (!hasDisabled) {
+        updates.disabled = false;
+      }
+      await updateDoc(userRef, updates);
+    }
+
+    return resolvedRole;
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, userPath);
   }
 }
 
 /**
- * Loads up to 50 saved conversation headers for a verified signed-in user.
+ * Allows a signed-in user to update their own editable profile fields (displayName and phone).
+ * Never touches role or disabled.
+ */
+export async function updateOwnUserProfile(
+  uid: string,
+  updates: { displayName: string; phone: string }
+): Promise<void> {
+  const safeUid = sanitizeFirestoreId(uid);
+  const userPath = `users/${safeUid}`;
+  const displayName = truncateText(updates.displayName, MAX_DISPLAY_NAME_LEN);
+  const phone = truncateText(updates.phone, MAX_PHONE_LEN);
+
+  if (!displayName) {
+    throw new Error('Display name cannot be empty.');
+  }
+
+  try {
+    await updateDoc(doc(db, 'users', safeUid), {
+      displayName,
+      phone,
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, userPath);
+  }
+}
+
+/**
+ * Allows a signed-in user to toggle optional reminder and receipt emails (users/{uid}.emailNotifications).
+ */
+export async function updateOwnEmailNotifications(
+  uid: string,
+  enabled: boolean
+): Promise<void> {
+  const safeUid = sanitizeFirestoreId(uid);
+  const userPath = `users/${safeUid}`;
+  try {
+    await updateDoc(doc(db, 'users', safeUid), {
+      emailNotifications: Boolean(enabled),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, userPath);
+  }
+}
+
+/**
+ * Loads up to 50 saved conversations owned by the signed-in user from top-level chats/.
  */
 export async function loadUserChatsFromFirestore(userId: string): Promise<ChatSession[]> {
-  const chatsPath = `users/${userId}/chats`;
+  const chatsPath = 'chats';
   try {
     const chatsQuery = query(
-      collection(db, 'users', userId, 'chats'),
-      where('ownerId', '==', userId),
-      orderBy('updatedAt', 'desc'),
+      collection(db, 'chats'),
+      where('userId', '==', userId),
       limit(50)
     );
     const snapshot = await getDocs(chatsQuery);
-    return snapshot.docs.map((docSnap) => {
+    const sessions = snapshot.docs.map((docSnap) => {
       const data = docSnap.data();
       return {
         id: docSnap.id,
@@ -192,23 +378,26 @@ export async function loadUserChatsFromFirestore(userId: string): Promise<ChatSe
         messages: [],
       };
     });
+
+    return sessions.sort(
+      (a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
+    );
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, chatsPath);
   }
 }
 
 /**
- * Loads ordered messages for a specific saved chat owned by the signed-in user.
+ * Loads ordered messages from chats/{chatId}/messages.
  */
 export async function loadChatMessagesFromFirestore(
-  userId: string,
   chatId: string
 ): Promise<ChatMessage[]> {
-  const messagesPath = `users/${userId}/chats/${chatId}/messages`;
+  const safeChatId = sanitizeFirestoreId(chatId);
+  const messagesPath = `chats/${safeChatId}/messages`;
   try {
     const messagesQuery = query(
-      collection(db, 'users', userId, 'chats', chatId, 'messages'),
-      where('ownerId', '==', userId),
+      collection(db, 'chats', safeChatId, 'messages'),
       orderBy('createdAt', 'asc'),
       limit(100)
     );
@@ -229,7 +418,7 @@ export async function loadChatMessagesFromFirestore(
 }
 
 /**
- * Atomically saves a chat header (if new or updated) and a single message to Firestore.
+ * Atomically writes chats/{chatId} and chats/{chatId}/messages/{messageId}.
  */
 export async function saveMessageToFirestore(params: {
   userId: string;
@@ -238,21 +427,21 @@ export async function saveMessageToFirestore(params: {
   isNewChat: boolean;
   message: Pick<ChatMessage, 'id' | 'role' | 'content'>;
 }): Promise<void> {
-  const safeChatId = sanitizeId(params.chatId);
-  const safeMessageId = sanitizeId(params.message.id);
+  const safeChatId = sanitizeFirestoreId(params.chatId);
+  const safeMessageId = sanitizeFirestoreId(params.message.id);
   const safeTitle = truncateText(params.title, MAX_CHAT_TITLE_LEN) || 'Conversation';
   const safeContent = truncateText(params.message.content, MAX_MESSAGE_CONTENT_LEN);
   if (!safeContent) return;
 
-  const chatRef = doc(db, 'users', params.userId, 'chats', safeChatId);
-  const messageRef = doc(db, 'users', params.userId, 'chats', safeChatId, 'messages', safeMessageId);
-  const path = `users/${params.userId}/chats/${safeChatId}/messages/${safeMessageId}`;
+  const chatRef = doc(db, 'chats', safeChatId);
+  const messageRef = doc(db, 'chats', safeChatId, 'messages', safeMessageId);
+  const path = `chats/${safeChatId}/messages/${safeMessageId}`;
 
   try {
     const batch = writeBatch(db);
     if (params.isNewChat) {
       batch.set(chatRef, {
-        ownerId: params.userId,
+        userId: params.userId,
         title: safeTitle,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
@@ -264,8 +453,6 @@ export async function saveMessageToFirestore(params: {
     }
 
     batch.set(messageRef, {
-      ownerId: params.userId,
-      chatId: safeChatId,
       role: params.message.role,
       content: safeContent,
       createdAt: serverTimestamp(),
@@ -278,17 +465,39 @@ export async function saveMessageToFirestore(params: {
 }
 
 /**
- * Deletes a user's saved chat and its messages subcollection documents.
+ * Renames a saved chat in chats/{chatId}.
  */
-export async function deleteUserChatFromFirestore(
-  userId: string,
-  chatId: string
-): Promise<void> {
-  const chatPath = `users/${userId}/chats/${chatId}`;
+export async function renameUserChatInFirestore(
+  chatId: string,
+  newTitle: string
+): Promise<string> {
+  const safeChatId = sanitizeFirestoreId(chatId);
+  const safeTitle = truncateText(newTitle, MAX_CHAT_TITLE_LEN);
+  if (!safeTitle) {
+    throw new Error('Chat title cannot be empty.');
+  }
+
+  const chatPath = `chats/${safeChatId}`;
+  try {
+    await updateDoc(doc(db, 'chats', safeChatId), {
+      title: safeTitle,
+      updatedAt: serverTimestamp(),
+    });
+    return safeTitle;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, chatPath);
+  }
+}
+
+/**
+ * Deletes chats/{chatId} and its messages subcollection.
+ */
+export async function deleteUserChatFromFirestore(chatId: string): Promise<void> {
+  const safeChatId = sanitizeFirestoreId(chatId);
+  const chatPath = `chats/${safeChatId}`;
   try {
     const messagesQuery = query(
-      collection(db, 'users', userId, 'chats', chatId, 'messages'),
-      where('ownerId', '==', userId),
+      collection(db, 'chats', safeChatId, 'messages'),
       limit(100)
     );
     const messagesSnap = await getDocs(messagesQuery);
@@ -296,13 +505,120 @@ export async function deleteUserChatFromFirestore(
     for (const msgDoc of messagesSnap.docs) {
       batch.delete(msgDoc.ref);
     }
-    batch.delete(doc(db, 'users', userId, 'chats', chatId));
+    batch.delete(doc(db, 'chats', safeChatId));
     await batch.commit();
   } catch (error) {
     try {
-      await deleteDoc(doc(db, 'users', userId, 'chats', chatId));
+      await deleteDoc(doc(db, 'chats', safeChatId));
     } catch {
       handleFirestoreError(error, OperationType.DELETE, chatPath);
     }
+  }
+}
+
+/**
+ * Migrates localStorage guest conversations into Firestore under the signed-in user's account.
+ */
+export async function importGuestChatsToFirestore(
+  userId: string,
+  guestSessions: ChatSession[]
+): Promise<ChatSession[]> {
+  const imported: ChatSession[] = [];
+
+  for (const session of guestSessions) {
+    const validMessages = session.messages.filter(
+      (msg) => msg.status !== 'error' && msg.content.trim().length > 0
+    );
+    if (validMessages.length === 0) continue;
+
+    const safeChatId = sanitizeFirestoreId(session.id);
+    const safeTitle = truncateText(session.title, MAX_CHAT_TITLE_LEN) || 'Conversation';
+    const chatRef = doc(db, 'chats', safeChatId);
+    const path = `chats/${safeChatId}`;
+
+    try {
+      const batch = writeBatch(db);
+      batch.set(chatRef, {
+        userId,
+        title: safeTitle,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+
+      const persistedMessages: ChatMessage[] = [];
+      for (const msg of validMessages.slice(0, 100)) {
+        const safeMsgId = sanitizeFirestoreId(msg.id);
+        const safeContent = truncateText(msg.content, MAX_MESSAGE_CONTENT_LEN);
+        if (!safeContent) continue;
+
+        const msgRef = doc(db, 'chats', safeChatId, 'messages', safeMsgId);
+        batch.set(msgRef, {
+          role: msg.role,
+          content: safeContent,
+          createdAt: serverTimestamp(),
+        });
+
+        persistedMessages.push({
+          ...msg,
+          id: safeMsgId,
+          content: safeContent,
+          status: 'sent',
+        });
+      }
+
+      await batch.commit();
+      imported.push({
+        id: safeChatId,
+        title: safeTitle,
+        createdAt: session.createdAt,
+        updatedAt: new Date().toISOString(),
+        messages: persistedMessages,
+      });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, path);
+    }
+  }
+
+  return imported;
+}
+
+export interface SubmitContactMessageInput {
+  name: string;
+  email: string;
+  subject: ContactSubject;
+  message: string;
+  userId: string | null;
+}
+
+/**
+ * Saves a contact enquiry to Firestore contactMessages/{messageId}.
+ */
+export async function submitContactMessageToFirestore(
+  input: SubmitContactMessageInput
+): Promise<string> {
+  const messageId = sanitizeFirestoreId(
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? `msg_${crypto.randomUUID()}`
+      : `msg_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`
+  );
+
+  const safeName = truncateText(input.name, MAX_CONTACT_NAME_LEN);
+  const safeEmail = truncateText(input.email, MAX_EMAIL_LEN);
+  const safeMessage = truncateText(input.message, MAX_CONTACT_MESSAGE_LEN);
+  const path = `contactMessages/${messageId}`;
+
+  try {
+    await setDoc(doc(db, 'contactMessages', messageId), {
+      name: safeName,
+      email: safeEmail,
+      subject: input.subject,
+      message: safeMessage,
+      userId: input.userId ?? null,
+      status: 'new',
+      createdAt: serverTimestamp(),
+    });
+    return messageId;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, path);
   }
 }

@@ -19,6 +19,7 @@ import { SectionHeading } from '../components/SectionHeading';
 import { StatCard } from '../components/StatCard';
 import { useAuth } from '../hooks/useAuth';
 import { useStats } from '../hooks/useStats';
+import { getDashboardPathForRole } from '../lib/firebase';
 
 const KEY_FEATURES = [
   {
@@ -92,7 +93,7 @@ const HOW_IT_WORKS_STEPS = [
  */
 export function HomePage() {
   const { stats, isLoading, error, retry } = useStats();
-  const { user, authError, clearAuthError } = useAuth();
+  const { user, role, authError, clearAuthError } = useAuth();
   const navigate = useNavigate();
 
   return (
@@ -134,18 +135,20 @@ export function HomePage() {
                 </Link>
                 {user ? (
                   <Link
-                    to="/signin"
+                    to={getDashboardPathForRole(role)}
                     className={getButtonClassName({
                       variant: 'secondary',
                       size: 'lg',
                     })}
                   >
-                    <span>Manage account</span>
+                    <span>Open dashboard</span>
                   </Link>
                 ) : (
                   <GoogleSignInButton
                     size="lg"
-                    onSuccess={() => navigate('/assistant')}
+                    onSuccess={({ role: nextRole }) =>
+                      navigate(getDashboardPathForRole(nextRole))
+                    }
                   />
                 )}
               </div>
@@ -345,7 +348,9 @@ export function HomePage() {
                   {!user && (
                     <GoogleSignInButton
                       size="lg"
-                      onSuccess={() => navigate('/assistant')}
+                      onSuccess={({ role: nextRole }) =>
+                        navigate(getDashboardPathForRole(nextRole))
+                      }
                       className="border-white/20 focus-visible:ring-white focus-visible:ring-offset-brand-800"
                     />
                   )}

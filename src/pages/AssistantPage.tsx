@@ -1,9 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
   ArrowUpRight,
+  Check,
+  CloudUpload,
   MessageSquare,
   PanelLeft,
   PanelLeftClose,
+  Pencil,
   Plus,
   Trash2,
   X,
@@ -13,10 +16,12 @@ import { Button } from '../components/Button';
 import { ChatInput } from '../components/ChatInput';
 import { ChatMessageBubble } from '../components/ChatMessageBubble';
 import { EmptyState } from '../components/EmptyState';
+import { ErrorState } from '../components/ErrorState';
 import { TypingIndicator } from '../components/TypingIndicator';
 import { deriveSessionTitle, useChatStorage } from '../hooks/useChatStorage';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
-import { sendChatMessage } from '../lib/api';
+import { sanitizeFirestoreId } from '../lib/firebase';
+import { streamGeminiChat } from '../lib/gemini';
 import { formatSessionDate } from '../lib/format';
 import {
   ApiClientError,
@@ -33,17 +38,18 @@ const STARTER_PROMPTS = [
 ] as const;
 
 function createId(): string {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID();
-  }
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+  const raw =
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+      ? crypto.randomUUID()
+      : `${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  return sanitizeFirestoreId(raw);
 }
 
 /**
  * Full-height Chit Fund Assistant chat interface (/assistant).
- * Sends requests to POST /api/chat (supporting streamed and JSON responses),
- * persists real chats in localStorage, and renders an optional past-chats
- * sidebar strictly when real saved conversations exist.
+ * Streams responses from Gemini Flash via the server-side /api/chat endpoint,
+ * persists signed-in chats in Firestore (open, rename, delete + empty state),
+ * and offers guest-to-account migration after sign-in.
  */
 export function AssistantPage() {
   const {
@@ -51,11 +57,18 @@ export function AssistantPage() {
     activeSessionId,
     activeSession,
     isLoadingHistory,
+    isSignedIn,
+    guestChatsPendingImport,
+    isImportingGuestChats,
+    guestImportError,
     selectSession,
     startNewChat,
     upsertSession,
     persistMessageToCloud,
+    renameSession,
     deleteSession,
+    importGuestChats,
+    dismissGuestImport,
   } = useChatStorage();
 
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -66,10 +79,14 @@ export function AssistantPage() {
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
 
+  // Inline rename state
+  const [renamingSessionId, setRenamingSessionId] = useState<string | null>(null);
+  const [renameDraft, setRenameDraft] = useState('');
+
   const abortControllerRef = useRef<AbortController | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-  const hasSavedChats = sessions.length > 0;
+  const showSidebarSupport = isSignedIn || sessions.length > 0;
   const messages = activeSession?.messages ?? [];
 
   // Auto-scroll to latest message or typing indicator
@@ -78,7 +95,12 @@ export function AssistantPage() {
       behavior: prefersReducedMotion ? 'auto' : 'smooth',
       block: 'end',
     });
-  }, [messages.length, messages[messages.length - 1]?.content, isAwaitingFirstToken, prefersReducedMotion]);
+  }, [
+    messages.length,
+    messages[messages.length - 1]?.content,
+    isAwaitingFirstToken,
+    prefersReducedMotion,
+  ]);
 
   // Abort any pending chat request on unmount
   useEffect(() => {
@@ -95,8 +117,9 @@ export function AssistantPage() {
         setMobileDrawerOpen(false);
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    window.addEventListener('keydown', handleKeyDown as unknown as EventListener);
+    return () =>
+      window.removeEventListener('keydown', handleKeyDown as unknown as EventListener);
   }, [mobileDrawerOpen]);
 
   const executeChatRequest = useCallback(
@@ -111,39 +134,40 @@ export function AssistantPage() {
 
       const assistantMessageId = createId();
       const assistantTimestamp = new Date().toISOString();
-      let hasStreamedChunk = false;
 
       try {
-        const finalContent = await sendChatMessage(
-          { messages: requestHistory },
-          {
-            signal: controller.signal,
-            onChunk: (accumulatedText) => {
-              if (!accumulatedText) return;
-              hasStreamedChunk = true;
-              setIsAwaitingFirstToken(false);
+        const result = await streamGeminiChat(requestHistory, {
+          signal: controller.signal,
+          onChunk: (accumulatedText) => {
+            if (!accumulatedText) return;
+            setIsAwaitingFirstToken(false);
 
-              const streamingAssistantMsg: ChatMessage = {
-                id: assistantMessageId,
-                role: 'assistant',
-                content: accumulatedText,
-                timestamp: assistantTimestamp,
-                status: 'streaming',
-              };
+            const streamingAssistantMsg: ChatMessage = {
+              id: assistantMessageId,
+              role: 'assistant',
+              content: accumulatedText,
+              timestamp: assistantTimestamp,
+              status: 'streaming',
+            };
 
-              upsertSession({
-                ...baseSession,
-                updatedAt: new Date().toISOString(),
-                messages: [...baseSession.messages, streamingAssistantMsg],
-              });
-            },
-          }
-        );
+            upsertSession({
+              ...baseSession,
+              updatedAt: new Date().toISOString(),
+              messages: [...baseSession.messages, streamingAssistantMsg],
+            });
+          },
+        });
+
+        if (result.stopped && !result.text.trim()) {
+          upsertSession(baseSession);
+          setLiveAnnouncement('Generation stopped.');
+          return;
+        }
 
         const completedAssistantMsg: ChatMessage = {
           id: assistantMessageId,
           role: 'assistant',
-          content: finalContent,
+          content: result.text,
           timestamp: assistantTimestamp,
           status: 'sent',
         };
@@ -161,20 +185,20 @@ export function AssistantPage() {
           message: completedAssistantMsg,
         });
 
-        setLiveAnnouncement('ApnaChit Assistant replied.');
+        setLiveAnnouncement(
+          result.stopped ? 'Generation stopped.' : 'ApnaChit Assistant replied.'
+        );
       } catch (err: unknown) {
         if (err instanceof ApiClientError && err.code === 'ABORTED') {
-          if (!hasStreamedChunk) {
-            upsertSession(baseSession);
-          }
-          setLiveAnnouncement('Response stopped.');
+          upsertSession(baseSession);
+          setLiveAnnouncement('Generation stopped.');
           return;
         }
 
         const errorMessage =
           err instanceof Error
             ? err.message
-            : 'Unable to reach the ApnaChit Assistant service. Please try again.';
+            : 'Unable to reach Gemini right now. Please try again.';
 
         const failedAssistantMsg: ChatMessage = {
           id: assistantMessageId,
@@ -240,6 +264,7 @@ export function AssistantPage() {
       setInputValue('');
       upsertSession(nextSession);
 
+      // Save user message immediately to Firestore when signed in
       await persistMessageToCloud({
         chatId: nextSession.id,
         title: nextSession.title,
@@ -294,6 +319,7 @@ export function AssistantPage() {
     setIsLoading(false);
     setIsAwaitingFirstToken(false);
     setInputValue('');
+    setRenamingSessionId(null);
     startNewChat();
     setMobileDrawerOpen(false);
   }, [startNewChat]);
@@ -303,11 +329,49 @@ export function AssistantPage() {
       abortControllerRef.current?.abort();
       setIsLoading(false);
       setIsAwaitingFirstToken(false);
+      setRenamingSessionId(null);
       selectSession(sessionId);
       setMobileDrawerOpen(false);
     },
     [selectSession]
   );
+
+  const handleStartRename = useCallback((session: ChatSession) => {
+    setRenamingSessionId(session.id);
+    setRenameDraft(session.title);
+  }, []);
+
+  const handleCancelRename = useCallback(() => {
+    setRenamingSessionId(null);
+    setRenameDraft('');
+  }, []);
+
+  const handleCommitRename = useCallback(
+    async (sessionId: string) => {
+      const cleaned = renameDraft.trim();
+      setRenamingSessionId(null);
+      if (!cleaned) return;
+      try {
+        await renameSession(sessionId, cleaned);
+      } catch (err) {
+        console.error('Failed to rename chat:', err);
+      }
+    },
+    [renameDraft, renameSession]
+  );
+
+  const handleRenameKeyDown = (
+    event: KeyboardEvent<HTMLInputElement>,
+    sessionId: string
+  ) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      void handleCommitRename(sessionId);
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      handleCancelRename();
+    }
+  };
 
   const handleDeleteSession = useCallback(
     (sessionId: string) => {
@@ -316,9 +380,12 @@ export function AssistantPage() {
         setIsLoading(false);
         setIsAwaitingFirstToken(false);
       }
+      if (renamingSessionId === sessionId) {
+        setRenamingSessionId(null);
+      }
       deleteSession(sessionId);
     },
-    [activeSessionId, deleteSession]
+    [activeSessionId, renamingSessionId, deleteSession]
   );
 
   const renderSidebarList = () => (
@@ -337,50 +404,116 @@ export function AssistantPage() {
         </button>
       </div>
 
-      <nav aria-label="Saved chat history" className="flex-1 overflow-y-auto p-2.5 space-y-1">
-        {sessions.map((session) => {
-          const isCurrent = session.id === activeSessionId;
-          return (
-            <div
-              key={session.id}
-              className={[
-                'group flex items-center gap-1 rounded-xl transition-colors',
-                isCurrent
-                  ? 'bg-brand-50 text-brand-900 border border-brand-100'
-                  : 'text-slate-700 hover:bg-slate-200/60 border border-transparent',
-              ].join(' ')}
-            >
-              <button
-                type="button"
-                onClick={() => handleSelectSession(session.id)}
-                className="flex flex-1 min-w-0 flex-col items-start px-3 py-2.5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xl"
-              >
-                <span className="w-full truncate text-sm font-medium">
-                  {session.title}
-                </span>
-                <span className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
-                  {formatSessionDate(session.updatedAt)}
-                </span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleDeleteSession(session.id)}
-                aria-label={`Delete conversation ${session.title}`}
-                className="mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
-              >
-                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
-          );
-        })}
+      <nav aria-label="Saved chat history" className="flex-1 overflow-y-auto p-2.5">
+        {isLoadingHistory && sessions.length === 0 ? (
+          <div className="space-y-2 p-1.5" role="status" aria-label="Loading saved chats">
+            <div className="h-12 rounded-xl bg-slate-200/70 animate-pulse" />
+            <div className="h-12 rounded-xl bg-slate-200/70 animate-pulse" />
+            <div className="h-12 rounded-xl bg-slate-200/70 animate-pulse" />
+          </div>
+        ) : sessions.length === 0 ? (
+          <div className="px-3 py-8 text-center">
+            <p className="text-sm font-medium text-slate-700">
+              No saved chats yet
+            </p>
+            <p className="mt-1 text-xs text-slate-500 leading-relaxed">
+              Conversations you start with the Chit Fund Assistant will appear
+              here automatically.
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-1">
+            {sessions.map((session) => {
+              const isCurrent = session.id === activeSessionId;
+              const isRenaming = renamingSessionId === session.id;
+
+              return (
+                <div
+                  key={session.id}
+                  className={[
+                    'group flex items-center gap-1 rounded-xl transition-colors',
+                    isCurrent
+                      ? 'bg-brand-50 text-brand-900 border border-brand-100'
+                      : 'text-slate-700 hover:bg-slate-200/60 border border-transparent',
+                  ].join(' ')}
+                >
+                  {isRenaming ? (
+                    <div className="flex flex-1 items-center gap-1 px-2 py-1.5 min-w-0">
+                      <input
+                        type="text"
+                        value={renameDraft}
+                        maxLength={120}
+                        autoFocus
+                        aria-label="Rename conversation"
+                        onChange={(event) => setRenameDraft(event.target.value)}
+                        onKeyDown={(event) => handleRenameKeyDown(event, session.id)}
+                        className="flex-1 min-w-0 rounded-lg border border-brand-400 bg-white px-2.5 py-1 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => void handleCommitRename(session.id)}
+                        aria-label="Save chat title"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-accent-700 hover:bg-accent-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                      >
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleCancelRename}
+                        aria-label="Cancel rename"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                      >
+                        <X className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectSession(session.id)}
+                        className="flex flex-1 min-w-0 flex-col items-start px-3 py-2.5 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xl"
+                      >
+                        <span className="w-full truncate text-sm font-medium">
+                          {session.title}
+                        </span>
+                        <span className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
+                          {formatSessionDate(session.updatedAt)}
+                        </span>
+                      </button>
+
+                      <div className="mr-1 flex items-center shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+                        <button
+                          type="button"
+                          onClick={() => handleStartRename(session)}
+                          aria-label={`Rename conversation ${session.title}`}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/80 hover:text-slate-800 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                        >
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteSession(session.id)}
+                          aria-label={`Delete conversation ${session.title}`}
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
       </nav>
     </div>
   );
 
   return (
     <div className="flex h-[calc(100dvh-var(--spacing-nav-height))] bg-surface-canvas overflow-hidden">
-      {/* Desktop collapsible sidebar — rendered strictly when real saved chats exist */}
-      {hasSavedChats && sidebarOpen && (
+      {/* Desktop collapsible sidebar */}
+      {showSidebarSupport && sidebarOpen && (
         <aside
           aria-label="Conversation history"
           className="hidden md:flex w-68 lg:w-72 shrink-0 flex-col border-r border-slate-200 bg-surface-subtle"
@@ -389,8 +522,8 @@ export function AssistantPage() {
         </aside>
       )}
 
-      {/* Mobile drawer for real saved chats */}
-      {hasSavedChats && mobileDrawerOpen && (
+      {/* Mobile drawer for past chats */}
+      {showSidebarSupport && mobileDrawerOpen && (
         <div
           className="fixed inset-0 z-50 md:hidden flex"
           role="dialog"
@@ -402,7 +535,7 @@ export function AssistantPage() {
             onClick={() => setMobileDrawerOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-72 max-w-[82vw] flex-col bg-surface-subtle border-r border-slate-200 shadow-xl">
+          <aside className="relative z-10 flex w-72 max-w-[84vw] flex-col bg-surface-subtle border-r border-slate-200 shadow-xl">
             <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
               <span className="font-display text-sm font-semibold text-slate-900">
                 ApnaChit History
@@ -426,12 +559,14 @@ export function AssistantPage() {
         {/* Chat toolbar */}
         <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 sm:px-6 py-2.5 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            {hasSavedChats && (
+            {showSidebarSupport && (
               <>
                 <button
                   type="button"
                   onClick={() => setSidebarOpen((prev) => !prev)}
-                  aria-label={sidebarOpen ? 'Hide past chats sidebar' : 'Show past chats sidebar'}
+                  aria-label={
+                    sidebarOpen ? 'Hide past chats sidebar' : 'Show past chats sidebar'
+                  }
                   aria-expanded={sidebarOpen}
                   className="hidden md:inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
                 >
@@ -469,6 +604,60 @@ export function AssistantPage() {
             New chat
           </Button>
         </div>
+
+        {/* Offer to save guest localStorage chats into the user's account after signing in */}
+        {isSignedIn && guestChatsPendingImport.length > 0 && (
+          <div className="border-b border-brand-100 bg-brand-50/70 px-3 sm:px-6 py-3 shrink-0">
+            <div className="mx-auto max-w-3xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="flex items-start sm:items-center gap-2.5 text-sm text-brand-950">
+                <CloudUpload
+                  className="h-4 w-4 text-brand-700 shrink-0 mt-0.5 sm:mt-0"
+                  aria-hidden="true"
+                />
+                <span>
+                  You have{' '}
+                  <strong className="font-semibold">
+                    {guestChatsPendingImport.length}{' '}
+                    {guestChatsPendingImport.length === 1
+                      ? 'guest conversation'
+                      : 'guest conversations'}
+                  </strong>{' '}
+                  saved on this device. Save{' '}
+                  {guestChatsPendingImport.length === 1 ? 'it' : 'them'} to your
+                  ApnaChit account?
+                </span>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <Button
+                  variant="primary"
+                  size="sm"
+                  isLoading={isImportingGuestChats}
+                  onClick={() => void importGuestChats()}
+                >
+                  Save to account
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={isImportingGuestChats}
+                  onClick={dismissGuestImport}
+                >
+                  Dismiss
+                </Button>
+              </div>
+            </div>
+            {guestImportError && (
+              <div className="mx-auto max-w-3xl mt-2.5">
+                <ErrorState
+                  compact
+                  title="Import failed"
+                  message={guestImportError}
+                  onRetry={() => void importGuestChats()}
+                />
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Screen-reader live region for assistant responses */}
         <div className="sr-only" aria-live="polite" aria-atomic="true">
@@ -544,7 +733,7 @@ export function AssistantPage() {
           </div>
         </div>
 
-        {/* Pinned composer */}
+        {/* Pinned composer with Stop generating button */}
         <ChatInput
           value={inputValue}
           onChange={setInputValue}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { fetchPlatformStats } from '../lib/api';
+import { fetchSiteStatsSummary } from '../lib/dashboardApi';
 import type { PlatformStats } from '../types/api';
 
 export interface UseStatsResult {
@@ -10,7 +10,8 @@ export interface UseStatsResult {
 }
 
 /**
- * Fetches live platform statistics from GET /api/stats with abort cleanup and retry support.
+ * Fetches live platform statistics from Firestore stats/summary.
+ * Returns null values when stats/summary has not been published yet (never fabricates numbers).
  */
 export function useStats(): UseStatsResult {
   const [stats, setStats] = useState<PlatformStats | null>(null);
@@ -23,13 +24,11 @@ export function useStats(): UseStatsResult {
   }, []);
 
   useEffect(() => {
-    const controller = new AbortController();
     let isActive = true;
-
     setIsLoading(true);
     setError(null);
 
-    fetchPlatformStats(controller.signal)
+    fetchSiteStatsSummary()
       .then((data) => {
         if (!isActive) return;
         setStats(data);
@@ -37,13 +36,10 @@ export function useStats(): UseStatsResult {
       })
       .catch((err: unknown) => {
         if (!isActive) return;
-        if (err instanceof Error && err.name === 'ApiClientError' && err.message === 'Request cancelled.') {
-          return;
-        }
         setStats(null);
         setError(
           err instanceof Error
-            ? err.message
+            ? 'Unable to load live platform statistics right now.'
             : 'Unable to load platform statistics at this time.'
         );
         setIsLoading(false);
@@ -51,7 +47,6 @@ export function useStats(): UseStatsResult {
 
     return () => {
       isActive = false;
-      controller.abort();
     };
   }, [attempt]);
 
