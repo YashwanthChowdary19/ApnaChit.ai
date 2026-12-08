@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit उपयोगकर्ता",
     "foremanFallback": "फोरमैन",
     "notAvailable": "—",
-    "detailsPrefix": "वेरवा:"
+    "detailsPrefix": "वेरवा:",
+    "theme": {
+      "changeTheme": "थीम बदलो",
+      "appearanceHeading": "दिखावट",
+      "appearanceSubtitle": "ApnaChit लेई रंग थीम चुनो। तुंदी पसंद सारे उपकरणें उप्पर सिंक होंदी ऐ।",
+      "livePreview": "लाइव झलक",
+      "activeLabel": "सक्रिय: {{name}}",
+      "modernBlue": {
+        "name": "मॉडर्न ब्लू",
+        "tagline": "भरोसा ते पेशेवरता"
+      },
+      "darkGold": {
+        "name": "डार्क गोल्ड",
+        "tagline": "शानदार ते प्रीमियम"
+      },
+      "minimalWhite": {
+        "name": "एमराल्ड बैंकिंग",
+        "tagline": "पैसा, स्पष्टता ते पारदर्शिता"
+      },
+      "auto": {
+        "name": "ऑटो (डिवाइस मुजब)",
+        "tagline": "लाइट लेई मॉडर्न ब्लू, डार्क लेई डार्क गोल्ड"
+      }
+    },
+    "greeting": {
+      "sectionAria": "खाता अभिवादन",
+      "hello": "नमस्ते, {{name}}",
+      "welcomeLine": "तुंदे चिट फंड दा सार इत्थै इक नज़र च ऐ।",
+      "notificationsAria": "सूचनां",
+      "notificationsHeading": "सूचनां",
+      "noNotifications": "सारी सूचनां दिक्खी लईयां न।"
+    },
+    "heroCard": {
+      "sectionAria": "चिट बचत सार",
+      "title": "चिट बचत सार",
+      "groupsJoined": "जुड़े ग्रुप",
+      "nextDue": "अगली देय राशि"
+    },
+    "quickActions": {
+      "sectionAria": "त्वरित कम्म",
+      "chatAssistant": "सहायक कन्नै गल्ल करो",
+      "myGroups": "मेरे ग्रुप",
+      "payInstallments": "किश्तां भरो",
+      "more": "होर"
+    },
+    "activity": {
+      "heading": "हाल दी गतिविधि",
+      "seeAll": "सारा दिक्खो",
+      "emptyTitle": "अजें कोई गतिविधि नेईं",
+      "emptyDesc": "दर्ज होने बाद तुंदियां किश्तां ते चिट भुगतान इत्थै दिसङन।",
+      "payoutMonth": "महीना {{month}} भुगतान",
+      "installmentMonth": "महीना {{month}} किश्त"
+    },
+    "mobileNav": {
+      "home": "होम",
+      "groups": "ग्रुप",
+      "assistant": "सहायक",
+      "profile": "प्रोफ़ाइल"
+    }
   },
   "home": {
     "eyebrow": "आवर्ती बचत समूहें लेई स्पष्टता",

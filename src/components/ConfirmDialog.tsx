@@ -54,7 +54,7 @@ export function ConfirmDialog({
             isLoading={isLoading}
             className={
               destructive
-                ? 'bg-red-700 border-red-700 hover:bg-red-800 hover:border-red-800 active:bg-red-900 focus-visible:ring-red-700'
+                ? '!bg-danger !text-primary-contrast !border-danger hover:opacity-90 focus-visible:ring-danger'
                 : ''
             }
           >
@@ -66,13 +66,13 @@ export function ConfirmDialog({
       <div className="flex items-start gap-3">
         {destructive && (
           <div
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-700 border border-red-100"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-danger-soft text-danger-text border border-danger-border"
             aria-hidden="true"
           >
             <AlertTriangle className="h-4 w-4" />
           </div>
         )}
-        <p className="text-sm text-slate-600 leading-relaxed">{description}</p>
+        <p className="text-sm text-text-muted leading-relaxed">{description}</p>
       </div>
     </Modal>
   );

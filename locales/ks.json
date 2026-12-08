@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit صٲرِف",
     "foremanFallback": "فورمین",
     "notAvailable": "—",
-    "detailsPrefix": "تَفصیل:"
+    "detailsPrefix": "تَفصیل:",
+    "theme": {
+      "changeTheme": "تھیم بدلاوِو",
+      "appearanceHeading": "ظاہری شکل",
+      "appearanceSubtitle": "ApnaChit خٲطرٕ رنگ تھیم ژارِو۔ تُہنز پسند چھےٚ تمام آلاتن پیٹھ سنک گژھان۔",
+      "livePreview": "براہِ راست پیش منظر",
+      "activeLabel": "فعال: {{name}}",
+      "modernBlue": {
+        "name": "ماڈرن بلیو",
+        "tagline": "اعتماد تہٕ پیشہ ورانہ معیار"
+      },
+      "darkGold": {
+        "name": "ڈارک گولڈ",
+        "tagline": "نفیس تہٕ پریمیم"
+      },
+      "minimalWhite": {
+        "name": "ایمرالڈ بینکنگ",
+        "tagline": "پیسہٕ، وضاحت تہٕ شفافیت"
+      },
+      "auto": {
+        "name": "آٹو (ڈیوائس مُطابق)",
+        "tagline": "لائٹ خٲطرٕ ماڈرن بلیو، ڈارک خٲطرٕ ڈارک گولڈ"
+      }
+    },
+    "greeting": {
+      "sectionAria": "اکاؤنٹ سلام",
+      "hello": "آداب، {{name}}",
+      "welcomeLine": "تُہندِ چٹ فنڈُک خلاصہٕ چھُ اَکِس نظرِ منز۔",
+      "notificationsAria": "اطلاعات",
+      "notificationsHeading": "اطلاعات",
+      "noNotifications": "تُہندِ خٲطرٕ کانٛہہ نو اطلاع چھُنہٕ۔"
+    },
+    "heroCard": {
+      "sectionAria": "چٹ بچتُک خلاصہٕ",
+      "title": "چٹ بچتُک خلاصہٕ",
+      "groupsJoined": "شامل گروپ",
+      "nextDue": "اَگلہٕ واجب"
+    },
+    "quickActions": {
+      "sectionAria": "فوری کارروائی",
+      "chatAssistant": "معاون سۭتؠ کتھ",
+      "myGroups": "مؠٲنؠ گروپ",
+      "payInstallments": "قسطہٕ ادا کٔرِو",
+      "more": "مزید"
+    },
+    "activity": {
+      "heading": "حالیہ سرگرمی",
+      "seeAll": "سٲری وُچھِو",
+      "emptyTitle": "وُنہِ کانٛہہ سرگرمی چھےٚ نہٕ",
+      "emptyDesc": "درج گژھنہٕ پتہٕ یِین تُہندؠ قسطہٕ تہٕ چٹ ادائیگی ییتہِ نظر۔",
+      "payoutMonth": "رؠتھ {{month}} ادائیگی",
+      "installmentMonth": "رؠتھ {{month}} قسط"
+    },
+    "mobileNav": {
+      "home": "ہوم",
+      "groups": "گروپ",
+      "assistant": "معاون",
+      "profile": "پروفائل"
+    }
   },
   "home": {
     "eyebrow": "روٹیٹِنگ سیوِنگز گرُپَن خٲطرٕ شَفافیت",

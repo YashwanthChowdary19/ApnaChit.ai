@@ -331,18 +331,18 @@ export function GoogleSheetsSyncPanel({
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-start gap-3">
           <div
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-success-soft text-success-text border border-success-border"
             aria-hidden="true"
           >
             <FileSpreadsheet className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="font-display text-base font-semibold text-slate-950">
+            <h2 className="font-display text-base font-semibold text-text">
               {mode === 'admin'
                 ? t('dashboard:sheets.adminTitle')
                 : t('dashboard:sheets.memberTitle')}
             </h2>
-            <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+            <p className="mt-1 text-sm text-text-muted leading-relaxed">
               {mode === 'admin'
                 ? t('dashboard:sheets.adminSubtitle')
                 : t('dashboard:sheets.memberSubtitle')}
@@ -354,19 +354,19 @@ export function GoogleSheetsSyncPanel({
       {sheetError && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+          className="rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-sm text-danger-text"
         >
           {sheetError}
         </div>
       )}
 
       {!googleAccessToken ? (
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="rounded-xl border border-border bg-surface-muted p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-medium text-slate-900">
+            <p className="text-sm font-medium text-text">
               Connect your Google account
             </p>
-            <p className="text-xs text-slate-600 mt-0.5">
+            <p className="text-xs text-text-muted mt-0.5">
               Grant Google Sheets access to create a spreadsheet or sync profile details into an existing sheet.
             </p>
           </div>
@@ -379,18 +379,18 @@ export function GoogleSheetsSyncPanel({
       ) : (
         <div className="space-y-4">
           {spreadsheet ? (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 space-y-4">
+            <div className="rounded-xl border border-success-border bg-success-soft p-4 space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-emerald-900">
-                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-success-text">
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-success-text" aria-hidden="true" />
                     <span className="text-sm font-semibold">{spreadsheet.title}</span>
                   </div>
-                  <p className="text-xs text-emerald-800 font-mono break-all">
+                  <p className="text-xs text-success-text font-mono break-all">
                     ID: {spreadsheet.spreadsheetId}
                   </p>
                   {lastSyncedAt && (
-                    <p className="text-xs text-slate-600">
+                    <p className="text-xs text-text-muted">
                       {t('dashboard:sheets.lastSynced', { date: formatDateTime(lastSyncedAt) })}
                     </p>
                   )}
@@ -401,7 +401,7 @@ export function GoogleSheetsSyncPanel({
                     href={spreadsheet.spreadsheetUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-800 hover:bg-slate-50 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-xs font-medium text-text hover:bg-surface-muted transition-colors"
                   >
                     <span>{t('dashboard:sheets.openSheet')}</span>
                     <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -460,12 +460,12 @@ export function GoogleSheetsSyncPanel({
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+              <div className="rounded-xl border border-border bg-surface-muted p-4 space-y-3">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-text">
                     Option 1: Create a new Google Sheet
                   </h3>
-                  <p className="text-xs text-slate-600 mt-0.5">
+                  <p className="text-xs text-text-muted mt-0.5">
                     Creates a formatted spreadsheet with headers ready for member profile details.
                   </p>
                 </div>
@@ -497,12 +497,12 @@ export function GoogleSheetsSyncPanel({
                 </Button>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+              <div className="rounded-xl border border-border bg-surface-muted p-4 space-y-3">
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
+                  <h3 className="text-sm font-semibold text-text">
                     Option 2: Link an existing Google Sheet
                   </h3>
-                  <p className="text-xs text-slate-600 mt-0.5">
+                  <p className="text-xs text-text-muted mt-0.5">
                     Paste a spreadsheet URL or ID you have edit permission for.
                   </p>
                 </div>

@@ -85,11 +85,11 @@ export function AdminGroupsPage() {
         <div>
           <Link
             to={`/organizer/groups/${g.id}`}
-            className="font-semibold text-slate-950 hover:text-brand-700 transition-colors"
+            className="font-semibold text-text hover:text-primary transition-colors"
           >
             {g.name}
           </Link>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-text-muted mt-0.5">
             {t('dashboard:member.myGroups.foremanLabel', {
               name: g.organizerName || t('common:foremanFallback'),
             })}
@@ -103,7 +103,7 @@ export function AdminGroupsPage() {
       align: 'right',
       sortValue: (g) => g.chitValue,
       render: (g) => (
-        <span className="font-mono tabular-nums font-semibold text-slate-950">
+        <span className="font-mono tabular-nums font-semibold text-text">
           {formatIndianCurrency(g.chitValue)}
         </span>
       ),
@@ -112,7 +112,7 @@ export function AdminGroupsPage() {
       key: 'terms',
       header: t('dashboard:member.myGroups.monthlySubscription'),
       render: (g) => (
-        <span className="font-mono tabular-nums text-xs text-slate-600">
+        <span className="font-mono tabular-nums text-xs text-text-muted">
           {t('common:units.members', { count: g.totalMembers })} ·{' '}
           {t('common:units.months', { count: g.durationMonths })} ·{' '}
           {formatIndianCurrency(g.monthlySubscription)} {t('common:units.perMonth')}
@@ -124,7 +124,7 @@ export function AdminGroupsPage() {
       header: t('dashboard:member.myGroups.startDate'),
       sortValue: (g) => g.startDate,
       render: (g) => (
-        <span className="font-mono tabular-nums text-xs text-slate-600">
+        <span className="font-mono tabular-nums text-xs text-text-muted">
           {formatDate(g.startDate)}
         </span>
       ),
@@ -144,7 +144,7 @@ export function AdminGroupsPage() {
           <Button
             variant="secondary"
             size="sm"
-            leftIcon={<PlayCircle className="h-3.5 w-3.5 text-accent-700" />}
+            leftIcon={<PlayCircle className="h-3.5 w-3.5 text-success-text" />}
             onClick={() => setPendingAction({ group: g, nextStatus: 'open' })}
           >
             {t('common:status.open')}
@@ -153,7 +153,7 @@ export function AdminGroupsPage() {
           <Button
             variant="secondary"
             size="sm"
-            leftIcon={<PauseCircle className="h-3.5 w-3.5 text-red-700" />}
+            leftIcon={<PauseCircle className="h-3.5 w-3.5 text-danger-text" />}
             onClick={() =>
               setPendingAction({ group: g, nextStatus: 'suspended' })
             }
@@ -167,10 +167,10 @@ export function AdminGroupsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-display text-lg font-semibold text-slate-950">
+        <h2 className="font-display text-lg font-semibold text-text">
           {t('dashboard:admin.groups.heading')}
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-text-muted">
           {t('dashboard:admin.groups.subtitle')}
         </p>
       </div>
@@ -189,7 +189,7 @@ export function AdminGroupsPage() {
         getSearchText={(g) => `${g.name} ${g.organizerName} ${g.status}`}
         headerActions={
           <div className="flex items-center gap-2">
-            <label htmlFor="admin-group-filter" className="text-xs font-medium text-slate-600">
+            <label htmlFor="admin-group-filter" className="text-xs font-medium text-text-muted">
               {t('dashboard:organizer.groups.status')}:
             </label>
             <select

@@ -57,8 +57,8 @@ export function OrganizerJoinRequestsPage() {
       sortValue: (r) => r.membership.name,
       render: (r) => (
         <div>
-          <p className="font-medium text-slate-950">{r.membership.name}</p>
-          <p className="text-xs text-slate-500 font-mono">{r.membership.userId.slice(0, 10)}…</p>
+          <p className="font-medium text-text">{r.membership.name}</p>
+          <p className="text-xs text-text-muted font-mono">{r.membership.userId.slice(0, 10)}…</p>
         </div>
       ),
     },
@@ -69,7 +69,7 @@ export function OrganizerJoinRequestsPage() {
       render: (r) => (
         <Link
           to={`/organizer/groups/${r.group.id}`}
-          className="font-medium text-brand-700 hover:text-brand-800"
+          className="font-medium text-primary hover:text-primary"
         >
           {r.group.name}
         </Link>
@@ -80,7 +80,7 @@ export function OrganizerJoinRequestsPage() {
       header: t('dashboard:organizer.groups.startDate'),
       sortValue: (r) => r.membership.joinedAt,
       render: (r) => (
-        <span className="font-mono tabular-nums text-slate-600">
+        <span className="font-mono tabular-nums text-text-muted">
           {formatDate(r.membership.joinedAt)}
         </span>
       ),
@@ -112,7 +112,7 @@ export function OrganizerJoinRequestsPage() {
               variant="secondary"
               size="sm"
               disabled={busy}
-              leftIcon={<X className="h-3.5 w-3.5 text-red-600" />}
+              leftIcon={<X className="h-3.5 w-3.5 text-danger-text" />}
               onClick={() => void handleDecision(r, 'rejected')}
             >
               {t('common:actions.reject')}

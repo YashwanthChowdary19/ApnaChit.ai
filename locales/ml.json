@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit ഉപയോക്താവ്",
     "foremanFallback": "ഫോർമാൻ",
     "notAvailable": "—",
-    "detailsPrefix": "വിശദാംശങ്ങൾ:"
+    "detailsPrefix": "വിശദാംശങ്ങൾ:",
+    "theme": {
+      "changeTheme": "തീം മാറ്റുക",
+      "appearanceHeading": "രൂപഭാവം",
+      "appearanceSubtitle": "ApnaChit-നായി ഒരു നിറ തീം തിരഞ്ഞെടുക്കുക. നിങ്ങളുടെ മുൻഗണന എല്ലാ ഉപകരണങ്ങളിലും സമന്വയിക്കും.",
+      "livePreview": "തത്സമയ പ്രിവ്യൂ",
+      "activeLabel": "സജീവം: {{name}}",
+      "modernBlue": {
+        "name": "മോഡേൺ ബ്ലൂ",
+        "tagline": "വിശ്വാസവും പ്രൊഫഷണലിസവും"
+      },
+      "darkGold": {
+        "name": "ഡാർക്ക് ഗോൾഡ്",
+        "tagline": "മനോഹരവും പ്രീമിയവും"
+      },
+      "minimalWhite": {
+        "name": "എമറാൾഡ് ബാങ്കിംഗ്",
+        "tagline": "പണം, വ്യക്തത, സുതാര്യത"
+      },
+      "auto": {
+        "name": "ഓട്ടോ (ഉപകരണത്തിനനുസരിച്ച്)",
+        "tagline": "ലൈറ്റിന് മോഡേൺ ബ്ലൂ, ഡാർക്കിന് ഡാർക്ക് ഗോൾഡ്"
+      }
+    },
+    "greeting": {
+      "sectionAria": "അക്കൗണ്ട് അഭിവാദ്യം",
+      "hello": "നമസ്കാരം, {{name}}",
+      "welcomeLine": "നിങ്ങളുടെ ചിട്ടി ഫണ്ട് വിവരങ്ങൾ ഒറ്റനോട്ടത്തിൽ ഇവിടെയുണ്ട്.",
+      "notificationsAria": "അറിയിപ്പുകൾ",
+      "notificationsHeading": "അറിയിപ്പുകൾ",
+      "noNotifications": "പുതിയ അറിയിപ്പുകളൊന്നുമില്ല."
+    },
+    "heroCard": {
+      "sectionAria": "ചിട്ടി സമ്പാദ്യ സംഗ്രഹം",
+      "title": "ചിട്ടി സമ്പാദ്യ സംഗ്രഹം",
+      "groupsJoined": "ചേർന്ന ഗ്രൂപ്പുകൾ",
+      "nextDue": "അടുത്ത കുടിശ്ശിക"
+    },
+    "quickActions": {
+      "sectionAria": "വേഗത്തിലുള്ള പ്രവർത്തനങ്ങൾ",
+      "chatAssistant": "അസിസ്റ്റന്റുമായി ചാറ്റ്",
+      "myGroups": "എന്റെ ഗ്രൂപ്പുകൾ",
+      "payInstallments": "തവണകൾ അടയ്ക്കുക",
+      "more": "കൂടുതൽ"
+    },
+    "activity": {
+      "heading": "സമീപകാല പ്രവർത്തനങ്ങൾ",
+      "seeAll": "എല്ലാം കാണുക",
+      "emptyTitle": "ഇതുവരെ പ്രവർത്തനങ്ങളൊന്നുമില്ല",
+      "emptyDesc": "രേഖപ്പെടുത്തിക്കഴിഞ്ഞാൽ നിങ്ങളുടെ തവണ അടവുകളും ചിട്ടി പേഔട്ടുകളും ഇവിടെ ദൃശ്യമാകും.",
+      "payoutMonth": "മാസം {{month}} പേഔട്ട്",
+      "installmentMonth": "മാസം {{month}} തവണ"
+    },
+    "mobileNav": {
+      "home": "ഹോം",
+      "groups": "ഗ്രൂപ്പുകൾ",
+      "assistant": "അസിസ്റ്റന്റ്",
+      "profile": "പ്രൊഫൈൽ"
+    }
   },
   "home": {
     "eyebrow": "ചിട്ടി ഗ്രൂപ്പുകൾക്ക് വ്യക്തത",

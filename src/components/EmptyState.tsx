@@ -34,17 +34,17 @@ export function EmptyState({
     >
       {icon && (
         <div
-          className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 border border-brand-100"
+          className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-soft text-primary border border-primary-soft-border"
           aria-hidden="true"
         >
           {icon}
         </div>
       )}
-      <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+      <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-text">
         {title}
       </h2>
       {description && (
-        <p className="mt-2.5 max-w-lg text-sm sm:text-base text-slate-600 leading-relaxed">
+        <p className="mt-2.5 max-w-lg text-sm sm:text-base text-text-muted leading-relaxed">
           {description}
         </p>
       )}

@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit صارف",
     "foremanFallback": "فورمین",
     "notAvailable": "—",
-    "detailsPrefix": "تفصیلات:"
+    "detailsPrefix": "تفصیلات:",
+    "theme": {
+      "changeTheme": "تھیم تبدیل کریں",
+      "appearanceHeading": "ظاہری شکل",
+      "appearanceSubtitle": "ApnaChit کے لیے رنگ کی تھیم منتخب کریں۔ آپ کی ترجیح تمام آلات پر سنک ہوتی ہے۔",
+      "livePreview": "لائیو پیش منظر",
+      "activeLabel": "فعال: {{name}}",
+      "modernBlue": {
+        "name": "ماڈرن بلیو",
+        "tagline": "اعتماد اور پیشہ ورانہ معیار"
+      },
+      "darkGold": {
+        "name": "ڈارک گولڈ",
+        "tagline": "نفیس اور پریمیم"
+      },
+      "minimalWhite": {
+        "name": "ایمرالڈ بینکنگ",
+        "tagline": "پیسہ، وضاحت اور شفافیت"
+      },
+      "auto": {
+        "name": "آٹو (ڈیوائس کے مطابق)",
+        "tagline": "لائٹ کے لیے ماڈرن بلیو، ڈارک کے لیے ڈارک گولڈ"
+      }
+    },
+    "greeting": {
+      "sectionAria": "اکاؤنٹ سلام",
+      "hello": "سلام، {{name}}",
+      "welcomeLine": "ایک نظر میں آپ کے چٹ فنڈ کا خلاصہ یہاں ہے۔",
+      "notificationsAria": "اطلاعات",
+      "notificationsHeading": "اطلاعات",
+      "noNotifications": "کوئی نئی اطلاع نہیں ہے۔"
+    },
+    "heroCard": {
+      "sectionAria": "چٹ بچت کا خلاصہ",
+      "title": "چٹ بچت کا خلاصہ",
+      "groupsJoined": "شامل گروپس",
+      "nextDue": "اگلی واجب الادا رقم"
+    },
+    "quickActions": {
+      "sectionAria": "فوری اقدامات",
+      "chatAssistant": "معاون سے بات کریں",
+      "myGroups": "میرے گروپس",
+      "payInstallments": "اقساط ادا کریں",
+      "more": "مزید"
+    },
+    "activity": {
+      "heading": "حالیہ سرگرمی",
+      "seeAll": "سب دیکھیں",
+      "emptyTitle": "ابھی تک کوئی سرگرمی نہیں",
+      "emptyDesc": "درج ہونے کے بعد آپ کی اقساط اور چٹ ادائیگیاں یہاں ظاہر ہوں گی۔",
+      "payoutMonth": "ماہ {{month}} ادائیگی",
+      "installmentMonth": "ماہ {{month}} قسط"
+    },
+    "mobileNav": {
+      "home": "ہوم",
+      "groups": "گروپس",
+      "assistant": "معاون",
+      "profile": "پروفائل"
+    }
   },
   "home": {
     "eyebrow": "چٹ فنڈ گروپوں کے لیے شفافیت",

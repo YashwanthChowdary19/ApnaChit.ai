@@ -189,16 +189,16 @@ export function AuthPage({ mode }: AuthPageProps) {
                   src={user.photoURL}
                   alt={user.displayName ?? t('common:memberFallback')}
                   referrerPolicy="no-referrer"
-                  className="h-16 w-16 rounded-full border border-slate-200 object-cover"
+                  className="h-16 w-16 rounded-full border border-border object-cover"
                 />
               ) : (
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-700 text-lg font-display font-bold text-white">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-lg font-display font-bold text-primary-contrast">
                   {userInitials}
                 </div>
               )}
             </div>
 
-            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-accent-700 mb-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-medium text-success-text mb-2">
               <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
                 {signedInWithGoogle
@@ -209,13 +209,13 @@ export function AuthPage({ mode }: AuthPageProps) {
 
             <h1
               id="auth-page-heading"
-              className="font-display text-2xl font-bold tracking-tight text-slate-950"
+              className="font-display text-2xl font-bold tracking-tight text-text"
             >
               {user.displayName || t('common:memberFallback')}
             </h1>
-            <p className="mt-1 text-sm text-slate-600">{user.email}</p>
+            <p className="mt-1 text-sm text-text-muted">{user.email}</p>
 
-            <p className="mt-4 text-sm text-slate-600 leading-relaxed">
+            <p className="mt-4 text-sm text-text-muted leading-relaxed">
               {t('auth:syncedDescription')}
             </p>
 
@@ -262,11 +262,11 @@ export function AuthPage({ mode }: AuthPageProps) {
             <div className="text-center">
               <h1
                 id="auth-page-heading"
-                className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950"
+                className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-text"
               >
                 {heading}
               </h1>
-              <p className="mt-2.5 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+              <p className="mt-2.5 text-sm sm:text-[15px] text-text-muted leading-relaxed">
                 {subtitle}
               </p>
             </div>
@@ -292,9 +292,9 @@ export function AuthPage({ mode }: AuthPageProps) {
             {resetSentTo && (
               <div
                 role="status"
-                className="mt-6 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900"
+                className="mt-6 flex items-start gap-2.5 rounded-xl border border-success-border bg-success-soft px-4 py-3 text-sm text-success-text"
               >
-                <Mail className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5" aria-hidden="true" />
+                <Mail className="h-4 w-4 text-success-text shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{t('auth:resetSentNotice', { email: resetSentTo })}</span>
               </div>
             )}
@@ -356,10 +356,10 @@ export function AuthPage({ mode }: AuthPageProps) {
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <label
                       htmlFor="auth-password"
-                      className="block text-sm font-medium text-slate-800"
+                      className="block text-sm font-medium text-text"
                     >
                       {t('auth:passwordLabel')}
-                      <span className="ms-0.5 text-red-600" aria-hidden="true">
+                      <span className="ms-0.5 text-danger-text" aria-hidden="true">
                         *
                       </span>
                     </label>
@@ -372,7 +372,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                           setResetSentTo(null);
                           clearAuthError();
                         }}
-                        className="text-xs font-medium text-brand-700 hover:text-brand-800 underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
+                        className="text-xs font-medium text-primary hover:text-primary underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xs"
                       >
                         {t('auth:forgotPassword')}
                       </button>
@@ -404,7 +404,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                       aria-label={
                         showPassword ? t('auth:hidePassword') : t('auth:showPassword')
                       }
-                      className="absolute end-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                      className="absolute end-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:bg-surface-muted hover:text-text cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                     >
                       {showPassword ? (
                         <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -414,12 +414,12 @@ export function AuthPage({ mode }: AuthPageProps) {
                     </button>
                   </div>
                   {fieldErrors.password ? (
-                    <p role="alert" className="mt-1.5 text-xs font-medium text-red-700">
+                    <p role="alert" className="mt-1.5 text-xs font-medium text-danger-text">
                       {fieldErrors.password}
                     </p>
                   ) : (
                     isSignUp && (
-                      <p className="mt-1.5 text-xs text-slate-500">
+                      <p className="mt-1.5 text-xs text-text-muted">
                         {t('auth:passwordHint')}
                       </p>
                     )
@@ -461,7 +461,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                           ? t('auth:hideConfirmPassword')
                           : t('auth:showConfirmPassword')
                       }
-                      className="absolute end-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                      className="absolute end-2.5 top-1/2 -translate-y-1/2 inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:bg-surface-muted hover:text-text cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                     >
                       {showConfirmPassword ? (
                         <EyeOff className="h-4 w-4" aria-hidden="true" />
@@ -497,7 +497,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                       setFieldErrors({});
                       clearAuthError();
                     }}
-                    className="text-sm font-medium text-brand-700 hover:text-brand-800 underline underline-offset-4 cursor-pointer"
+                    className="text-sm font-medium text-primary hover:text-primary underline underline-offset-4 cursor-pointer"
                   >
                     {t('auth:backToSignIn')}
                   </button>
@@ -509,10 +509,10 @@ export function AuthPage({ mode }: AuthPageProps) {
               <>
                 <div className="relative my-6" role="separator">
                   <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                    <div className="w-full border-t border-slate-200" />
+                    <div className="w-full border-t border-border" />
                   </div>
                   <div className="relative flex justify-center text-xs uppercase tracking-wider">
-                    <span className="bg-white px-3 text-slate-500">
+                    <span className="bg-surface px-3 text-text-muted">
                       {t('auth:orContinueWith')}
                     </span>
                   </div>
@@ -528,21 +528,21 @@ export function AuthPage({ mode }: AuthPageProps) {
               </>
             )}
 
-            <div className="mt-6 flex items-start gap-2.5 rounded-xl bg-surface-subtle border border-slate-200 px-4 py-3 text-xs text-slate-600 leading-relaxed">
+            <div className="mt-6 flex items-start gap-2.5 rounded-xl bg-surface-subtle border border-border px-4 py-3 text-xs text-text-muted leading-relaxed">
               <ShieldCheck
-                className="h-4 w-4 text-accent-700 shrink-0 mt-0.5"
+                className="h-4 w-4 text-success-text shrink-0 mt-0.5"
                 aria-hidden="true"
               />
               <p>{t('auth:securityNotice')}</p>
             </div>
 
-            <div className="mt-6 border-t border-slate-200 pt-5 text-center text-sm text-slate-600">
+            <div className="mt-6 border-t border-border pt-5 text-center text-sm text-text-muted">
               {isSignUp ? (
                 <>
                   {t('auth:alreadyHaveAccount')}{' '}
                   <Link
                     to="/signin"
-                    className="font-medium text-brand-700 hover:text-brand-800 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
+                    className="font-medium text-primary hover:text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xs"
                   >
                     {t('auth:signInBtn')}
                   </Link>
@@ -552,7 +552,7 @@ export function AuthPage({ mode }: AuthPageProps) {
                   {t('auth:newToApnaChit')}{' '}
                   <Link
                     to="/signup"
-                    className="font-medium text-brand-700 hover:text-brand-800 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
+                    className="font-medium text-primary hover:text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xs"
                   >
                     {t('auth:createAnAccount')}
                   </Link>

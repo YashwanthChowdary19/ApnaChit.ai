@@ -56,12 +56,12 @@ export function TeamCard({
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className="h-16 w-16 shrink-0 rounded-full object-cover border border-slate-200 bg-slate-100"
+            className="h-16 w-16 shrink-0 rounded-full object-cover border border-border bg-surface-muted"
           />
         ) : (
           <div
             aria-hidden="true"
-            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-brand-100 bg-brand-50 font-display text-lg font-bold tracking-tight text-brand-700"
+            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-primary-soft-border bg-primary-soft font-display text-lg font-bold tracking-tight text-primary"
           >
             {getInitials(name)}
           </div>
@@ -70,12 +70,12 @@ export function TeamCard({
         <div className="min-w-0 flex-1 text-start">
           <h3
             dir="auto"
-            className="font-display text-lg font-semibold tracking-tight text-slate-900 truncate"
+            className="font-display text-lg font-semibold tracking-tight text-text truncate"
           >
             {name}
           </h3>
           {role && (
-            <p dir="auto" className="mt-0.5 text-sm font-medium text-brand-700">
+            <p dir="auto" className="mt-0.5 text-sm font-medium text-primary">
               {role}
             </p>
           )}
@@ -85,19 +85,19 @@ export function TeamCard({
       {bio && (
         <p
           dir="auto"
-          className="mt-4 flex-1 text-sm sm:text-[15px] text-slate-600 leading-relaxed text-start"
+          className="mt-4 flex-1 text-sm sm:text-[15px] text-text-muted leading-relaxed text-start"
         >
           {bio}
         </p>
       )}
 
       {safeLinkedIn && (
-        <div className="mt-5 pt-4 border-t border-slate-100">
+        <div className="mt-5 pt-4 border-t border-border">
           <a
             href={safeLinkedIn}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 hover:text-brand-800 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-sm"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary-hover underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-sm"
           >
             <span>{linkedinLabel}</span>
             <ExternalLink className="h-3.5 w-3.5 shrink-0 rtl:scale-x-[-1]" aria-hidden="true" />

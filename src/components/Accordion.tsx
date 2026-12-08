@@ -57,7 +57,7 @@ export function Accordion({
   return (
     <div
       className={[
-        'divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden',
+        'divide-y divide-border rounded-2xl border border-border bg-surface shadow-card overflow-hidden',
         className,
       ]
         .filter(Boolean)
@@ -82,15 +82,15 @@ export function Accordion({
                 aria-controls={panelId}
                 onClick={() => handleToggle(index)}
                 onKeyDown={(e) => handleKeyDown(e, index)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-start font-display text-base sm:text-lg font-semibold text-slate-900 hover:bg-slate-50/80 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-700"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-start font-display text-base sm:text-lg font-semibold text-text hover:bg-surface-muted/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus-ring"
               >
                 <span dir={dirAttr} className="leading-snug">
                   {item.question}
                 </span>
                 <ChevronDown
                   className={[
-                    'h-5 w-5 shrink-0 text-slate-500 transition-transform duration-200',
-                    isOpen ? 'rotate-180 text-brand-700' : '',
+                    'h-5 w-5 shrink-0 text-text-muted transition-transform duration-200',
+                    isOpen ? 'rotate-180 text-primary' : '',
                   ]
                     .filter(Boolean)
                     .join(' ')}
@@ -107,7 +107,7 @@ export function Accordion({
             >
               <p
                 dir={dirAttr}
-                className="text-sm sm:text-[15px] text-slate-600 leading-relaxed whitespace-pre-line text-start"
+                className="text-sm sm:text-[15px] text-text-muted leading-relaxed whitespace-pre-line text-start"
               >
                 {item.answer}
               </p>

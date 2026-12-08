@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit ᱵᱮᱵᱷᱟᱨᱤᱭᱟᱹ",
     "foremanFallback": "ᱯᱷᱚᱨᱢᱮᱱ",
     "notAvailable": "—",
-    "detailsPrefix": "ᱵᱤᱥᱛᱟᱨ:"
+    "detailsPrefix": "ᱵᱤᱥᱛᱟᱨ:",
+    "theme": {
+      "changeTheme": "ᱛᱷᱤᱢ ᱵᱚᱫᱚᱞ",
+      "appearanceHeading": "ᱧᱮᱞᱚᱜ ᱨᱩᱯ",
+      "appearanceSubtitle": "ApnaChit ᱞᱟᱹᱜᱤᱫ ᱨᱚᱝ ᱛᱷᱤᱢ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾ ᱟᱢᱟᱜ ᱠᱩᱥᱤ ᱡᱚᱛᱚ ᱰᱤᱵᱷᱟᱭᱤᱥ ᱨᱮ ᱥᱤᱝᱠ ᱦᱩᱭᱩᱜᱼᱟ᱾",
+      "livePreview": "ᱞᱟᱭᱤᱵᱷ ᱧᱮᱞ",
+      "activeLabel": "ᱪᱟᱹᱞᱩ ᱟᱠᱟᱱᱟ: {{name}}",
+      "modernBlue": {
+        "name": "ᱢᱚᱰᱟᱨᱱ ᱵᱞᱩ",
+        "tagline": "ᱯᱟᱹᱛᱭᱟᱹᱣ ᱟᱨ ᱯᱨᱚᱯᱷᱮᱥᱱᱟᱞ"
+      },
+      "darkGold": {
+        "name": "ᱰᱟᱨᱠ ᱜᱚᱞᱰ",
+        "tagline": "ᱱᱟᱯᱟᱭ ᱟᱨ ᱯᱨᱤᱢᱤᱭᱟᱢ"
+      },
+      "minimalWhite": {
+        "name": "ᱮᱢᱟᱨᱟᱞᱰ ᱵᱮᱝᱠᱤᱝ",
+        "tagline": "ᱴᱟᱠᱟ, ᱯᱷᱟᱨᱪᱟ ᱟᱨ ᱥᱟᱯᱷᱟ ᱵᱩᱡᱷᱟᱹᱣ"
+      },
+      "auto": {
+        "name": "ᱚᱴᱚ (ᱰᱤᱵᱷᱟᱭᱤᱥ ᱞᱮᱠᱟᱛᱮ)",
+        "tagline": "ᱞᱟᱭᱤᱴ ᱞᱟᱹᱜᱤᱫ ᱢᱚᱰᱟᱨᱱ ᱵᱞᱩ, ᱰᱟᱨᱠ ᱞᱟᱹᱜᱤᱫ ᱰᱟᱨᱠ ᱜᱚᱞᱰ"
+      }
+    },
+    "greeting": {
+      "sectionAria": "ᱮᱠᱟᱣᱩᱱᱴ ᱡᱚᱦᱟᱨ",
+      "hello": "ᱡᱚᱦᱟᱨ, {{name}}",
+      "welcomeLine": "ᱢᱤᱫ ᱱᱚᱡᱚᱨ ᱨᱮ ᱟᱢᱟᱜ ᱪᱤᱴ ᱯᱷᱟᱱᱰ ᱵᱤᱵᱽᱨᱚᱱ ᱱᱚᱰᱮ ᱢᱮᱱᱟᱜᱼᱟ᱾",
+      "notificationsAria": "ᱠᱷᱚᱵᱚᱨ ᱠᱚ",
+      "notificationsHeading": "ᱠᱷᱚᱵᱚᱨ ᱠᱚ",
+      "noNotifications": "ᱱᱟᱣᱟ ᱠᱷᱚᱵᱚᱨ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾"
+    },
+    "heroCard": {
+      "sectionAria": "ᱪᱤᱴ ᱥᱟᱧᱪᱟᱣ ᱥᱟᱨᱟᱝᱥ",
+      "title": "ᱪᱤᱴ ᱥᱟᱧᱪᱟᱣ ᱥᱟᱨᱟᱝᱥ",
+      "groupsJoined": "ᱥᱮᱞᱮᱫ ᱟᱠᱟᱱ ᱜᱟᱶᱛᱟ",
+      "nextDue": "ᱛᱟᱭᱚᱢ ᱵᱟᱹᱠᱤ"
+    },
+    "quickActions": {
+      "sectionAria": "ᱞᱚᱜᱚᱱ ᱠᱟᱹᱢᱤ",
+      "chatAssistant": "ᱜᱚᱲᱚᱭᱤᱡ ᱥᱟᱶ ᱜᱟᱞᱢᱟᱨᱟᱣ",
+      "myGroups": "ᱤᱧᱟᱜ ᱜᱟᱶᱛᱟ ᱠᱚ",
+      "payInstallments": "ᱠᱤᱥᱛᱤ ᱮᱢ",
+      "more": "ᱟᱨᱦᱚᱸ"
+    },
+    "activity": {
+      "heading": "ᱱᱤᱛᱚᱜᱟᱜ ᱠᱟᱹᱢᱤ",
+      "seeAll": "ᱡᱚᱛᱚ ᱧᱮᱞ ᱢᱮ",
+      "emptyTitle": "ᱱᱤᱛ ᱦᱟᱹᱵᱤᱡ ᱪᱮᱫ ᱠᱟᱹᱢᱤ ᱦᱚᱸ ᱵᱟᱹᱱᱩᱜᱼᱟ",
+      "emptyDesc": "ᱚᱞ ᱛᱟᱭᱚᱢ ᱟᱢᱟᱜ ᱠᱤᱥᱛᱤ ᱟᱨ ᱪᱤᱴ ᱯᱮᱟᱣᱩᱴ ᱱᱚᱰᱮ ᱧᱮᱞᱚᱜᱼᱟ᱾",
+      "payoutMonth": "ᱪᱟᱸᱫᱚ {{month}} ᱯᱮᱟᱣᱩᱴ",
+      "installmentMonth": "ᱪᱟᱸᱫᱚ {{month}} ᱠᱤᱥᱛᱤ"
+    },
+    "mobileNav": {
+      "home": "ᱚᱲᱟᱜ",
+      "groups": "ᱜᱟᱶᱛᱟ",
+      "assistant": "ᱜᱚᱲᱚᱭᱤᱡ",
+      "profile": "ᱯᱨᱚᱯᱷᱟᱭᱤᱞ"
+    }
   },
   "home": {
     "eyebrow": "ᱟᱹᱪᱩᱨ ᱥᱟᱧᱪᱟᱣ ᱜᱟᱶᱛᱟ ᱞᱟᱹᱜᱤᱫ ᱥᱟᱯᱷᱟ ᱦᱤᱥᱟᱹᱵ",

@@ -23,7 +23,7 @@ export function MemberPaymentsPage() {
       render: (row) => (
         <Link
           to={`/member/groups/${row.groupId}`}
-          className="font-medium text-slate-950 hover:text-brand-700 transition-colors"
+          className="font-medium text-text hover:text-primary transition-colors"
         >
           {row.groupName}
         </Link>
@@ -34,7 +34,7 @@ export function MemberPaymentsPage() {
       header: t('dashboard:member.myGroups.duration'),
       sortValue: (row) => row.month,
       render: (row) => (
-        <span className="font-mono tabular-nums text-slate-700">
+        <span className="font-mono tabular-nums text-text">
           {t('common:units.monthNumber', { month: row.month })}
         </span>
       ),
@@ -45,7 +45,7 @@ export function MemberPaymentsPage() {
       align: 'right',
       sortValue: (row) => row.amountDue,
       render: (row) => (
-        <span className="font-mono tabular-nums text-slate-700">
+        <span className="font-mono tabular-nums text-text">
           {formatCurrency(row.amountDue)}
         </span>
       ),
@@ -56,7 +56,7 @@ export function MemberPaymentsPage() {
       align: 'right',
       sortValue: (row) => row.amountPaid,
       render: (row) => (
-        <span className="font-mono tabular-nums font-semibold text-slate-950">
+        <span className="font-mono tabular-nums font-semibold text-text">
           {formatCurrency(row.amountPaid)}
         </span>
       ),
@@ -66,7 +66,7 @@ export function MemberPaymentsPage() {
       header: t('dashboard:member.myGroups.startDate'),
       sortValue: (row) => row.paidAt ?? '',
       render: (row) => (
-        <span className="font-mono tabular-nums text-slate-600">
+        <span className="font-mono tabular-nums text-text-muted">
           {formatDate(row.paidAt)}
         </span>
       ),
@@ -74,7 +74,7 @@ export function MemberPaymentsPage() {
     {
       key: 'paymentMode',
       header: 'UPI / Mode',
-      render: (row) => <span className="text-slate-600">{row.paymentMode || '—'}</span>,
+      render: (row) => <span className="text-text-muted">{row.paymentMode || '—'}</span>,
     },
     {
       key: 'status',

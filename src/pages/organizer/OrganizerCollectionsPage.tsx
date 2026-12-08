@@ -287,9 +287,9 @@ export function OrganizerCollectionsPage() {
       sortValue: (r) => r.member.name,
       render: (r) => (
         <div>
-          <p className="font-medium text-slate-950">{r.member.name}</p>
+          <p className="font-medium text-text">{r.member.name}</p>
           {r.installment?.note && (
-            <p className="text-xs text-slate-500 truncate max-w-52">
+            <p className="text-xs text-text-muted truncate max-w-52">
               {r.installment.note}
             </p>
           )}
@@ -302,7 +302,7 @@ export function OrganizerCollectionsPage() {
       align: 'right',
       sortValue: (r) => r.monthAmountDue,
       render: (r) => (
-        <span className="font-mono tabular-nums text-slate-700">
+        <span className="font-mono tabular-nums text-text">
           {formatIndianCurrency(r.monthAmountDue)}
         </span>
       ),
@@ -313,7 +313,7 @@ export function OrganizerCollectionsPage() {
       align: 'right',
       sortValue: (r) => r.monthAmountPaid,
       render: (r) => (
-        <span className="font-mono tabular-nums font-semibold text-slate-950">
+        <span className="font-mono tabular-nums font-semibold text-text">
           {formatIndianCurrency(r.monthAmountPaid)}
         </span>
       ),
@@ -328,9 +328,9 @@ export function OrganizerCollectionsPage() {
       key: 'mode',
       header: 'Mode & Date',
       render: (r) => (
-        <div className="text-xs text-slate-600">
+        <div className="text-xs text-text-muted">
           <p>{r.installment?.paymentMode || '—'}</p>
-          <p className="font-mono tabular-nums text-slate-500">
+          <p className="font-mono tabular-nums text-text-muted">
             {formatDate(r.installment?.paidAt)}
           </p>
         </div>
@@ -345,7 +345,7 @@ export function OrganizerCollectionsPage() {
         <span
           className={[
             'font-mono tabular-nums font-semibold',
-            r.outstandingTotal > 0 ? 'text-red-700' : 'text-accent-700',
+            r.outstandingTotal > 0 ? 'text-danger-text' : 'text-success-text',
           ].join(' ')}
         >
           {formatIndianCurrency(r.outstandingTotal)}
@@ -421,8 +421,8 @@ export function OrganizerCollectionsPage() {
             </select>
           </FormField>
 
-          <div className="rounded-xl bg-surface-subtle border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600">
-            <p className="font-medium text-slate-800">Net subscription for Month {selectedMonth}</p>
+          <div className="rounded-xl bg-surface-subtle border border-border px-3.5 py-2.5 text-xs text-text-muted">
+            <p className="font-medium text-text">Net subscription for Month {selectedMonth}</p>
             <p className="mt-0.5 font-mono tabular-nums">
               {selectedGroup
                 ? `${formatIndianCurrency(selectedGroup.monthlySubscription)} − ${formatIndianCurrency(monthDividend)} div = ${formatIndianCurrency(Math.max(0, selectedGroup.monthlySubscription - monthDividend))}`
@@ -538,7 +538,7 @@ export function OrganizerCollectionsPage() {
             />
           </FormField>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-border">
             <Button
               type="button"
               variant="secondary"

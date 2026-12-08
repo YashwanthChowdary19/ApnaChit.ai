@@ -316,20 +316,20 @@ export function AboutPage() {
       {/* 1. Hero Section */}
       <section
         aria-labelledby="about-hero-heading"
-        className="bg-surface-canvas pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20 border-b border-slate-200"
+        className="bg-surface-canvas pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-20 lg:pb-20 border-b border-border"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl text-start">
-            <p className="text-sm font-semibold text-accent-700 mb-3 tracking-tight">
+            <p className="text-sm font-semibold text-success-text mb-3 tracking-tight">
               {t('about:hero.eyebrow')}
             </p>
             <h1
               id="about-hero-heading"
-              className="font-display text-[clamp(2rem,4vw,3.5rem)] font-bold tracking-tight text-slate-950 leading-[1.15]"
+              className="font-display text-[clamp(2rem,4vw,3.5rem)] font-bold tracking-tight text-text leading-[1.15]"
             >
               {t('about:title')}
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            <p className="mt-5 text-base sm:text-lg text-text-muted leading-relaxed max-w-2xl">
               {t('about:hero.subtitle')}
             </p>
           </div>
@@ -339,8 +339,8 @@ export function AboutPage() {
             <h2 id="about-stats-heading" className="sr-only">
               {t('about:stats.heading')}
             </h2>
-            <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+            <div className="rounded-xl border border-border bg-surface shadow-card overflow-hidden">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-border">
                 <StatCard
                   label={t('home:stats.activeGroups')}
                   value={stats?.activeGroups ?? null}
@@ -425,10 +425,10 @@ export function AboutPage() {
                     />
                   </div>
                   <div className="lg:col-span-7">
-                    <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card">
+                    <div className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-card">
                       <p
                         dir={isCustomStory ? 'auto' : undefined}
-                        className="text-base sm:text-[17px] text-slate-700 leading-relaxed whitespace-pre-line text-start"
+                        className="text-base sm:text-[17px] text-text leading-relaxed whitespace-pre-line text-start"
                       >
                         {storyText}
                       </p>
@@ -442,7 +442,7 @@ export function AboutPage() {
           {/* 3. Mission and Vision */}
           <section
             aria-labelledby="about-mission-vision-heading"
-            className="border-y border-slate-200 bg-surface-subtle py-section-sm sm:py-section-md lg:py-section-lg"
+            className="border-y border-border bg-surface-subtle py-section-sm sm:py-section-md lg:py-section-lg"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
               <SectionHeading
@@ -455,17 +455,17 @@ export function AboutPage() {
                 <RevealOnScroll className="h-full">
                   <Card padding="lg" className="h-full flex flex-col">
                     <div
-                      className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-brand-700"
+                      className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-primary-soft-border bg-primary-soft text-primary"
                       aria-hidden="true"
                     >
                       <Target className="h-5 w-5" />
                     </div>
-                    <h3 className="font-display text-xl font-semibold tracking-tight text-slate-900 text-start">
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-text text-start">
                       {t('about:missionVision.missionTitle')}
                     </h3>
                     <p
                       dir={isCustomMission ? 'auto' : undefined}
-                      className="mt-3 text-base text-slate-600 leading-relaxed whitespace-pre-line text-start"
+                      className="mt-3 text-base text-text-muted leading-relaxed whitespace-pre-line text-start"
                     >
                       {missionText}
                     </p>
@@ -475,17 +475,17 @@ export function AboutPage() {
                 <RevealOnScroll delayMs={80} className="h-full">
                   <Card padding="lg" className="h-full flex flex-col">
                     <div
-                      className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-accent-100 bg-accent-50 text-accent-700"
+                      className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-success-border bg-success-soft text-success-text"
                       aria-hidden="true"
                     >
                       <Compass className="h-5 w-5" />
                     </div>
-                    <h3 className="font-display text-xl font-semibold tracking-tight text-slate-900 text-start">
+                    <h3 className="font-display text-xl font-semibold tracking-tight text-text text-start">
                       {t('about:missionVision.visionTitle')}
                     </h3>
                     <p
                       dir={isCustomVision ? 'auto' : undefined}
-                      className="mt-3 text-base text-slate-600 leading-relaxed whitespace-pre-line text-start"
+                      className="mt-3 text-base text-text-muted leading-relaxed whitespace-pre-line text-start"
                     >
                       {visionText}
                     </p>
@@ -527,7 +527,7 @@ export function AboutPage() {
           {/* 5. What We Offer */}
           <section
             aria-labelledby="about-offer-heading"
-            className="border-y border-slate-200 bg-surface-subtle py-section-sm sm:py-section-md lg:py-section-lg"
+            className="border-y border-border bg-surface-subtle py-section-sm sm:py-section-md lg:py-section-lg"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
               <SectionHeading
@@ -544,7 +544,7 @@ export function AboutPage() {
                     <RevealOnScroll key={item.key} delayMs={(index % 2) * 70}>
                       <Link
                         to={item.to}
-                        className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
+                        className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
                       >
                         <Card padding="lg" interactive className="h-full flex flex-col">
                           <div className="flex items-start gap-4">
@@ -552,21 +552,21 @@ export function AboutPage() {
                               className={[
                                 'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border',
                                 item.tone === 'emerald'
-                                  ? 'bg-accent-50 text-accent-700 border-accent-100'
-                                  : 'bg-brand-50 text-brand-700 border-brand-100',
+                                  ? 'bg-success-soft text-success-text border-success-border'
+                                  : 'bg-primary-soft text-primary border-primary-soft-border',
                               ].join(' ')}
                               aria-hidden="true"
                             >
                               <Icon className="h-5 w-5" />
                             </div>
                             <div className="min-w-0 flex-1 text-start">
-                              <h3 className="font-display text-lg font-semibold tracking-tight text-slate-900 group-hover:text-brand-800 transition-colors">
+                              <h3 className="font-display text-lg font-semibold tracking-tight text-text group-hover:text-primary transition-colors">
                                 {item.title}
                               </h3>
-                              <p className="mt-2 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                              <p className="mt-2 text-sm sm:text-[15px] text-text-muted leading-relaxed">
                                 {item.description}
                               </p>
-                              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 group-hover:text-brand-800">
+                              <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:text-primary">
                                 <span>{item.cta}</span>
                                 <ArrowRight
                                   className="h-4 w-4 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
@@ -605,16 +605,16 @@ export function AboutPage() {
                       <Card padding="lg" className="h-full">
                         <div className="flex items-start gap-4">
                           <div
-                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent-100 bg-accent-50 text-accent-700"
+                            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-success-border bg-success-soft text-success-text"
                             aria-hidden="true"
                           >
                             <Icon className="h-5 w-5" />
                           </div>
                           <div className="min-w-0 flex-1 text-start">
-                            <h3 className="font-display text-base sm:text-lg font-semibold tracking-tight text-slate-900">
+                            <h3 className="font-display text-base sm:text-lg font-semibold tracking-tight text-text">
                               {item.title}
                             </h3>
-                            <p className="mt-1.5 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                            <p className="mt-1.5 text-sm sm:text-[15px] text-text-muted leading-relaxed">
                               {item.description}
                             </p>
                           </div>
@@ -630,7 +630,7 @@ export function AboutPage() {
           {/* 7. Trust and Compliance */}
           <section
             aria-labelledby="about-trust-heading"
-            className="border-y border-slate-200 bg-surface-subtle py-section-sm sm:py-section-md lg:py-section-lg"
+            className="border-y border-border bg-surface-subtle py-section-sm sm:py-section-md lg:py-section-lg"
           >
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
               <SectionHeading
@@ -647,12 +647,12 @@ export function AboutPage() {
                       <dl className="grid grid-cols-1 gap-6 md:grid-cols-2 text-start">
                         {hasRegistrationNumber && (
                           <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <dt className="text-xs font-semibold uppercase tracking-wide text-text-muted">
                               {t('about:trust.registrationNumberLabel')}
                             </dt>
                             <dd
                               dir="auto"
-                              className="mt-1.5 font-mono text-base font-semibold text-slate-900"
+                              className="mt-1.5 font-mono text-base font-semibold text-text"
                             >
                               {content.trust.registrationNumber}
                             </dd>
@@ -660,12 +660,12 @@ export function AboutPage() {
                         )}
                         {hasRegisteredAddress && (
                           <div>
-                            <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <dt className="text-xs font-semibold uppercase tracking-wide text-text-muted">
                               {t('about:trust.registeredAddressLabel')}
                             </dt>
                             <dd
                               dir="auto"
-                              className="mt-1.5 text-sm sm:text-base text-slate-700 leading-relaxed whitespace-pre-line"
+                              className="mt-1.5 text-sm sm:text-base text-text leading-relaxed whitespace-pre-line"
                             >
                               {content.trust.registeredAddress}
                             </dd>
@@ -680,7 +680,7 @@ export function AboutPage() {
                 {hasCertifications && (
                   <RevealOnScroll>
                     <div>
-                      <h3 className="font-display text-lg font-semibold tracking-tight text-slate-900 mb-4 text-start">
+                      <h3 className="font-display text-lg font-semibold tracking-tight text-text mb-4 text-start">
                         {t('about:trust.certificationsHeading')}
                       </h3>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -703,7 +703,7 @@ export function AboutPage() {
                 {hasPartners && (
                   <RevealOnScroll>
                     <div>
-                      <h3 className="font-display text-lg font-semibold tracking-tight text-slate-900 mb-4 text-start">
+                      <h3 className="font-display text-lg font-semibold tracking-tight text-text mb-4 text-start">
                         {t('about:trust.partnersHeading')}
                       </h3>
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -728,20 +728,20 @@ export function AboutPage() {
                   <div
                     role="note"
                     aria-label={t('about:trust.disclaimerLabel')}
-                    className="rounded-xl border border-slate-300 bg-white p-5 sm:p-6"
+                    className="rounded-xl border border-border-strong bg-surface p-5 sm:p-6"
                   >
                     <div className="flex items-start gap-3.5 text-start">
                       <div
-                        className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700 border border-brand-100"
+                        className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary border border-primary-soft-border"
                         aria-hidden="true"
                       >
                         <Scale className="h-4 w-4" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-semibold text-slate-900">
+                        <p className="text-sm font-semibold text-text">
                           {t('about:trust.disclaimerLabel')}
                         </p>
-                        <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+                        <p className="mt-1 text-sm text-text-muted leading-relaxed">
                           {t('about:trust.disclaimer')}
                         </p>
                       </div>
@@ -756,7 +756,7 @@ export function AboutPage() {
           {hasTeam && (
             <section
               aria-labelledby="about-team-heading"
-              className="bg-surface-canvas py-section-sm sm:py-section-md lg:py-section-lg border-b border-slate-200"
+              className="bg-surface-canvas py-section-sm sm:py-section-md lg:py-section-lg border-b border-border"
             >
               <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <SectionHeading
@@ -792,7 +792,7 @@ export function AboutPage() {
           {hasFaqs && (
             <section
               aria-labelledby="about-faq-heading"
-              className="bg-surface-subtle py-section-sm sm:py-section-md lg:py-section-lg border-b border-slate-200"
+              className="bg-surface-subtle py-section-sm sm:py-section-md lg:py-section-lg border-b border-border"
             >
               <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                 <SectionHeading
@@ -814,13 +814,13 @@ export function AboutPage() {
       {/* 10. Call to Action */}
       <section
         aria-labelledby="about-cta-heading"
-        className="bg-surface-canvas py-section-sm sm:py-section-md lg:py-section-lg"
+        className="py-section-sm sm:py-section-md lg:py-section-lg"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <RevealOnScroll>
-            <div className="relative overflow-hidden rounded-xl bg-brand-800 px-6 py-12 sm:px-12 sm:py-14 text-white">
+            <div className="theme-hero-card relative overflow-hidden rounded-2xl px-6 py-12 sm:px-12 sm:py-14">
               <svg
-                className="pointer-events-none absolute -end-16 -top-16 h-64 w-64 text-white/10"
+                className="pointer-events-none absolute -end-16 -top-16 h-64 w-64 opacity-15"
                 viewBox="0 0 200 200"
                 fill="none"
                 aria-hidden="true"
@@ -838,8 +838,8 @@ export function AboutPage() {
                   cx="100"
                   cy="100"
                   r="32"
-                  stroke="#34D399"
-                  strokeOpacity="0.4"
+                  stroke="var(--primary)"
+                  strokeOpacity="0.6"
                   strokeWidth="2"
                 />
               </svg>
@@ -848,11 +848,11 @@ export function AboutPage() {
                 <div className="max-w-2xl text-start">
                   <h2
                     id="about-cta-heading"
-                    className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white"
+                    className="font-display text-2xl sm:text-3xl font-bold tracking-tight"
                   >
                     {t('about:cta.title')}
                   </h2>
-                  <p className="mt-3 text-base text-brand-100 leading-relaxed">
+                  <p className="mt-3 text-base opacity-85 leading-relaxed">
                     {t('about:cta.subtitle')}
                   </p>
                 </div>
@@ -863,8 +863,6 @@ export function AboutPage() {
                     className={getButtonClassName({
                       variant: 'secondary',
                       size: 'lg',
-                      className:
-                        'border-white/25 bg-white text-brand-900 hover:bg-brand-50 focus-visible:ring-white focus-visible:ring-offset-brand-800',
                     })}
                   >
                     <Info className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -874,9 +872,9 @@ export function AboutPage() {
                     to="/assistant"
                     className={[
                       'inline-flex items-center justify-center gap-2 rounded-xl font-medium text-center leading-snug',
-                      'min-h-12 px-6 py-3 text-base bg-accent-600 text-white hover:bg-accent-500 active:scale-[0.98]',
-                      'transition-[background-color,transform] duration-150',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-800',
+                      'min-h-12 px-6 py-3 text-base bg-primary text-primary-contrast hover:bg-primary-hover active:scale-[0.98]',
+                      'border border-current/15 transition-[background-color,transform] duration-150',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
                     ].join(' ')}
                   >
                     <span>{t('about:cta.assistantButton')}</span>

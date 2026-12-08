@@ -117,8 +117,8 @@ export function AdminOverviewPage() {
       header: t('dashboard:nav.users'),
       render: (u) => (
         <div>
-          <p className="font-medium text-slate-950">{u.displayName}</p>
-          <p className="text-xs text-slate-500">{u.email}</p>
+          <p className="font-medium text-text">{u.displayName}</p>
+          <p className="text-xs text-text-muted">{u.email}</p>
         </div>
       ),
     },
@@ -139,7 +139,7 @@ export function AdminOverviewPage() {
       header: t('dashboard:organizer.groups.startDate'),
       align: 'right',
       render: (u) => (
-        <span className="font-mono tabular-nums text-slate-600">
+        <span className="font-mono tabular-nums text-text-muted">
           {formatDate(u.createdAt)}
         </span>
       ),
@@ -158,8 +158,8 @@ export function AdminOverviewPage() {
 
       {/* 5 Platform-Wide KPI Cards */}
       <section aria-label={t('dashboard:nav.platformOverview')}>
-        <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-slate-200">
+        <div className="rounded-xl border border-border bg-surface shadow-card overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-border">
             <StatCard
               label={t('dashboard:admin.overview.totalUsers')}
               value={loading ? null : users.length}
@@ -204,13 +204,13 @@ export function AdminOverviewPage() {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2
               id="recent-signups-heading"
-              className="font-display text-base font-semibold text-slate-950"
+              className="font-display text-base font-semibold text-text"
             >
               {t('dashboard:admin.users.heading')}
             </h2>
             <Link
               to="/admin/users"
-              className="text-xs font-medium text-brand-700 hover:text-brand-800 inline-flex items-center gap-1"
+              className="text-xs font-medium text-primary hover:text-primary inline-flex items-center gap-1"
             >
               <span>{t('dashboard:nav.users')}</span>
               <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -233,16 +233,16 @@ export function AdminOverviewPage() {
           <Card padding="md">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Briefcase className="h-4 w-4 text-brand-700 shrink-0" aria-hidden="true" />
-                <h2 className="font-display text-base font-semibold text-slate-950">
+                <Briefcase className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+                <h2 className="font-display text-base font-semibold text-text">
                   {t('dashboard:admin.overview.pendingOrganizers')}
                 </h2>
               </div>
-              <span className="font-mono tabular-nums text-xs font-semibold rounded-md bg-brand-50 text-brand-800 px-2 py-0.5">
+              <span className="font-mono tabular-nums text-xs font-semibold rounded-md bg-primary-soft text-primary px-2 py-0.5">
                 {loading ? t('common:notAvailable') : formatNumber(pendingRequestsCount)}
               </span>
             </div>
-            <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+            <p className="mt-2 text-xs text-text-muted leading-relaxed">
               {t('dashboard:admin.organizerRequests.subtitle')}
             </p>
             <div className="mt-4">
@@ -263,16 +263,16 @@ export function AdminOverviewPage() {
           <Card padding="md">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-accent-700 shrink-0" aria-hidden="true" />
-                <h2 className="font-display text-base font-semibold text-slate-950">
+                <Mail className="h-4 w-4 text-success-text shrink-0" aria-hidden="true" />
+                <h2 className="font-display text-base font-semibold text-text">
                   {t('dashboard:admin.contact.heading')}
                 </h2>
               </div>
-              <span className="font-mono tabular-nums text-xs font-semibold rounded-md bg-accent-50 text-accent-800 px-2 py-0.5">
+              <span className="font-mono tabular-nums text-xs font-semibold rounded-md bg-success-soft text-success-text px-2 py-0.5">
                 {loading ? t('common:notAvailable') : formatNumber(unreadMessagesCount)}
               </span>
             </div>
-            <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+            <p className="mt-2 text-xs text-text-muted leading-relaxed">
               {t('dashboard:admin.contact.subtitle')}
             </p>
             <div className="mt-4">

@@ -62,7 +62,7 @@ export function ChatInput({
   };
 
   return (
-    <div className="border-t border-slate-200 bg-white/95 backdrop-blur-xs px-3 sm:px-6 pt-3 pb-3 sm:pb-4">
+    <div className="border-t border-border bg-surface/95 backdrop-blur-xs px-3 sm:px-6 pt-3 pb-3 sm:pb-4">
       <div className="mx-auto max-w-3xl">
         {isLoading && onStop && (
           <div className="mb-2.5 flex justify-center">
@@ -79,7 +79,7 @@ export function ChatInput({
 
         <form
           onSubmit={handleSubmit}
-          className="relative flex items-end gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 shadow-xs transition-colors focus-within:border-brand-700 focus-within:ring-2 focus-within:ring-brand-700/15"
+          className="relative flex items-end gap-2 rounded-2xl border border-border-strong bg-surface px-3 py-2 shadow-xs transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-focus-ring/20"
         >
           <label htmlFor="apnachit-chat-input" className="sr-only">
             {t('inputAriaLabel')}
@@ -95,20 +95,20 @@ export function ChatInput({
             placeholder={resolvedPlaceholder}
             disabled={isLoading}
             aria-label={t('inputAriaLabel')}
-            className="flex-1 resize-none bg-transparent py-2 ps-1 text-[15px] leading-6 text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60 max-h-40"
+            className="flex-1 resize-none bg-transparent py-2 ps-1 text-[15px] leading-6 text-text placeholder:text-text-muted focus:outline-none disabled:opacity-60 max-h-40"
           />
 
           <button
             type="submit"
             disabled={!canSend}
             aria-label={t('sendAriaLabel')}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-700 text-white hover:bg-brand-800 active:scale-95 transition-[background-color,transform,opacity] duration-150 disabled:bg-slate-200 disabled:text-slate-400 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-contrast hover:bg-primary-hover active:scale-95 transition-[background-color,transform,opacity] duration-150 disabled:bg-surface-muted disabled:text-text-muted disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface cursor-pointer"
           >
             <ArrowUp className="h-5 w-5" aria-hidden="true" />
           </button>
         </form>
 
-        <p className="mt-2 text-center text-xs text-slate-500">
+        <p className="mt-2 text-center text-xs text-text-muted">
           {t('disclaimer')}
         </p>
       </div>

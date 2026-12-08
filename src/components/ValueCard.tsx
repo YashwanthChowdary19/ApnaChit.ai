@@ -55,8 +55,8 @@ export function ValueCard({
         className={[
           'mb-5 flex h-11 w-11 items-center justify-center rounded-xl border shrink-0',
           tone === 'emerald'
-            ? 'bg-accent-50 text-accent-700 border-accent-100'
-            : 'bg-brand-50 text-brand-700 border-brand-100',
+            ? 'bg-success-soft text-success-text border-success-border'
+            : 'bg-primary-soft text-primary border-primary-soft-border',
         ].join(' ')}
         aria-hidden="true"
       >
@@ -64,14 +64,14 @@ export function ValueCard({
       </div>
       <h3
         dir={dirAttr}
-        className="font-display text-lg font-semibold tracking-tight text-slate-900 text-start"
+        className="font-display text-lg font-semibold tracking-tight text-text text-start"
       >
         {title}
       </h3>
       {description && (
         <p
           dir={dirAttr}
-          className="mt-2 text-sm sm:text-[15px] text-slate-600 leading-relaxed text-start"
+          className="mt-2 text-sm sm:text-[15px] text-text-muted leading-relaxed text-start"
         >
           {description}
         </p>

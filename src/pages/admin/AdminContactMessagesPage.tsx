@@ -90,8 +90,8 @@ export function AdminContactMessagesPage() {
       sortValue: (m) => m.name,
       render: (m) => (
         <div>
-          <p className="font-medium text-slate-950">{m.name}</p>
-          <p className="text-xs text-slate-500">{m.email}</p>
+          <p className="font-medium text-text">{m.name}</p>
+          <p className="text-xs text-text-muted">{m.email}</p>
         </div>
       ),
     },
@@ -101,10 +101,10 @@ export function AdminContactMessagesPage() {
       sortValue: (m) => m.subject,
       render: (m) => (
         <div className="max-w-sm">
-          <p className="font-medium text-slate-900">
+          <p className="font-medium text-text">
             {t(`contact:subjects.${m.subject}`, { defaultValue: m.subject })}
           </p>
-          <p className="text-xs text-slate-500 truncate mt-0.5" dir="auto">
+          <p className="text-xs text-text-muted truncate mt-0.5" dir="auto">
             {m.message}
           </p>
         </div>
@@ -115,7 +115,7 @@ export function AdminContactMessagesPage() {
       header: t('dashboard:organizer.groups.startDate'),
       sortValue: (m) => m.createdAt,
       render: (m) => (
-        <span className="font-mono tabular-nums text-xs text-slate-600 whitespace-nowrap">
+        <span className="font-mono tabular-nums text-xs text-text-muted whitespace-nowrap">
           {formatDateTime(m.createdAt)}
         </span>
       ),
@@ -132,7 +132,7 @@ export function AdminContactMessagesPage() {
           onChange={(e) =>
             void handleStatusChange(m, e.target.value as ContactMessageStatus)
           }
-          className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20"
+          className="rounded-lg border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-medium text-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-focus-ring/25"
         >
           <option value="new">{t('common:status.new')}</option>
           <option value="in-progress">{t('common:status.inProgress')}</option>
@@ -160,10 +160,10 @@ export function AdminContactMessagesPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-display text-lg font-semibold text-slate-950">
+        <h2 className="font-display text-lg font-semibold text-text">
           {t('dashboard:admin.contact.heading')}
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-text-muted">
           {t('dashboard:admin.contact.subtitle')}
         </p>
       </div>
@@ -186,7 +186,7 @@ export function AdminContactMessagesPage() {
         getSearchText={(m) => `${m.name} ${m.email} ${m.subject} ${m.message}`}
         headerActions={
           <div className="flex items-center gap-2">
-            <label htmlFor="contact-status-filter" className="text-xs font-medium text-slate-600">
+            <label htmlFor="contact-status-filter" className="text-xs font-medium text-text-muted">
               {t('dashboard:organizer.groups.status')}:
             </label>
             <select
@@ -240,7 +240,7 @@ export function AdminContactMessagesPage() {
                       e.target.value as ContactMessageStatus
                     )
                   }
-                  className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800"
+                  className="rounded-lg border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-medium text-text"
                 >
                   <option value="new">{t('common:status.new')}</option>
                   <option value="in-progress">{t('common:status.inProgress')}</option>
@@ -283,7 +283,7 @@ export function AdminContactMessagesPage() {
         {selectedMessage && (
           <div
             dir="auto"
-            className="rounded-xl border border-slate-200 bg-surface-subtle p-4 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed"
+            className="rounded-xl border border-border bg-surface-subtle p-4 text-sm text-text whitespace-pre-wrap leading-relaxed"
           >
             {selectedMessage.message}
           </div>

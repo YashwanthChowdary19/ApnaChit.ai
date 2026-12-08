@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit ਵਰਤੋਂਕਾਰ",
     "foremanFallback": "ਫੋਰਮੈਨ",
     "notAvailable": "—",
-    "detailsPrefix": "ਵੇਰਵੇ:"
+    "detailsPrefix": "ਵੇਰਵੇ:",
+    "theme": {
+      "changeTheme": "ਥੀਮ ਬਦਲੋ",
+      "appearanceHeading": "ਦਿੱਖ",
+      "appearanceSubtitle": "ApnaChit ਲਈ ਰੰਗ ਥੀਮ ਚੁਣੋ। ਤੁਹਾਡੀ ਪਸੰਦ ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਉੱਤੇ ਸਿੰਕ ਹੁੰਦੀ ਹੈ।",
+      "livePreview": "ਲਾਈਵ ਝਲਕ",
+      "activeLabel": "ਸਰਗਰਮ: {{name}}",
+      "modernBlue": {
+        "name": "ਮਾਡਰਨ ਬਲੂ",
+        "tagline": "ਭਰੋਸਾ ਅਤੇ ਪੇਸ਼ੇਵਰਤਾ"
+      },
+      "darkGold": {
+        "name": "ਡਾਰਕ ਗੋਲਡ",
+        "tagline": "ਸ਼ਾਨਦਾਰ ਅਤੇ ਪ੍ਰੀਮੀਅਮ"
+      },
+      "minimalWhite": {
+        "name": "ਐਮਰਾਲਡ ਬੈਂਕਿੰਗ",
+        "tagline": "ਪੈਸਾ, ਸਪਸ਼ਟਤਾ ਅਤੇ ਪਾਰਦਰਸ਼ਤਾ"
+      },
+      "auto": {
+        "name": "ਆਟੋ (ਡਿਵਾਈਸ ਮੁਤਾਬਕ)",
+        "tagline": "ਲਾਈਟ ਲਈ ਮਾਡਰਨ ਬਲੂ, ਡਾਰਕ ਲਈ ਡਾਰਕ ਗੋਲਡ"
+      }
+    },
+    "greeting": {
+      "sectionAria": "ਖਾਤਾ ਸਵਾਗਤ",
+      "hello": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ, {{name}}",
+      "welcomeLine": "ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ ਤੁਹਾਡੇ ਚਿੱਟ ਫੰਡ ਦਾ ਸਾਰ ਇੱਥੇ ਹੈ।",
+      "notificationsAria": "ਸੂਚਨਾਵਾਂ",
+      "notificationsHeading": "ਸੂਚਨਾਵਾਂ",
+      "noNotifications": "ਕੋਈ ਨਵੀਂ ਸੂਚਨਾ ਨਹੀਂ ਹੈ।"
+    },
+    "heroCard": {
+      "sectionAria": "ਚਿੱਟ ਬੱਚਤ ਸਾਰ",
+      "title": "ਚਿੱਟ ਬੱਚਤ ਸਾਰ",
+      "groupsJoined": "ਜੁੜੇ ਗਰੁੱਪ",
+      "nextDue": "ਅਗਲੀ ਬਕਾਇਆ"
+    },
+    "quickActions": {
+      "sectionAria": "ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ",
+      "chatAssistant": "ਸਹਾਇਕ ਨਾਲ ਚੈਟ",
+      "myGroups": "ਮੇਰੇ ਗਰੁੱਪ",
+      "payInstallments": "ਕਿਸ਼ਤਾਂ ਭਰੋ",
+      "more": "ਹੋਰ"
+    },
+    "activity": {
+      "heading": "ਹਾਲ ਦੀ ਗਤੀਵਿਧੀ",
+      "seeAll": "ਸਭ ਦੇਖੋ",
+      "emptyTitle": "ਅਜੇ ਕੋਈ ਗਤੀਵਿਧੀ ਨਹੀਂ",
+      "emptyDesc": "ਦਰਜ ਹੋਣ ਤੋਂ ਬਾਅਦ ਤੁਹਾਡੀਆਂ ਕਿਸ਼ਤਾਂ ਅਤੇ ਚਿੱਟ ਭੁਗਤਾਨ ਇੱਥੇ ਦਿਖਾਈ ਦੇਣਗੇ।",
+      "payoutMonth": "ਮਹੀਨਾ {{month}} ਭੁਗਤਾਨ",
+      "installmentMonth": "ਮਹੀਨਾ {{month}} ਕਿਸ਼ਤ"
+    },
+    "mobileNav": {
+      "home": "ਹੋਮ",
+      "groups": "ਗਰੁੱਪ",
+      "assistant": "ਸਹਾਇਕ",
+      "profile": "ਪ੍ਰੋਫਾਈਲ"
+    }
   },
   "home": {
     "eyebrow": "ਰੋਟੇਟਿੰਗ ਸੇਵਿੰਗਜ਼ ਗਰੁੱਪਾਂ ਲਈ ਸਪੱਸ਼ਟਤਾ",

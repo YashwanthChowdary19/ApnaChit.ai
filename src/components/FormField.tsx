@@ -1,13 +1,13 @@
 import type { ReactNode } from 'react';
 
 export const INPUT_CLASS =
-  'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed';
+  'w-full rounded-xl border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-focus-ring/25 disabled:bg-surface-muted disabled:text-text-muted disabled:cursor-not-allowed';
 
 export const SELECT_CLASS =
-  'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed';
+  'w-full rounded-xl border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-text transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-focus-ring/25 disabled:bg-surface-muted disabled:text-text-muted disabled:cursor-not-allowed';
 
 export const TEXTAREA_CLASS =
-  'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20 disabled:bg-slate-50 disabled:text-slate-500 disabled:cursor-not-allowed resize-y';
+  'w-full rounded-xl border border-border-strong bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-focus-ring/25 disabled:bg-surface-muted disabled:text-text-muted disabled:cursor-not-allowed resize-y';
 
 export interface FormFieldProps {
   id: string;
@@ -35,22 +35,22 @@ export function FormField({
     <div className={className}>
       <label
         htmlFor={id}
-        className="block text-sm font-medium text-slate-800 mb-1.5"
+        className="block text-sm font-medium text-text mb-1.5"
       >
         {label}
         {required && (
-          <span className="ml-0.5 text-red-600" aria-hidden="true">
+          <span className="ms-0.5 text-danger-text" aria-hidden="true">
             *
           </span>
         )}
       </label>
       {children}
       {error ? (
-        <p role="alert" className="mt-1.5 text-xs font-medium text-red-700">
+        <p role="alert" className="mt-1.5 text-xs font-medium text-danger-text">
           {error}
         </p>
       ) : (
-        hint && <p className="mt-1.5 text-xs text-slate-500">{hint}</p>
+        hint && <p className="mt-1.5 text-xs text-text-muted">{hint}</p>
       )}
     </div>
   );

@@ -131,16 +131,16 @@ export function MemberGroupDetailPage() {
   if (!group) {
     return (
       <Card padding="lg" className="text-center">
-        <h2 className="font-display text-lg font-semibold text-slate-950">
+        <h2 className="font-display text-lg font-semibold text-text">
           Group not found
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-text-muted">
           This chit group does not exist or is no longer accessible.
         </p>
         <div className="mt-4">
           <Link
             to="/member/groups"
-            className="text-sm font-medium text-brand-700 hover:text-brand-800"
+            className="text-sm font-medium text-primary hover:text-primary"
           >
             Back to My Groups
           </Link>
@@ -158,7 +158,7 @@ export function MemberGroupDetailPage() {
       header: 'Month',
       sortValue: (r) => r.month,
       render: (r) => (
-        <span className="font-mono tabular-nums font-medium text-slate-900">
+        <span className="font-mono tabular-nums font-medium text-text">
           Month {r.month}
         </span>
       ),
@@ -166,7 +166,7 @@ export function MemberGroupDetailPage() {
     {
       key: 'dueDate',
       header: 'Scheduled Date',
-      render: (r) => <span className="font-mono tabular-nums text-slate-600">{r.dueDate}</span>,
+      render: (r) => <span className="font-mono tabular-nums text-text-muted">{r.dueDate}</span>,
     },
     {
       key: 'base',
@@ -181,7 +181,7 @@ export function MemberGroupDetailPage() {
       header: 'Dividend',
       align: 'right',
       render: (r) => (
-        <span className="font-mono tabular-nums text-accent-700">
+        <span className="font-mono tabular-nums text-success-text">
           {r.dividend !== null ? formatIndianCurrency(r.dividend) : '—'}
         </span>
       ),
@@ -191,7 +191,7 @@ export function MemberGroupDetailPage() {
       header: 'Net Payable',
       align: 'right',
       render: (r) => (
-        <span className="font-mono tabular-nums font-semibold text-slate-950">
+        <span className="font-mono tabular-nums font-semibold text-text">
           {formatIndianCurrency(r.payableAmount)}
         </span>
       ),
@@ -199,14 +199,14 @@ export function MemberGroupDetailPage() {
     {
       key: 'winner',
       header: 'Auction Winner',
-      render: (r) => <span className="text-slate-700">{r.winnerName}</span>,
+      render: (r) => <span className="text-text">{r.winnerName}</span>,
     },
     {
       key: 'status',
       header: 'My Payment',
       render: (r) =>
         r.paymentStatus === '—' ? (
-          <span className="text-slate-400">—</span>
+          <span className="text-text-muted">—</span>
         ) : (
           <StatusBadge status={r.paymentStatus} />
         ),
@@ -231,7 +231,7 @@ export function MemberGroupDetailPage() {
       header: 'Amount Paid',
       align: 'right',
       render: (r) => (
-        <span className="font-mono tabular-nums font-semibold text-slate-950">
+        <span className="font-mono tabular-nums font-semibold text-text">
           {formatIndianCurrency(r.amountPaid)}
         </span>
       ),
@@ -239,12 +239,12 @@ export function MemberGroupDetailPage() {
     {
       key: 'paidAt',
       header: 'Date',
-      render: (r) => <span className="font-mono tabular-nums text-slate-600">{formatDate(r.paidAt)}</span>,
+      render: (r) => <span className="font-mono tabular-nums text-text-muted">{formatDate(r.paidAt)}</span>,
     },
     {
       key: 'mode',
       header: 'Mode',
-      render: (r) => <span className="text-slate-600">{r.paymentMode || '—'}</span>,
+      render: (r) => <span className="text-text-muted">{r.paymentMode || '—'}</span>,
     },
     {
       key: 'status',
@@ -263,12 +263,12 @@ export function MemberGroupDetailPage() {
     {
       key: 'date',
       header: 'Auction Date',
-      render: (r) => <span className="font-mono tabular-nums text-slate-600">{formatDate(r.date)}</span>,
+      render: (r) => <span className="font-mono tabular-nums text-text-muted">{formatDate(r.date)}</span>,
     },
     {
       key: 'winner',
       header: 'Winner',
-      render: (r) => <span className="font-medium text-slate-900">{r.winnerName}</span>,
+      render: (r) => <span className="font-medium text-text">{r.winnerName}</span>,
     },
     {
       key: 'discount',
@@ -281,7 +281,7 @@ export function MemberGroupDetailPage() {
       header: 'Dividend / Member',
       align: 'right',
       render: (r) => (
-        <span className="font-mono tabular-nums text-accent-700 font-medium">
+        <span className="font-mono tabular-nums text-success-text font-medium">
           {formatIndianCurrency(r.dividendPerMember)}
         </span>
       ),
@@ -291,7 +291,7 @@ export function MemberGroupDetailPage() {
       header: 'Net Payout',
       align: 'right',
       render: (r) => (
-        <span className="font-mono tabular-nums font-semibold text-slate-950">
+        <span className="font-mono tabular-nums font-semibold text-text">
           {formatIndianCurrency(r.netPayout)}
         </span>
       ),
@@ -302,7 +302,7 @@ export function MemberGroupDetailPage() {
     {
       key: 'name',
       header: 'Member',
-      render: (m) => <span className="font-medium text-slate-900">{m.name}</span>,
+      render: (m) => <span className="font-medium text-text">{m.name}</span>,
     },
     {
       key: 'status',
@@ -312,7 +312,7 @@ export function MemberGroupDetailPage() {
     {
       key: 'joinedAt',
       header: 'Joined',
-      render: (m) => <span className="font-mono tabular-nums text-slate-600">{formatDate(m.joinedAt)}</span>,
+      render: (m) => <span className="font-mono tabular-nums text-text-muted">{formatDate(m.joinedAt)}</span>,
     },
   ];
 
@@ -320,7 +320,7 @@ export function MemberGroupDetailPage() {
     <div className="space-y-6">
       <Link
         to="/member/groups"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-brand-700 transition-colors"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-primary transition-colors"
       >
         <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
         <span>{t('dashboard:nav.myGroups')}</span>
@@ -331,55 +331,55 @@ export function MemberGroupDetailPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-text">
                 {group.name}
               </h2>
               <StatusBadge status={group.status} />
               {myMembership && <StatusBadge status={myMembership.status} />}
             </div>
-            <p className="mt-1.5 text-sm text-slate-600">
+            <p className="mt-1.5 text-sm text-text-muted">
               {t('dashboard:member.myGroups.foremanLabel', { name: group.organizerName })} ·{' '}
               {formatDate(group.startDate)}
             </p>
           </div>
           <div className="text-start sm:text-end">
-            <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
+            <p className="text-xs font-medium text-text-muted uppercase tracking-wide">
               {t('dashboard:member.myGroups.chitValue')}
             </p>
-            <p className="font-mono tabular-nums text-2xl font-bold text-brand-900">
+            <p className="font-mono tabular-nums text-2xl font-bold text-primary">
               {formatIndianCurrency(group.chitValue)}
             </p>
           </div>
         </div>
 
-        <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-200 pt-5 sm:grid-cols-4">
+        <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-border pt-5 sm:grid-cols-4">
           <div>
-            <dt className="text-xs text-slate-500">
+            <dt className="text-xs text-text-muted">
               {t('dashboard:member.myGroups.monthlySubscription')}
             </dt>
-            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
+            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-text">
               {formatIndianCurrency(group.monthlySubscription)}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">{t('dashboard:member.myGroups.duration')}</dt>
-            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
+            <dt className="text-xs text-text-muted">{t('dashboard:member.myGroups.duration')}</dt>
+            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-text">
               {formatNumber(currentMonth)} / {formatNumber(group.durationMonths)}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">
+            <dt className="text-xs text-text-muted">
               {t('dashboard:organizer.groups.totalMembers')}
             </dt>
-            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
+            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-text">
               {t('common:units.members', { count: group.totalMembers })}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">
+            <dt className="text-xs text-text-muted">
               {t('dashboard:organizer.groups.commissionPercent')}
             </dt>
-            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
+            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-text">
               {t('common:units.percent', { value: formatNumber(group.commissionPercent) })}
             </dd>
           </div>
@@ -448,33 +448,33 @@ export function MemberGroupDetailPage() {
           />
         ) : (
           <Card padding="md">
-            <h3 className="font-display text-base font-semibold text-slate-950">
+            <h3 className="font-display text-base font-semibold text-text">
               Your membership &amp; group capacity
             </h3>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-text-muted">
               To protect subscriber privacy, full member directories are visible only to the
               group foreman and platform administrators.
             </p>
-            <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 border-t border-slate-200 pt-4">
+            <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3 border-t border-border pt-4">
               <div>
-                <dt className="text-xs text-slate-500">Your Seat Status</dt>
+                <dt className="text-xs text-text-muted">Your Seat Status</dt>
                 <dd className="mt-1">
                   {myMembership ? (
                     <StatusBadge status={myMembership.status} />
                   ) : (
-                    <span className="text-sm text-slate-500">Not a member</span>
+                    <span className="text-sm text-text-muted">Not a member</span>
                   )}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Joined On</dt>
-                <dd className="mt-1 font-mono tabular-nums text-sm font-medium text-slate-900">
+                <dt className="text-xs text-text-muted">Joined On</dt>
+                <dd className="mt-1 font-mono tabular-nums text-sm font-medium text-text">
                   {myMembership ? formatDate(myMembership.joinedAt) : '—'}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">Total Group Seats</dt>
-                <dd className="mt-1 font-mono tabular-nums text-sm font-medium text-slate-900">
+                <dt className="text-xs text-text-muted">Total Group Seats</dt>
+                <dd className="mt-1 font-mono tabular-nums text-sm font-medium text-text">
                   {group.totalMembers}
                 </dd>
               </div>

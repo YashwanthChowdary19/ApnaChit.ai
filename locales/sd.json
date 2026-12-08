@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit صارف",
     "foremanFallback": "فورمين",
     "notAvailable": "—",
-    "detailsPrefix": "تفصيل:"
+    "detailsPrefix": "تفصيل:",
+    "theme": {
+      "changeTheme": "ٿيم تبديل ڪريو",
+      "appearanceHeading": "ظاهري شڪل",
+      "appearanceSubtitle": "ApnaChit لاءِ رنگ جي ٿيم چونڊيو. توهان جي پسند سڀني ڊوائيسن تي سنڪ ٿئي ٿي.",
+      "livePreview": "لائيو پريويو",
+      "activeLabel": "فعال: {{name}}",
+      "modernBlue": {
+        "name": "ماڊرن بليو",
+        "tagline": "اعتماد ۽ پيشيورانه معيار"
+      },
+      "darkGold": {
+        "name": "ڊارڪ گولڊ",
+        "tagline": "نفيس ۽ پريميئم"
+      },
+      "minimalWhite": {
+        "name": "ايمرالڊ بئنڪنگ",
+        "tagline": "پيسو، وضاحت ۽ شفافيت"
+      },
+      "auto": {
+        "name": "آٽو (ڊوائيس مطابق)",
+        "tagline": "لائيٽ لاءِ ماڊرن بليو، ڊارڪ لاءِ ڊارڪ گولڊ"
+      }
+    },
+    "greeting": {
+      "sectionAria": "اڪائونٽ سلام",
+      "hello": "سلام، {{name}}",
+      "welcomeLine": "هڪ نظر ۾ توهان جي چٽ فنڊ جو خلاصو هتي آهي.",
+      "notificationsAria": "اطلاع",
+      "notificationsHeading": "اطلاع",
+      "noNotifications": "ڪو نئون اطلاع ناهي."
+    },
+    "heroCard": {
+      "sectionAria": "چٽ بچت جو خلاصو",
+      "title": "چٽ بچت جو خلاصو",
+      "groupsJoined": "شامل گروپ",
+      "nextDue": "ايندڙ واجب"
+    },
+    "quickActions": {
+      "sectionAria": "تڪڙا عمل",
+      "chatAssistant": "مددگار سان چيٽ",
+      "myGroups": "منهنجا گروپ",
+      "payInstallments": "قسطون ادا ڪريو",
+      "more": "وڌيڪ"
+    },
+    "activity": {
+      "heading": "تازي سرگرمي",
+      "seeAll": "سڀ ڏسو",
+      "emptyTitle": "اڃا تائين ڪا سرگرمي ناهي",
+      "emptyDesc": "درج ٿيڻ کان پوءِ توهان جون قسطون ۽ چٽ ادائيگيون هتي نظر اينديون.",
+      "payoutMonth": "مهينو {{month}} ادائيگي",
+      "installmentMonth": "مهينو {{month}} قسط"
+    },
+    "mobileNav": {
+      "home": "هوم",
+      "groups": "گروپ",
+      "assistant": "مددگار",
+      "profile": "پروفائل"
+    }
   },
   "home": {
     "eyebrow": "روٽيٽنگ سيونگز گروپن لاءِ شفافيت",

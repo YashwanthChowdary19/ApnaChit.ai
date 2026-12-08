@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit ব্যৱহাৰকাৰী",
     "foremanFallback": "ফ’ৰমেন",
     "notAvailable": "—",
-    "detailsPrefix": "সবিশেষ:"
+    "detailsPrefix": "সবিশেষ:",
+    "theme": {
+      "changeTheme": "থীম সলনি কৰক",
+      "appearanceHeading": "ৰূপসজ্জা",
+      "appearanceSubtitle": "ApnaChit-ৰ বাবে ৰঙৰ থীম বাছক। আপোনাৰ পছন্দ সকলো ডিভাইচত চিংক হৰ।",
+      "livePreview": "লাইভ পূৰ্বদৰ্শন",
+      "activeLabel": "সক্ৰিয়: {{name}}",
+      "modernBlue": {
+        "name": "মডাৰ্ণ ব্লু",
+        "tagline": "বিশ্বাস আৰু পেছাদাৰিত্ব"
+      },
+      "darkGold": {
+        "name": "ডাৰ্ক গৰ্ড",
+        "tagline": "মাৰ্জিত আৰু প্ৰিমিয়াম"
+      },
+      "minimalWhite": {
+        "name": "এমেৰেল্ড বেংকিং",
+        "tagline": "ধন, স্পষ্টতা আৰু স্বচ্ছতা"
+      },
+      "auto": {
+        "name": "স্বয়ংক্ৰিয় (ডিভাইচ অনুসৰি)",
+        "tagline": "লাইটৰ বাবে মডাৰ্ণ ব্লু, ডাৰ্কৰ বাবে ডাৰ্ক গৰ্ড"
+      }
+    },
+    "greeting": {
+      "sectionAria": "একাউণ্ট সম্ভাষণ",
+      "hello": "নমস্কাৰ, {{name}}",
+      "welcomeLine": "এক নজৰত আপোনাৰ চিট ফাণ্ডৰ সাৰাংশ।",
+      "notificationsAria": "জাননীসমূহ",
+      "notificationsHeading": "জাননীসমূহ",
+      "noNotifications": "আপুনি সকলো জাননী চাইছে।"
+    },
+    "heroCard": {
+      "sectionAria": "চিট সঞ্চয় সাৰাংশ",
+      "title": "চিট সঞ্চয় সাৰাংশ",
+      "groupsJoined": "যোগদান কৰা গোট",
+      "nextDue": "পৰৱৰ্তী বকেয়া"
+    },
+    "quickActions": {
+      "sectionAria": "দ্ৰুত কাৰ্য্য",
+      "chatAssistant": "সহায়কৰ সৈতে কথা পাতক",
+      "myGroups": "মোৰ গোটসমূহ",
+      "payInstallments": "কিস্তি পৰিশোধ",
+      "more": "অধিক"
+    },
+    "activity": {
+      "heading": "শেহতীয়া কাৰ্য্যকলাপ",
+      "seeAll": "সকলো চাওক",
+      "emptyTitle": "এতিয়ালৈকে কোনো কাৰ্য্যকলাপ নাই",
+      "emptyDesc": "নথিভুক্ত হোৱাৰ পিছত আপোনাৰ কিস্তি আৰু চিট পৰিশোধসমূহ ইয়াত দেখা যাব।",
+      "payoutMonth": "মাহ {{month}} পৰিশোধ",
+      "installmentMonth": "মাহ {{month}} কিস্তি"
+    },
+    "mobileNav": {
+      "home": "হোম",
+      "groups": "গোট",
+      "assistant": "সহায়ক",
+      "profile": "প্ৰফাইল"
+    }
   },
   "home": {
     "eyebrow": "ঘূৰ্ণায়মান সঞ্চয় গোটৰ বাবে স্বচ্ছতা",

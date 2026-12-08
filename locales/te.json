@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit వినియోగదారు",
     "foremanFallback": "ఫోర్‌మ్యాన్",
     "notAvailable": "—",
-    "detailsPrefix": "వివరాలు:"
+    "detailsPrefix": "వివరాలు:",
+    "theme": {
+      "changeTheme": "థీమ్ మార్చండి",
+      "appearanceHeading": "రూపం",
+      "appearanceSubtitle": "ApnaChit కోసం రంగు థీమ్‌ను ఎంచుకోండి. మీ ప్రాధాన్యత అన్ని పరికరాలలో సింక్ అవుతుంది.",
+      "livePreview": "లైవ్ ప్రివ్యూ",
+      "activeLabel": "సక్రియం: {{name}}",
+      "modernBlue": {
+        "name": "మోడరన్ బ్లూ",
+        "tagline": "నమ్మకం మరియు వృత్తిపరమైన శైలి"
+      },
+      "darkGold": {
+        "name": "డార్క్ గోల్డ్",
+        "tagline": "సొగసైన మరియు ప్రీమియం"
+      },
+      "minimalWhite": {
+        "name": "ఎమరాల్డ్ బ్యాంకింగ్",
+        "tagline": "డబ్బు, స్పష్టత మరియు పారదర్శకత"
+      },
+      "auto": {
+        "name": "ఆటో (పరికరం ప్రకారం)",
+        "tagline": "లైట్ కోసం మోడరన్ బ్లూ, డార్క్ కోసం డార్క్ గోల్డ్"
+      }
+    },
+    "greeting": {
+      "sectionAria": "ఖాతా శుభాకాంక్షలు",
+      "hello": "నమస్కారం, {{name}}",
+      "welcomeLine": "మీ చిట్ ఫండ్ వివరాలు ఒక్క చూపులో ఇక్కడ ఉన్నాయి.",
+      "notificationsAria": "నోటిఫికేషన్‌లు",
+      "notificationsHeading": "నోటిఫికేషన్‌లు",
+      "noNotifications": "కొత్త నోటిఫికేషన్‌లు ఏవీ లేవు."
+    },
+    "heroCard": {
+      "sectionAria": "చిట్ పొదుపు సారాంశం",
+      "title": "చిట్ పొదుపు సారాంశం",
+      "groupsJoined": "చేరిన గ్రూపులు",
+      "nextDue": "తదుపరి బకాయి"
+    },
+    "quickActions": {
+      "sectionAria": "త్వరిత చర్యలు",
+      "chatAssistant": "అసిస్టెంట్‌తో చాట్",
+      "myGroups": "నా గ్రూపులు",
+      "payInstallments": "వాయిదాలు చెల్లించండి",
+      "more": "మరిన్ని"
+    },
+    "activity": {
+      "heading": "ఇటీవలి కార్యకలాపాలు",
+      "seeAll": "అన్నీ చూడండి",
+      "emptyTitle": "ఇంకా కార్యకలాపాలు లేవు",
+      "emptyDesc": "నమోదు చేసిన తర్వాత మీ వాయిదా చెల్లింపులు మరియు చిట్ పేఅవుట్‌లు ఇక్కడ కనిపిస్తాయి.",
+      "payoutMonth": "నెల {{month}} పేఅవుట్",
+      "installmentMonth": "నెల {{month}} వాయిదా"
+    },
+    "mobileNav": {
+      "home": "హోమ్",
+      "groups": "గ్రూపులు",
+      "assistant": "అసిస్టెంట్",
+      "profile": "ప్రొఫైల్"
+    }
   },
   "home": {
     "eyebrow": "చిట్ ఫండ్ గ్రూపులకు స్పష్టత",

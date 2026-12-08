@@ -25,11 +25,11 @@ export function MemberMyGroupsPage() {
         <div>
           <Link
             to={`/member/groups/${row.group.id}`}
-            className="font-semibold text-slate-950 hover:text-brand-700 transition-colors"
+            className="font-semibold text-text hover:text-primary transition-colors"
           >
             {row.group.name}
           </Link>
-          <p className="text-xs text-slate-500 font-mono tabular-nums mt-0.5">
+          <p className="text-xs text-text-muted font-mono tabular-nums mt-0.5">
             {t('dashboard:member.myGroups.chitValue')}: {formatCurrency(row.group.chitValue)}
           </p>
         </div>
@@ -53,7 +53,7 @@ export function MemberMyGroupsPage() {
       align: 'right',
       sortValue: (row) => row.group.monthlySubscription,
       render: (row) => (
-        <span className="font-mono tabular-nums font-medium text-slate-900">
+        <span className="font-mono tabular-nums font-medium text-text">
           {formatCurrency(row.group.monthlySubscription)}
         </span>
       ),
@@ -64,7 +64,7 @@ export function MemberMyGroupsPage() {
       align: 'center',
       sortValue: (row) => row.currentMonth,
       render: (row) => (
-        <span className="font-mono tabular-nums text-slate-700">
+        <span className="font-mono tabular-nums text-text">
           {formatNumber(row.currentMonth)} / {formatNumber(row.group.durationMonths)}
         </span>
       ),
@@ -73,7 +73,7 @@ export function MemberMyGroupsPage() {
       key: 'foreman',
       header: t('common:foremanFallback'),
       sortValue: (row) => row.group.organizerName,
-      render: (row) => <span className="text-slate-700">{row.group.organizerName}</span>,
+      render: (row) => <span className="text-text">{row.group.organizerName}</span>,
     },
     {
       key: 'actions',
@@ -82,7 +82,7 @@ export function MemberMyGroupsPage() {
       render: (row) => (
         <Link
           to={`/member/groups/${row.group.id}`}
-          className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 hover:text-brand-800 whitespace-nowrap"
+          className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:text-primary whitespace-nowrap"
         >
           <span>{t('common:actions.view')}</span>
           <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />

@@ -252,9 +252,9 @@ export function AdminKycPage() {
       sortValue: (s) => s.fullName,
       render: (s) => (
         <div>
-          <p className="font-medium text-slate-950">{s.fullName || t('common:notAvailable')}</p>
-          <p className="text-xs text-slate-500">{s.email}</p>
-          <p className="text-xs text-slate-500 font-mono tabular-nums">
+          <p className="font-medium text-text">{s.fullName || t('common:notAvailable')}</p>
+          <p className="text-xs text-text-muted">{s.email}</p>
+          <p className="text-xs text-text-muted font-mono tabular-nums">
             {s.phone || t('common:notAvailable')}
           </p>
         </div>
@@ -277,7 +277,7 @@ export function AdminKycPage() {
       header: t('dashboard:organizer.groups.startDate'),
       sortValue: (s) => s.updatedAt,
       render: (s) => (
-        <span className="font-mono tabular-nums text-xs text-slate-600">
+        <span className="font-mono tabular-nums text-xs text-text-muted">
           {formatDate(s.updatedAt)}
         </span>
       ),
@@ -307,10 +307,10 @@ export function AdminKycPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-display text-lg font-semibold text-slate-950">
+        <h2 className="font-display text-lg font-semibold text-text">
           {t('dashboard:admin.kyc.heading')}
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-text-muted">
           {t('dashboard:admin.kyc.subtitle')}
         </p>
       </div>
@@ -332,7 +332,7 @@ export function AdminKycPage() {
         headerActions={
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-1.5">
-              <label htmlFor="kyc-role-filter" className="text-xs font-medium text-slate-600">
+              <label htmlFor="kyc-role-filter" className="text-xs font-medium text-text-muted">
                 {t('kyc:fields.applyingAs')}:
               </label>
               <select
@@ -348,7 +348,7 @@ export function AdminKycPage() {
             </div>
 
             <div className="flex items-center gap-1.5">
-              <label htmlFor="kyc-status-filter" className="text-xs font-medium text-slate-600">
+              <label htmlFor="kyc-status-filter" className="text-xs font-medium text-text-muted">
                 {t('dashboard:organizer.groups.status')}:
               </label>
               <select
@@ -386,11 +386,11 @@ export function AdminKycPage() {
         {selectedSubmission && (
           <div className="space-y-6">
             {/* Header badges & quick link */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-muted px-4 py-3">
               <div className="flex flex-wrap items-center gap-2">
                 <StatusBadge status={selectedSubmission.applyingAs} />
                 <StatusBadge status={selectedSubmission.status} />
-                <span className="text-xs text-slate-500 font-mono tabular-nums">
+                <span className="text-xs text-text-muted font-mono tabular-nums">
                   {t('kyc:statusCards.submittedOn', {
                     date: formatDate(selectedSubmission.submittedAt),
                   })}
@@ -400,7 +400,7 @@ export function AdminKycPage() {
                 <button
                   type="button"
                   onClick={() => setRevealSensitive((prev) => !prev)}
-                  className="text-xs font-medium text-brand-700 hover:text-brand-800 underline underline-offset-2 cursor-pointer"
+                  className="text-xs font-medium text-primary hover:text-primary underline underline-offset-2 cursor-pointer"
                 >
                   {revealSensitive ? t('common:actions.close') : t('common:actions.view')}
                 </button>
@@ -408,7 +408,7 @@ export function AdminKycPage() {
                   <Link
                     to="/admin/organizer-requests"
                     onClick={closeModal}
-                    className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    className="rounded-lg border border-border bg-surface px-2.5 py-1 text-xs font-medium text-text hover:bg-surface-muted"
                   >
                     {t('dashboard:nav.organizerRequests')}
                   </Link>
@@ -417,8 +417,8 @@ export function AdminKycPage() {
             </div>
 
             {selectedSubmission.adminMessage && (
-              <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-950">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-amber-700" aria-hidden="true" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-warning-border bg-warning-soft px-4 py-3 text-xs text-warning-text">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-warning-text" aria-hidden="true" />
                 <div>
                   <p className="font-semibold">{t('kyc:statusCards.adminNotes')}</p>
                   <p className="mt-0.5" dir="auto">
@@ -430,32 +430,32 @@ export function AdminKycPage() {
 
             {/* Personal, Identity & Bank details */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-              <div className="rounded-xl border border-slate-200 p-4 space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <div className="rounded-xl border border-border p-4 space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                   {t('kyc:steps.personal')}
                 </h3>
                 <dl className="space-y-1.5 text-xs">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500">{t('kyc:fields.fullName')}</dt>
-                    <dd className="font-medium text-slate-900 text-end">
+                    <dt className="text-text-muted">{t('kyc:fields.fullName')}</dt>
+                    <dd className="font-medium text-text text-end">
                       {selectedSubmission.fullName}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500">{t('kyc:fields.dateOfBirth')}</dt>
-                    <dd className="font-mono tabular-nums text-slate-800">
+                    <dt className="text-text-muted">{t('kyc:fields.dateOfBirth')}</dt>
+                    <dd className="font-mono tabular-nums text-text">
                       {selectedSubmission.dateOfBirth}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500">{t('kyc:fields.phone')}</dt>
-                    <dd className="font-mono tabular-nums text-slate-800">
+                    <dt className="text-text-muted">{t('kyc:fields.phone')}</dt>
+                    <dd className="font-mono tabular-nums text-text">
                       {selectedSubmission.phone}
                     </dd>
                   </div>
-                  <div className="pt-1 border-t border-slate-100">
-                    <dt className="text-slate-500">{t('kyc:fields.address')}</dt>
-                    <dd className="mt-0.5 text-slate-800">
+                  <div className="pt-1 border-t border-border">
+                    <dt className="text-text-muted">{t('kyc:fields.address')}</dt>
+                    <dd className="mt-0.5 text-text">
                       {selectedSubmission.address}, {selectedSubmission.city},{' '}
                       {selectedSubmission.state} — {selectedSubmission.pincode}
                     </dd>
@@ -463,48 +463,48 @@ export function AdminKycPage() {
                 </dl>
               </div>
 
-              <div className="rounded-xl border border-slate-200 p-4 space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <div className="rounded-xl border border-border p-4 space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                   {t('kyc:steps.identity')} · {t('kyc:steps.bank')}
                 </h3>
                 <dl className="space-y-1.5 text-xs">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500">{t('kyc:fields.aadhaarNumber')}</dt>
-                    <dd className="font-mono tabular-nums font-medium text-slate-900">
+                    <dt className="text-text-muted">{t('kyc:fields.aadhaarNumber')}</dt>
+                    <dd className="font-mono tabular-nums font-medium text-text">
                       {revealSensitive
                         ? selectedSubmission.aadhaarNumber
                         : maskAadhaar(selectedSubmission.aadhaarNumber)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500">{t('kyc:fields.panNumber')}</dt>
-                    <dd className="font-mono tabular-nums font-medium text-slate-900">
+                    <dt className="text-text-muted">{t('kyc:fields.panNumber')}</dt>
+                    <dd className="font-mono tabular-nums font-medium text-text">
                       {selectedSubmission.panNumber}
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-2 pt-1 border-t border-slate-100">
-                    <dt className="text-slate-500">{t('kyc:fields.bankHolderName')}</dt>
-                    <dd className="text-slate-900 text-end">
+                  <div className="flex justify-between gap-2 pt-1 border-t border-border">
+                    <dt className="text-text-muted">{t('kyc:fields.bankHolderName')}</dt>
+                    <dd className="text-text text-end">
                       {selectedSubmission.bankAccountHolderName}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500">{t('kyc:fields.bankName')}</dt>
-                    <dd className="text-slate-800 text-end">
+                    <dt className="text-text-muted">{t('kyc:fields.bankName')}</dt>
+                    <dd className="text-text text-end">
                       {selectedSubmission.bankName}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500">{t('kyc:fields.bankAccountNumber')}</dt>
-                    <dd className="font-mono tabular-nums text-slate-900">
+                    <dt className="text-text-muted">{t('kyc:fields.bankAccountNumber')}</dt>
+                    <dd className="font-mono tabular-nums text-text">
                       {revealSensitive
                         ? selectedSubmission.bankAccountNumber
                         : maskAccountNumber(selectedSubmission.bankAccountNumber)}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-slate-500">{t('kyc:fields.bankIfsc')}</dt>
-                    <dd className="font-mono tabular-nums text-slate-900">
+                    <dt className="text-text-muted">{t('kyc:fields.bankIfsc')}</dt>
+                    <dd className="font-mono tabular-nums text-text">
                       {selectedSubmission.bankIfsc}
                     </dd>
                   </div>
@@ -514,50 +514,50 @@ export function AdminKycPage() {
 
             {/* Role-specific details */}
             {selectedSubmission.applyingAs === 'organizer' ? (
-              <div className="rounded-xl border border-slate-200 p-4 space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <div className="rounded-xl border border-border p-4 space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                   {t('kyc:steps.roleDetails')}
                 </h3>
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                   <div>
-                    <dt className="text-slate-500">{t('kyc:fields.firmName')}</dt>
-                    <dd className="font-medium text-slate-900">
+                    <dt className="text-text-muted">{t('kyc:fields.firmName')}</dt>
+                    <dd className="font-medium text-text">
                       {selectedSubmission.firmName || t('common:notAvailable')}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">{t('kyc:fields.registrationNumber')}</dt>
-                    <dd className="font-mono tabular-nums text-slate-900">
+                    <dt className="text-text-muted">{t('kyc:fields.registrationNumber')}</dt>
+                    <dd className="font-mono tabular-nums text-text">
                       {selectedSubmission.registrationNumber || t('common:notAvailable')}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">{t('kyc:fields.gstNumber')}</dt>
-                    <dd className="font-mono tabular-nums text-slate-800">
+                    <dt className="text-text-muted">{t('kyc:fields.gstNumber')}</dt>
+                    <dd className="font-mono tabular-nums text-text">
                       {selectedSubmission.gstNumber || t('common:notAvailable')}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">{t('kyc:fields.yearsOfExperience')}</dt>
-                    <dd className="font-mono tabular-nums text-slate-800">
+                    <dt className="text-text-muted">{t('kyc:fields.yearsOfExperience')}</dt>
+                    <dd className="font-mono tabular-nums text-text">
                       {selectedSubmission.yearsOfExperience !== null
                         ? formatNumber(selectedSubmission.yearsOfExperience)
                         : t('common:notAvailable')}
                     </dd>
                   </div>
                   <div className="sm:col-span-2">
-                    <dt className="text-slate-500">{t('kyc:fields.officeAddress')}</dt>
-                    <dd className="text-slate-800">
+                    <dt className="text-text-muted">{t('kyc:fields.officeAddress')}</dt>
+                    <dd className="text-text">
                       {selectedSubmission.officeAddress || t('common:notAvailable')}
                     </dd>
                   </div>
                   {selectedSubmission.references.map((ref, idx) => (
-                    <div key={idx} className="rounded-lg bg-slate-50 p-2.5 border border-slate-100">
-                      <dt className="text-slate-500">
+                    <div key={idx} className="rounded-lg bg-surface-muted p-2.5 border border-border">
+                      <dt className="text-text-muted">
                         {t('kyc:fields.references')} #{formatNumber(idx + 1)}
                       </dt>
-                      <dd className="mt-0.5 text-slate-900 font-medium">{ref.name}</dd>
-                      <dd className="text-slate-600">
+                      <dd className="mt-0.5 text-text font-medium">{ref.name}</dd>
+                      <dd className="text-text-muted">
                         {ref.relationship} · <span className="font-mono tabular-nums">{ref.phone}</span>
                       </dd>
                     </div>
@@ -565,30 +565,30 @@ export function AdminKycPage() {
                 </dl>
               </div>
             ) : (
-              <div className="rounded-xl border border-slate-200 p-4 space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <div className="rounded-xl border border-border p-4 space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                   {t('kyc:steps.roleDetails')}
                 </h3>
                 <dl className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                   <div>
-                    <dt className="text-slate-500">{t('kyc:fields.occupation')}</dt>
-                    <dd className="font-medium text-slate-900">
+                    <dt className="text-text-muted">{t('kyc:fields.occupation')}</dt>
+                    <dd className="font-medium text-text">
                       {selectedSubmission.occupation || t('common:notAvailable')}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">{t('kyc:fields.incomeRange')}</dt>
-                    <dd className="text-slate-900">
+                    <dt className="text-text-muted">{t('kyc:fields.incomeRange')}</dt>
+                    <dd className="text-text">
                       {selectedSubmission.incomeRange || t('common:notAvailable')}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-slate-500">{t('kyc:fields.nomineeName')}</dt>
-                    <dd className="text-slate-900">
+                    <dt className="text-text-muted">{t('kyc:fields.nomineeName')}</dt>
+                    <dd className="text-text">
                       {selectedSubmission.nomineeName || t('common:notAvailable')} (
                       {selectedSubmission.nomineeRelationship || t('common:notAvailable')})
                     </dd>
-                    <dd className="font-mono tabular-nums text-slate-600">
+                    <dd className="font-mono tabular-nums text-text-muted">
                       {selectedSubmission.nomineePhone || t('common:notAvailable')}
                     </dd>
                   </div>
@@ -598,17 +598,17 @@ export function AdminKycPage() {
 
             {/* Uploaded Documents Viewer */}
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                 {t('kyc:steps.documents')}
               </h3>
               {docsLoading ? (
                 <Skeleton variant="block" className="h-24 w-full" />
               ) : docsError ? (
-                <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-800">
+                <div className="rounded-xl border border-danger-border bg-danger-soft p-3 text-xs text-danger-text">
                   {docsError}
                 </div>
               ) : docs.length === 0 ? (
-                <p className="text-xs text-slate-500">{t('common:table.noRecords')}</p>
+                <p className="text-xs text-text-muted">{t('common:table.noRecords')}</p>
               ) : (
                 <div className="space-y-3">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -619,25 +619,25 @@ export function AdminKycPage() {
                       return (
                         <div
                           key={docItem.docKey}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white p-3"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-border bg-surface p-3"
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             {docItem.mimeType.startsWith('image/') && url ? (
                               <img
                                 src={url}
                                 alt={label}
-                                className="h-10 w-10 rounded-lg border border-slate-200 object-cover shrink-0"
+                                className="h-10 w-10 rounded-lg border border-border object-cover shrink-0"
                               />
                             ) : (
-                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
+                              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-primary">
                                 <FileText className="h-4 w-4" aria-hidden="true" />
                               </div>
                             )}
                             <div className="min-w-0">
-                              <p className="text-xs font-semibold text-slate-900 truncate" title={label}>
+                              <p className="text-xs font-semibold text-text truncate" title={label}>
                                 {label}
                               </p>
-                              <p className="text-[11px] text-slate-500 truncate" title={docItem.fileName}>
+                              <p className="text-[11px] text-text-muted truncate" title={docItem.fileName}>
                                 {docItem.fileName} ({formatNumber(Math.round(docItem.sizeBytes / 1024))} KB)
                               </p>
                             </div>
@@ -651,7 +651,7 @@ export function AdminKycPage() {
                                   onClick={() =>
                                     setPreviewDocKey(isPreviewed ? null : docItem.docKey)
                                   }
-                                  className="rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
+                                  className="rounded-lg border border-border bg-surface px-2 py-1 text-xs font-medium text-text hover:bg-surface-muted cursor-pointer"
                                 >
                                   {isPreviewed ? t('common:actions.close') : t('common:actions.view')}
                                 </button>
@@ -659,7 +659,7 @@ export function AdminKycPage() {
                                   href={url}
                                   download={docItem.fileName}
                                   aria-label={`${t('common:actions.download')} ${label}`}
-                                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted"
                                 >
                                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                                 </a>
@@ -672,15 +672,15 @@ export function AdminKycPage() {
                   </div>
 
                   {previewDocKey && blobUrls[previewDocKey] && (
-                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+                    <div className="rounded-xl border border-border bg-surface-muted p-3 space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs font-semibold text-slate-800">
+                        <p className="text-xs font-semibold text-text">
                           {getDocLabel(previewDocKey)}
                         </p>
                         <button
                           type="button"
                           onClick={() => setPreviewDocKey(null)}
-                          className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer"
+                          className="text-xs text-text-muted hover:text-text cursor-pointer"
                         >
                           {t('common:actions.close')}
                         </button>
@@ -689,13 +689,13 @@ export function AdminKycPage() {
                         <img
                           src={blobUrls[previewDocKey]}
                           alt={getDocLabel(previewDocKey)}
-                          className="max-h-72 rounded-lg border border-slate-200 mx-auto object-contain bg-white"
+                          className="max-h-72 rounded-lg border border-border mx-auto object-contain bg-surface"
                         />
                       ) : (
                         <iframe
                           src={blobUrls[previewDocKey]}
                           title={getDocLabel(previewDocKey)}
-                          className="h-80 w-full rounded-lg border border-slate-200 bg-white"
+                          className="h-80 w-full rounded-lg border border-border bg-surface"
                         />
                       )}
                     </div>
@@ -706,21 +706,21 @@ export function AdminKycPage() {
 
             {/* Expandable Request More Info panel */}
             {actionPanel === 'more_info' && (
-              <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-4 space-y-3">
-                <h4 className="text-sm font-semibold text-slate-950">
+              <div className="rounded-xl border border-warning-border bg-warning-soft p-4 space-y-3">
+                <h4 className="text-sm font-semibold text-text">
                   {t('kyc:statusCards.requestedDocs')}
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {relevantDocKeys.map((docKey) => (
                     <label
                       key={docKey}
-                      className="flex items-center gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 text-xs text-slate-800 cursor-pointer"
+                      className="flex items-center gap-2 rounded-lg border border-warning-border bg-surface px-3 py-2 text-xs text-text cursor-pointer"
                     >
                       <input
                         type="checkbox"
                         checked={requestedDocs.includes(docKey)}
                         onChange={() => toggleRequestedDoc(docKey)}
-                        className="h-3.5 w-3.5 rounded border-slate-300 text-brand-700"
+                        className="h-3.5 w-3.5 rounded border-border-strong text-primary"
                       />
                       <span>{getDocLabel(docKey)}</span>
                     </label>
@@ -757,8 +757,8 @@ export function AdminKycPage() {
 
             {/* Expandable Reject panel */}
             {actionPanel === 'reject' && (
-              <div className="rounded-xl border border-red-200 bg-red-50/60 p-4 space-y-3">
-                <h4 className="text-sm font-semibold text-red-950">
+              <div className="rounded-xl border border-danger-border bg-danger-soft p-4 space-y-3">
+                <h4 className="text-sm font-semibold text-danger-text">
                   {t('common:actions.reject')}
                 </h4>
                 <textarea
@@ -783,7 +783,7 @@ export function AdminKycPage() {
                     size="sm"
                     isLoading={isSubmitting}
                     onClick={() => void handleDecision('rejected')}
-                    className="bg-red-700 border-red-700 hover:bg-red-800 hover:border-red-800"
+                    className="bg-danger border-danger hover:bg-danger/90 hover:border-danger/90"
                   >
                     {t('common:actions.reject')}
                   </Button>
@@ -792,7 +792,7 @@ export function AdminKycPage() {
             )}
 
             {/* Action buttons footer */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-4">
               <div className="flex flex-wrap items-center gap-2">
                 {selectedSubmission.status !== 'approved' && (
                   <Button
@@ -808,7 +808,7 @@ export function AdminKycPage() {
                 <Button
                   variant="secondary"
                   size="sm"
-                  leftIcon={<HelpCircle className="h-4 w-4 text-amber-700" />}
+                  leftIcon={<HelpCircle className="h-4 w-4 text-warning-text" />}
                   onClick={() =>
                     setActionPanel((prev) => (prev === 'more_info' ? 'none' : 'more_info'))
                   }
@@ -820,7 +820,7 @@ export function AdminKycPage() {
                   <Button
                     variant="secondary"
                     size="sm"
-                    leftIcon={<X className="h-4 w-4 text-red-600" />}
+                    leftIcon={<X className="h-4 w-4 text-danger-text" />}
                     onClick={() =>
                       setActionPanel((prev) => (prev === 'reject' ? 'none' : 'reject'))
                     }

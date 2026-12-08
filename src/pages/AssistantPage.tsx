@@ -419,15 +419,15 @@ export function AssistantPage() {
 
   const renderSidebarList = () => (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between gap-2 border-b border-slate-200 px-4 py-3.5">
-        <h2 className="font-display text-sm font-semibold text-slate-900">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3.5">
+        <h2 className="font-display text-sm font-semibold text-text">
           {t('assistant:historyHeading')}
         </h2>
         <button
           type="button"
           onClick={handleNewChat}
           aria-label={t('assistant:startNewChat')}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200/70 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:bg-border hover:text-text transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -436,16 +436,16 @@ export function AssistantPage() {
       <nav aria-label={t('assistant:savedHistoryLabel')} className="flex-1 overflow-y-auto p-2.5">
         {isLoadingHistory && sessions.length === 0 ? (
           <div className="space-y-2 p-1.5" role="status" aria-label={t('assistant:loadingChats')}>
-            <div className="h-12 rounded-xl bg-slate-200/70 animate-pulse" />
-            <div className="h-12 rounded-xl bg-slate-200/70 animate-pulse" />
-            <div className="h-12 rounded-xl bg-slate-200/70 animate-pulse" />
+            <div className="h-12 rounded-xl bg-border animate-pulse" />
+            <div className="h-12 rounded-xl bg-border animate-pulse" />
+            <div className="h-12 rounded-xl bg-border animate-pulse" />
           </div>
         ) : sessions.length === 0 ? (
           <div className="px-3 py-8 text-center">
-            <p className="text-sm font-medium text-slate-700">
+            <p className="text-sm font-medium text-text">
               {t('assistant:noSavedChatsTitle')}
             </p>
-            <p className="mt-1 text-xs text-slate-500 leading-relaxed">
+            <p className="mt-1 text-xs text-text-muted leading-relaxed">
               {t('assistant:noSavedChatsDesc')}
             </p>
           </div>
@@ -461,8 +461,8 @@ export function AssistantPage() {
                   className={[
                     'group flex items-center gap-1 rounded-xl transition-colors',
                     isCurrent
-                      ? 'bg-brand-50 text-brand-900 border border-brand-100'
-                      : 'text-slate-700 hover:bg-slate-200/60 border border-transparent',
+                      ? 'bg-primary-soft text-primary border border-primary-soft-border'
+                      : 'text-text hover:bg-border border border-transparent',
                   ].join(' ')}
                 >
                   {isRenaming ? (
@@ -476,13 +476,13 @@ export function AssistantPage() {
                         aria-label={t('assistant:renameInputAria')}
                         onChange={(event) => setRenameDraft(event.target.value)}
                         onKeyDown={(event) => handleRenameKeyDown(event, session.id)}
-                        className="flex-1 min-w-0 rounded-lg border border-brand-400 bg-white px-2.5 py-1 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-700"
+                        className="flex-1 min-w-0 rounded-lg border border-brand-400 bg-surface px-2.5 py-1 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus-ring/25"
                       />
                       <button
                         type="button"
                         onClick={() => void handleCommitRename(session.id)}
                         aria-label={t('assistant:saveChatTitleAria')}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-accent-700 hover:bg-accent-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-success-text hover:bg-success-soft cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                       >
                         <Check className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -490,7 +490,7 @@ export function AssistantPage() {
                         type="button"
                         onClick={handleCancelRename}
                         aria-label={t('assistant:cancelRenameAria')}
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                       >
                         <X className="h-4 w-4" aria-hidden="true" />
                       </button>
@@ -500,12 +500,12 @@ export function AssistantPage() {
                       <button
                         type="button"
                         onClick={() => handleSelectSession(session.id)}
-                        className="flex flex-1 min-w-0 flex-col items-start px-3 py-2.5 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xl"
+                        className="flex flex-1 min-w-0 flex-col items-start px-3 py-2.5 text-start cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xl"
                       >
                         <span dir="auto" className="w-full truncate text-sm font-medium">
                           {session.title}
                         </span>
-                        <span className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
+                        <span className="mt-0.5 text-xs text-text-muted font-mono tabular-nums">
                           {formatSessionDate(session.updatedAt)}
                         </span>
                       </button>
@@ -517,7 +517,7 @@ export function AssistantPage() {
                           aria-label={t('assistant:renameConversationAria', {
                             title: session.title,
                           })}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/80 hover:text-slate-800 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:bg-border hover:text-text transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                         >
                           <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -527,7 +527,7 @@ export function AssistantPage() {
                           aria-label={t('assistant:deleteConversationAria', {
                             title: session.title,
                           })}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                          className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:bg-danger-soft hover:text-danger-text transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -549,7 +549,7 @@ export function AssistantPage() {
       {showSidebarSupport && sidebarOpen && (
         <aside
           aria-label={t('assistant:savedHistoryLabel')}
-          className="hidden md:flex w-68 lg:w-72 shrink-0 flex-col border-e border-slate-200 bg-surface-subtle"
+          className="hidden md:flex w-68 lg:w-72 shrink-0 flex-col border-e border-border bg-surface-subtle"
         >
           {renderSidebarList()}
         </aside>
@@ -564,20 +564,21 @@ export function AssistantPage() {
           aria-label={t('assistant:historyHeading')}
         >
           <div
-            className="fixed inset-0 bg-slate-950/35 backdrop-blur-[1px]"
+            className="fixed inset-0 backdrop-blur-[1px]"
+            style={{ backgroundColor: 'var(--overlay-backdrop)' }}
             onClick={() => setMobileDrawerOpen(false)}
             aria-hidden="true"
           />
-          <aside className="relative z-10 flex w-72 max-w-[84vw] flex-col bg-surface-subtle border-e border-slate-200 shadow-xl">
-            <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-              <span className="font-display text-sm font-semibold text-slate-900">
+          <aside className="relative z-10 flex w-72 max-w-[84vw] flex-col bg-surface-subtle border-e border-border shadow-xl">
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+              <span className="font-display text-sm font-semibold text-text">
                 {t('assistant:mobileHistoryHeading')}
               </span>
               <button
                 type="button"
                 onClick={() => setMobileDrawerOpen(false)}
                 aria-label={t('assistant:closePastChats')}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200/70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-text-muted hover:bg-border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -590,7 +591,7 @@ export function AssistantPage() {
       {/* Main chat column */}
       <div className="flex flex-1 flex-col min-w-0 bg-surface-canvas">
         {/* Chat toolbar */}
-        <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 sm:px-6 py-2.5 shrink-0">
+        <div className="flex items-center justify-between gap-3 border-b border-border bg-surface px-3 sm:px-6 py-2.5 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
             {showSidebarSupport && (
               <>
@@ -601,7 +602,7 @@ export function AssistantPage() {
                     sidebarOpen ? t('assistant:hideSidebar') : t('assistant:showSidebar')
                   }
                   aria-expanded={sidebarOpen}
-                  className="hidden md:inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                  className="hidden md:inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-surface-muted hover:text-text transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                 >
                   {sidebarOpen ? (
                     <PanelLeftClose className="h-4 w-4" aria-hidden="true" />
@@ -613,7 +614,7 @@ export function AssistantPage() {
                   type="button"
                   onClick={() => setMobileDrawerOpen(true)}
                   aria-label={t('assistant:openPastChats')}
-                  className="md:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                  className="md:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-surface-muted hover:text-text transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                 >
                   <PanelLeft className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -621,10 +622,10 @@ export function AssistantPage() {
             )}
 
             <div className="flex items-center gap-2 min-w-0">
-              <MessageSquare className="h-4 w-4 text-brand-700 shrink-0" aria-hidden="true" />
+              <MessageSquare className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
               <h1
                 dir="auto"
-                className="font-display text-sm sm:text-base font-semibold text-slate-900 truncate"
+                className="font-display text-sm sm:text-base font-semibold text-text truncate"
               >
                 {activeSession ? activeSession.title : t('assistant:title')}
               </h1>
@@ -643,11 +644,11 @@ export function AssistantPage() {
 
         {/* Offer to save guest localStorage chats into the user's account after signing in */}
         {isSignedIn && guestChatsPendingImport.length > 0 && (
-          <div className="border-b border-brand-100 bg-brand-50/70 px-3 sm:px-6 py-3 shrink-0">
+          <div className="border-b border-primary-soft-border bg-primary-soft px-3 sm:px-6 py-3 shrink-0">
             <div className="mx-auto max-w-3xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-              <div className="flex items-start sm:items-center gap-2.5 text-sm text-brand-950">
+              <div className="flex items-start sm:items-center gap-2.5 text-sm text-text">
                 <CloudUpload
-                  className="h-4 w-4 text-brand-700 shrink-0 mt-0.5 sm:mt-0"
+                  className="h-4 w-4 text-primary shrink-0 mt-0.5 sm:mt-0"
                   aria-hidden="true"
                 />
                 <span>
@@ -709,9 +710,9 @@ export function AssistantPage() {
                 role="status"
                 aria-label={t('assistant:loadingConversation')}
               >
-                <div className="h-14 w-2/3 ms-auto rounded-xl bg-slate-200/70 animate-pulse" />
-                <div className="h-24 w-3/4 rounded-xl bg-slate-200/70 animate-pulse" />
-                <div className="h-12 w-1/2 ms-auto rounded-xl bg-slate-200/70 animate-pulse" />
+                <div className="h-14 w-2/3 ms-auto rounded-xl bg-border animate-pulse" />
+                <div className="h-24 w-3/4 rounded-xl bg-border animate-pulse" />
+                <div className="h-12 w-1/2 ms-auto rounded-xl bg-border animate-pulse" />
               </div>
             ) : messages.length === 0 ? (
               <EmptyState
@@ -728,17 +729,17 @@ export function AssistantPage() {
                       disabled={isLoading}
                       onClick={() => void handleSendText(prompt)}
                       className={[
-                        'group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-start',
-                        'text-sm font-medium text-slate-800 shadow-card',
-                        'hover:border-brand-300 hover:bg-brand-50/40 hover:text-brand-900 active:scale-[0.99]',
+                        'group flex items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3.5 text-start',
+                        'text-sm font-medium text-text shadow-card',
+                        'hover:border-primary hover:bg-primary-soft hover:text-primary active:scale-[0.99]',
                         'transition-[border-color,background-color,color,transform] duration-150 cursor-pointer',
-                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2',
+                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2',
                         'disabled:opacity-50 disabled:pointer-events-none',
                       ].join(' ')}
                     >
                       <span className="leading-snug">{prompt}</span>
                       <ArrowUpRight
-                        className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-brand-700 transition-colors rtl:-scale-x-100"
+                        className="h-4 w-4 shrink-0 text-text-muted group-hover:text-primary transition-colors rtl:-scale-x-100"
                         aria-hidden="true"
                       />
                     </button>

@@ -79,10 +79,10 @@ export function AdminAssistantActivityPage() {
         const owner = userById.get(c.userId);
         return (
           <div>
-            <p className="font-medium text-slate-950">
+            <p className="font-medium text-text">
               {owner?.displayName || t('common:userFallback')}
             </p>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-text-muted">
               {owner?.email || c.userId}
             </p>
           </div>
@@ -94,7 +94,7 @@ export function AdminAssistantActivityPage() {
       header: t('assistant:historyHeading'),
       sortValue: (c) => c.title,
       render: (c) => (
-        <p className="font-medium text-slate-900 max-w-sm truncate" dir="auto" title={c.title}>
+        <p className="font-medium text-text max-w-sm truncate" dir="auto" title={c.title}>
           {c.title}
         </p>
       ),
@@ -105,7 +105,7 @@ export function AdminAssistantActivityPage() {
       align: 'right',
       sortValue: (c) => c.messageCount,
       render: (c) => (
-        <span className="font-mono tabular-nums font-medium text-slate-700">
+        <span className="font-mono tabular-nums font-medium text-text">
           {formatNumber(c.messageCount)}
         </span>
       ),
@@ -115,7 +115,7 @@ export function AdminAssistantActivityPage() {
       header: t('dashboard:organizer.groups.startDate'),
       sortValue: (c) => c.updatedAt,
       render: (c) => (
-        <span className="font-mono tabular-nums text-xs text-slate-600 whitespace-nowrap">
+        <span className="font-mono tabular-nums text-xs text-text-muted whitespace-nowrap">
           {formatDateTime(c.updatedAt)}
         </span>
       ),
@@ -140,10 +140,10 @@ export function AdminAssistantActivityPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-display text-lg font-semibold text-slate-950">
+        <h2 className="font-display text-lg font-semibold text-text">
           {t('dashboard:admin.assistant.heading')}
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-text-muted">
           {t('dashboard:admin.assistant.subtitle')}
         </p>
       </div>
@@ -200,7 +200,7 @@ export function AdminAssistantActivityPage() {
         ) : messagesError ? (
           <ErrorState compact title={t('errors:genericTitle')} message={messagesError} />
         ) : messages.length === 0 ? (
-          <p className="text-sm text-slate-500 py-4 text-center">
+          <p className="text-sm text-text-muted py-4 text-center">
             {t('common:table.noRecords')}
           </p>
         ) : (
@@ -211,17 +211,17 @@ export function AdminAssistantActivityPage() {
                 className={[
                   'rounded-xl border p-3.5 text-sm',
                   msg.role === 'user'
-                    ? 'border-brand-100 bg-brand-50/60 text-slate-900'
-                    : 'border-slate-200 bg-white text-slate-800',
+                    ? 'border-primary-soft-border bg-primary-soft text-text'
+                    : 'border-border bg-surface text-text',
                 ].join(' ')}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5 text-xs">
-                  <span className="font-semibold uppercase tracking-wide text-slate-600">
+                  <span className="font-semibold uppercase tracking-wide text-text-muted">
                     {msg.role === 'user'
                       ? t('assistant:youLabel')
                       : t('assistant:assistantLabel')}
                   </span>
-                  <span className="font-mono tabular-nums text-slate-400">
+                  <span className="font-mono tabular-nums text-text-muted">
                     {formatDateTime(msg.timestamp)}
                   </span>
                 </div>

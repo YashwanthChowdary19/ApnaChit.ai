@@ -30,8 +30,8 @@ export function OrganizerOverviewPage() {
 
       {/* 5 Organizer KPI Cards */}
       <section aria-label={t('dashboard:workspaces.organizerOverview')}>
-        <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-slate-200">
+        <div className="rounded-xl border border-border bg-surface shadow-card overflow-hidden">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-border">
             <StatCard
               label={t('dashboard:organizer.overview.totalGroups')}
               value={loading ? null : metrics.totalGroups}
@@ -72,15 +72,15 @@ export function OrganizerOverviewPage() {
         {/* Recent Groups */}
         <section aria-labelledby="organizer-groups-heading" className="lg:col-span-8">
           <Card padding="none" className="overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-4">
               <div>
                 <h2
                   id="organizer-groups-heading"
-                  className="font-display text-base font-semibold text-slate-950"
+                  className="font-display text-base font-semibold text-text"
                 >
                   {t('dashboard:organizer.groups.heading')}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-text-muted mt-0.5">
                   {t('dashboard:nav.manageGroup')}
                 </p>
               </div>
@@ -116,20 +116,20 @@ export function OrganizerOverviewPage() {
                 </div>
               </EmptyState>
             ) : (
-              <ul className="divide-y divide-slate-200">
+              <ul className="divide-y divide-border">
                 {groups.slice(0, 6).map((group) => (
                   <li
                     key={group.id}
-                    className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 hover:bg-slate-50/70 transition-colors"
+                    className="flex flex-wrap items-center justify-between gap-4 px-5 py-4 hover:bg-surface-muted transition-colors"
                   >
                     <div className="min-w-0">
                       <Link
                         to={`/organizer/groups/${group.id}`}
-                        className="font-semibold text-slate-950 hover:text-brand-700 transition-colors"
+                        className="font-semibold text-text hover:text-primary transition-colors"
                       >
                         {group.name}
                       </Link>
-                      <p className="mt-0.5 text-xs text-slate-500 font-mono tabular-nums">
+                      <p className="mt-0.5 text-xs text-text-muted font-mono tabular-nums">
                         {formatCurrency(group.chitValue)} ·{' '}
                         {formatCurrency(group.monthlySubscription)} {t('common:units.perMonth')} ·{' '}
                         {formatDate(group.startDate)}
@@ -139,7 +139,7 @@ export function OrganizerOverviewPage() {
                       <StatusBadge status={group.status} />
                       <Link
                         to={`/organizer/groups/${group.id}`}
-                        className="text-xs font-medium text-brand-700 hover:text-brand-800 inline-flex items-center gap-1"
+                        className="text-xs font-medium text-primary hover:text-primary inline-flex items-center gap-1"
                       >
                         <span>{t('common:actions.open')}</span>
                         <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -156,10 +156,10 @@ export function OrganizerOverviewPage() {
         <aside className="lg:col-span-4 space-y-6">
           <Card padding="md">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-display text-base font-semibold text-slate-950">
+              <h2 className="font-display text-base font-semibold text-text">
                 {t('dashboard:organizer.overview.pendingRequests')}
               </h2>
-              <span className="font-mono tabular-nums text-xs font-semibold rounded-md bg-brand-50 text-brand-800 px-2 py-0.5">
+              <span className="font-mono tabular-nums text-xs font-semibold rounded-md bg-primary-soft text-primary px-2 py-0.5">
                 {loading ? '—' : formatNumber(metrics.pendingRequests.length)}
               </span>
             </div>
@@ -169,17 +169,17 @@ export function OrganizerOverviewPage() {
                 <Skeleton variant="block" className="h-10" />
               </div>
             ) : metrics.pendingRequests.length === 0 ? (
-              <p className="mt-3 text-xs text-slate-500 leading-relaxed">
+              <p className="mt-3 text-xs text-text-muted leading-relaxed">
                 {t('dashboard:organizer.requests.emptyTitle')}
               </p>
             ) : (
-              <ul className="mt-3 divide-y divide-slate-100">
+              <ul className="mt-3 divide-y divide-border">
                 {metrics.pendingRequests.slice(0, 4).map((req) => (
                   <li key={`${req.group.id}_${req.membership.userId}`} className="py-2.5">
-                    <p className="text-sm font-medium text-slate-900 truncate">
+                    <p className="text-sm font-medium text-text truncate">
                       {req.membership.name}
                     </p>
-                    <p className="text-xs text-slate-500 truncate">{req.group.name}</p>
+                    <p className="text-xs text-text-muted truncate">{req.group.name}</p>
                   </li>
                 ))}
               </ul>
@@ -194,14 +194,14 @@ export function OrganizerOverviewPage() {
                   fullWidth: true,
                 })}
               >
-                <UserPlus className="h-4 w-4 text-brand-700" aria-hidden="true" />
+                <UserPlus className="h-4 w-4 text-primary" aria-hidden="true" />
                 <span>{t('dashboard:nav.joinRequests')}</span>
               </Link>
             </div>
           </Card>
 
           <Card padding="md">
-            <h2 className="font-display text-base font-semibold text-slate-950">
+            <h2 className="font-display text-base font-semibold text-text">
               {t('dashboard:nav.collections')}
             </h2>
             <div className="mt-3 flex flex-col gap-2">
@@ -215,10 +215,10 @@ export function OrganizerOverviewPage() {
                 })}
               >
                 <span className="inline-flex items-center gap-2">
-                  <IndianRupee className="h-4 w-4 text-accent-700" aria-hidden="true" />
+                  <IndianRupee className="h-4 w-4 text-success-text" aria-hidden="true" />
                   <span>{t('dashboard:organizer.collections.recordInstallment')}</span>
                 </span>
-                <ArrowRight className="h-4 w-4 text-slate-400 rtl:rotate-180" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-text-muted rtl:rotate-180" aria-hidden="true" />
               </Link>
               <Link
                 to="/organizer/auctions"
@@ -230,10 +230,10 @@ export function OrganizerOverviewPage() {
                 })}
               >
                 <span className="inline-flex items-center gap-2">
-                  <Gavel className="h-4 w-4 text-brand-700" aria-hidden="true" />
+                  <Gavel className="h-4 w-4 text-primary" aria-hidden="true" />
                   <span>{t('dashboard:organizer.auctions.recordAuction')}</span>
                 </span>
-                <ArrowRight className="h-4 w-4 text-slate-400 rtl:rotate-180" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 text-text-muted rtl:rotate-180" aria-hidden="true" />
               </Link>
             </div>
           </Card>

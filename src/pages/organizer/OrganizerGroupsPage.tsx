@@ -204,11 +204,11 @@ export function OrganizerGroupsPage() {
         <div>
           <Link
             to={`/organizer/groups/${g.id}`}
-            className="font-semibold text-slate-950 hover:text-brand-700 transition-colors"
+            className="font-semibold text-text hover:text-primary transition-colors"
           >
             {g.name}
           </Link>
-          <p className="text-xs text-slate-500 font-mono tabular-nums mt-0.5">
+          <p className="text-xs text-text-muted font-mono tabular-nums mt-0.5">
             {t('common:units.members', { count: g.totalMembers })} ·{' '}
             {t('common:units.months', { count: g.durationMonths })} ·{' '}
             {t('common:units.percent', { value: g.commissionPercent })}
@@ -222,7 +222,7 @@ export function OrganizerGroupsPage() {
       align: 'right',
       sortValue: (g) => g.chitValue,
       render: (g) => (
-        <span className="font-mono tabular-nums font-semibold text-slate-950">
+        <span className="font-mono tabular-nums font-semibold text-text">
           {formatIndianCurrency(g.chitValue)}
         </span>
       ),
@@ -233,7 +233,7 @@ export function OrganizerGroupsPage() {
       align: 'right',
       sortValue: (g) => g.monthlySubscription,
       render: (g) => (
-        <span className="font-mono tabular-nums text-slate-700">
+        <span className="font-mono tabular-nums text-text">
           {formatIndianCurrency(g.monthlySubscription)}
         </span>
       ),
@@ -243,7 +243,7 @@ export function OrganizerGroupsPage() {
       header: t('dashboard:organizer.groups.startDate'),
       sortValue: (g) => g.startDate,
       render: (g) => (
-        <span className="font-mono tabular-nums text-slate-600">
+        <span className="font-mono tabular-nums text-text-muted">
           {formatDate(g.startDate)}
         </span>
       ),
@@ -279,13 +279,13 @@ export function OrganizerGroupsPage() {
               }}
               aria-label={`${t('common:actions.close')} ${g.name}`}
             >
-              <CheckCircle2 className="h-3.5 w-3.5 text-accent-700" aria-hidden="true" />
+              <CheckCircle2 className="h-3.5 w-3.5 text-success-text" aria-hidden="true" />
               <span>{t('common:actions.close')}</span>
             </Button>
           )}
           <Link
             to={`/organizer/groups/${g.id}`}
-            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-700 hover:bg-brand-50 transition-colors"
+            className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary-soft transition-colors"
           >
             <span>{t('common:actions.open')}</span>
             <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
@@ -354,7 +354,7 @@ export function OrganizerGroupsPage() {
           {formError && (
             <div
               role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
+              className="rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-sm text-danger-text"
             >
               {formError}
             </div>
@@ -529,7 +529,7 @@ export function OrganizerGroupsPage() {
             </select>
           </FormField>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-200">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-border">
             <Button
               type="button"
               variant="secondary"

@@ -5,10 +5,12 @@ import { getButtonClassName } from './components/Button';
 import { Card } from './components/Card';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { Footer } from './components/Footer';
+import { MobileBottomNav } from './components/MobileBottomNav';
 import { Navbar } from './components/Navbar';
 import { RoleGuard } from './components/RoleGuard';
 import { ToastProvider } from './components/Toast';
 import { AuthProvider } from './hooks/useAuth';
+import { ThemeProvider } from './hooks/useTheme';
 import { useFormatSettings } from './lib/format';
 import { AdminAboutContentPage } from './pages/admin/AdminAboutContentPage';
 import { AdminAssistantActivityPage } from './pages/admin/AdminAssistantActivityPage';
@@ -59,10 +61,10 @@ function DashboardNotFound({ backTo, label }: { backTo: string; label: string })
   const { t } = useTranslation('about');
   return (
     <Card padding="lg" className="max-w-md mx-auto text-center">
-      <h2 className="font-display text-lg font-semibold text-slate-950">
+      <h2 className="font-display text-lg font-semibold text-text">
         {t('notFoundTitle')}
       </h2>
-      <p className="mt-1.5 text-sm text-slate-600">
+      <p className="mt-1.5 text-sm text-text-muted">
         {t('dashboardNotFoundDescription')}
       </p>
       <div className="mt-5">
@@ -217,10 +219,13 @@ function AppShell() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface-canvas text-slate-900">
+    <div className="min-h-screen flex flex-col bg-background text-text theme-page-backdrop">
       <ScrollToTop />
       <Navbar />
-      <main id="main-content" className="flex-1">
+      <main
+        id="main-content"
+        className={isAssistantRoute ? 'flex-1 pb-16 md:pb-0' : 'flex-1'}
+      >
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/assistant" element={<AssistantPage />} />
@@ -240,6 +245,7 @@ function AppShell() {
         </Routes>
       </main>
       {!isAssistantRoute && <Footer />}
+      <MobileBottomNav />
     </div>
   );
 }
@@ -248,11 +254,13 @@ export default function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <ToastProvider>
-          <BrowserRouter>
-            <AppShell />
-          </BrowserRouter>
-        </ToastProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <BrowserRouter>
+              <AppShell />
+            </BrowserRouter>
+          </ToastProvider>
+        </ThemeProvider>
       </AuthProvider>
     </ErrorBoundary>
   );

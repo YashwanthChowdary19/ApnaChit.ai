@@ -119,6 +119,11 @@
           "maxLength": 10,
           "description": "Preferred UI and assistant language code (ISO 639-1/639-3, default en)."
         },
+        "preferredTheme": {
+          "type": "string",
+          "enum": ["modern-blue", "dark-gold", "minimal-white", "auto"],
+          "description": "Preferred color theme synced across devices (default auto)."
+        },
         "useNativeNumerals": {
           "type": "boolean",
           "description": "Whether to render numbers, currency, and dates with native script digits (default false)."

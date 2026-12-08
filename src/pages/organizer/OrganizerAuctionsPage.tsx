@@ -197,13 +197,13 @@ export function OrganizerAuctionsPage() {
       key: 'date',
       header: 'Auction Date',
       sortValue: (a) => a.date,
-      render: (a) => <span className="font-mono tabular-nums text-slate-600">{formatDate(a.date)}</span>,
+      render: (a) => <span className="font-mono tabular-nums text-text-muted">{formatDate(a.date)}</span>,
     },
     {
       key: 'winner',
       header: 'Winner',
       sortValue: (a) => a.winnerName,
-      render: (a) => <span className="font-medium text-slate-950">{a.winnerName}</span>,
+      render: (a) => <span className="font-medium text-text">{a.winnerName}</span>,
     },
     {
       key: 'bidAmount',
@@ -225,7 +225,7 @@ export function OrganizerAuctionsPage() {
       align: 'right',
       sortValue: (a) => a.dividendPerMember,
       render: (a) => (
-        <span className="font-mono tabular-nums font-medium text-accent-700">
+        <span className="font-mono tabular-nums font-medium text-success-text">
           {formatIndianCurrency(a.dividendPerMember)}
         </span>
       ),
@@ -236,7 +236,7 @@ export function OrganizerAuctionsPage() {
       align: 'right',
       sortValue: (a) => a.netPayout,
       render: (a) => (
-        <span className="font-mono tabular-nums font-semibold text-slate-950">
+        <span className="font-mono tabular-nums font-semibold text-text">
           {formatIndianCurrency(a.netPayout)}
         </span>
       ),
@@ -257,10 +257,10 @@ export function OrganizerAuctionsPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Record Auction Form */}
         <Card padding="lg" className="lg:col-span-7">
-          <h2 className="font-display text-base font-semibold text-slate-950">
+          <h2 className="font-display text-base font-semibold text-text">
             {t('dashboard:organizer.auctions.heading')}
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-text-muted">
             {t('dashboard:organizer.auctions.subtitle')}
           </p>
 
@@ -403,69 +403,69 @@ export function OrganizerAuctionsPage() {
 
         {/* Transparent Formula & Live Breakdown */}
         <Card padding="lg" className="lg:col-span-5 bg-surface-subtle">
-          <div className="flex items-center gap-2 text-brand-800">
+          <div className="flex items-center gap-2 text-primary">
             <Calculator className="h-4 w-4" aria-hidden="true" />
-            <h2 className="font-display text-base font-semibold text-slate-950">
+            <h2 className="font-display text-base font-semibold text-text">
               Auction formula &amp; calculation
             </h2>
           </div>
 
           {selectedGroup && calc ? (
             <div className="mt-4 space-y-4 text-sm">
-              <div className="rounded-xl border border-slate-200 bg-white p-4 space-y-2 text-xs text-slate-600 leading-relaxed">
+              <div className="rounded-xl border border-border bg-surface p-4 space-y-2 text-xs text-text-muted leading-relaxed">
                 <p>
-                  <strong className="text-slate-900">1. Foreman Commission</strong> = Chit Value × Commission %
+                  <strong className="text-text">1. Foreman Commission</strong> = Chit Value × Commission %
                 </p>
                 <p>
-                  <strong className="text-slate-900">2. Dividend Pool</strong> = max(0, Discount − Commission)
+                  <strong className="text-text">2. Dividend Pool</strong> = max(0, Discount − Commission)
                 </p>
                 <p>
-                  <strong className="text-slate-900">3. Dividend / Member</strong> = Dividend Pool ÷ Total Members
+                  <strong className="text-text">3. Dividend / Member</strong> = Dividend Pool ÷ Total Members
                 </p>
                 <p>
-                  <strong className="text-slate-900">4. Winner Net Payout</strong> = Chit Value − Discount
+                  <strong className="text-text">4. Winner Net Payout</strong> = Chit Value − Discount
                 </p>
               </div>
 
               <dl className="space-y-2.5 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-slate-600">Chit Value</dt>
-                  <dd className="font-mono tabular-nums font-medium text-slate-900">
+                  <dt className="text-text-muted">Chit Value</dt>
+                  <dd className="font-mono tabular-nums font-medium text-text">
                     {formatIndianCurrency(selectedGroup.chitValue)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-slate-600">
+                  <dt className="text-text-muted">
                     Foreman Commission ({selectedGroup.commissionPercent}%)
                   </dt>
-                  <dd className="font-mono tabular-nums font-medium text-slate-900">
+                  <dd className="font-mono tabular-nums font-medium text-text">
                     {formatIndianCurrency(calc.commissionAmount)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-slate-600">Distributable Dividend Pool</dt>
-                  <dd className="font-mono tabular-nums font-medium text-slate-900">
+                  <dt className="text-text-muted">Distributable Dividend Pool</dt>
+                  <dd className="font-mono tabular-nums font-medium text-text">
                     {formatIndianCurrency(calc.distributablePool)}
                   </dd>
                 </div>
-                <div className="flex justify-between border-t border-slate-200 pt-2.5">
-                  <dt className="font-medium text-slate-800">
+                <div className="flex justify-between border-t border-border pt-2.5">
+                  <dt className="font-medium text-text">
                     Dividend / Member (÷ {selectedGroup.totalMembers})
                   </dt>
-                  <dd className="font-mono tabular-nums font-semibold text-accent-700">
+                  <dd className="font-mono tabular-nums font-semibold text-success-text">
                     {formatIndianCurrency(calc.dividendPerMember)}
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="font-medium text-slate-800">Winner Net Payout</dt>
-                  <dd className="font-mono tabular-nums text-base font-bold text-brand-900">
+                  <dt className="font-medium text-text">Winner Net Payout</dt>
+                  <dd className="font-mono tabular-nums text-base font-bold text-primary">
                     {formatIndianCurrency(calc.netPayout)}
                   </dd>
                 </div>
               </dl>
             </div>
           ) : (
-            <p className="mt-3 text-sm text-slate-500">Select a group to preview calculations.</p>
+            <p className="mt-3 text-sm text-text-muted">Select a group to preview calculations.</p>
           )}
         </Card>
       </div>

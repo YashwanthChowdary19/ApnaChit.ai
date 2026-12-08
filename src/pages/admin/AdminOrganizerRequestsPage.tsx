@@ -124,9 +124,9 @@ export function AdminOrganizerRequestsPage() {
       sortValue: (r) => r.name,
       render: (r) => (
         <div>
-          <p className="font-medium text-slate-950">{r.name}</p>
-          <p className="text-xs text-slate-500">{r.email}</p>
-          <p className="text-xs text-slate-500 font-mono tabular-nums">{r.phone}</p>
+          <p className="font-medium text-text">{r.name}</p>
+          <p className="text-xs text-text-muted">{r.email}</p>
+          <p className="text-xs text-text-muted font-mono tabular-nums">{r.phone}</p>
         </div>
       ),
     },
@@ -136,12 +136,12 @@ export function AdminOrganizerRequestsPage() {
       sortValue: (r) => r.businessName,
       render: (r) => (
         <div>
-          <p className="font-medium text-slate-900">{r.businessName}</p>
-          <p className="text-xs text-slate-500 font-mono">
+          <p className="font-medium text-text">{r.businessName}</p>
+          <p className="text-xs text-text-muted font-mono">
             {r.registrationNumber || t('common:notAvailable')}
           </p>
           {r.yearsOfExperience !== null && (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-text-muted">
               {t('kyc:fields.yearsOfExperience')}: {formatNumber(r.yearsOfExperience)}
               {r.gstNumber ? ` · ${r.gstNumber}` : ''}
             </p>
@@ -161,7 +161,7 @@ export function AdminOrganizerRequestsPage() {
             <div>
               <Link
                 to={`/admin/kyc?uid=${encodeURIComponent(r.userId)}`}
-                className="inline-flex items-center gap-1 text-xs font-medium text-brand-700 hover:text-brand-800 hover:underline underline-offset-2"
+                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:text-primary hover:underline underline-offset-2"
               >
                 <span>{t('kyc:banner.viewKycStatus')}</span>
                 <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -176,7 +176,7 @@ export function AdminOrganizerRequestsPage() {
       header: t('dashboard:organizer.groups.startDate'),
       sortValue: (r) => r.createdAt,
       render: (r) => (
-        <span className="font-mono tabular-nums text-xs text-slate-600">
+        <span className="font-mono tabular-nums text-xs text-text-muted">
           {formatDate(r.createdAt)}
         </span>
       ),
@@ -222,7 +222,7 @@ export function AdminOrganizerRequestsPage() {
               <Button
                 variant="secondary"
                 size="sm"
-                leftIcon={<X className="h-3.5 w-3.5 text-red-600" />}
+                leftIcon={<X className="h-3.5 w-3.5 text-danger-text" />}
                 onClick={() =>
                   setPendingDecision({ request: r, decision: 'rejected' })
                 }
@@ -231,7 +231,7 @@ export function AdminOrganizerRequestsPage() {
               </Button>
             </div>
             {!kycApproved && (
-              <span className="text-[11px] text-amber-800">
+              <span className="text-[11px] text-warning-text">
                 {t('kyc:gate.heading')}
               </span>
             )}
@@ -244,10 +244,10 @@ export function AdminOrganizerRequestsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-display text-lg font-semibold text-slate-950">
+        <h2 className="font-display text-lg font-semibold text-text">
           {t('dashboard:admin.organizerRequests.heading')}
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-text-muted">
           {t('dashboard:admin.organizerRequests.subtitle')}
         </p>
       </div>
@@ -272,7 +272,7 @@ export function AdminOrganizerRequestsPage() {
         }
         headerActions={
           <div className="flex items-center gap-2">
-            <label htmlFor="org-req-filter" className="text-xs font-medium text-slate-600">
+            <label htmlFor="org-req-filter" className="text-xs font-medium text-text-muted">
               {t('dashboard:organizer.groups.status')}:
             </label>
             <select

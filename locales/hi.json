@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit उपयोगकर्ता",
     "foremanFallback": "फोरमैन",
     "notAvailable": "—",
-    "detailsPrefix": "विवरण:"
+    "detailsPrefix": "विवरण:",
+    "theme": {
+      "changeTheme": "थीम बदलें",
+      "appearanceHeading": "रूप-रंग",
+      "appearanceSubtitle": "ApnaChit के लिए रंग थीम चुनें। आपकी पसंद सभी उपकरणों पर सिंक होती है।",
+      "livePreview": "लाइव पूर्वावलोकन",
+      "activeLabel": "सक्रिय: {{name}}",
+      "modernBlue": {
+        "name": "मॉडर्न ब्लू",
+        "tagline": "विश्वास और व्यावसायिकता"
+      },
+      "darkGold": {
+        "name": "डार्क गोल्ड",
+        "tagline": "आकर्षक और प्रीमियम"
+      },
+      "minimalWhite": {
+        "name": "एमराल्ड बैंकिंग",
+        "tagline": "धन, स्पष्टता और पारदर्शिता"
+      },
+      "auto": {
+        "name": "ऑटो (डिवाइस के अनुसार)",
+        "tagline": "लाइट के लिए मॉडर्न ब्लू, डार्क के लिए डार्क गोल्ड"
+      }
+    },
+    "greeting": {
+      "sectionAria": "खाता अभिवादन",
+      "hello": "नमस्ते, {{name}}",
+      "welcomeLine": "एक नज़र में आपका चिट फंड विवरण यहाँ है।",
+      "notificationsAria": "सूचनाएँ",
+      "notificationsHeading": "सूचनाएँ",
+      "noNotifications": "सभी सूचनाएँ देखी जा चुकी हैं।"
+    },
+    "heroCard": {
+      "sectionAria": "चिट बचत सारांश",
+      "title": "चिट बचत सारांश",
+      "groupsJoined": "जुड़े समूह",
+      "nextDue": "अगली देय राशि"
+    },
+    "quickActions": {
+      "sectionAria": "त्वरित कार्य",
+      "chatAssistant": "सहायक से चैट करें",
+      "myGroups": "मेरे समूह",
+      "payInstallments": "किस्तें भरें",
+      "more": "अधिक"
+    },
+    "activity": {
+      "heading": "हाल की गतिविधि",
+      "seeAll": "सभी देखें",
+      "emptyTitle": "अभी कोई गतिविधि नहीं",
+      "emptyDesc": "दर्ज होने के बाद आपकी किस्तें और चिट भुगतान यहाँ दिखाई देंगे।",
+      "payoutMonth": "माह {{month}} भुगतान",
+      "installmentMonth": "माह {{month}} किस्त"
+    },
+    "mobileNav": {
+      "home": "होम",
+      "groups": "समूह",
+      "assistant": "सहायक",
+      "profile": "प्रोफ़ाइल"
+    }
   },
   "home": {
     "eyebrow": "चिट फंड समूहों के लिए स्पष्टता",

@@ -14,18 +14,80 @@ import { getButtonClassName } from '../components/Button';
 import { ErrorState } from '../components/ErrorState';
 import { FeatureCard } from '../components/FeatureCard';
 import { GoogleSignInButton } from '../components/GoogleSignInButton';
+import { GreetingHeader } from '../components/GreetingHeader';
 import { HeroIllustration } from '../components/HeroIllustration';
+import { MemberHeroCard } from '../components/MemberHeroCard';
+import { QuickActionTiles } from '../components/QuickActionTiles';
+import { RecentActivityList } from '../components/RecentActivityList';
 import { RevealOnScroll } from '../components/RevealOnScroll';
 import { SectionHeading } from '../components/SectionHeading';
 import { StatCard } from '../components/StatCard';
 import { useAuth } from '../hooks/useAuth';
+import { useMemberDashboardData } from '../hooks/useMemberDashboardData';
 import { useStats } from '../hooks/useStats';
 import { getDashboardPathForRole } from '../lib/firebase';
 import { formatNumber, useFormatSettings } from '../lib/format';
 
+function SignedInMemberHomeSection() {
+  const { role } = useAuth();
+  const { t } = useTranslation(['home', 'dashboard']);
+  const {
+    loading,
+    error,
+    refresh,
+    activeGroups,
+    installments,
+    payouts,
+    upcomingDues,
+    totalContributed,
+    totalPayoutsReceived,
+  } = useMemberDashboardData();
+
+  const nextDue = upcomingDues[0] ?? null;
+
+  return (
+    <section
+      aria-label={t('dashboard:workspaces.memberOverview')}
+      className="pt-6 pb-8 sm:pt-8 sm:pb-10"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 space-y-5">
+        <GreetingHeader upcomingDues={upcomingDues} />
+
+        {error && (
+          <ErrorState compact message={error} onRetry={refresh} />
+        )}
+
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <div className="lg:col-span-7 space-y-5">
+            <MemberHeroCard
+              loading={loading}
+              groupsJoined={activeGroups.length}
+              totalContributed={totalContributed}
+              totalPayoutsReceived={totalPayoutsReceived}
+              nextDue={nextDue}
+              ctaTo={getDashboardPathForRole(role)}
+              ctaLabel={t('home:openDashboard')}
+            />
+            <QuickActionTiles />
+          </div>
+          <div className="lg:col-span-5">
+            <RecentActivityList
+              loading={loading}
+              installments={installments}
+              payouts={payouts}
+              seeAllTo="/member/payments"
+              maxItems={5}
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /**
- * ApnaChit Homepage: Hero, live stats strip, 6 key features,
- * 3-step How It Works sequence, and final CTA banner.
+ * ApnaChit Homepage: Signed-in member overview (when authenticated), Hero,
+ * live stats strip, 6 key features, 3-step How It Works sequence, and final CTA banner.
  */
 export function HomePage() {
   const { t } = useTranslation(['home', 'common', 'auth']);
@@ -99,25 +161,28 @@ export function HomePage() {
 
   return (
     <div>
+      {/* Signed-in Reference Member Overview (real Firestore data only) */}
+      {user && <SignedInMemberHomeSection />}
+
       {/* 1. Hero Section */}
       <section
         aria-labelledby="hero-heading"
-        className="bg-surface-canvas pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
+        className="pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Hero text */}
             <div className="lg:col-span-6">
-              <p className="text-sm font-semibold text-accent-700 mb-3 tracking-tight">
+              <p className="text-sm font-semibold text-primary mb-3 tracking-tight">
                 {t('home:eyebrow')}
               </p>
               <h1
                 id="hero-heading"
-                className="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold tracking-tight text-slate-950 leading-[1.2]"
+                className="font-display text-[clamp(2rem,3.8vw,3.25rem)] font-bold tracking-tight text-text leading-[1.2]"
               >
                 {t('home:heroTitle')}
               </h1>
-              <p className="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+              <p className="mt-5 text-base sm:text-lg text-text-muted leading-relaxed max-w-xl">
                 {t('home:heroSubtitle')}
               </p>
 
@@ -176,15 +241,15 @@ export function HomePage() {
       {/* 2. Quick Stats Strip */}
       <section
         aria-labelledby="stats-heading"
-        className="border-y border-slate-200 bg-surface-subtle"
+        className="border-y border-border bg-surface-muted/45"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
           <h2 id="stats-heading" className="sr-only">
             {t('home:statsHeading')}
           </h2>
 
-          <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+          <div className="rounded-2xl border border-border bg-surface shadow-card overflow-hidden">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x rtl:sm:divide-x-reverse divide-border">
               <StatCard
                 label={t('home:stats.activeGroups')}
                 value={stats?.activeGroups ?? null}
@@ -212,13 +277,13 @@ export function HomePage() {
           {!isLoading && error && (
             <div
               role="status"
-              className="mt-3.5 flex flex-wrap items-center justify-between gap-3 px-1 text-xs sm:text-sm text-slate-600"
+              className="mt-3.5 flex flex-wrap items-center justify-between gap-3 px-1 text-xs sm:text-sm text-text-muted"
             >
               <span>{t('home:stats.unavailable', { error })}</span>
               <button
                 type="button"
                 onClick={retry}
-                className="inline-flex items-center gap-1.5 font-medium text-brand-700 hover:text-brand-800 underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
+                className="inline-flex items-center gap-1.5 font-medium text-primary hover:text-primary-hover underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xs"
               >
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>{t('common:actions.retry')}</span>
@@ -231,7 +296,7 @@ export function HomePage() {
       {/* 3. Key Features (6 cards) */}
       <section
         aria-labelledby="features-heading"
-        className="bg-surface-canvas py-section-sm sm:py-section-md lg:py-section-lg"
+        className="py-section-sm sm:py-section-md lg:py-section-lg"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -262,7 +327,7 @@ export function HomePage() {
       {/* 4. How It Works (3 steps) */}
       <section
         aria-labelledby="how-it-works-heading"
-        className="border-y border-slate-200 bg-surface-subtle py-section-sm sm:py-section-md lg:py-section-lg"
+        className="border-y border-border bg-surface-muted/45 py-section-sm sm:py-section-md lg:py-section-lg"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -276,14 +341,14 @@ export function HomePage() {
             {howItWorksSteps.map((item, index) => (
               <li key={item.num}>
                 <RevealOnScroll delayMs={index * 80} className="h-full">
-                  <div className="h-full border-t border-slate-300 pt-6">
-                    <span className="font-mono tabular-nums text-sm font-semibold text-accent-700">
+                  <div className="h-full border-t border-border-strong pt-6">
+                    <span className="font-mono tabular-nums text-sm font-semibold text-primary">
                       0{formatNumber(item.num)}
                     </span>
-                    <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-slate-900">
+                    <h3 className="mt-3 font-display text-xl font-semibold tracking-tight text-text">
                       {item.title}
                     </h3>
-                    <p className="mt-2.5 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                    <p className="mt-2.5 text-sm sm:text-[15px] text-text-muted leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -297,32 +362,32 @@ export function HomePage() {
       {/* 5. Final Call-to-Action Banner */}
       <section
         aria-labelledby="cta-heading"
-        className="bg-surface-canvas py-section-sm sm:py-section-md lg:py-section-lg"
+        className="py-section-sm sm:py-section-md lg:py-section-lg"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <RevealOnScroll>
-            <div className="relative overflow-hidden rounded-xl bg-brand-800 px-6 py-12 sm:px-12 sm:py-14 text-white">
+            <div className="theme-hero-card relative overflow-hidden rounded-2xl px-6 py-12 sm:px-12 sm:py-14">
               {/* Subtle architectural ring motif in corner */}
               <svg
-                className="pointer-events-none absolute -end-16 -top-16 h-64 w-64 text-white/10"
+                className="pointer-events-none absolute -end-16 -top-16 h-64 w-64 opacity-15"
                 viewBox="0 0 200 200"
                 fill="none"
                 aria-hidden="true"
               >
                 <circle cx="100" cy="100" r="88" stroke="currentColor" strokeWidth="1.5" />
                 <circle cx="100" cy="100" r="60" stroke="currentColor" strokeWidth="1.5" strokeDasharray="6 6" />
-                <circle cx="100" cy="100" r="32" stroke="#34D399" strokeOpacity="0.4" strokeWidth="2" />
+                <circle cx="100" cy="100" r="32" stroke="var(--primary)" strokeOpacity="0.6" strokeWidth="2" />
               </svg>
 
               <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl">
                   <h2
                     id="cta-heading"
-                    className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white"
+                    className="font-display text-2xl sm:text-3xl font-bold tracking-tight"
                   >
                     {t('home:cta.title')}
                   </h2>
-                  <p className="mt-3 text-base text-brand-100 leading-relaxed tracking-[0.005em]">
+                  <p className="mt-3 text-base opacity-85 leading-relaxed tracking-[0.005em]">
                     {t('home:cta.subtitle')}
                   </p>
                 </div>
@@ -332,9 +397,9 @@ export function HomePage() {
                     to="/assistant"
                     className={[
                       'inline-flex items-center justify-center gap-2 rounded-xl font-medium text-center leading-snug',
-                      'min-h-12 px-6 py-3 text-base bg-accent-600 text-white hover:bg-accent-500 active:scale-[0.98]',
-                      'transition-[background-color,transform] duration-150',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-800',
+                      'min-h-12 px-6 py-3 text-base bg-primary text-primary-contrast hover:bg-primary-hover active:scale-[0.98]',
+                      'border border-current/15 transition-[background-color,transform] duration-150',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
                     ].join(' ')}
                   >
                     <span>{t('home:chatWithAssistant')}</span>
@@ -346,7 +411,6 @@ export function HomePage() {
                       onSuccess={({ role: nextRole }) =>
                         navigate(getDashboardPathForRole(nextRole))
                       }
-                      className="border-white/20 focus-visible:ring-white focus-visible:ring-offset-brand-800"
                     />
                   )}
                 </div>

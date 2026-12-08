@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit User",
     "foremanFallback": "Foreman",
     "notAvailable": "—",
-    "detailsPrefix": "Details:"
+    "detailsPrefix": "Details:",
+    "theme": {
+      "changeTheme": "Change theme",
+      "appearanceHeading": "Appearance",
+      "appearanceSubtitle": "Choose a color theme for ApnaChit. Your preference syncs across devices.",
+      "livePreview": "Live preview",
+      "activeLabel": "Active: {{name}}",
+      "modernBlue": {
+        "name": "Modern Blue",
+        "tagline": "Trust and professionalism"
+      },
+      "darkGold": {
+        "name": "Dark Gold",
+        "tagline": "Elegant and premium"
+      },
+      "minimalWhite": {
+        "name": "Emerald Banking",
+        "tagline": "Money, clarity, and transparency"
+      },
+      "auto": {
+        "name": "Auto (match device)",
+        "tagline": "Modern Blue for light, Dark Gold for dark"
+      }
+    },
+    "greeting": {
+      "sectionAria": "Account greeting",
+      "hello": "Hello, {{name}}",
+      "welcomeLine": "Here is your chit fund overview at a glance.",
+      "notificationsAria": "Notifications",
+      "notificationsHeading": "Notifications",
+      "noNotifications": "You are all caught up."
+    },
+    "heroCard": {
+      "sectionAria": "Chit savings summary",
+      "title": "Chit Savings Summary",
+      "groupsJoined": "Groups joined",
+      "nextDue": "Next due"
+    },
+    "quickActions": {
+      "sectionAria": "Quick actions",
+      "chatAssistant": "Chat with Assistant",
+      "myGroups": "My Groups",
+      "payInstallments": "Pay Installments",
+      "more": "More"
+    },
+    "activity": {
+      "heading": "Recent activity",
+      "seeAll": "See all",
+      "emptyTitle": "No activity yet",
+      "emptyDesc": "Your installment payments and chit payouts will appear here once recorded.",
+      "payoutMonth": "Month {{month}} payout",
+      "installmentMonth": "Month {{month}} installment"
+    },
+    "mobileNav": {
+      "home": "Home",
+      "groups": "Groups",
+      "assistant": "Assistant",
+      "profile": "Profile"
+    }
   },
   "home": {
     "eyebrow": "Clarity for rotating savings groups",

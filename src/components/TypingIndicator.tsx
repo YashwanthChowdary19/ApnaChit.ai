@@ -23,10 +23,10 @@ export function TypingIndicator({ label }: TypingIndicatorProps) {
       <div className="mt-0.5 shrink-0" aria-hidden="true">
         <BrandMark size={30} />
       </div>
-      <div className="rounded-xl rounded-ss-xs bg-surface-muted border border-slate-200 px-4 py-3.5 inline-flex items-center gap-1.5">
-        <span className="typing-dot h-2 w-2 rounded-full bg-slate-500" aria-hidden="true" />
-        <span className="typing-dot h-2 w-2 rounded-full bg-slate-500" aria-hidden="true" />
-        <span className="typing-dot h-2 w-2 rounded-full bg-slate-500" aria-hidden="true" />
+      <div className="rounded-2xl rounded-ss-xs bg-surface-muted border border-border px-4 py-3.5 inline-flex items-center gap-1.5">
+        <span className="typing-dot h-2 w-2 rounded-full bg-text-muted" aria-hidden="true" />
+        <span className="typing-dot h-2 w-2 rounded-full bg-text-muted" aria-hidden="true" />
+        <span className="typing-dot h-2 w-2 rounded-full bg-text-muted" aria-hidden="true" />
         <span className="sr-only">{resolvedLabel}</span>
       </div>
     </div>

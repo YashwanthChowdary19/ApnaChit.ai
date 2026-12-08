@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit उपयोगकर्ता",
     "foremanFallback": "फोरमैन",
     "notAvailable": "—",
-    "detailsPrefix": "विवरण:"
+    "detailsPrefix": "विवरण:",
+    "theme": {
+      "changeTheme": "थीम बदलू",
+      "appearanceHeading": "रूप-रंग",
+      "appearanceSubtitle": "ApnaChit लेल रंग थीम चुनू। अहाँक पसंद सभ डिवाइस पर सिंक होइत अछि।",
+      "livePreview": "लाइव झलक",
+      "activeLabel": "सक्रिय: {{name}}",
+      "modernBlue": {
+        "name": "मॉडर्न ब्लू",
+        "tagline": "विश्वास आ व्यावसायिकता"
+      },
+      "darkGold": {
+        "name": "डार्क गोल्ड",
+        "tagline": "आकर्षक आ प्रीमियम"
+      },
+      "minimalWhite": {
+        "name": "एमराल्ड बैंकिंग",
+        "tagline": "धन, स्पष्टता आ पारदर्शिता"
+      },
+      "auto": {
+        "name": "ऑटो (डिवाइस अनुसार)",
+        "tagline": "लाइट लेल मॉडर्न ब्लू, डार्क लेल डार्क गोल्ड"
+      }
+    },
+    "greeting": {
+      "sectionAria": "खाता अभिवादन",
+      "hello": "प्रणाम, {{name}}",
+      "welcomeLine": "एक नजरि मे अहाँक चिट फंड विवरण एतय अछि।",
+      "notificationsAria": "सूचना",
+      "notificationsHeading": "सूचना",
+      "noNotifications": "कोनो नव सूचना नहि अछि।"
+    },
+    "heroCard": {
+      "sectionAria": "चिट बचत सारांश",
+      "title": "चिट बचत सारांश",
+      "groupsJoined": "जुड़ल समूह",
+      "nextDue": "अगिला देय"
+    },
+    "quickActions": {
+      "sectionAria": "त्वरित कार्य",
+      "chatAssistant": "सहायक सँ गप करू",
+      "myGroups": "हमर समूह",
+      "payInstallments": "किस्त भरू",
+      "more": "आओर"
+    },
+    "activity": {
+      "heading": "हालक गतिविधि",
+      "seeAll": "सभ देखू",
+      "emptyTitle": "एखन कोनो गतिविधि नहि",
+      "emptyDesc": "दर्ज भेलाक बाद अहाँक किस्त आ चिट भुगतान एतय देखायत।",
+      "payoutMonth": "माह {{month}} भुगतान",
+      "installmentMonth": "माह {{month}} किस्त"
+    },
+    "mobileNav": {
+      "home": "होम",
+      "groups": "समूह",
+      "assistant": "सहायक",
+      "profile": "प्रोफ़ाइल"
+    }
   },
   "home": {
     "eyebrow": "आवर्ती बचत समूहक लेल स्पष्टता",

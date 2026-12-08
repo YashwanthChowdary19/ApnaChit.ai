@@ -71,12 +71,12 @@ export function FileUploadField({
   return (
     <div className="space-y-1.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <label htmlFor={inputId} className="block text-sm font-medium text-slate-800">
+        <label htmlFor={inputId} className="block text-sm font-medium text-text">
           {label}
-          {required && <span className="ml-0.5 text-red-600" aria-hidden="true">*</span>}
+          {required && <span className="ms-0.5 text-danger-text" aria-hidden="true">*</span>}
         </label>
         {reuploadRequested && (
-          <span className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800">
+          <span className="inline-flex items-center gap-1 rounded-md border border-warning-border bg-warning-soft px-2 py-0.5 text-xs font-medium text-warning-text">
             <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Re-upload requested</span>
           </span>
@@ -95,8 +95,10 @@ export function FileUploadField({
       {value ? (
         <div
           className={[
-            'flex items-center justify-between gap-3 rounded-xl border bg-white p-3.5',
-            combinedError ? 'border-red-300' : 'border-accent-200 bg-accent-50/30',
+            'flex items-center justify-between gap-3 rounded-xl border p-3.5',
+            combinedError
+              ? 'border-danger-border bg-danger-soft'
+              : 'border-success-border bg-success-soft',
           ].join(' ')}
         >
           <div className="flex items-center gap-3 min-w-0">
@@ -104,16 +106,16 @@ export function FileUploadField({
               <img
                 src={value.dataUrl}
                 alt="Uploaded photo preview"
-                className="h-12 w-12 rounded-lg border border-slate-200 object-cover shrink-0"
+                className="h-12 w-12 rounded-lg border border-border object-cover shrink-0"
               />
             ) : (
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-50 text-accent-700 border border-accent-200">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface text-success-text border border-success-border">
                 <FileText className="h-5 w-5" aria-hidden="true" />
               </div>
             )}
             <div className="min-w-0">
-              <p className="text-sm font-medium text-slate-900 truncate">{value.fileName}</p>
-              <p className="text-xs text-slate-500 font-mono tabular-nums">
+              <p className="text-sm font-medium text-text truncate">{value.fileName}</p>
+              <p className="text-xs text-text-muted font-mono tabular-nums">
                 {formatBytes(value.sizeBytes)} · Ready to submit
               </p>
             </div>
@@ -123,7 +125,7 @@ export function FileUploadField({
             <button
               type="button"
               onClick={() => inputRef.current?.click()}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+              className="inline-flex items-center gap-1 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-text hover:bg-surface-muted cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Replace</span>
@@ -135,25 +137,25 @@ export function FileUploadField({
                 onChange(null);
               }}
               aria-label={`Remove ${label}`}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-text-muted hover:bg-surface hover:text-text cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>
       ) : alreadyUploaded && !reuploadRequested ? (
-        <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-surface-muted p-3.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <CheckCircle2 className="h-5 w-5 text-accent-600 shrink-0" aria-hidden="true" />
+            <CheckCircle2 className="h-5 w-5 text-success-text shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <p className="text-sm font-medium text-slate-800">Previously uploaded on file</p>
-              <p className="text-xs text-slate-500">Upload a new file only if you need to replace it.</p>
+              <p className="text-sm font-medium text-text">Previously uploaded on file</p>
+              <p className="text-xs text-text-muted">Upload a new file only if you need to replace it.</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => inputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text hover:bg-surface-muted shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             <Upload className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Replace file</span>
@@ -165,17 +167,17 @@ export function FileUploadField({
           onClick={() => inputRef.current?.click()}
           disabled={processing}
           className={[
-            'flex w-full items-center justify-between gap-3 rounded-xl border border-dashed px-4 py-3.5 text-left transition-colors cursor-pointer',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700',
+            'flex w-full items-center justify-between gap-3 rounded-xl border border-dashed px-4 py-3.5 text-start transition-colors cursor-pointer',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring',
             reuploadRequested
-              ? 'border-amber-400 bg-amber-50/40 hover:bg-amber-50'
+              ? 'border-warning-border bg-warning-soft hover:opacity-95'
               : combinedError
-                ? 'border-red-300 bg-red-50/30 hover:bg-red-50/60'
-                : 'border-slate-300 bg-white hover:border-brand-400 hover:bg-brand-50/30',
+                ? 'border-danger-border bg-danger-soft hover:opacity-95'
+                : 'border-border-strong bg-surface hover:border-primary hover:bg-primary-soft',
           ].join(' ')}
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-600">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-text-muted">
               {kind === 'image' ? (
                 <ImageIcon className="h-5 w-5" aria-hidden="true" />
               ) : (
@@ -183,24 +185,24 @@ export function FileUploadField({
               )}
             </div>
             <div className="min-w-0">
-              <p className="text-sm font-medium text-slate-900">
+              <p className="text-sm font-medium text-text">
                 {processing
                   ? 'Validating file…'
                   : kind === 'pdf'
                     ? 'Choose PDF document'
                     : 'Choose JPG or PNG photo'}
               </p>
-              <p className="text-xs text-slate-500">{hint}</p>
+              <p className="text-xs text-text-muted">{hint}</p>
             </div>
           </div>
-          <span className="shrink-0 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700">
+          <span className="shrink-0 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-text">
             Browse
           </span>
         </button>
       )}
 
       {combinedError ? (
-        <p role="alert" className="text-xs text-red-700">
+        <p role="alert" className="text-xs text-danger-text">
           {combinedError}
         </p>
       ) : (

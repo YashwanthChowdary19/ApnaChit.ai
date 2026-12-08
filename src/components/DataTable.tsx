@@ -125,13 +125,13 @@ export function DataTable<T>({
   const rangeEnd = Math.min(safePage * pageSize, sortedData.length);
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white shadow-card overflow-hidden">
+    <div className="rounded-2xl border border-border bg-surface shadow-card overflow-hidden">
       {showToolbar && (
-        <div className="flex flex-col gap-3 border-b border-slate-200 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex flex-col gap-3 border-b border-border px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           {searchable ? (
             <div className="relative w-full sm:max-w-xs">
               <Search
-                className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
                 aria-hidden="true"
               />
               <input
@@ -143,7 +143,7 @@ export function DataTable<T>({
                 }}
                 placeholder={resolvedSearchPlaceholder}
                 aria-label={resolvedSearchPlaceholder}
-                className="w-full rounded-xl border border-slate-300 bg-white py-2 ps-9 pe-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20"
+                className="w-full rounded-xl border border-border-strong bg-surface py-2 ps-9 pe-3 text-sm text-text placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-focus-ring/25"
               />
             </div>
           ) : (
@@ -160,7 +160,7 @@ export function DataTable<T>({
         <table className="w-full border-collapse text-start text-sm">
           {caption && <caption className="sr-only">{caption}</caption>}
           <thead>
-            <tr className="border-b border-slate-200 bg-surface-subtle text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <tr className="border-b border-border bg-surface-muted text-xs font-semibold uppercase tracking-wide text-text-muted">
               {columns.map((column) => {
                 const isSorted = sortKey === column.key;
                 const alignClass =
@@ -181,19 +181,19 @@ export function DataTable<T>({
                         type="button"
                         onClick={() => handleSort(column.key)}
                         className={[
-                          'inline-flex items-center gap-1.5 font-semibold uppercase tracking-wide text-slate-600 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs cursor-pointer text-start',
+                          'inline-flex items-center gap-1.5 font-semibold uppercase tracking-wide text-text-muted hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xs cursor-pointer text-start',
                           column.align === 'right' ? 'flex-row-reverse' : '',
                         ].join(' ')}
                       >
                         <span>{column.header}</span>
                         {isSorted ? (
                           sortDirection === 'asc' ? (
-                            <ArrowUp className="h-3.5 w-3.5 shrink-0 text-brand-700" aria-hidden="true" />
+                            <ArrowUp className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                           ) : (
-                            <ArrowDown className="h-3.5 w-3.5 shrink-0 text-brand-700" aria-hidden="true" />
+                            <ArrowDown className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                           )
                         ) : (
-                          <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
+                          <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-text-muted" aria-hidden="true" />
                         )}
                       </button>
                     ) : (
@@ -205,7 +205,7 @@ export function DataTable<T>({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-200">
+          <tbody className="divide-y divide-border">
             {isLoading ? (
               Array.from({ length: Math.min(pageSize, 5) }).map((_, rowIdx) => (
                 <tr key={`skeleton-${rowIdx}`}>
@@ -219,10 +219,10 @@ export function DataTable<T>({
             ) : paginatedData.length === 0 ? (
               <tr>
                 <td colSpan={columns.length} className="px-6 py-12 text-center">
-                  <p className="font-display text-base font-semibold text-slate-900">
+                  <p className="font-display text-base font-semibold text-text">
                     {searchQuery.trim() ? t('table.noRecords') : resolvedEmptyTitle}
                   </p>
-                  <p className="mt-1 text-sm text-slate-600 max-w-md mx-auto">
+                  <p className="mt-1 text-sm text-text-muted max-w-md mx-auto">
                     {searchQuery.trim()
                       ? t('table.noMatchingRecords')
                       : resolvedEmptyDesc}
@@ -236,7 +236,7 @@ export function DataTable<T>({
               paginatedData.map((row) => (
                 <tr
                   key={rowKey(row)}
-                  className="hover:bg-slate-50/70 transition-colors"
+                  className="hover:bg-surface-muted/60 transition-colors"
                 >
                   {columns.map((column) => {
                     const alignClass =
@@ -248,7 +248,7 @@ export function DataTable<T>({
                     return (
                       <td
                         key={column.key}
-                        className={`px-4 py-3.5 text-slate-800 sm:px-5 ${alignClass} ${column.className ?? ''}`}
+                        className={`px-4 py-3.5 text-text sm:px-5 ${alignClass} ${column.className ?? ''}`}
                       >
                         {column.render(row)}
                       </td>
@@ -262,7 +262,7 @@ export function DataTable<T>({
       </div>
 
       {!isLoading && sortedData.length > pageSize && (
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-surface-subtle px-4 py-3 text-xs text-slate-600 sm:px-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border bg-surface-muted px-4 py-3 text-xs text-text-muted sm:px-5">
           <p className="font-mono tabular-nums">
             {t('table.showingRange', {
               start: formatNumber(rangeStart),
@@ -280,7 +280,7 @@ export function DataTable<T>({
             >
               {t('actions.previous')}
             </Button>
-            <span className="font-mono tabular-nums text-xs font-medium text-slate-700 px-1">
+            <span className="font-mono tabular-nums text-xs font-medium text-text px-1">
               {t('table.pageOf', {
                 page: formatNumber(safePage),
                 totalPages: formatNumber(totalPages),

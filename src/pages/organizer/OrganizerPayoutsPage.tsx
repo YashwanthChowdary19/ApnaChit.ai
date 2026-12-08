@@ -200,7 +200,7 @@ export function OrganizerPayoutsPage() {
       header: 'Prized Subscriber',
       sortValue: (p) => memberNameById.get(p.userId) || p.userId,
       render: (p) => (
-        <span className="font-medium text-slate-950">
+        <span className="font-medium text-text">
           {memberNameById.get(p.userId) || p.userId}
         </span>
       ),
@@ -211,7 +211,7 @@ export function OrganizerPayoutsPage() {
       align: 'right',
       sortValue: (p) => p.amount,
       render: (p) => (
-        <span className="font-mono tabular-nums font-semibold text-accent-700">
+        <span className="font-mono tabular-nums font-semibold text-success-text">
           {formatIndianCurrency(p.amount)}
         </span>
       ),
@@ -227,7 +227,7 @@ export function OrganizerPayoutsPage() {
       header: 'Paid Date',
       sortValue: (p) => p.paidAt ?? '',
       render: (p) => (
-        <span className="font-mono tabular-nums text-slate-600">
+        <span className="font-mono tabular-nums text-text-muted">
           {formatDate(p.paidAt)}
         </span>
       ),
@@ -246,10 +246,10 @@ export function OrganizerPayoutsPage() {
         )}
 
       <Card padding="lg">
-        <h2 className="font-display text-base font-semibold text-slate-950">
+        <h2 className="font-display text-base font-semibold text-text">
           {t('dashboard:organizer.payouts.heading')}
         </h2>
-        <p className="mt-0.5 text-xs text-slate-500">
+        <p className="mt-0.5 text-xs text-text-muted">
           {t('dashboard:organizer.payouts.subtitle')}
         </p>
 

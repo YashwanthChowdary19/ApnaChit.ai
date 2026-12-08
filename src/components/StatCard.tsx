@@ -45,7 +45,7 @@ export function StatCard({
 
   return (
     <div className="px-6 py-5 sm:py-6 flex flex-col justify-between min-w-0">
-      <p className="text-sm font-medium text-slate-600 leading-snug break-words">
+      <p className="text-sm font-medium text-text-muted leading-snug break-words">
         {label}
       </p>
       <div className="mt-2 min-h-[2.25rem] flex items-center">
@@ -55,7 +55,7 @@ export function StatCard({
           <p
             className={[
               'font-mono tabular-nums text-2xl sm:text-3xl font-semibold tracking-tight break-words',
-              animatedValue !== null ? 'text-brand-900' : 'text-slate-400',
+              animatedValue !== null ? 'text-text' : 'text-text-muted',
             ].join(' ')}
             aria-label={`${label}: ${formattedValue}`}
           >
@@ -64,7 +64,7 @@ export function StatCard({
         )}
       </div>
       {helperText && (
-        <p className="mt-1.5 text-xs text-slate-500 leading-snug break-words">
+        <p className="mt-1.5 text-xs text-text-muted leading-snug break-words">
           {helperText}
         </p>
       )}

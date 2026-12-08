@@ -64,7 +64,7 @@ const EMPTY_REFERENCES: KycReference[] = [
 
 function inputClasses(hasError: boolean): string {
   return hasError
-    ? `${INPUT_CLASS} border-red-400 focus:border-red-600 focus:ring-red-600/20`
+    ? `${INPUT_CLASS} border-danger focus:border-danger focus:ring-danger/20`
     : INPUT_CLASS;
 }
 
@@ -510,16 +510,16 @@ export function KycPage() {
     (submission.status === 'pending' || submission.status === 'approved');
 
   return (
-    <div className="min-h-screen bg-surface-subtle text-slate-900">
+    <div className="min-h-screen bg-surface-subtle text-text">
       {/* Compact top navigation bar */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-20 border-b border-border bg-surface backdrop-blur-sm">
         <div className="mx-auto flex min-h-16 max-w-4xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+            className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             <BrandMark size={26} />
-            <span className="font-display text-base font-bold tracking-tight text-slate-950">
+            <span className="font-display text-base font-bold tracking-tight text-text">
               {t('common:brandName')}
             </span>
           </Link>
@@ -528,7 +528,7 @@ export function KycPage() {
             <LanguageSwitcher variant="compact" />
             <Link
               to={dashboardHome}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-medium text-text hover:bg-surface-muted hover:text-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               <span>{t('common:nav.dashboard')}</span>
@@ -540,10 +540,10 @@ export function KycPage() {
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-text">
               {t('kyc:title')}
             </h1>
-            <p className="mt-1 text-sm text-slate-600 max-w-2xl">
+            <p className="mt-1 text-sm text-text-muted max-w-2xl">
               {t('kyc:subtitle')}
             </p>
           </div>
@@ -554,30 +554,30 @@ export function KycPage() {
         {state?.redirectMessage && role !== 'admin' && kycStatus !== 'approved' && (
           <div
             role="status"
-            className="flex items-start gap-3 rounded-xl border border-brand-200 bg-brand-50 px-4 py-3.5 text-sm text-brand-900"
+            className="flex items-start gap-3 rounded-xl border border-primary-soft-border bg-primary-soft px-4 py-3.5 text-sm text-primary"
           >
-            <Info className="h-5 w-5 text-brand-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <Info className="h-5 w-5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
             <p>{state.redirectMessage}</p>
           </div>
         )}
 
         {/* Admin exempt notice */}
         {role === 'admin' ? (
-          <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+          <section className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-sm">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
                 <ShieldCheck className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-display text-lg font-bold text-slate-950">
+                <h2 className="font-display text-lg font-bold text-text">
                   Admin accounts are exempt from KYC
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-text-muted">
                   As a platform administrator, you do not need to submit KYC documents. You can review member and organizer submissions in the Admin Console.
                 </p>
                 <Link
                   to="/admin/kyc"
-                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 transition-colors"
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-contrast hover:bg-primary-hover transition-colors"
                 >
                   <span>Go to Admin KYC Queue</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -586,25 +586,25 @@ export function KycPage() {
             </div>
           </section>
         ) : loadingSub ? (
-          <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4">
+          <div className="rounded-xl border border-border bg-surface p-6 space-y-4">
             <Skeleton variant="block" className="h-12 w-full" />
             <Skeleton variant="block" className="h-48 w-full" />
           </div>
         ) : loadError ? (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-sm text-red-800">
+          <div className="rounded-xl border border-danger-border bg-danger-soft p-6 text-sm text-danger-text">
             {loadError}
           </div>
         ) : showStatusCardOnly ? (
           /* Submitted (pending) or Approved summary view */
-          <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+          <section className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-sm space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
               <div className="flex items-start gap-3.5">
                 <div
                   className={[
                     'flex h-11 w-11 shrink-0 items-center justify-center rounded-xl',
                     submission.status === 'approved'
-                      ? 'bg-accent-50 text-accent-700'
-                      : 'bg-amber-50 text-amber-700',
+                      ? 'bg-success-soft text-success-text'
+                      : 'bg-warning-soft text-warning-text',
                   ].join(' ')}
                 >
                   {submission.status === 'approved' ? (
@@ -615,21 +615,21 @@ export function KycPage() {
                 </div>
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-display text-lg font-bold text-slate-950">
+                    <h2 className="font-display text-lg font-bold text-text">
                       {submission.status === 'approved'
                         ? t('kyc:statusCards.approvedTitle')
                         : t('kyc:banner.pendingTitle')}
                     </h2>
                     <StatusBadge status={submission.status} />
                   </div>
-                  <p className="mt-1 text-sm text-slate-600">
+                  <p className="mt-1 text-sm text-text-muted">
                     {submission.status === 'approved'
                       ? t('kyc:statusCards.approvedDesc')
                       : t('kyc:banner.pendingDesc')}
                   </p>
                   {submission.status === 'pending' && (confirmationEmailSentTo || submission.email || user?.email) && (
-                    <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-brand-100 bg-brand-50/70 px-3 py-1.5 text-xs font-medium text-brand-900">
-                      <Mail className="h-3.5 w-3.5 shrink-0 text-brand-700" aria-hidden="true" />
+                    <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-primary-soft-border bg-primary-soft px-3 py-1.5 text-xs font-medium text-primary">
+                      <Mail className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                       <span>
                         A confirmation email has been sent to{' '}
                         {confirmationEmailSentTo || submission.email || user?.email}.
@@ -640,47 +640,47 @@ export function KycPage() {
               </div>
             </div>
 
-            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 border-t border-slate-100 pt-5 text-sm">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 border-t border-border pt-5 text-sm">
               <div>
-                <dt className="text-xs font-medium text-slate-500">Applying as</dt>
+                <dt className="text-xs font-medium text-text-muted">Applying as</dt>
                 <dd className="mt-1">
                   <StatusBadge status={submission.applyingAs} />
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">Full Name</dt>
-                <dd className="mt-1 font-medium text-slate-900">{submission.fullName || '—'}</dd>
+                <dt className="text-xs font-medium text-text-muted">Full Name</dt>
+                <dd className="mt-1 font-medium text-text">{submission.fullName || '—'}</dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">Aadhaar / PAN</dt>
-                <dd className="mt-1 font-mono tabular-nums text-slate-800">
+                <dt className="text-xs font-medium text-text-muted">Aadhaar / PAN</dt>
+                <dd className="mt-1 font-mono tabular-nums text-text">
                   {maskAadhaar(submission.aadhaarNumber)} · {submission.panNumber || '—'}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">Bank Account</dt>
-                <dd className="mt-1 font-mono tabular-nums text-slate-800">
+                <dt className="text-xs font-medium text-text-muted">Bank Account</dt>
+                <dd className="mt-1 font-mono tabular-nums text-text">
                   {submission.bankName || '—'} ({maskAccountNumber(submission.bankAccountNumber)})
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">Submitted</dt>
-                <dd className="mt-1 font-mono tabular-nums text-slate-700">
+                <dt className="text-xs font-medium text-text-muted">Submitted</dt>
+                <dd className="mt-1 font-mono tabular-nums text-text">
                   {formatDateTime(submission.submittedAt)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">Last Updated</dt>
-                <dd className="mt-1 font-mono tabular-nums text-slate-700">
+                <dt className="text-xs font-medium text-text-muted">Last Updated</dt>
+                <dd className="mt-1 font-mono tabular-nums text-text">
                   {formatDateTime(submission.updatedAt)}
                 </dd>
               </div>
             </dl>
 
-            <div className="flex flex-wrap items-center gap-3 border-t border-slate-100 pt-5">
+            <div className="flex flex-wrap items-center gap-3 border-t border-border pt-5">
               <Link
                 to={dashboardHome}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 transition-colors"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-contrast hover:bg-primary-hover transition-colors"
               >
                 <span>{t('common:nav.dashboard')}</span>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -689,9 +689,9 @@ export function KycPage() {
               {submission.status === 'approved' && role === 'member' && (
                 <Link
                   to="/become-organizer"
-                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 transition-colors"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-surface-muted transition-colors"
                 >
-                  <Building2 className="h-4 w-4 text-brand-700" aria-hidden="true" />
+                  <Building2 className="h-4 w-4 text-primary" aria-hidden="true" />
                   <span>{t('kyc:becomeOrganizer.title')}</span>
                 </Link>
               )}
@@ -708,8 +708,8 @@ export function KycPage() {
                   className={[
                     'rounded-xl border p-5 space-y-2',
                     submission.status === 'rejected'
-                      ? 'border-red-200 bg-red-50/80 text-red-950'
-                      : 'border-amber-200 bg-amber-50/80 text-amber-950',
+                      ? 'border-danger-border bg-danger-soft text-danger-text'
+                      : 'border-warning-border bg-warning-soft text-warning-text',
                   ].join(' ')}
                 >
                   <div className="flex items-center gap-2 font-semibold text-sm">
@@ -741,9 +741,9 @@ export function KycPage() {
             {/* Role selector at top */}
             <section
               aria-label={t('kyc:fields.applyingAs')}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+              className="rounded-xl border border-border bg-surface p-5 shadow-sm"
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                 {t('kyc:fields.applyingAs')}
               </p>
               <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -752,27 +752,27 @@ export function KycPage() {
                   onClick={() => setApplyingAs('member')}
                   aria-pressed={applyingAs === 'member'}
                   className={[
-                    'flex items-start gap-3.5 rounded-xl border p-4 text-start transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700',
+                    'flex items-start gap-3.5 rounded-xl border p-4 text-start transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring',
                     applyingAs === 'member'
-                      ? 'border-brand-700 bg-brand-50/60 ring-1 ring-brand-700'
-                      : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50',
+                      ? 'border-brand-700 bg-primary-soft ring-1 ring-focus-ring'
+                      : 'border-border bg-surface hover:border-border-strong hover:bg-surface-muted',
                   ].join(' ')}
                 >
                   <div
                     className={[
                       'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
                       applyingAs === 'member'
-                        ? 'bg-brand-700 text-white'
-                        : 'bg-slate-100 text-slate-600',
+                        ? 'bg-primary text-primary-contrast'
+                        : 'bg-surface-muted text-text-muted',
                     ].join(' ')}
                   >
                     <Users className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="font-display text-sm font-bold text-slate-950">
+                    <p className="font-display text-sm font-bold text-text">
                       {t('kyc:fields.memberRole')}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-600">
+                    <p className="mt-0.5 text-xs text-text-muted">
                       {t('kyc:steps.personal')} · {t('kyc:steps.identity')} · {t('kyc:steps.bank')}
                     </p>
                   </div>
@@ -783,27 +783,27 @@ export function KycPage() {
                   onClick={() => setApplyingAs('organizer')}
                   aria-pressed={applyingAs === 'organizer'}
                   className={[
-                    'flex items-start gap-3.5 rounded-xl border p-4 text-start transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700',
+                    'flex items-start gap-3.5 rounded-xl border p-4 text-start transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring',
                     applyingAs === 'organizer'
-                      ? 'border-brand-700 bg-brand-50/60 ring-1 ring-brand-700'
-                      : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50',
+                      ? 'border-brand-700 bg-primary-soft ring-1 ring-focus-ring'
+                      : 'border-border bg-surface hover:border-border-strong hover:bg-surface-muted',
                   ].join(' ')}
                 >
                   <div
                     className={[
                       'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
                       applyingAs === 'organizer'
-                        ? 'bg-brand-700 text-white'
-                        : 'bg-slate-100 text-slate-600',
+                        ? 'bg-primary text-primary-contrast'
+                        : 'bg-surface-muted text-text-muted',
                     ].join(' ')}
                   >
                     <UserCheck className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
-                    <p className="font-display text-sm font-bold text-slate-950">
+                    <p className="font-display text-sm font-bold text-text">
                       {t('kyc:fields.organizerRole')}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-600">
+                    <p className="mt-0.5 text-xs text-text-muted">
                       {t('kyc:becomeOrganizer.subtitle')}
                     </p>
                   </div>
@@ -812,7 +812,7 @@ export function KycPage() {
             </section>
 
             {/* Step progress indicator */}
-            <nav aria-label="KYC verification steps" className="rounded-xl border border-slate-200 bg-white p-4">
+            <nav aria-label="KYC verification steps" className="rounded-xl border border-border bg-surface p-4">
               <ol className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 {activeSteps.map((item, idx) => {
                   const isCurrent = item.step === currentStep;
@@ -831,20 +831,20 @@ export function KycPage() {
                         className={[
                           'flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-xs transition-colors',
                           isCurrent
-                            ? 'bg-brand-50 text-brand-900 font-semibold border border-brand-200'
+                            ? 'bg-primary-soft text-primary font-semibold border border-primary-soft-border'
                             : isCompleted
-                              ? 'text-slate-700 hover:bg-slate-50 cursor-pointer'
-                              : 'text-slate-400 cursor-not-allowed',
+                              ? 'text-text hover:bg-surface-muted cursor-pointer'
+                              : 'text-text-muted cursor-not-allowed',
                         ].join(' ')}
                       >
                         <span
                           className={[
                             'flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-mono tabular-nums font-semibold',
                             isCurrent
-                              ? 'bg-brand-700 text-white'
+                              ? 'bg-primary text-primary-contrast'
                               : isCompleted
-                                ? 'bg-accent-600 text-white'
-                                : 'bg-slate-200 text-slate-600',
+                                ? 'bg-success text-primary-contrast'
+                                : 'bg-border text-text-muted',
                           ].join(' ')}
                         >
                           {item.step}
@@ -858,15 +858,15 @@ export function KycPage() {
             </nav>
 
             {/* Step content card */}
-            <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+            <section className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-sm space-y-6">
               {/* STEP 1: Personal Details */}
               {currentStep === 1 && (
                 <div className="space-y-5">
                   <div>
-                    <h2 className="font-display text-lg font-bold text-slate-950">
+                    <h2 className="font-display text-lg font-bold text-text">
                       Step 1 — Personal Details
                     </h2>
-                    <p className="mt-0.5 text-sm text-slate-600">
+                    <p className="mt-0.5 text-sm text-text-muted">
                       Enter details exactly as printed on your Aadhaar and PAN cards.
                     </p>
                   </div>
@@ -973,10 +973,10 @@ export function KycPage() {
               {currentStep === 2 && (
                 <div className="space-y-5">
                   <div>
-                    <h2 className="font-display text-lg font-bold text-slate-950">
+                    <h2 className="font-display text-lg font-bold text-text">
                       Step 2 — Identity Proofs
                     </h2>
-                    <p className="mt-0.5 text-sm text-slate-600">
+                    <p className="mt-0.5 text-sm text-text-muted">
                       Provide verified Aadhaar (12 digits with Verhoeff checksum), PAN, and a clear recent photograph.
                     </p>
                   </div>
@@ -1061,10 +1061,10 @@ export function KycPage() {
               {currentStep === 3 && (
                 <div className="space-y-5">
                   <div>
-                    <h2 className="font-display text-lg font-bold text-slate-950">
+                    <h2 className="font-display text-lg font-bold text-text">
                       Step 3 — Address Proof & Bank Details
                     </h2>
-                    <p className="mt-0.5 text-sm text-slate-600">
+                    <p className="mt-0.5 text-sm text-text-muted">
                       Bank account details are verified for installment collections and prize payout settlements.
                     </p>
                   </div>
@@ -1163,10 +1163,10 @@ export function KycPage() {
               {currentStep === 4 && applyingAs === 'organizer' && (
                 <div className="space-y-5">
                   <div>
-                    <h2 className="font-display text-lg font-bold text-slate-950">
+                    <h2 className="font-display text-lg font-bold text-text">
                       Step 4 — Organizer Registration & References
                     </h2>
-                    <p className="mt-0.5 text-sm text-slate-600">
+                    <p className="mt-0.5 text-sm text-text-muted">
                       Required for chit fund foremen under the Chit Funds Act, 1982. This also submits your organizer role request in one combined application.
                     </p>
                   </div>
@@ -1259,10 +1259,10 @@ export function KycPage() {
                     onChange={(f) => setFileFor('registrationCertPdf', f)}
                   />
 
-                  <div className="space-y-4 border-t border-slate-100 pt-5">
+                  <div className="space-y-4 border-t border-border pt-5">
                     <div>
-                      <h3 className="text-sm font-semibold text-slate-900">Two Professional References</h3>
-                      <p className="text-xs text-slate-500">
+                      <h3 className="text-sm font-semibold text-text">Two Professional References</h3>
+                      <p className="text-xs text-text-muted">
                         Provide two verifiable contacts familiar with your chit fund operations.
                       </p>
                     </div>
@@ -1270,9 +1270,9 @@ export function KycPage() {
                     {references.map((ref, idx) => (
                       <div
                         key={idx}
-                        className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3"
+                        className="rounded-xl border border-border bg-surface-muted p-4 space-y-3"
                       >
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                           Reference {idx + 1}
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1332,10 +1332,10 @@ export function KycPage() {
               {currentStep === 5 && applyingAs === 'member' && (
                 <div className="space-y-5">
                   <div>
-                    <h2 className="font-display text-lg font-bold text-slate-950">
+                    <h2 className="font-display text-lg font-bold text-text">
                       Step 5 — Member Financial Profile & Nominee
                     </h2>
-                    <p className="mt-0.5 text-sm text-slate-600">
+                    <p className="mt-0.5 text-sm text-text-muted">
                       Provide your occupation, income bracket, and a designated nominee for your chit subscriptions.
                     </p>
                   </div>
@@ -1374,8 +1374,8 @@ export function KycPage() {
                     </FormField>
                   </div>
 
-                  <div className="border-t border-slate-100 pt-5 space-y-4">
-                    <h3 className="text-sm font-semibold text-slate-900">Nominee Details</h3>
+                  <div className="border-t border-border pt-5 space-y-4">
+                    <h3 className="text-sm font-semibold text-text">Nominee Details</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                       <FormField
                         label="Nominee full name"
@@ -1431,38 +1431,38 @@ export function KycPage() {
               {currentStep === 6 && (
                 <div className="space-y-5">
                   <div>
-                    <h2 className="font-display text-lg font-bold text-slate-950">
+                    <h2 className="font-display text-lg font-bold text-text">
                       Step 6 — Review & Submit
                     </h2>
-                    <p className="mt-0.5 text-sm text-slate-600">
+                    <p className="mt-0.5 text-sm text-text-muted">
                       Verify all entered details and uploaded documents before submitting for compliance review.
                     </p>
                   </div>
 
-                  <div className="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-slate-50/40">
+                  <div className="divide-y divide-border rounded-xl border border-border bg-surface-muted">
                     <div className="p-4">
                       <div className="flex items-center justify-between">
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                           Role & Personal Details
                         </h3>
                         <StatusBadge status={applyingAs} />
                       </div>
                       <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                         <div>
-                          <dt className="text-xs text-slate-500">Full Name</dt>
-                          <dd className="font-medium text-slate-900">{fullName}</dd>
+                          <dt className="text-xs text-text-muted">Full Name</dt>
+                          <dd className="font-medium text-text">{fullName}</dd>
                         </div>
                         <div>
-                          <dt className="text-xs text-slate-500">Date of Birth</dt>
-                          <dd className="font-mono tabular-nums text-slate-800">{dateOfBirth}</dd>
+                          <dt className="text-xs text-text-muted">Date of Birth</dt>
+                          <dd className="font-mono tabular-nums text-text">{dateOfBirth}</dd>
                         </div>
                         <div>
-                          <dt className="text-xs text-slate-500">Phone</dt>
-                          <dd className="font-mono tabular-nums text-slate-800">{phone}</dd>
+                          <dt className="text-xs text-text-muted">Phone</dt>
+                          <dd className="font-mono tabular-nums text-text">{phone}</dd>
                         </div>
                         <div>
-                          <dt className="text-xs text-slate-500">Address</dt>
-                          <dd className="text-slate-800">
+                          <dt className="text-xs text-text-muted">Address</dt>
+                          <dd className="text-text">
                             {address}, {city}, {stateName} — {pincode}
                           </dd>
                         </div>
@@ -1470,29 +1470,29 @@ export function KycPage() {
                     </div>
 
                     <div className="p-4">
-                      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                         Identity & Bank Details
                       </h3>
                       <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                         <div>
-                          <dt className="text-xs text-slate-500">Aadhaar Number</dt>
-                          <dd className="font-mono tabular-nums text-slate-900">
+                          <dt className="text-xs text-text-muted">Aadhaar Number</dt>
+                          <dd className="font-mono tabular-nums text-text">
                             {maskAadhaar(aadhaarNumber)}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-xs text-slate-500">PAN Number</dt>
-                          <dd className="font-mono tabular-nums text-slate-900">{panNumber}</dd>
+                          <dt className="text-xs text-text-muted">PAN Number</dt>
+                          <dd className="font-mono tabular-nums text-text">{panNumber}</dd>
                         </div>
                         <div>
-                          <dt className="text-xs text-slate-500">Bank Account</dt>
-                          <dd className="text-slate-900">
+                          <dt className="text-xs text-text-muted">Bank Account</dt>
+                          <dd className="text-text">
                             {bankAccountHolderName} · {bankName}
                           </dd>
                         </div>
                         <div>
-                          <dt className="text-xs text-slate-500">Account / IFSC</dt>
-                          <dd className="font-mono tabular-nums text-slate-800">
+                          <dt className="text-xs text-text-muted">Account / IFSC</dt>
+                          <dd className="font-mono tabular-nums text-text">
                             {maskAccountNumber(bankAccountNumber)} · {bankIfsc}
                           </dd>
                         </div>
@@ -1501,40 +1501,40 @@ export function KycPage() {
 
                     {applyingAs === 'organizer' ? (
                       <div className="p-4">
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                           Organizer Details (Combined Submission)
                         </h3>
                         <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                           <div>
-                            <dt className="text-xs text-slate-500">Firm Name</dt>
-                            <dd className="font-medium text-slate-900">{firmName}</dd>
+                            <dt className="text-xs text-text-muted">Firm Name</dt>
+                            <dd className="font-medium text-text">{firmName}</dd>
                           </div>
                           <div>
-                            <dt className="text-xs text-slate-500">Registration Number</dt>
-                            <dd className="font-mono tabular-nums text-slate-900">
+                            <dt className="text-xs text-text-muted">Registration Number</dt>
+                            <dd className="font-mono tabular-nums text-text">
                               {registrationNumber}
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-xs text-slate-500">GST Number</dt>
-                            <dd className="font-mono tabular-nums text-slate-800">
+                            <dt className="text-xs text-text-muted">GST Number</dt>
+                            <dd className="font-mono tabular-nums text-text">
                               {gstNumber || '—'}
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-xs text-slate-500">Experience</dt>
-                            <dd className="font-mono tabular-nums text-slate-800">
+                            <dt className="text-xs text-text-muted">Experience</dt>
+                            <dd className="font-mono tabular-nums text-text">
                               {yearsOfExperience} years
                             </dd>
                           </div>
                           <div className="sm:col-span-2">
-                            <dt className="text-xs text-slate-500">Office Address</dt>
-                            <dd className="text-slate-800">{officeAddress}</dd>
+                            <dt className="text-xs text-text-muted">Office Address</dt>
+                            <dd className="text-text">{officeAddress}</dd>
                           </div>
                           {references.map((ref, idx) => (
                             <div key={idx}>
-                              <dt className="text-xs text-slate-500">Reference {idx + 1}</dt>
-                              <dd className="text-slate-800">
+                              <dt className="text-xs text-text-muted">Reference {idx + 1}</dt>
+                              <dd className="text-text">
                                 {ref.name} ({ref.relationship}) · {ref.phone}
                               </dd>
                             </div>
@@ -1543,21 +1543,21 @@ export function KycPage() {
                       </div>
                     ) : (
                       <div className="p-4">
-                        <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                           Member & Nominee Details
                         </h3>
                         <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                           <div>
-                            <dt className="text-xs text-slate-500">Occupation</dt>
-                            <dd className="text-slate-900">{occupation}</dd>
+                            <dt className="text-xs text-text-muted">Occupation</dt>
+                            <dd className="text-text">{occupation}</dd>
                           </div>
                           <div>
-                            <dt className="text-xs text-slate-500">Annual Income Range</dt>
-                            <dd className="text-slate-900">{incomeRange}</dd>
+                            <dt className="text-xs text-text-muted">Annual Income Range</dt>
+                            <dd className="text-text">{incomeRange}</dd>
                           </div>
                           <div className="sm:col-span-2">
-                            <dt className="text-xs text-slate-500">Nominee</dt>
-                            <dd className="text-slate-900">
+                            <dt className="text-xs text-text-muted">Nominee</dt>
+                            <dd className="text-text">
                               {nomineeName} ({nomineeRelationship}) · {nomineePhone}
                             </dd>
                           </div>
@@ -1566,10 +1566,10 @@ export function KycPage() {
                     )}
 
                     <div className="p-4">
-                      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                         Attached Proof Documents
                       </h3>
-                      <ul className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                      <ul className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-text">
                         {(
                           [
                             'aadhaarPdf',
@@ -1587,16 +1587,16 @@ export function KycPage() {
                           return (
                             <li
                               key={key}
-                              className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2"
+                              className="flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2"
                             >
                               <FileCheck2
-                                className="h-4 w-4 text-accent-600 shrink-0"
+                                className="h-4 w-4 text-success-text shrink-0"
                                 aria-hidden="true"
                               />
                               <span className="truncate font-medium">
                                 {KYC_DOCUMENT_LABELS[key]}
                               </span>
-                              <span className="ml-auto text-slate-400 shrink-0">
+                              <span className="ml-auto text-text-muted shrink-0">
                                 {newFile ? 'New' : onFile ? 'On file' : 'Missing'}
                               </span>
                             </li>
@@ -1607,12 +1607,12 @@ export function KycPage() {
                   </div>
 
                   {applyingAs === 'organizer' && (
-                    <div className="rounded-xl border border-brand-200 bg-brand-50/70 p-4 text-xs text-brand-900">
+                    <div className="rounded-xl border border-primary-soft-border bg-primary-soft p-4 text-xs text-primary">
                       Submitting this form creates your KYC record and your Organizer Request together. An administrator will verify your KYC first and then approve your Organizer role.
                     </div>
                   )}
 
-                  <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
+                  <label className="flex items-start gap-2.5 text-sm text-text cursor-pointer">
                     <input
                       type="checkbox"
                       checked={confirmedAccurate}
@@ -1624,20 +1624,20 @@ export function KycPage() {
                           return next;
                         });
                       }}
-                      className="mt-1 h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-700"
+                      className="mt-1 h-4 w-4 rounded border-border-strong text-primary focus:ring-focus-ring/25"
                     />
                     <span>
                       I declare that all personal, identity, bank, and registration details submitted above are true and belong to me.
                     </span>
                   </label>
                   {errors.confirmedAccurate && (
-                    <p role="alert" className="text-xs text-red-700">
+                    <p role="alert" className="text-xs text-danger-text">
                       {errors.confirmedAccurate}
                     </p>
                   )}
 
                   {submitError && (
-                    <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-800">
+                    <div role="alert" className="rounded-xl border border-danger-border bg-danger-soft p-3.5 text-sm text-danger-text">
                       {submitError}
                     </div>
                   )}
@@ -1645,12 +1645,12 @@ export function KycPage() {
               )}
 
               {/* Footer navigation controls */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
                 <button
                   type="button"
                   onClick={handleBack}
                   disabled={currentStepIndex === 0 || submitting}
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-surface-muted disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                 >
                   <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
                   <span>{t('common:actions.previous')}</span>
@@ -1660,7 +1660,7 @@ export function KycPage() {
                   <button
                     type="button"
                     onClick={handleNext}
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-brand-700 px-5 py-2 text-sm font-medium text-white hover:bg-brand-800 active:scale-[0.99] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-primary px-5 py-2 text-sm font-medium text-primary-contrast hover:bg-primary-hover active:scale-[0.99] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
                   >
                     <span>{t('common:actions.continue')}</span>
                     <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -1670,7 +1670,7 @@ export function KycPage() {
                     type="button"
                     onClick={() => void handleSubmit()}
                     disabled={submitting}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-brand-700 px-5 py-2 text-sm font-medium text-white hover:bg-brand-800 active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-medium text-primary-contrast hover:bg-primary-hover active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
                   >
                     <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                     <span>

@@ -263,13 +263,13 @@ export function ContactPage() {
           <Card padding="lg">
             {submittedSubject ? (
               <div role="status" aria-live="polite" className="py-6 text-center">
-                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-accent-50 text-accent-700 border border-accent-100">
+                <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-success-soft text-success-text border border-success-border">
                   <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950">
+                <h2 className="font-display text-2xl font-bold tracking-tight text-text">
                   {t('contact:success.heading')}
                 </h2>
-                <p className="mt-2.5 mx-auto max-w-md text-sm sm:text-base text-slate-600 leading-relaxed">
+                <p className="mt-2.5 mx-auto max-w-md text-sm sm:text-base text-text-muted leading-relaxed">
                   {t('contact:success.body', {
                     subject: t(`contact:subjects.${submittedSubject}`, {
                       defaultValue: submittedSubject,
@@ -277,8 +277,8 @@ export function ContactPage() {
                   })}
                 </p>
                 {submittedEmail && (
-                  <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-brand-100 bg-brand-50/70 px-3 py-1.5 text-xs font-medium text-brand-900">
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-brand-700" aria-hidden="true" />
+                  <p className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-primary-soft-border bg-primary-soft px-3 py-1.5 text-xs font-medium text-primary">
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                     <span>
                       {t('contact:success.confirmationSent', { email: submittedEmail })}
                     </span>
@@ -331,7 +331,7 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-sm font-medium text-slate-900 mb-1.5"
+                      className="block text-sm font-medium text-text mb-1.5"
                     >
                       {t('contact:form.nameLabel')}
                     </label>
@@ -355,18 +355,18 @@ export function ContactPage() {
                       }}
                       placeholder={t('contact:form.namePlaceholder')}
                       className={[
-                        'w-full min-h-11 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400',
+                        'w-full min-h-11 rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted',
                         'transition-colors focus:outline-none focus:ring-2',
                         errors.name
-                          ? 'border-red-400 focus:border-red-600 focus:ring-red-600/15'
-                          : 'border-slate-300 focus:border-brand-700 focus:ring-brand-700/15',
+                          ? 'border-danger focus:border-danger focus:ring-danger/20'
+                          : 'border-border-strong focus:border-primary focus:ring-focus-ring/25',
                       ].join(' ')}
                     />
                     {errors.name && (
                       <p
                         id="contact-name-error"
                         role="alert"
-                        className="mt-1.5 text-xs font-medium text-red-700"
+                        className="mt-1.5 text-xs font-medium text-danger-text"
                       >
                         {errors.name}
                       </p>
@@ -377,7 +377,7 @@ export function ContactPage() {
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block text-sm font-medium text-slate-900 mb-1.5"
+                      className="block text-sm font-medium text-text mb-1.5"
                     >
                       {t('contact:form.emailLabel')}
                     </label>
@@ -402,18 +402,18 @@ export function ContactPage() {
                       }}
                       placeholder={t('contact:form.emailPlaceholder')}
                       className={[
-                        'w-full min-h-11 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400',
+                        'w-full min-h-11 rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-text placeholder:text-text-muted',
                         'transition-colors focus:outline-none focus:ring-2',
                         errors.email
-                          ? 'border-red-400 focus:border-red-600 focus:ring-red-600/15'
-                          : 'border-slate-300 focus:border-brand-700 focus:ring-brand-700/15',
+                          ? 'border-danger focus:border-danger focus:ring-danger/20'
+                          : 'border-border-strong focus:border-primary focus:ring-focus-ring/25',
                       ].join(' ')}
                     />
                     {errors.email && (
                       <p
                         id="contact-email-error"
                         role="alert"
-                        className="mt-1.5 text-xs font-medium text-red-700"
+                        className="mt-1.5 text-xs font-medium text-danger-text"
                       >
                         {errors.email}
                       </p>
@@ -425,7 +425,7 @@ export function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="block text-sm font-medium text-slate-900 mb-1.5"
+                    className="block text-sm font-medium text-text mb-1.5"
                   >
                     {t('contact:form.subjectLabel')}
                   </label>
@@ -443,11 +443,11 @@ export function ContactPage() {
                       }
                     }}
                     className={[
-                      'w-full min-h-11 rounded-xl border bg-white px-3.5 py-2.5 text-sm text-slate-900',
+                      'w-full min-h-11 rounded-xl border bg-surface px-3.5 py-2.5 text-sm text-text',
                       'transition-colors focus:outline-none focus:ring-2',
                       errors.subject
-                        ? 'border-red-400 focus:border-red-600 focus:ring-red-600/15'
-                        : 'border-slate-300 focus:border-brand-700 focus:ring-brand-700/15',
+                        ? 'border-danger focus:border-danger focus:ring-danger/20'
+                        : 'border-border-strong focus:border-primary focus:ring-focus-ring/25',
                     ].join(' ')}
                   >
                     {CONTACT_SUBJECTS.map((subjectOption) => (
@@ -462,7 +462,7 @@ export function ContactPage() {
                     <p
                       id="contact-subject-error"
                       role="alert"
-                      className="mt-1.5 text-xs font-medium text-red-700"
+                      className="mt-1.5 text-xs font-medium text-danger-text"
                     >
                       {errors.subject}
                     </p>
@@ -474,7 +474,7 @@ export function ContactPage() {
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <label
                       htmlFor="contact-message"
-                      className="block text-sm font-medium text-slate-900"
+                      className="block text-sm font-medium text-text"
                     >
                       {t('contact:form.messageLabel')}
                     </label>
@@ -483,8 +483,8 @@ export function ContactPage() {
                       className={[
                         'font-mono tabular-nums text-xs',
                         messageLength > MAX_MESSAGE_LENGTH
-                          ? 'text-red-700 font-semibold'
-                          : 'text-slate-500',
+                          ? 'text-danger-text font-semibold'
+                          : 'text-text-muted',
                       ].join(' ')}
                     >
                       {formatNumber(messageLength)} / {formatNumber(MAX_MESSAGE_LENGTH)}
@@ -513,18 +513,18 @@ export function ContactPage() {
                     }}
                     placeholder={t('contact:form.messagePlaceholder')}
                     className={[
-                      'w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 resize-y',
+                      'w-full rounded-xl border bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-text placeholder:text-text-muted resize-y',
                       'transition-colors focus:outline-none focus:ring-2',
                       errors.message
-                        ? 'border-red-400 focus:border-red-600 focus:ring-red-600/15'
-                        : 'border-slate-300 focus:border-brand-700 focus:ring-brand-700/15',
+                        ? 'border-danger focus:border-danger focus:ring-danger/20'
+                        : 'border-border-strong focus:border-primary focus:ring-focus-ring/25',
                     ].join(' ')}
                   />
                   {errors.message && (
                     <p
                       id="contact-message-error"
                       role="alert"
-                      className="mt-1.5 text-xs font-medium text-red-700"
+                      className="mt-1.5 text-xs font-medium text-danger-text"
                     >
                       {errors.message}
                     </p>
@@ -532,7 +532,7 @@ export function ContactPage() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-text-muted">
                     {cooldownSeconds > 0
                       ? t('contact:form.cooldownNotice', {
                           seconds: formatNumber(cooldownSeconds),
@@ -562,7 +562,7 @@ export function ContactPage() {
         {/* Contact Details Side Panel */}
         <aside className="lg:col-span-4" aria-label={t('contact:infoPanel.ariaLabel')}>
           <Card padding="lg" className="bg-surface-subtle">
-            <h2 className="font-display text-lg font-semibold text-slate-950">
+            <h2 className="font-display text-lg font-semibold text-text">
               {t('contact:infoPanel.heading')}
             </h2>
 
@@ -571,14 +571,14 @@ export function ContactPage() {
                 {addressValue && (
                   <div className="flex items-start gap-3">
                     <MapPin
-                      className="h-4 w-4 text-brand-700 shrink-0 mt-1"
+                      className="h-4 w-4 text-primary shrink-0 mt-1"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold text-slate-500">
+                      <p className="text-xs font-semibold text-text-muted">
                         {t('contact:infoPanel.address')}
                       </p>
-                      <p className="mt-0.5 text-sm text-slate-800 whitespace-pre-line leading-relaxed">
+                      <p className="mt-0.5 text-sm text-text whitespace-pre-line leading-relaxed">
                         {addressValue}
                       </p>
                     </div>
@@ -588,17 +588,17 @@ export function ContactPage() {
                 {phoneValue && (
                   <div className="flex items-start gap-3">
                     <Phone
-                      className="h-4 w-4 text-brand-700 shrink-0 mt-1"
+                      className="h-4 w-4 text-primary shrink-0 mt-1"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold text-slate-500">
+                      <p className="text-xs font-semibold text-text-muted">
                         {t('contact:infoPanel.phone')}
                       </p>
                       <a
                         href={`tel:${phoneValue.replace(/[^\d+]/g, '')}`}
                         dir="ltr"
-                        className="mt-0.5 inline-block font-mono tabular-nums text-sm text-brand-700 hover:text-brand-800 underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
+                        className="mt-0.5 inline-block font-mono tabular-nums text-sm text-primary hover:text-primary underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xs"
                       >
                         {phoneValue}
                       </a>
@@ -609,17 +609,17 @@ export function ContactPage() {
                 {emailValue && (
                   <div className="flex items-start gap-3">
                     <Mail
-                      className="h-4 w-4 text-brand-700 shrink-0 mt-1"
+                      className="h-4 w-4 text-primary shrink-0 mt-1"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold text-slate-500">
+                      <p className="text-xs font-semibold text-text-muted">
                         {t('contact:infoPanel.email')}
                       </p>
                       <a
                         href={`mailto:${emailValue}`}
                         dir="ltr"
-                        className="mt-0.5 inline-block text-sm text-brand-700 hover:text-brand-800 underline underline-offset-4 break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded-xs"
+                        className="mt-0.5 inline-block text-sm text-primary hover:text-primary underline underline-offset-4 break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded-xs"
                       >
                         {emailValue}
                       </a>
@@ -630,14 +630,14 @@ export function ContactPage() {
                 {hoursValue && (
                   <div className="flex items-start gap-3">
                     <Clock
-                      className="h-4 w-4 text-brand-700 shrink-0 mt-1"
+                      className="h-4 w-4 text-primary shrink-0 mt-1"
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="text-xs font-semibold text-slate-500">
+                      <p className="text-xs font-semibold text-text-muted">
                         {t('contact:infoPanel.workingHours')}
                       </p>
-                      <p className="mt-0.5 text-sm text-slate-800 leading-relaxed">
+                      <p className="mt-0.5 text-sm text-text leading-relaxed">
                         {hoursValue}
                       </p>
                     </div>
@@ -645,8 +645,8 @@ export function ContactPage() {
                 )}
 
                 {socialItems.length > 0 && (
-                  <div className="border-t border-slate-200 pt-5">
-                    <p className="text-xs font-semibold text-slate-500 mb-3">
+                  <div className="border-t border-border pt-5">
+                    <p className="text-xs font-semibold text-text-muted mb-3">
                       {t('contact:infoPanel.connect')}
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
@@ -657,7 +657,7 @@ export function ContactPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={label}
-                          className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-xs font-medium text-slate-700 hover:border-slate-300 hover:text-brand-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                          className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-xs font-medium text-text hover:border-border-strong hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
                         >
                           <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>{label}</span>
@@ -668,7 +668,7 @@ export function ContactPage() {
                 )}
               </div>
             ) : (
-              <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-3 text-sm text-text-muted leading-relaxed">
                 {t('contact:infoPanel.notPublished')}
               </p>
             )}

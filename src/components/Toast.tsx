@@ -42,18 +42,18 @@ const VARIANT_CONFIG: Record<
 > = {
   success: {
     icon: CheckCircle2,
-    container: 'border-accent-200 bg-white text-slate-900',
-    iconColor: 'text-accent-600',
+    container: 'border-success-border bg-surface-raised text-text',
+    iconColor: 'text-success-text',
   },
   error: {
     icon: AlertCircle,
-    container: 'border-red-200 bg-white text-slate-900',
-    iconColor: 'text-red-600',
+    container: 'border-danger-border bg-surface-raised text-text',
+    iconColor: 'text-danger-text',
   },
   info: {
     icon: Info,
-    container: 'border-brand-200 bg-white text-slate-900',
-    iconColor: 'text-brand-700',
+    container: 'border-info-border bg-surface-raised text-text',
+    iconColor: 'text-info-text',
   },
 };
 
@@ -223,7 +223,7 @@ function ToastCard({
     <div
       role={toast.variant === 'error' ? 'alert' : 'status'}
       className={[
-        'pointer-events-auto flex items-start gap-3 rounded-xl border p-4 shadow-lg transition-all duration-150',
+        'pointer-events-auto flex items-start gap-3 rounded-2xl border p-4 shadow-card-hover transition-all duration-150',
         config.container,
       ].join(' ')}
     >
@@ -232,9 +232,9 @@ function ToastCard({
         aria-hidden="true"
       />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-semibold text-slate-950">{toast.title}</p>
+        <p className="text-sm font-semibold text-text">{toast.title}</p>
         {parsed.message && (
-          <p className="mt-0.5 text-xs text-slate-600 leading-relaxed">
+          <p className="mt-0.5 text-xs text-text-muted leading-relaxed">
             {parsed.message}
           </p>
         )}
@@ -245,10 +245,10 @@ function ToastCard({
               setDetailsOpen(event.currentTarget.open);
             }}
           >
-            <summary className="cursor-pointer select-none text-[11px] font-medium text-slate-500 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 rounded">
+            <summary className="cursor-pointer select-none text-[11px] font-medium text-text-muted hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring rounded">
               Details
             </summary>
-            <pre className="mt-1.5 max-h-36 overflow-auto rounded-lg border border-slate-200 bg-slate-50 p-2 text-[10px] leading-relaxed text-slate-700 whitespace-pre-wrap break-all font-mono">
+            <pre className="mt-1.5 max-h-36 overflow-auto rounded-lg border border-border bg-surface-muted p-2 text-[10px] leading-relaxed text-text whitespace-pre-wrap break-all font-mono">
               {parsed.details}
             </pre>
           </details>
@@ -258,7 +258,7 @@ function ToastCard({
         type="button"
         onClick={() => onDismiss(toast.id)}
         aria-label="Dismiss notification"
-        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 cursor-pointer"
+        className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-surface-muted hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring cursor-pointer"
       >
         <X className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -299,7 +299,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       <div
         aria-live="polite"
         aria-atomic="false"
-        className="pointer-events-none fixed right-4 bottom-4 z-50 flex w-full max-w-sm flex-col gap-2.5 sm:right-6 sm:bottom-6"
+        className="pointer-events-none fixed end-4 bottom-20 z-50 flex w-full max-w-sm flex-col gap-2.5 sm:end-6 md:bottom-6"
       >
         {toasts.map((toast) => (
           <ToastCard key={toast.id} toast={toast} onDismiss={dismissToast} />

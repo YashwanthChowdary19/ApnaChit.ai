@@ -99,15 +99,15 @@ export function AdminUsersPage() {
       sortValue: (u) => u.displayName,
       render: (u) => (
         <div>
-          <p className="font-medium text-slate-950">
+          <p className="font-medium text-text">
             {u.displayName}
             {u.uid === currentUser?.uid && (
-              <span className="ms-1.5 text-xs font-normal text-slate-500">
+              <span className="ms-1.5 text-xs font-normal text-text-muted">
                 ({t('assistant:youLabel')})
               </span>
             )}
           </p>
-          <p className="text-xs text-slate-500">{u.email}</p>
+          <p className="text-xs text-text-muted">{u.email}</p>
         </div>
       ),
     },
@@ -115,7 +115,7 @@ export function AdminUsersPage() {
       key: 'phone',
       header: t('dashboard:member.profile.phoneLabel'),
       render: (u) => (
-        <span className="font-mono tabular-nums text-xs text-slate-600">
+        <span className="font-mono tabular-nums text-xs text-text-muted">
           {u.phone || t('common:notAvailable')}
         </span>
       ),
@@ -127,8 +127,8 @@ export function AdminUsersPage() {
         const location = [u.city, u.state].filter(Boolean).join(', ');
         return (
           <div className="text-xs">
-            <p className="text-slate-800">{location || t('common:notAvailable')}</p>
-            {u.occupation && <p className="text-slate-500">{u.occupation}</p>}
+            <p className="text-text">{location || t('common:notAvailable')}</p>
+            {u.occupation && <p className="text-text-muted">{u.occupation}</p>}
           </div>
         );
       },
@@ -150,7 +150,7 @@ export function AdminUsersPage() {
                 setPendingAction({ type: 'role', user: u, nextRole });
               }
             }}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20 disabled:bg-slate-50 disabled:text-slate-500"
+            className="rounded-lg border border-border-strong bg-surface px-2.5 py-1.5 text-xs font-medium text-text focus:border-primary focus:outline-none focus:ring-2 focus:ring-focus-ring/25 disabled:bg-surface-muted disabled:text-text-muted"
           >
             <option value="member">{t('common:status.member')}</option>
             <option value="organizer">{t('common:status.organizer')}</option>
@@ -172,7 +172,7 @@ export function AdminUsersPage() {
       header: t('dashboard:organizer.groups.startDate'),
       sortValue: (u) => u.createdAt,
       render: (u) => (
-        <span className="font-mono tabular-nums text-xs text-slate-600">
+        <span className="font-mono tabular-nums text-xs text-text-muted">
           {formatDate(u.createdAt)}
         </span>
       ),
@@ -216,10 +216,10 @@ export function AdminUsersPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-display text-lg font-semibold text-slate-950">
+        <h2 className="font-display text-lg font-semibold text-text">
           {t('dashboard:admin.users.heading')}
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-text-muted">
           {t('dashboard:admin.users.subtitle')}
         </p>
       </div>
@@ -241,7 +241,7 @@ export function AdminUsersPage() {
         headerActions={
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="flex items-center gap-2">
-              <label htmlFor="admin-role-filter" className="text-xs font-medium text-slate-600">
+              <label htmlFor="admin-role-filter" className="text-xs font-medium text-text-muted">
                 {t('dashboard:member.profile.roleLabel')}:
               </label>
               <select
@@ -260,7 +260,7 @@ export function AdminUsersPage() {
               type="button"
               variant="secondary"
               size="sm"
-              leftIcon={<FileSpreadsheet className="h-4 w-4 text-emerald-700" />}
+              leftIcon={<FileSpreadsheet className="h-4 w-4 text-success-text" />}
               onClick={() => setIsSheetsModalOpen(true)}
             >
               {t('dashboard:sheets.syncNow')}
@@ -286,39 +286,39 @@ export function AdminUsersPage() {
           <div className="space-y-5 text-sm">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-text-muted">
                   {t('dashboard:member.profile.emailLabel')}
                 </p>
-                <p className="mt-0.5 text-slate-900">
+                <p className="mt-0.5 text-text">
                   {inspectUser.email || t('common:notAvailable')}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-text-muted">
                   {t('dashboard:member.profile.phoneLabel')}
                 </p>
-                <p className="mt-0.5 font-mono text-slate-900">
+                <p className="mt-0.5 font-mono text-text">
                   {inspectUser.phone || t('common:notAvailable')}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-text-muted">
                   {t('dashboard:member.profile.dobLabel')}
                 </p>
-                <p className="mt-0.5 text-slate-900">
+                <p className="mt-0.5 text-text">
                   {inspectUser.dateOfBirth || t('common:notAvailable')}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-text-muted">
                   {t('dashboard:member.profile.occupationLabel')}
                 </p>
-                <p className="mt-0.5 text-slate-900">
+                <p className="mt-0.5 text-text">
                   {inspectUser.occupation || t('common:notAvailable')}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-text-muted">
                   {t('dashboard:member.profile.roleLabel')}
                 </p>
                 <div className="mt-1">
@@ -326,7 +326,7 @@ export function AdminUsersPage() {
                 </div>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-text-muted">
                   {t('dashboard:nav.kycVerification')}
                 </p>
                 <div className="mt-1">
@@ -335,11 +335,11 @@ export function AdminUsersPage() {
               </div>
             </div>
 
-            <div className="border-t border-slate-200 pt-4">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <div className="border-t border-border pt-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                 {t('dashboard:member.profile.addressSection')}
               </p>
-              <p className="mt-1 text-slate-900">
+              <p className="mt-1 text-text">
                 {[
                   inspectUser.address,
                   inspectUser.city,
@@ -351,28 +351,28 @@ export function AdminUsersPage() {
               </p>
             </div>
 
-            <div className="border-t border-slate-200 pt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="border-t border-border pt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-text-muted">
                   {t('dashboard:member.profile.nomineeNameLabel')}
                 </p>
-                <p className="mt-0.5 text-slate-900">
+                <p className="mt-0.5 text-text">
                   {inspectUser.nomineeName || t('common:notAvailable')}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-text-muted">
                   {t('dashboard:member.profile.nomineeRelLabel')}
                 </p>
-                <p className="mt-0.5 text-slate-900">
+                <p className="mt-0.5 text-text">
                   {inspectUser.nomineeRelationship || t('common:notAvailable')}
                 </p>
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="text-xs font-medium text-text-muted">
                   {t('dashboard:member.profile.nomineePhoneLabel')}
                 </p>
-                <p className="mt-0.5 font-mono text-slate-900">
+                <p className="mt-0.5 font-mono text-text">
                   {inspectUser.nomineePhone || t('common:notAvailable')}
                 </p>
               </div>

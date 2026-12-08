@@ -34,7 +34,7 @@ const EMPTY_REFERENCES: KycReference[] = [
 
 function inputClasses(hasError: boolean): string {
   return hasError
-    ? `${INPUT_CLASS} border-red-400 focus:border-red-600 focus:ring-red-600/20`
+    ? `${INPUT_CLASS} border-danger focus:border-danger focus:ring-danger/20`
     : INPUT_CLASS;
 }
 
@@ -201,15 +201,15 @@ export function BecomeOrganizerPage() {
   const dashboardHome = getDashboardPathForRole(role);
 
   return (
-    <div className="min-h-screen bg-surface-subtle text-slate-900">
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+    <div className="min-h-screen bg-surface-subtle text-text">
+      <header className="sticky top-0 z-20 border-b border-border bg-surface backdrop-blur-sm">
         <div className="mx-auto flex min-h-16 max-w-4xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
           <Link
             to="/"
-            className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+            className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
           >
             <BrandMark size={26} />
-            <span className="font-display text-base font-bold tracking-tight text-slate-950">
+            <span className="font-display text-base font-bold tracking-tight text-text">
               {t('common:brandName')}
             </span>
           </Link>
@@ -218,7 +218,7 @@ export function BecomeOrganizerPage() {
             <LanguageSwitcher variant="compact" />
             <Link
               to={dashboardHome}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-sm font-medium text-text hover:bg-surface-muted hover:text-text transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
               <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               <span>{t('common:nav.dashboard')}</span>
@@ -230,10 +230,10 @@ export function BecomeOrganizerPage() {
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6 space-y-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-text">
               {t('kyc:becomeOrganizer.title')}
             </h1>
-            <p className="mt-1 text-sm text-slate-600 max-w-2xl">
+            <p className="mt-1 text-sm text-text-muted max-w-2xl">
               {t('kyc:becomeOrganizer.subtitle')}
             </p>
           </div>
@@ -241,25 +241,25 @@ export function BecomeOrganizerPage() {
         </div>
 
         {loading ? (
-          <div className="rounded-xl border border-slate-200 bg-white p-6">
+          <div className="rounded-xl border border-border bg-surface p-6">
             <Skeleton variant="block" className="h-44 w-full" />
           </div>
         ) : role === 'organizer' || role === 'admin' ? (
-          <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+          <section className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-sm">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-50 text-accent-700">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-success-soft text-success-text">
                 <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-display text-lg font-bold text-slate-950">
+                <h2 className="font-display text-lg font-bold text-text">
                   You already have organizer access
                 </h2>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-text-muted">
                   Your account role is already set to <strong className="font-semibold">{role}</strong>.
                 </p>
                 <Link
                   to="/organizer"
-                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 transition-colors"
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-contrast hover:bg-primary-hover transition-colors"
                 >
                   <span>Open Organizer Dashboard</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -269,16 +269,16 @@ export function BecomeOrganizerPage() {
           </section>
         ) : kycStatus !== 'approved' ? (
           /* Mandatory prerequisite blocker: KYC MUST be approved first */
-          <section className="rounded-xl border border-amber-200 bg-amber-50/70 p-6 sm:p-8 space-y-4">
+          <section className="rounded-xl border border-warning-border bg-warning-soft p-6 sm:p-8 space-y-4">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-800">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warning-soft text-warning-text">
                 <ShieldAlert className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
-                <h2 className="font-display text-lg font-bold text-slate-950">
+                <h2 className="font-display text-lg font-bold text-text">
                   Approved KYC is required before submitting an organizer request
                 </h2>
-                <p className="mt-1 text-sm text-slate-700 leading-relaxed">
+                <p className="mt-1 text-sm text-text leading-relaxed">
                   {kycStatus === 'not_submitted'
                     ? 'You have not submitted KYC yet. You can complete KYC and submit your organizer details together in one combined submission on the KYC page by choosing "I want to be an Organizer".'
                     : kycStatus === 'pending'
@@ -293,7 +293,7 @@ export function BecomeOrganizerPage() {
                       redirectMessage:
                         'Complete KYC verification first (or choose "I want to be an Organizer" for a combined submission).',
                     }}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-brand-700 px-4 py-2 text-sm font-medium text-white hover:bg-brand-800 transition-colors"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-4 py-2 text-sm font-medium text-primary-contrast hover:bg-primary-hover transition-colors"
                   >
                     <span>
                       {kycStatus === 'not_submitted'
@@ -307,28 +307,28 @@ export function BecomeOrganizerPage() {
             </div>
           </section>
         ) : existingRequest?.status === 'pending' ? (
-          <section className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-4">
+          <section className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-sm space-y-4">
             <div className="flex items-start gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-warning-soft text-warning-text">
                 <Clock className="h-6 w-6" aria-hidden="true" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="font-display text-lg font-bold text-slate-950">
+                  <h2 className="font-display text-lg font-bold text-text">
                     Organizer application under review
                   </h2>
                   <StatusBadge status="pending" />
                 </div>
-                <p className="mt-1 text-sm text-slate-600">
+                <p className="mt-1 text-sm text-text-muted">
                   Your KYC is approved and your organizer request for{' '}
-                  <strong className="font-semibold text-slate-900">
+                  <strong className="font-semibold text-text">
                     {existingRequest.businessName}
                   </strong>{' '}
                   (Reg. <span className="font-mono">{existingRequest.registrationNumber}</span>) is pending admin approval.
                 </p>
                 {(existingRequest.email || user?.email) && (
-                  <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-brand-100 bg-brand-50/70 px-3 py-1.5 text-xs font-medium text-brand-900">
-                    <Mail className="h-3.5 w-3.5 shrink-0 text-brand-700" aria-hidden="true" />
+                  <p className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-primary-soft-border bg-primary-soft px-3 py-1.5 text-xs font-medium text-primary">
+                    <Mail className="h-3.5 w-3.5 shrink-0 text-primary" aria-hidden="true" />
                     <span>
                       A confirmation email has been sent to {existingRequest.email || user?.email}.
                     </span>
@@ -341,14 +341,14 @@ export function BecomeOrganizerPage() {
           /* Approved member -> Step 4 Organizer Details form */
           <form
             onSubmit={(e) => void handleSubmit(e)}
-            className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6"
+            className="rounded-xl border border-border bg-surface p-6 sm:p-8 shadow-sm space-y-6"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
               <div>
-                <h2 className="font-display text-lg font-bold text-slate-950">
+                <h2 className="font-display text-lg font-bold text-text">
                   Step 4 — Organizer Registration & References
                 </h2>
-                <p className="mt-0.5 text-sm text-slate-600">
+                <p className="mt-0.5 text-sm text-text-muted">
                   Your member KYC is approved. Complete the organizer registration details below to request foreman privileges.
                 </p>
               </div>
@@ -449,10 +449,10 @@ export function BecomeOrganizerPage() {
               }}
             />
 
-            <div className="space-y-4 border-t border-slate-100 pt-5">
+            <div className="space-y-4 border-t border-border pt-5">
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Two Professional References</h3>
-                <p className="text-xs text-slate-500">
+                <h3 className="text-sm font-semibold text-text">Two Professional References</h3>
+                <p className="text-xs text-text-muted">
                   Provide two verifiable contacts familiar with your chit fund operations.
                 </p>
               </div>
@@ -460,9 +460,9 @@ export function BecomeOrganizerPage() {
               {references.map((ref, idx) => (
                 <div
                   key={idx}
-                  className="rounded-xl border border-slate-200 bg-slate-50/50 p-4 space-y-3"
+                  className="rounded-xl border border-border bg-surface-muted p-4 space-y-3"
                 >
-                  <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">
                     Reference {idx + 1}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -515,17 +515,17 @@ export function BecomeOrganizerPage() {
               ))}
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-5">
+            <div className="flex flex-wrap items-center justify-end gap-3 border-t border-border pt-5">
               <Link
                 to={dashboardHome}
-                className="inline-flex min-h-10 items-center rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                className="inline-flex min-h-10 items-center rounded-xl border border-border bg-surface px-4 py-2 text-sm font-medium text-text hover:bg-surface-muted"
               >
                 {t('common:actions.cancel')}
               </Link>
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-brand-700 px-5 py-2 text-sm font-medium text-white hover:bg-brand-800 active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-primary px-5 py-2 text-sm font-medium text-primary-contrast hover:bg-primary-hover active:scale-[0.99] transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2"
               >
                 <Building2 className="h-4 w-4" aria-hidden="true" />
                 <span>{submitting ? t('common:actions.saving') : t('kyc:becomeOrganizer.submitBtn')}</span>

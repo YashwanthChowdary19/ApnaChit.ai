@@ -26,6 +26,7 @@ import type { Role } from '../types/dashboard';
 import { getActiveFormatLanguage, getUseNativeNumerals } from './format';
 import { normalizeLanguageCode } from './languages';
 import { isBootstrapAdminEmail } from './siteConfig';
+import { normalizeThemePreference } from './theme';
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
@@ -524,6 +525,26 @@ export async function updateOwnNativeNumerals(
   try {
     await updateDoc(doc(db, 'users', safeUid), {
       useNativeNumerals: Boolean(enabled),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, userPath);
+  }
+}
+
+/**
+ * Persists the signed-in user's preferred color theme in users/{uid}.preferredTheme.
+ * Never touches role, disabled, or kycStatus.
+ */
+export async function updateOwnThemePreference(
+  uid: string,
+  preferredTheme: string
+): Promise<void> {
+  const safeUid = sanitizeFirestoreId(uid);
+  const normalized = normalizeThemePreference(preferredTheme);
+  const userPath = `users/${safeUid}`;
+  try {
+    await updateDoc(doc(db, 'users', safeUid), {
+      preferredTheme: normalized,
     });
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, userPath);

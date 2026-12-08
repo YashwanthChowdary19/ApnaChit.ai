@@ -58,7 +58,6 @@ export function LanguageSwitcher({
     );
   }, [search]);
 
-  // Reset active index to currently selected language when menu opens or search changes
   useEffect(() => {
     if (!open) return;
     const selectedIdx = filteredLanguages.findIndex(
@@ -67,7 +66,6 @@ export function LanguageSwitcher({
     setActiveIndex(selectedIdx >= 0 ? selectedIdx : 0);
   }, [open, filteredLanguages, currentLang.code]);
 
-  // Focus search input when opening
   useEffect(() => {
     if (!open) return;
     const frame = window.requestAnimationFrame(() => {
@@ -76,13 +74,11 @@ export function LanguageSwitcher({
     return () => window.cancelAnimationFrame(frame);
   }, [open]);
 
-  // Scroll active option into view during keyboard navigation
   useEffect(() => {
     if (!open) return;
     optionRefs.current[activeIndex]?.scrollIntoView({ block: 'nearest' });
   }, [activeIndex, open]);
 
-  // Close on outside click
   useEffect(() => {
     if (!open) return;
     const handleClickOutside = (event: MouseEvent) => {
@@ -182,7 +178,6 @@ export function LanguageSwitcher({
       return;
     }
 
-    // Type-to-search if focus is not currently on the search input
     if (
       document.activeElement !== searchInputRef.current &&
       event.key.length === 1 &&
@@ -196,12 +191,12 @@ export function LanguageSwitcher({
 
   const triggerClasses =
     variant === 'mobile'
-      ? 'flex w-full min-h-11 items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700'
+      ? 'flex w-full min-h-11 items-center justify-between gap-2 rounded-xl border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text hover:bg-surface-muted transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring'
       : variant === 'footer'
-        ? 'inline-flex w-full sm:w-auto min-h-10 items-center justify-between gap-2.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50 hover:border-slate-400 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700'
+        ? 'inline-flex w-full sm:w-auto min-h-10 items-center justify-between gap-2.5 rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-sm font-medium text-text hover:bg-surface-muted transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring'
         : variant === 'compact'
-          ? 'inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700'
-          : 'inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:border-slate-300 hover:text-slate-950 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700';
+          ? 'inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-text hover:bg-surface-muted transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring'
+          : 'inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-border bg-surface px-2.5 py-1.5 text-sm font-medium text-text hover:bg-surface-muted hover:border-border-strong transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring';
 
   const popoverPositionClasses =
     variant === 'footer'
@@ -234,7 +229,7 @@ export function LanguageSwitcher({
         className={triggerClasses}
       >
         <span className="inline-flex items-center gap-1.5 min-w-0">
-          <Globe className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
+          <Globe className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <span
             lang={currentLang.code}
             dir={currentLang.dir}
@@ -244,7 +239,7 @@ export function LanguageSwitcher({
           </span>
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 shrink-0 text-slate-500 transition-transform duration-150 ${
+          className={`h-3.5 w-3.5 shrink-0 text-text-muted transition-transform duration-150 ${
             open ? 'rotate-180' : ''
           }`}
           aria-hidden="true"
@@ -253,13 +248,12 @@ export function LanguageSwitcher({
 
       {open && (
         <div
-          className={`absolute z-50 rounded-xl border border-slate-200 bg-white shadow-lg overflow-hidden ${popoverPositionClasses}`}
+          className={`absolute z-50 rounded-2xl border border-border bg-surface shadow-card-hover overflow-hidden ${popoverPositionClasses}`}
         >
-          {/* Search input */}
-          <div className="border-b border-slate-100 p-2">
+          <div className="border-b border-border p-2">
             <div className="relative">
               <Search
-                className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-text-muted"
                 aria-hidden="true"
               />
               <input
@@ -274,12 +268,11 @@ export function LanguageSwitcher({
                 aria-label={t('language.searchPlaceholder')}
                 aria-controls={listboxId}
                 aria-activedescendant={activeOptionId}
-                className="w-full rounded-lg border border-slate-200 bg-surface-subtle py-1.5 ps-8 pe-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-700/20"
+                className="w-full rounded-lg border border-border bg-surface-muted py-1.5 ps-8 pe-2.5 text-xs text-text placeholder:text-text-muted focus:border-primary focus:bg-surface focus:outline-none focus:ring-2 focus:ring-focus-ring/25"
               />
             </div>
           </div>
 
-          {/* Searchable listbox */}
           <ul
             id={listboxId}
             role="listbox"
@@ -287,7 +280,7 @@ export function LanguageSwitcher({
             className="max-h-64 overflow-y-auto p-1.5 space-y-0.5"
           >
             {filteredLanguages.length === 0 ? (
-              <li className="px-3 py-4 text-center text-xs text-slate-500">
+              <li className="px-3 py-4 text-center text-xs text-text-muted">
                 {t('language.noResults')}
               </li>
             ) : (
@@ -310,10 +303,10 @@ export function LanguageSwitcher({
                     className={[
                       'flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 cursor-pointer transition-colors',
                       isSelected
-                        ? 'bg-brand-50 text-brand-900'
+                        ? 'bg-primary-soft text-primary'
                         : isActive
-                          ? 'bg-slate-100 text-slate-950'
-                          : 'text-slate-800 hover:bg-slate-50',
+                          ? 'bg-surface-muted text-text'
+                          : 'text-text hover:bg-surface-muted/70',
                     ].join(' ')}
                   >
                     <div className="min-w-0 text-start">
@@ -323,14 +316,14 @@ export function LanguageSwitcher({
                       <p
                         lang="en"
                         dir="ltr"
-                        className="text-[11px] text-slate-500 leading-tight"
+                        className="text-[11px] text-text-muted leading-tight"
                       >
                         {lang.englishName}
                       </p>
                     </div>
                     {isSelected && (
                       <Check
-                        className="h-4 w-4 shrink-0 text-brand-700"
+                        className="h-4 w-4 shrink-0 text-primary"
                         aria-hidden="true"
                       />
                     )}
@@ -340,14 +333,13 @@ export function LanguageSwitcher({
             )}
           </ul>
 
-          {/* Machine-translation notice inside switcher popover */}
           {isMachineTranslated && (
-            <div className="border-t border-slate-100 bg-amber-50/80 px-3 py-2 flex items-start gap-2">
+            <div className="border-t border-warning-border bg-warning-soft px-3 py-2 flex items-start gap-2">
               <Info
-                className="h-3.5 w-3.5 shrink-0 text-amber-700 mt-0.5"
+                className="h-3.5 w-3.5 shrink-0 text-warning-text mt-0.5"
                 aria-hidden="true"
               />
-              <p className="text-[11px] text-amber-900 leading-snug">
+              <p className="text-[11px] text-warning-text leading-snug">
                 {t('language.machineNotice')}
               </p>
             </div>
@@ -355,10 +347,9 @@ export function LanguageSwitcher({
         </div>
       )}
 
-      {/* Subtle notice directly beneath the switcher when a machine-translated language is active */}
       {isMachineTranslated && shouldShowInlineNotice && (
-        <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-slate-500 leading-snug">
-          <Info className="h-3.5 w-3.5 shrink-0 text-amber-600 mt-0.5" aria-hidden="true" />
+        <p className="mt-1.5 flex items-start gap-1.5 text-[11px] text-text-muted leading-snug">
+          <Info className="h-3.5 w-3.5 shrink-0 text-warning-text mt-0.5" aria-hidden="true" />
           <span>{t('language.machineNotice')}</span>
         </p>
       )}

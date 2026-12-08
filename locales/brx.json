@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit बाहायगिरि",
     "foremanFallback": "फरमेन",
     "notAvailable": "—",
-    "detailsPrefix": "गुवारै:"
+    "detailsPrefix": "गुवारै:",
+    "theme": {
+      "changeTheme": "थिम सोलाय",
+      "appearanceHeading": "नुथाय",
+      "appearanceSubtitle": "ApnaChit नि थाखाय गाब थिम सायख। नोंथांनि सायखनाया गासै डिभाइसफोराव सिंक जागोन।",
+      "livePreview": "लाइभ नुथाय",
+      "activeLabel": "सोलिगासिनो: {{name}}",
+      "modernBlue": {
+        "name": "मडार्न ब्लु",
+        "tagline": "फोथायनाय आरो प्रफेसनेलिजम"
+      },
+      "darkGold": {
+        "name": "डार्क गल्ड",
+        "tagline": "मोजां आरो प्रिमियाम"
+      },
+      "minimalWhite": {
+        "name": "एमारेल्ड बेंकिं",
+        "tagline": "रां, रोखाथि आरो सफा नुथाय"
+      },
+      "auto": {
+        "name": "अट़ (डिभाइस बादियै)",
+        "tagline": "लाइटनि थाखाय मडार्न ब्लु, डार्कनि थाखाय डार्क गल्ड"
+      }
+    },
+    "greeting": {
+      "sectionAria": "एकाउन्ट खुलुमनाय",
+      "hello": "खुलुमबाय, {{name}}",
+      "welcomeLine": "नोंथांनि चिट फान्डनि गुसुं फोरमायथिया बेयाव दं।",
+      "notificationsAria": "मिथिसारनायफोर",
+      "notificationsHeading": "मिथिसारनायफोर",
+      "noNotifications": "गोदान मिथिसारनाय गैया।"
+    },
+    "heroCard": {
+      "sectionAria": "चिट जमा गुसुं फोरमायथि",
+      "title": "चिट जमा गुसुं फोरमायथि",
+      "groupsJoined": "हाबनाय हानजाफोर",
+      "nextDue": "उननि होनांगौ"
+    },
+    "quickActions": {
+      "sectionAria": "गोख्रै हाबाफोर",
+      "chatAssistant": "हेफाजाबगिरिजों रायज्लाय",
+      "myGroups": "आंनि हानजाफोर",
+      "payInstallments": "किस्ति हो",
+      "more": "आरोबाव"
+    },
+    "activity": {
+      "heading": "दासान्दिनि हाबाफोर",
+      "seeAll": "गासैखौबो नाय",
+      "emptyTitle": "दासिम जेबो हाबा गैया",
+      "emptyDesc": "रेकर्ड खालामनायनि उनाव नोंथांनि किस्ति आरो चिट पेआउटआ बेयाव नुजागोन।",
+      "payoutMonth": "दान {{month}} पेआउट",
+      "installmentMonth": "दान {{month}} किस्ति"
+    },
+    "mobileNav": {
+      "home": "गुबै",
+      "groups": "हानजाफोर",
+      "assistant": "हेफाजाबगिरि",
+      "profile": "प्रफाइल"
+    }
   },
   "home": {
     "eyebrow": "गिदिंलाबाय थानाय जमा हान्जाफोरनि रोखाथि",

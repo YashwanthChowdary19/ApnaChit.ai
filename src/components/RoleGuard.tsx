@@ -30,7 +30,7 @@ export function RoleGuard({
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-surface-subtle p-6 sm:p-10">
+      <div className="min-h-screen bg-background p-6 sm:p-10">
         <div className="mx-auto max-w-6xl space-y-6">
           <div className="flex items-center justify-between">
             <Skeleton variant="text" className="h-7 w-48" />
@@ -54,18 +54,18 @@ export function RoleGuard({
 
   if (disabled) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-surface-subtle px-4 py-12">
+      <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
         <Card padding="lg" className="w-full max-w-md text-center">
           <div
-            className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-700 border border-red-200"
+            className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-danger-soft text-danger-text border border-danger-border"
             aria-hidden="true"
           >
             <Slash className="h-6 w-6" />
           </div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-text">
             {t('auth:disabled.title')}
           </h1>
-          <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+          <p className="mt-2.5 text-sm text-text-muted leading-relaxed">
             {t('auth:disabled.description')}
           </p>
           <div className="mt-6">

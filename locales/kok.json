@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit वापरपी",
     "foremanFallback": "फोरमन",
     "notAvailable": "—",
-    "detailsPrefix": "तपशील:"
+    "detailsPrefix": "तपशील:",
+    "theme": {
+      "changeTheme": "थीम बदलात",
+      "appearanceHeading": "रूप",
+      "appearanceSubtitle": "ApnaChit खातीर रंग थीम निवडात. तुमची निवड सगळ्या उपकरणांनी सिंक जाता.",
+      "livePreview": "थेट पूर्वदृश्य",
+      "activeLabel": "सक्रीय: {{name}}",
+      "modernBlue": {
+        "name": "मॉडर्न ब्लू",
+        "tagline": "विश्वास आनी वेवसायिकता"
+      },
+      "darkGold": {
+        "name": "डार्क गोल्ड",
+        "tagline": "सोबीत आनी प्रीमियम"
+      },
+      "minimalWhite": {
+        "name": "एमराल्ड बँकिंग",
+        "tagline": "पयशे, स्पष्टता आनी पारदर्शकता"
+      },
+      "auto": {
+        "name": "ऑटो (उपकरणा प्रमाण)",
+        "tagline": "लाइट खातीर मॉडर्न ब्लू, डार्क खातीर डार्क गोल्ड"
+      }
+    },
+    "greeting": {
+      "sectionAria": "खातें अभिवादन",
+      "hello": "नमस्कार, {{name}}",
+      "welcomeLine": "तुमच्या चिट फंडाचो आढावो एका नदरेन हांगा आसा.",
+      "notificationsAria": "सूचना",
+      "notificationsHeading": "सूचना",
+      "noNotifications": "नवी सूचना ना."
+    },
+    "heroCard": {
+      "sectionAria": "चिट बचत सारांश",
+      "title": "चिट बचत सारांश",
+      "groupsJoined": "जोडिल्ले गट",
+      "nextDue": "फुडली देय रक्कम"
+    },
+    "quickActions": {
+      "sectionAria": "रोखडीं कामां",
+      "chatAssistant": "सहाय्यका कडेन संवाद",
+      "myGroups": "म्हजे गट",
+      "payInstallments": "हप्ते भरात",
+      "more": "आनीक"
+    },
+    "activity": {
+      "heading": "हालींची हालचाल",
+      "seeAll": "सगळें पळयात",
+      "emptyTitle": "अजून खंयचीच हालचाल ना",
+      "emptyDesc": "नोंद जाले उपरांत तुमचे हप्ते आनी चिट फारीकपण हांगा दिसतले.",
+      "payoutMonth": "म्हयनो {{month}} फारीकपण",
+      "installmentMonth": "म्हयनो {{month}} हप्तो"
+    },
+    "mobileNav": {
+      "home": "मुखेल",
+      "groups": "गट",
+      "assistant": "सहाय्यक",
+      "profile": "प्रोफाइल"
+    }
   },
   "home": {
     "eyebrow": "आवर्ती बचत गटांखातीर स्पश्टताय",

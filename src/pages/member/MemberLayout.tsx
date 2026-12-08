@@ -177,7 +177,7 @@ export function MemberLayout() {
               fullWidth: true,
             })}
           >
-            <Briefcase className="h-4 w-4 text-brand-700" aria-hidden="true" />
+            <Briefcase className="h-4 w-4 text-primary" aria-hidden="true" />
             <span>{t('dashboard:nav.becomeOrganizer')}</span>
           </Link>
         ) : undefined

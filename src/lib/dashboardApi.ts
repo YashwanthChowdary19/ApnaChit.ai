@@ -130,6 +130,10 @@ export function mapUserDoc(id: string, data: Record<string, unknown>): UserProfi
       typeof data.preferredLanguage === 'string' && data.preferredLanguage.trim()
         ? data.preferredLanguage.trim()
         : 'en',
+    preferredTheme:
+      typeof data.preferredTheme === 'string' && data.preferredTheme.trim()
+        ? data.preferredTheme.trim()
+        : undefined,
     useNativeNumerals: data.useNativeNumerals === true,
     createdAt: toIsoString(data.createdAt),
     lastLoginAt: toIsoString(data.lastLoginAt),

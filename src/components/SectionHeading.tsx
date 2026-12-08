@@ -35,18 +35,18 @@ export function SectionHeading({
         .join(' ')}
     >
       {eyebrow && (
-        <p className="text-sm font-semibold text-accent-700 mb-2.5 tracking-tight">
+        <p className="text-sm font-semibold text-primary mb-2.5 tracking-tight">
           {eyebrow}
         </p>
       )}
       <h2
         id={id}
-        className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 leading-tight"
+        className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-text leading-tight"
       >
         {title}
       </h2>
       {subtitle && (
-        <p className="mt-3 text-base text-slate-600 leading-relaxed">
+        <p className="mt-3 text-base text-text-muted leading-relaxed">
           {subtitle}
         </p>
       )}

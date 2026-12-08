@@ -20,7 +20,9 @@ import { formatNumber, useFormatSettings } from '../lib/format';
 import { BrandMark } from './BrandMark';
 import { ErrorBoundary } from './ErrorBoundary';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { MobileBottomNav } from './MobileBottomNav';
 import { StatusBadge } from './StatusBadge';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 export interface DashboardNavItem {
   to: string;
@@ -48,7 +50,8 @@ export interface DashboardLayoutProps {
 /**
  * Shared responsive dashboard shell with accessible collapsible mobile drawer,
  * persistent desktop sidebar, RTL-safe logical utilities, LanguageSwitcher,
- * top bar with breadcrumbs and user menu, active-link highlighting, and error boundary.
+ * ThemeSwitcher, mobile bottom navigation bar, top bar with breadcrumbs and user menu,
+ * active-link highlighting, and error boundary.
  */
 export function DashboardLayout({
   workspaceLabel,
@@ -109,18 +112,18 @@ export function DashboardLayout({
     .toUpperCase();
 
   const renderSidebarContent = () => (
-    <div className="flex h-full flex-col bg-white">
-      <div className="flex min-h-16 items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5">
+    <div className="flex h-full flex-col bg-surface">
+      <div className="flex min-h-16 items-center justify-between gap-2 border-b border-border px-4 py-2.5">
         <Link
           to="/"
-          className="inline-flex items-center gap-2.5 min-w-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+          className="inline-flex items-center gap-2.5 min-w-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
         >
           <BrandMark size={26} />
           <div className="min-w-0">
-            <span className="block font-display text-base font-bold tracking-tight text-slate-950 leading-none">
+            <span className="block font-display text-base font-bold tracking-tight text-text leading-none">
               {t('common:brandName')}
             </span>
-            <span className="mt-1 block text-[11px] font-medium text-slate-500 leading-snug">
+            <span className="mt-1 block text-[11px] font-medium text-text-muted leading-snug">
               {workspaceLabel}
             </span>
           </div>
@@ -129,7 +132,7 @@ export function DashboardLayout({
           type="button"
           onClick={() => setSidebarOpen(false)}
           aria-label={t('common:nav.closeSidebar')}
-          className="lg:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 cursor-pointer"
+          className="lg:hidden inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-text-muted hover:bg-surface-muted hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring cursor-pointer"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -148,10 +151,10 @@ export function DashboardLayout({
             className={({ isActive }) =>
               [
                 'flex min-h-10 items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-sm font-medium transition-colors leading-snug',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring',
                 isActive
-                  ? 'bg-brand-50 text-brand-800 border border-brand-100'
-                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950 border border-transparent',
+                  ? 'bg-primary-soft text-primary border border-primary-soft-border'
+                  : 'text-text-muted hover:bg-surface-muted hover:text-text border border-transparent',
               ].join(' ')
             }
           >
@@ -162,7 +165,7 @@ export function DashboardLayout({
               <span className="break-words">{item.label}</span>
             </span>
             {typeof item.badgeCount === 'number' && item.badgeCount > 0 && (
-              <span className="font-mono tabular-nums shrink-0 rounded-md bg-brand-700 px-1.5 py-0.5 text-[11px] font-semibold text-white">
+              <span className="font-mono tabular-nums shrink-0 rounded-md bg-primary px-1.5 py-0.5 text-[11px] font-semibold text-primary-contrast">
                 {formatNumber(item.badgeCount)}
               </span>
             )}
@@ -171,14 +174,14 @@ export function DashboardLayout({
 
         {/* Quick workspace switchers for higher-privilege roles */}
         {(role === 'admin' || role === 'organizer') && (
-          <div className="pt-4 mt-4 border-t border-slate-200">
-            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          <div className="pt-4 mt-4 border-t border-border">
+            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-text-muted">
               {t('common:nav.switchView')}
             </p>
             {role === 'admin' && !location.pathname.startsWith('/admin') && (
               <Link
                 to="/admin"
-                className="flex min-h-9 items-center gap-2.5 rounded-xl px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors"
+                className="flex min-h-9 items-center gap-2.5 rounded-xl px-3 py-1.5 text-sm font-medium text-text-muted hover:bg-surface-muted hover:text-text transition-colors"
               >
                 <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{t('dashboard:workspaces.adminConsole')}</span>
@@ -188,7 +191,7 @@ export function DashboardLayout({
               !location.pathname.startsWith('/organizer') && (
                 <Link
                   to="/organizer"
-                  className="flex min-h-9 items-center gap-2.5 rounded-xl px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors"
+                  className="flex min-h-9 items-center gap-2.5 rounded-xl px-3 py-1.5 text-sm font-medium text-text-muted hover:bg-surface-muted hover:text-text transition-colors"
                 >
                   <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{t('dashboard:workspaces.organizerDashboard')}</span>
@@ -197,7 +200,7 @@ export function DashboardLayout({
             {!location.pathname.startsWith('/member') && (
               <Link
                 to="/member"
-                className="flex min-h-9 items-center gap-2.5 rounded-xl px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-950 transition-colors"
+                className="flex min-h-9 items-center gap-2.5 rounded-xl px-3 py-1.5 text-sm font-medium text-text-muted hover:bg-surface-muted hover:text-text transition-colors"
               >
                 <LayoutDashboard className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{t('dashboard:workspaces.memberDashboard')}</span>
@@ -208,16 +211,16 @@ export function DashboardLayout({
       </nav>
 
       {sidebarFooter && (
-        <div className="border-t border-slate-200 p-3">{sidebarFooter}</div>
+        <div className="border-t border-border p-3">{sidebarFooter}</div>
       )}
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-surface-subtle text-slate-900 flex">
+    <div className="min-h-screen bg-background text-text theme-page-backdrop flex">
       <a
         href="#dashboard-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-primary-contrast focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-focus-ring"
       >
         {t('common:skipToMain')}
       </a>
@@ -225,7 +228,7 @@ export function DashboardLayout({
       {/* Desktop persistent sidebar */}
       <aside
         aria-label={workspaceLabel}
-        className="hidden lg:fixed lg:inset-y-0 lg:start-0 lg:z-30 lg:block lg:w-64 lg:border-e lg:border-slate-200"
+        className="hidden lg:fixed lg:inset-y-0 lg:start-0 lg:z-30 lg:block lg:w-64 lg:border-e lg:border-border"
       >
         {renderSidebarContent()}
       </aside>
@@ -239,11 +242,12 @@ export function DashboardLayout({
           aria-label={workspaceLabel}
         >
           <div
-            className="fixed inset-0 bg-slate-950/50"
+            className="fixed inset-0"
+            style={{ backgroundColor: 'var(--overlay-backdrop)' }}
             aria-hidden="true"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="fixed inset-y-0 start-0 z-10 w-72 max-w-[85vw] border-e border-slate-200 shadow-xl">
+          <aside className="fixed inset-y-0 start-0 z-10 w-72 max-w-[85vw] border-e border-border shadow-xl">
             {renderSidebarContent()}
           </aside>
         </div>
@@ -252,14 +256,14 @@ export function DashboardLayout({
       {/* Main area */}
       <div className="flex flex-1 flex-col min-w-0 lg:ps-64">
         {/* Sticky top bar */}
-        <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/95 backdrop-blur-sm px-4 py-2 sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 flex min-h-16 items-center justify-between gap-3 border-b border-border bg-surface/95 backdrop-blur-sm px-4 py-2 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label={t('common:nav.openSidebar')}
               aria-expanded={sidebarOpen}
-              className="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 cursor-pointer"
+              className="lg:hidden inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-text hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring cursor-pointer"
             >
               <Menu className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -267,13 +271,13 @@ export function DashboardLayout({
             <div className="min-w-0">
               <nav
                 aria-label={t('common:nav.breadcrumb')}
-                className="hidden sm:flex flex-wrap items-center gap-1 text-xs text-slate-500"
+                className="hidden sm:flex flex-wrap items-center gap-1 text-xs text-text-muted"
               >
                 {breadcrumbs.map((crumb, idx) => (
                   <span key={`${crumb.label}-${idx}`} className="inline-flex items-center gap-1">
                     {idx > 0 && (
                       <ChevronRight
-                        className="h-3 w-3 text-slate-400 shrink-0 rtl:rotate-180"
+                        className="h-3 w-3 text-text-muted shrink-0 rtl:rotate-180"
                         aria-hidden="true"
                       />
                     )}
@@ -281,14 +285,14 @@ export function DashboardLayout({
                       <Link
                         to={crumb.to}
                         title={crumb.label}
-                        className="hover:text-brand-700 transition-colors truncate max-w-36"
+                        className="hover:text-primary transition-colors truncate max-w-36"
                       >
                         {crumb.label}
                       </Link>
                     ) : (
                       <span
                         title={crumb.label}
-                        className="font-medium text-slate-700 truncate max-w-48"
+                        className="font-medium text-text truncate max-w-48"
                       >
                         {crumb.label}
                       </span>
@@ -298,12 +302,12 @@ export function DashboardLayout({
               </nav>
               <h1
                 title={pageTitle}
-                className="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-950 truncate leading-snug"
+                className="font-display text-lg sm:text-xl font-bold tracking-tight text-text truncate leading-snug"
               >
                 {pageTitle}
               </h1>
               {showAccountSummaryInHeader && email && (
-                <div className="mt-0.5 flex md:hidden items-center gap-1.5 text-xs text-slate-600 min-w-0">
+                <div className="mt-0.5 flex md:hidden items-center gap-1.5 text-xs text-text-muted min-w-0">
                   <span className="truncate" title={email}>
                     {email}
                   </span>
@@ -315,9 +319,9 @@ export function DashboardLayout({
 
           <div className="flex items-center gap-2 shrink-0">
             {showAccountSummaryInHeader && email && (
-              <div className="hidden md:flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs">
+              <div className="hidden md:flex items-center gap-2 rounded-xl border border-border bg-surface-muted px-3 py-1.5 text-xs">
                 <span
-                  className="max-w-56 truncate font-medium text-slate-700"
+                  className="max-w-56 truncate font-medium text-text"
                   title={email}
                 >
                   {email}
@@ -326,14 +330,15 @@ export function DashboardLayout({
               </div>
             )}
 
+            <ThemeSwitcher variant="compact" />
             <LanguageSwitcher variant="compact" />
 
             <Link
               to="/assistant"
               aria-label={t('common:nav.openAssistant')}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3 py-2 text-xs font-medium text-text hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
             >
-              <MessageSquareText className="h-3.5 w-3.5 text-brand-700 shrink-0" aria-hidden="true" />
+              <MessageSquareText className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
               <span>{t('common:nav.assistant')}</span>
             </Link>
 
@@ -344,7 +349,7 @@ export function DashboardLayout({
                 aria-expanded={userMenuOpen}
                 aria-haspopup="menu"
                 aria-label={t('common:nav.openAccountMenu')}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface px-2.5 py-1.5 text-sm font-medium text-text hover:bg-surface-muted hover:border-border-strong transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
               >
                 {photoURL ? (
                   <img
@@ -354,55 +359,55 @@ export function DashboardLayout({
                     className="h-6 w-6 rounded-full object-cover shrink-0"
                   />
                 ) : (
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-700 text-[11px] font-semibold text-white shrink-0">
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-contrast shrink-0">
                     {initials}
                   </span>
                 )}
                 <span className="hidden md:inline max-w-28 truncate">
                   {displayName.split(/\s+/)[0]}
                 </span>
-                <ChevronDown className="h-3.5 w-3.5 text-slate-500 shrink-0" aria-hidden="true" />
+                <ChevronDown className="h-3.5 w-3.5 text-text-muted shrink-0" aria-hidden="true" />
               </button>
 
               {userMenuOpen && (
                 <div
                   role="menu"
-                  className="absolute end-0 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
+                  className="absolute end-0 mt-2 w-64 rounded-2xl border border-border bg-surface p-1.5 shadow-card-hover"
                 >
-                  <div className="px-3 py-2.5 border-b border-slate-100">
+                  <div className="px-3 py-2.5 border-b border-border">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-semibold text-slate-900 truncate">
+                      <p className="text-sm font-semibold text-text truncate">
                         {displayName}
                       </p>
                       <StatusBadge status={role} />
                     </div>
-                    <p className="mt-0.5 text-xs text-slate-500 truncate">{email}</p>
+                    <p className="mt-0.5 text-xs text-text-muted truncate">{email}</p>
                   </div>
 
                   <Link
                     to={getDashboardPathForRole(role)}
                     role="menuitem"
-                    className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors"
+                    className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-text hover:bg-surface-muted transition-colors"
                   >
-                    <LayoutDashboard className="h-4 w-4 text-slate-500 shrink-0" aria-hidden="true" />
+                    <LayoutDashboard className="h-4 w-4 text-text-muted shrink-0" aria-hidden="true" />
                     <span>{t('common:nav.myDashboard')}</span>
                   </Link>
 
                   <Link
                     to="/"
                     role="menuitem"
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors"
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-text hover:bg-surface-muted transition-colors"
                   >
-                    <Home className="h-4 w-4 text-slate-500 shrink-0" aria-hidden="true" />
+                    <Home className="h-4 w-4 text-text-muted shrink-0" aria-hidden="true" />
                     <span>{t('common:nav.publicHomepage')}</span>
                   </Link>
 
                   <Link
                     to="/assistant"
                     role="menuitem"
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors"
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-text hover:bg-surface-muted transition-colors"
                   >
-                    <MessageSquareText className="h-4 w-4 text-slate-500 shrink-0" aria-hidden="true" />
+                    <MessageSquareText className="h-4 w-4 text-text-muted shrink-0" aria-hidden="true" />
                     <span>{t('common:nav.chitFundAssistant')}</span>
                   </Link>
 
@@ -413,7 +418,7 @@ export function DashboardLayout({
                       setUserMenuOpen(false);
                       void signOut();
                     }}
-                    className="mt-1 border-t border-slate-100 pt-2 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
+                    className="mt-1 border-t border-border pt-2 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-danger-text hover:bg-danger-soft transition-colors cursor-pointer"
                   >
                     <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>{t('common:nav.signOut')}</span>
@@ -425,32 +430,32 @@ export function DashboardLayout({
         </header>
 
         {/* Page body */}
-        <main id="dashboard-main" className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main id="dashboard-main" className="flex-1 px-4 py-6 pb-24 sm:px-6 md:pb-8 lg:px-8">
           <div className="mx-auto max-w-6xl space-y-5">
             {role !== 'admin' && !isKycApproved && (
               <section
                 role="region"
                 aria-label={t('kyc:banner.regionLabel')}
                 className={[
-                  'flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border px-4 py-3.5',
+                  'flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border px-4 py-3.5',
                   kycStatus === 'rejected'
-                    ? 'border-red-200 bg-red-50 text-red-950'
+                    ? 'border-danger-border bg-danger-soft text-danger-text'
                     : kycStatus === 'pending'
-                      ? 'border-brand-200 bg-brand-50 text-brand-950'
-                      : 'border-amber-200 bg-amber-50 text-amber-950',
+                      ? 'border-info-border bg-info-soft text-info-text'
+                      : 'border-warning-border bg-warning-soft text-warning-text',
                 ].join(' ')}
               >
                 <div className="flex items-start sm:items-center gap-3 min-w-0">
                   {kycStatus === 'pending' ? (
                     <ShieldCheck
-                      className="h-5 w-5 shrink-0 text-brand-700 mt-0.5 sm:mt-0"
+                      className="h-5 w-5 shrink-0 text-info-text mt-0.5 sm:mt-0"
                       aria-hidden="true"
                     />
                   ) : (
                     <AlertCircle
                       className={[
                         'h-5 w-5 shrink-0 mt-0.5 sm:mt-0',
-                        kycStatus === 'rejected' ? 'text-red-700' : 'text-amber-700',
+                        kycStatus === 'rejected' ? 'text-danger-text' : 'text-warning-text',
                       ].join(' ')}
                       aria-hidden="true"
                     />
@@ -481,7 +486,7 @@ export function DashboardLayout({
                 </div>
                 <Link
                   to="/kyc"
-                  className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-brand-700 px-3.5 py-2 text-xs font-medium text-white hover:bg-brand-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
+                  className="inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-medium text-primary-contrast hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   <span>
                     {kycStatus === 'pending'
@@ -500,6 +505,8 @@ export function DashboardLayout({
           </div>
         </main>
       </div>
+
+      <MobileBottomNav />
     </div>
   );
 }

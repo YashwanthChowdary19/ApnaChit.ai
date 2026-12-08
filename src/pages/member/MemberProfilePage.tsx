@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Bell, Briefcase, Clock, Languages, Save } from 'lucide-react';
+import { AppearanceSettingsSection } from '../../components/AppearanceSettingsSection';
 import { Button, getButtonClassName } from '../../components/Button';
 import { Card } from '../../components/Card';
 import { FormField, INPUT_CLASS } from '../../components/FormField';
@@ -95,6 +96,7 @@ export function MemberProfilePage() {
       googleSheetTab: userProfile?.googleSheetTab || '',
       googleSheetLastSyncedAt: userProfile?.googleSheetLastSyncedAt || '',
       preferredLanguage: userProfile?.preferredLanguage || 'en',
+      preferredTheme: userProfile?.preferredTheme,
       useNativeNumerals,
       role: userProfile?.role ?? role,
       kycStatus: userProfile?.kycStatus ?? 'not_submitted',
@@ -289,13 +291,16 @@ export function MemberProfilePage() {
 
   return (
     <div className="max-w-3xl space-y-6">
+      {/* Appearance & Theme Settings */}
+      <AppearanceSettingsSection />
+
       <Card padding="lg">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
           <div>
-            <h2 className="font-display text-lg font-semibold text-slate-950">
+            <h2 className="font-display text-lg font-semibold text-text">
               {t('dashboard:member.profile.heading')}
             </h2>
-            <p className="mt-0.5 text-sm text-slate-600">
+            <p className="mt-0.5 text-sm text-text-muted">
               {t('dashboard:member.profile.subtitle')}
             </p>
           </div>
@@ -304,7 +309,7 @@ export function MemberProfilePage() {
 
         <form onSubmit={(e) => void handleSubmit(e)} className="mt-5 space-y-6">
           <div className="space-y-4">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
               {t('dashboard:member.profile.personalSection')}
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -396,8 +401,8 @@ export function MemberProfilePage() {
             </div>
           </div>
 
-          <div className="space-y-4 border-t border-slate-200 pt-5">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <div className="space-y-4 border-t border-border pt-5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
               {t('dashboard:member.profile.addressSection')}
             </h3>
             <FormField id="profile-address" label={t('dashboard:member.profile.streetLabel')}>
@@ -452,8 +457,8 @@ export function MemberProfilePage() {
             </div>
           </div>
 
-          <div className="space-y-4 border-t border-slate-200 pt-5">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          <div className="space-y-4 border-t border-border pt-5">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-muted">
               {t('dashboard:member.profile.nomineeSection')}
             </h3>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -504,8 +509,8 @@ export function MemberProfilePage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
-            <span className="text-xs text-slate-500 font-mono tabular-nums">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
+            <span className="text-xs text-text-muted font-mono tabular-nums">
               {t('dashboard:member.profile.memberSince', {
                 date: formatDate(userProfile?.createdAt),
               })}
@@ -528,22 +533,22 @@ export function MemberProfilePage() {
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 border border-brand-100"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary border border-primary-soft-border"
               aria-hidden="true"
             >
               <Languages className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-display text-base font-semibold text-slate-950">
+              <h2 className="font-display text-base font-semibold text-text">
                 {t('dashboard:member.profile.displayPrefsHeading')}
               </h2>
               <p
                 id="native-numerals-label"
-                className="mt-1 text-sm font-medium text-slate-800"
+                className="mt-1 text-sm font-medium text-text"
               >
                 {t('dashboard:member.profile.nativeNumeralsLabel')}
               </p>
-              <p className="mt-0.5 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-0.5 text-sm text-text-muted leading-relaxed">
                 {t('dashboard:member.profile.nativeNumeralsDesc', {
                   sample: formatCurrency(500000),
                 })}
@@ -560,16 +565,16 @@ export function MemberProfilePage() {
             onClick={() => void handleToggleNativeNumerals()}
             className={[
               'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border-2 border-transparent transition-colors cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
               'disabled:opacity-60 disabled:cursor-not-allowed',
-              useNativeNumerals ? 'bg-accent-600' : 'bg-slate-300',
+              useNativeNumerals ? 'bg-primary' : 'bg-border-strong',
             ].join(' ')}
           >
             <span className="sr-only">{t('dashboard:member.profile.nativeNumeralsLabel')}</span>
             <span
               aria-hidden="true"
               className={[
-                'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition-transform',
+                'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface shadow-sm ring-0 transition-transform',
                 useNativeNumerals
                   ? 'translate-x-5 rtl:-translate-x-5'
                   : 'translate-x-0.5 rtl:-translate-x-0.5',
@@ -591,7 +596,7 @@ export function MemberProfilePage() {
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-3">
             <div
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 border border-brand-100"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary border border-primary-soft-border"
               aria-hidden="true"
             >
               <Bell className="h-5 w-5" />
@@ -599,11 +604,11 @@ export function MemberProfilePage() {
             <div>
               <h2
                 id="email-notifications-heading"
-                className="font-display text-base font-semibold text-slate-950"
+                className="font-display text-base font-semibold text-text"
               >
                 {t('dashboard:member.profile.emailNotifHeading')}
               </h2>
-              <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+              <p className="mt-1 text-sm text-text-muted leading-relaxed">
                 {t('dashboard:member.profile.emailNotifDesc', {
                   email: userProfile?.email || user?.email || '—',
                 })}
@@ -620,16 +625,16 @@ export function MemberProfilePage() {
             onClick={() => void handleToggleEmailNotifications()}
             className={[
               'relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border-2 border-transparent transition-colors cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
               'disabled:opacity-60 disabled:cursor-not-allowed',
-              emailNotifications ? 'bg-accent-600' : 'bg-slate-300',
+              emailNotifications ? 'bg-primary' : 'bg-border-strong',
             ].join(' ')}
           >
             <span className="sr-only">{t('dashboard:member.profile.emailNotifToggleSr')}</span>
             <span
               aria-hidden="true"
               className={[
-                'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition-transform',
+                'pointer-events-none inline-block h-5 w-5 transform rounded-full bg-surface shadow-sm ring-0 transition-transform',
                 emailNotifications
                   ? 'translate-x-5 rtl:-translate-x-5'
                   : 'translate-x-0.5 rtl:-translate-x-0.5',
@@ -644,16 +649,16 @@ export function MemberProfilePage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3">
               <div
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 border border-brand-100"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary border border-primary-soft-border"
                 aria-hidden="true"
               >
                 <Briefcase className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="font-display text-base font-semibold text-slate-950">
+                <h2 className="font-display text-base font-semibold text-text">
                   {t('dashboard:member.profile.becomeOrganizerHeading')}
                 </h2>
-                <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+                <p className="mt-1 text-sm text-text-muted leading-relaxed">
                   {t('dashboard:member.profile.becomeOrganizerDesc')}
                 </p>
               </div>
@@ -661,11 +666,11 @@ export function MemberProfilePage() {
           </div>
 
           {pendingRequest?.status === 'pending' ? (
-            <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-              <Clock className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+            <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-warning-border bg-warning-soft px-4 py-3 text-sm text-warning-text">
+              <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
               <div>
                 <p className="font-medium">{t('dashboard:member.profile.pendingReviewTitle')}</p>
-                <p className="text-xs text-amber-800 mt-0.5">
+                <p className="text-xs opacity-90 mt-0.5">
                   {t('dashboard:member.profile.pendingReviewDesc', {
                     businessName: pendingRequest.businessName,
                     date: formatDate(pendingRequest.createdAt),
@@ -679,7 +684,7 @@ export function MemberProfilePage() {
                 to="/become-organizer"
                 className={getButtonClassName({ variant: 'secondary', size: 'sm' })}
               >
-                <Briefcase className="h-4 w-4 text-brand-700" aria-hidden="true" />
+                <Briefcase className="h-4 w-4 text-primary" aria-hidden="true" />
                 <span>{t('dashboard:member.profile.applyOrganizerCta')}</span>
               </Link>
             </div>

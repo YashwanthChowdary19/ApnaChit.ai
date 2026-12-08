@@ -201,13 +201,13 @@ export function OrganizerGroupDetailPage() {
   if (!group) {
     return (
       <Card padding="lg" className="text-center">
-        <h2 className="font-display text-lg font-semibold text-slate-950">
+        <h2 className="font-display text-lg font-semibold text-text">
           Group not found
         </h2>
         <div className="mt-4">
           <Link
             to="/organizer/groups"
-            className="text-sm font-medium text-brand-700 hover:text-brand-800"
+            className="text-sm font-medium text-primary hover:text-primary"
           >
             Back to My Groups
           </Link>
@@ -223,7 +223,7 @@ export function OrganizerGroupDetailPage() {
       key: 'name',
       header: 'Member',
       sortValue: (m) => m.name,
-      render: (m) => <span className="font-medium text-slate-950">{m.name}</span>,
+      render: (m) => <span className="font-medium text-text">{m.name}</span>,
     },
     {
       key: 'status',
@@ -236,7 +236,7 @@ export function OrganizerGroupDetailPage() {
       header: 'Joined / Requested',
       sortValue: (m) => m.joinedAt,
       render: (m) => (
-        <span className="font-mono tabular-nums text-slate-600">
+        <span className="font-mono tabular-nums text-text-muted">
           {formatDate(m.joinedAt)}
         </span>
       ),
@@ -262,7 +262,7 @@ export function OrganizerGroupDetailPage() {
                 variant="secondary"
                 size="sm"
                 disabled={isMutating}
-                leftIcon={<X className="h-3.5 w-3.5 text-red-600" />}
+                leftIcon={<X className="h-3.5 w-3.5 text-danger-text" />}
                 onClick={() => void handleStatusUpdate(m, 'rejected')}
               >
                 {t('common:actions.reject')}
@@ -276,7 +276,7 @@ export function OrganizerGroupDetailPage() {
             aria-label={`Remove ${m.name}`}
             onClick={() => setRemovingMember(m)}
           >
-            <Trash2 className="h-3.5 w-3.5 text-slate-500 hover:text-red-700" aria-hidden="true" />
+            <Trash2 className="h-3.5 w-3.5 text-text-muted hover:text-danger-text" aria-hidden="true" />
           </Button>
         </div>
       ),
@@ -295,7 +295,7 @@ export function OrganizerGroupDetailPage() {
       header: 'Member',
       sortValue: (i) => memberNameById.get(i.userId) || i.userId,
       render: (i) => (
-        <span className="font-medium text-slate-900">
+        <span className="font-medium text-text">
           {memberNameById.get(i.userId) || i.userId}
         </span>
       ),
@@ -319,7 +319,7 @@ export function OrganizerGroupDetailPage() {
     {
       key: 'mode',
       header: 'Mode',
-      render: (i) => <span className="text-slate-600">{i.paymentMode || '—'}</span>,
+      render: (i) => <span className="text-text-muted">{i.paymentMode || '—'}</span>,
     },
     {
       key: 'status',
@@ -338,12 +338,12 @@ export function OrganizerGroupDetailPage() {
     {
       key: 'date',
       header: 'Date',
-      render: (a) => <span className="font-mono tabular-nums text-slate-600">{formatDate(a.date)}</span>,
+      render: (a) => <span className="font-mono tabular-nums text-text-muted">{formatDate(a.date)}</span>,
     },
     {
       key: 'winner',
       header: 'Winner',
-      render: (a) => <span className="font-medium text-slate-900">{a.winnerName}</span>,
+      render: (a) => <span className="font-medium text-text">{a.winnerName}</span>,
     },
     {
       key: 'discount',
@@ -356,7 +356,7 @@ export function OrganizerGroupDetailPage() {
       header: 'Dividend',
       align: 'right',
       render: (a) => (
-        <span className="font-mono tabular-nums text-accent-700 font-medium">
+        <span className="font-mono tabular-nums text-success-text font-medium">
           {formatIndianCurrency(a.dividendPerMember)}
         </span>
       ),
@@ -384,7 +384,7 @@ export function OrganizerGroupDetailPage() {
       key: 'recipient',
       header: 'Recipient',
       render: (p) => (
-        <span className="font-medium text-slate-900">
+        <span className="font-medium text-text">
           {memberNameById.get(p.userId) || p.userId}
         </span>
       ),
@@ -394,7 +394,7 @@ export function OrganizerGroupDetailPage() {
       header: 'Amount',
       align: 'right',
       render: (p) => (
-        <span className="font-mono tabular-nums font-semibold text-accent-700">
+        <span className="font-mono tabular-nums font-semibold text-success-text">
           {formatIndianCurrency(p.amount)}
         </span>
       ),
@@ -407,7 +407,7 @@ export function OrganizerGroupDetailPage() {
     {
       key: 'paidAt',
       header: 'Paid Date',
-      render: (p) => <span className="font-mono tabular-nums text-slate-600">{formatDate(p.paidAt)}</span>,
+      render: (p) => <span className="font-mono tabular-nums text-text-muted">{formatDate(p.paidAt)}</span>,
     },
   ];
 
@@ -415,7 +415,7 @@ export function OrganizerGroupDetailPage() {
     <div className="space-y-6">
       <Link
         to="/organizer/groups"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-brand-700"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-primary"
       >
         <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
         <span>{t('dashboard:nav.myGroups')}</span>
@@ -425,54 +425,54 @@ export function OrganizerGroupDetailPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950">
+              <h2 className="font-display text-2xl font-bold tracking-tight text-text">
                 {group.name}
               </h2>
               <StatusBadge status={group.status} />
             </div>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-text-muted">
               {formatDate(group.startDate)} · {formatNumber(computeCurrentMonth(group))} /{' '}
               {formatNumber(group.durationMonths)}
             </p>
           </div>
           <div className="text-start sm:text-end">
-            <p className="text-xs font-medium text-slate-500 uppercase tracking-wide">
+            <p className="text-xs font-medium text-text-muted uppercase tracking-wide">
               {t('dashboard:member.myGroups.chitValue')}
             </p>
-            <p className="font-mono tabular-nums text-2xl font-bold text-brand-900">
+            <p className="font-mono tabular-nums text-2xl font-bold text-primary">
               {formatIndianCurrency(group.chitValue)}
             </p>
           </div>
         </div>
 
-        <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-200 pt-5 sm:grid-cols-4">
+        <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-border pt-5 sm:grid-cols-4">
           <div>
-            <dt className="text-xs text-slate-500">
+            <dt className="text-xs text-text-muted">
               {t('dashboard:organizer.overview.activeMembers')}
             </dt>
-            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
+            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-text">
               {formatNumber(activeCount)} / {formatNumber(group.totalMembers)}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">
+            <dt className="text-xs text-text-muted">
               {t('dashboard:member.myGroups.monthlySubscription')}
             </dt>
-            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
+            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-text">
               {formatIndianCurrency(group.monthlySubscription)}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">
+            <dt className="text-xs text-text-muted">
               {t('dashboard:organizer.groups.commissionPercent')}
             </dt>
-            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
+            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-text">
               {t('common:units.percent', { value: formatNumber(group.commissionPercent) })}
             </dd>
           </div>
           <div>
-            <dt className="text-xs text-slate-500">{t('dashboard:nav.auctions')}</dt>
-            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-slate-950">
+            <dt className="text-xs text-text-muted">{t('dashboard:nav.auctions')}</dt>
+            <dd className="mt-1 font-mono tabular-nums text-base font-semibold text-text">
               {formatNumber(auctions.length)}
             </dd>
           </div>
@@ -530,7 +530,7 @@ export function OrganizerGroupDetailPage() {
             <div className="flex items-center gap-2">
               <Link
                 to="/organizer/collections"
-                className="text-xs font-medium text-brand-700 hover:text-brand-800 px-2"
+                className="text-xs font-medium text-primary hover:text-primary px-2"
               >
                 Record collections
               </Link>
@@ -559,7 +559,7 @@ export function OrganizerGroupDetailPage() {
           headerActions={
             <Link
               to="/organizer/auctions"
-              className="text-xs font-medium text-brand-700 hover:text-brand-800"
+              className="text-xs font-medium text-primary hover:text-primary"
             >
               Record auction
             </Link>
@@ -579,7 +579,7 @@ export function OrganizerGroupDetailPage() {
             <div className="flex items-center gap-2">
               <Link
                 to="/organizer/payouts"
-                className="text-xs font-medium text-brand-700 hover:text-brand-800 px-2"
+                className="text-xs font-medium text-primary hover:text-primary px-2"
               >
                 Record payout
               </Link>

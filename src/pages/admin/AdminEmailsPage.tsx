@@ -100,11 +100,11 @@ export function AdminEmailsPage() {
       sortValue: (row) => row.to,
       render: (row) => (
         <div className="min-w-0">
-          <p className="font-medium text-slate-950 truncate">
+          <p className="font-medium text-text truncate">
             {row.to || t('common:notAvailable')}
           </p>
           {row.userId && (
-            <p className="text-xs text-slate-500 font-mono truncate">UID: {row.userId}</p>
+            <p className="text-xs text-text-muted font-mono truncate">UID: {row.userId}</p>
           )}
         </div>
       ),
@@ -115,11 +115,11 @@ export function AdminEmailsPage() {
       sortValue: (row) => row.templateId,
       render: (row) => (
         <div className="max-w-xs">
-          <p className="font-medium text-slate-900">
+          <p className="font-medium text-text">
             {formatTemplateLabel(row.templateId, t('common:notAvailable'))}
           </p>
           {row.subject && (
-            <p className="text-xs text-slate-500 truncate mt-0.5">{row.subject}</p>
+            <p className="text-xs text-text-muted truncate mt-0.5">{row.subject}</p>
           )}
         </div>
       ),
@@ -132,7 +132,7 @@ export function AdminEmailsPage() {
         <div className="space-y-1">
           <StatusBadge status={row.status} />
           {row.status === 'failed' && row.error && (
-            <p className="max-w-[200px] truncate text-[11px] text-red-700" title={row.error}>
+            <p className="max-w-[200px] truncate text-[11px] text-danger-text" title={row.error}>
               {row.error}
             </p>
           )}
@@ -144,7 +144,7 @@ export function AdminEmailsPage() {
       header: t('dashboard:organizer.groups.startDate'),
       sortValue: (row) => row.sentAt || row.createdAt,
       render: (row) => (
-        <span className="font-mono tabular-nums text-xs text-slate-600 whitespace-nowrap">
+        <span className="font-mono tabular-nums text-xs text-text-muted whitespace-nowrap">
           {formatDateTime(row.sentAt || row.createdAt)}
         </span>
       ),
@@ -184,10 +184,10 @@ export function AdminEmailsPage() {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="font-display text-lg font-semibold text-slate-950">
+        <h2 className="font-display text-lg font-semibold text-text">
           {t('dashboard:admin.emails.heading')}
         </h2>
-        <p className="mt-1 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-text-muted">
           {t('dashboard:admin.emails.subtitle')}
         </p>
       </div>
@@ -208,7 +208,7 @@ export function AdminEmailsPage() {
         }
         headerActions={
           <div className="flex items-center gap-2">
-            <label htmlFor="email-log-status-filter" className="text-xs font-medium text-slate-600">
+            <label htmlFor="email-log-status-filter" className="text-xs font-medium text-text-muted">
               {t('dashboard:organizer.groups.status')}:
             </label>
             <select
@@ -272,58 +272,58 @@ export function AdminEmailsPage() {
       >
         {selectedLog && (
           <div className="space-y-4 text-sm">
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-surface-subtle p-4">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 rounded-xl border border-border bg-surface-subtle p-4">
               <div>
-                <dt className="text-xs font-medium text-slate-500">
+                <dt className="text-xs font-medium text-text-muted">
                   {t('contact:form.emailLabel')}
                 </dt>
-                <dd className="mt-0.5 font-medium text-slate-900 break-all">
+                <dd className="mt-0.5 font-medium text-text break-all">
                   {selectedLog.to || t('common:notAvailable')}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">ID</dt>
-                <dd className="mt-0.5 font-mono text-xs text-slate-800">
+                <dt className="text-xs font-medium text-text-muted">ID</dt>
+                <dd className="mt-0.5 font-mono text-xs text-text">
                   {selectedLog.templateId || t('common:notAvailable')}
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-xs font-medium text-slate-500">
+                <dt className="text-xs font-medium text-text-muted">
                   {t('contact:form.subjectLabel')}
                 </dt>
-                <dd className="mt-0.5 text-slate-900">
+                <dd className="mt-0.5 text-text">
                   {selectedLog.subject || t('common:notAvailable')}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">
+                <dt className="text-xs font-medium text-text-muted">
                   {t('dashboard:organizer.groups.startDate')}
                 </dt>
-                <dd className="mt-0.5 font-mono tabular-nums text-xs text-slate-700">
+                <dd className="mt-0.5 font-mono tabular-nums text-xs text-text">
                   {formatDateTime(selectedLog.createdAt)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">
+                <dt className="text-xs font-medium text-text-muted">
                   {t('common:status.sent')}
                 </dt>
-                <dd className="mt-0.5 font-mono tabular-nums text-xs text-slate-700">
+                <dd className="mt-0.5 font-mono tabular-nums text-xs text-text">
                   {selectedLog.sentAt
                     ? formatDateTime(selectedLog.sentAt)
                     : t('common:notAvailable')}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">
+                <dt className="text-xs font-medium text-text-muted">
                   {t('common:actions.retry')}
                 </dt>
-                <dd className="mt-0.5 font-mono tabular-nums text-xs text-slate-700">
+                <dd className="mt-0.5 font-mono tabular-nums text-xs text-text">
                   {formatNumber(selectedLog.attempts)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium text-slate-500">UID</dt>
-                <dd className="mt-0.5 font-mono text-xs text-slate-700 break-all">
+                <dt className="text-xs font-medium text-text-muted">UID</dt>
+                <dd className="mt-0.5 font-mono text-xs text-text break-all">
                   {selectedLog.userId || t('common:notAvailable')}
                 </dd>
               </div>
@@ -332,11 +332,11 @@ export function AdminEmailsPage() {
             {selectedLog.error && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-900"
+                className="flex items-start gap-2.5 rounded-xl border border-danger-border bg-danger-soft p-3.5 text-xs text-danger-text"
               >
-                <AlertCircle className="h-4 w-4 shrink-0 text-red-700 mt-0.5" aria-hidden="true" />
+                <AlertCircle className="h-4 w-4 shrink-0 text-danger-text mt-0.5" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold text-red-950">{t('common:detailsPrefix')}</p>
+                  <p className="font-semibold text-danger-text">{t('common:detailsPrefix')}</p>
                   <p className="mt-1 font-mono break-words whitespace-pre-wrap">
                     {selectedLog.error}
                   </p>

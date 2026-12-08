@@ -7,10 +7,11 @@ import { getDashboardPathForRole } from '../lib/firebase';
 import { BrandMark } from './BrandMark';
 import { getButtonClassName } from './Button';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 /**
  * Sticky three-zone navigation bar with real Auth account state,
- * searchable LanguageSwitcher, RTL-safe logical positioning,
+ * accessible ThemeSwitcher and LanguageSwitcher, RTL-safe logical positioning,
  * accessible mobile drawer, and skip-to-content link.
  */
 export function Navbar() {
@@ -34,13 +35,11 @@ export function Navbar() {
     ? baseNavItems
     : [...baseNavItems, { to: '/signin', label: t('nav.signIn'), end: false }];
 
-  // Close menus on route navigation
   useEffect(() => {
     setMobileMenuOpen(false);
     setAccountMenuOpen(false);
   }, [location.pathname]);
 
-  // Close menus on Escape key
   useEffect(() => {
     if (!mobileMenuOpen && !accountMenuOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -53,7 +52,6 @@ export function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen, accountMenuOpen]);
 
-  // Close desktop account dropdown on outside click
   useEffect(() => {
     if (!accountMenuOpen) return;
     const handleClickOutside = (event: MouseEvent) => {
@@ -84,20 +82,20 @@ export function Navbar() {
     <>
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-primary-contrast focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-focus-ring"
       >
         {t('skipToContent')}
       </a>
 
-      <header className="sticky top-0 z-40 min-h-nav-height border-b border-slate-200 bg-white/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-40 min-h-nav-height border-b border-border bg-surface/95 backdrop-blur-sm">
         <div className="mx-auto flex min-h-nav-height max-w-6xl items-center justify-between gap-4 lg:gap-6 px-4 py-2 sm:px-6 lg:px-8">
           {/* Zone 1: Brand wordmark */}
           <Link
             to="/"
-            className="inline-flex items-center gap-2.5 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
+            className="inline-flex items-center gap-2.5 shrink-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             <BrandMark size={28} />
-            <span className="font-display text-lg font-bold tracking-tight text-slate-950">
+            <span className="font-display text-lg font-bold tracking-tight text-text">
               {t('brandName')}
             </span>
           </Link>
@@ -114,11 +112,11 @@ export function Navbar() {
                 end={item.end}
                 className={({ isActive }) =>
                   [
-                    'relative py-1 text-sm font-medium transition-colors duration-150 leading-snug',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-4 rounded-xs',
+                    'relative py-1 text-sm font-medium transition-colors duration-150 leading-snug whitespace-nowrap',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-4 focus-visible:ring-offset-surface rounded-xs',
                     isActive
-                      ? 'text-brand-700 after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-brand-700 after:rounded-full'
-                      : 'text-slate-600 hover:text-slate-950',
+                      ? 'text-primary after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:bg-primary after:rounded-full'
+                      : 'text-text-muted hover:text-text',
                   ].join(' ')
                 }
               >
@@ -127,9 +125,10 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Zone 3: Language switcher + account / CTA + mobile trigger */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <div className="hidden md:block">
+          {/* Zone 3: Theme switcher + Language switcher + account / CTA + mobile trigger */}
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+            <div className="hidden md:flex items-center gap-2">
+              <ThemeSwitcher variant="compact" />
               <LanguageSwitcher variant="navbar" />
             </div>
 
@@ -141,7 +140,7 @@ export function Navbar() {
                   aria-expanded={accountMenuOpen}
                   aria-haspopup="menu"
                   aria-label={t('nav.openAccountMenu')}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-border bg-surface px-2.5 py-1.5 text-sm font-medium text-text hover:bg-surface-muted hover:border-border-strong transition-colors shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                 >
                   {user.photoURL ? (
                     <img
@@ -151,41 +150,41 @@ export function Navbar() {
                       className="h-6 w-6 rounded-full object-cover shrink-0"
                     />
                   ) : (
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-700 text-[11px] font-semibold text-white shrink-0">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-contrast shrink-0">
                       {initials}
                     </span>
                   )}
                   <span className="max-w-28 truncate" title={firstName}>
                     {firstName}
                   </span>
-                  <ChevronDown className="h-3.5 w-3.5 text-slate-500 shrink-0" aria-hidden="true" />
+                  <ChevronDown className="h-3.5 w-3.5 text-text-muted shrink-0" aria-hidden="true" />
                 </button>
 
                 {accountMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute end-0 mt-2 w-60 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg"
+                    className="absolute end-0 mt-2 w-60 rounded-2xl border border-border bg-surface-raised p-1.5 shadow-card-hover"
                   >
-                    <div className="px-3 py-2 border-b border-slate-100">
-                      <p className="text-sm font-semibold text-slate-900 truncate">
+                    <div className="px-3 py-2 border-b border-border">
+                      <p className="text-sm font-semibold text-text truncate">
                         {user.displayName || t('memberFallback')}
                       </p>
-                      <p className="text-xs text-slate-500 truncate">{user.email}</p>
+                      <p className="text-xs text-text-muted truncate">{user.email}</p>
                     </div>
                     <Link
                       to={dashboardPath}
                       role="menuitem"
-                      className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-brand-800 hover:bg-brand-50 transition-colors"
+                      className="mt-1 flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-primary hover:bg-primary-soft transition-colors"
                     >
-                      <LayoutDashboard className="h-4 w-4 text-brand-700 shrink-0" aria-hidden="true" />
+                      <LayoutDashboard className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                       <span>{t('nav.dashboard')}</span>
                     </Link>
                     <Link
-                      to="/signin"
+                      to="/member/profile"
                       role="menuitem"
-                      className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 hover:bg-slate-100 hover:text-slate-950 transition-colors"
+                      className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm text-text hover:bg-surface-muted transition-colors"
                     >
-                      <User className="h-4 w-4 text-slate-500 shrink-0" aria-hidden="true" />
+                      <User className="h-4 w-4 text-text-muted shrink-0" aria-hidden="true" />
                       <span>{t('nav.account')}</span>
                     </Link>
                     <button
@@ -195,7 +194,7 @@ export function Navbar() {
                         setAccountMenuOpen(false);
                         void signOut();
                       }}
-                      className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 transition-colors cursor-pointer"
+                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-sm text-danger-text hover:bg-danger-soft transition-colors cursor-pointer"
                     >
                       <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{t('nav.signOut')}</span>
@@ -221,7 +220,7 @@ export function Navbar() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-menu"
               aria-label={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
-              className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 hover:text-slate-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 transition-colors cursor-pointer"
+              className="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl text-text hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -237,7 +236,7 @@ export function Navbar() {
           <nav
             id="mobile-navigation-menu"
             aria-label={t('nav.mobile')}
-            className="md:hidden border-b border-slate-200 bg-white px-4 pt-2 pb-5 shadow-lg"
+            className="md:hidden border-b border-border bg-surface px-4 pt-2 pb-6 shadow-card-hover max-h-[82vh] overflow-y-auto"
           >
             <div className="flex flex-col space-y-1">
               {navItems.map((item) => (
@@ -248,10 +247,10 @@ export function Navbar() {
                   className={({ isActive }) =>
                     [
                       'flex min-h-11 items-center rounded-xl px-3.5 py-2 text-base font-medium transition-colors',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring',
                       isActive
-                        ? 'bg-brand-50 text-brand-800'
-                        : 'text-slate-700 hover:bg-slate-50 hover:text-slate-950',
+                        ? 'bg-primary-soft text-primary'
+                        : 'text-text hover:bg-surface-muted',
                     ].join(' ')
                   }
                 >
@@ -259,15 +258,23 @@ export function Navbar() {
                 </NavLink>
               ))}
 
+              {/* Mobile theme switcher */}
+              <div className="pt-3 mt-2 border-t border-border">
+                <p className="px-1 pb-2 text-xs font-medium text-text-muted">
+                  {t('theme.appearanceHeading')}
+                </p>
+                <ThemeSwitcher variant="mobile" />
+              </div>
+
               {/* Mobile language switcher */}
-              <div className="pt-3 mt-2 border-t border-slate-100">
-                <p className="px-1 pb-1.5 text-xs font-medium text-slate-500">
+              <div className="pt-3 mt-2 border-t border-border">
+                <p className="px-1 pb-1.5 text-xs font-medium text-text-muted">
                   {t('footer.languageHeading')}
                 </p>
                 <LanguageSwitcher variant="mobile" showInlineNotice />
               </div>
 
-              <div className="pt-3 mt-2 border-t border-slate-100">
+              <div className="pt-3 mt-2 border-t border-border">
                 {authReady && user ? (
                   <div className="space-y-2">
                     <Link
@@ -282,8 +289,8 @@ export function Navbar() {
                       <span>{t('nav.dashboard')}</span>
                     </Link>
                     <Link
-                      to="/signin"
-                      className="flex items-center gap-3 rounded-xl bg-surface-subtle border border-slate-200 px-3.5 py-2.5"
+                      to="/member/profile"
+                      className="flex items-center gap-3 rounded-xl bg-surface-muted border border-border px-3.5 py-2.5"
                     >
                       {user.photoURL ? (
                         <img
@@ -293,15 +300,15 @@ export function Navbar() {
                           className="h-8 w-8 rounded-full object-cover shrink-0"
                         />
                       ) : (
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-700 text-xs font-semibold text-white shrink-0">
+                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-contrast shrink-0">
                           {initials}
                         </span>
                       )}
                       <div className="min-w-0">
-                        <p className="text-sm font-semibold text-slate-900 truncate">
+                        <p className="text-sm font-semibold text-text truncate">
                           {user.displayName || t('memberFallback')}
                         </p>
-                        <p className="text-xs text-slate-500 truncate">{user.email}</p>
+                        <p className="text-xs text-text-muted truncate">{user.email}</p>
                       </div>
                     </Link>
                     <button

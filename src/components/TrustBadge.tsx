@@ -37,7 +37,7 @@ export function TrustBadge({
 
   const content = (
     <div className="flex items-center gap-4">
-      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 overflow-hidden p-1.5">
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-muted overflow-hidden p-1.5">
         {showImage && resolvedImageUrl ? (
           <img
             src={resolvedImageUrl}
@@ -48,24 +48,24 @@ export function TrustBadge({
             className="h-full w-full object-contain"
           />
         ) : (
-          <FallbackIcon className="h-6 w-6 text-brand-700" aria-hidden="true" />
+          <FallbackIcon className="h-6 w-6 text-primary" aria-hidden="true" />
         )}
       </div>
 
       <div className="min-w-0 flex-1 text-start">
         <h4
           dir="auto"
-          className="font-display text-base font-semibold tracking-tight text-slate-900 leading-snug"
+          className="font-display text-base font-semibold tracking-tight text-text leading-snug"
         >
           {title}
         </h4>
         {subtitle && (
-          <p dir="auto" className="mt-0.5 text-sm text-slate-600 leading-snug">
+          <p dir="auto" className="mt-0.5 text-sm text-text-muted leading-snug">
             {subtitle}
           </p>
         )}
         {safeUrl && visitLabel && (
-          <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-brand-700">
+          <span className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-primary">
             <span>{visitLabel}</span>
             <ExternalLink className="h-3 w-3 shrink-0 rtl:scale-x-[-1]" aria-hidden="true" />
           </span>
@@ -80,7 +80,7 @@ export function TrustBadge({
         href={safeUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2"
+        className="block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <Card padding="md" interactive className="h-full">
           {content}

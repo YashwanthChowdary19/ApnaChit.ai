@@ -127,12 +127,12 @@ export function AdminSiteStatsPage() {
       )}
 
       <Card padding="lg">
-        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5">
+        <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-5">
           <div>
-            <h2 className="font-display text-lg font-semibold text-slate-950">
+            <h2 className="font-display text-lg font-semibold text-text">
               {t('dashboard:admin.stats.heading')}
             </h2>
-            <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+            <p className="mt-1 text-sm text-text-muted leading-relaxed">
               {t('dashboard:admin.stats.subtitle')}
             </p>
           </div>
@@ -140,7 +140,7 @@ export function AdminSiteStatsPage() {
             variant="secondary"
             size="sm"
             isLoading={isComputing}
-            leftIcon={<Calculator className="h-4 w-4 text-brand-700" />}
+            leftIcon={<Calculator className="h-4 w-4 text-primary" />}
             onClick={() => void handleAutoCompute()}
           >
             {t('dashboard:admin.stats.autoCompute')}
@@ -230,8 +230,8 @@ export function AdminSiteStatsPage() {
               </FormField>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-4">
-              <p className="text-xs text-slate-500 font-mono tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+              <p className="text-xs text-text-muted font-mono tabular-nums">
                 {updatedAt
                   ? t('dashboard:sheets.lastSynced', {
                       date: formatDateTime(updatedAt),

@@ -490,21 +490,21 @@ export function GmailWorkspace() {
       <div className="space-y-6">
         <Card padding="lg" className="max-w-2xl mx-auto">
           <div className="flex flex-col items-center text-center py-4">
-            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 border border-brand-100">
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary border border-primary-soft-border">
               <Mail className="h-6 w-6" aria-hidden="true" />
             </div>
 
-            <h2 className="font-display text-2xl font-bold tracking-tight text-slate-950">
+            <h2 className="font-display text-2xl font-bold tracking-tight text-text">
               {t('dashboard:gmail.heading')}
             </h2>
-            <p className="mt-2.5 max-w-lg text-sm text-slate-600 leading-relaxed">
+            <p className="mt-2.5 max-w-lg text-sm text-text-muted leading-relaxed">
               {t('dashboard:gmail.subtitle')}
             </p>
 
             {authError && (
               <div
                 role="alert"
-                className="mt-5 w-full rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-start text-sm text-red-800"
+                className="mt-5 w-full rounded-xl border border-danger-border bg-danger-soft px-4 py-3 text-start text-sm text-danger-text"
               >
                 {authError}
               </div>
@@ -520,20 +520,20 @@ export function GmailWorkspace() {
             </div>
 
             {composeOpen && composeForm.to && (
-              <p className="mt-4 text-xs font-medium text-brand-700">
+              <p className="mt-4 text-xs font-medium text-primary">
                 Your pre-filled email to {composeForm.to} will open as soon as Gmail is
                 connected.
               </p>
             )}
 
-            <div className="mt-8 w-full rounded-xl border border-slate-200 bg-surface-subtle p-4 text-left">
+            <div className="mt-8 w-full rounded-xl border border-border bg-surface-subtle p-4 text-left">
               <div className="flex items-start gap-3">
                 <ShieldCheck
-                  className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5"
+                  className="h-4 w-4 text-success-text shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
-                <div className="text-xs text-slate-600 space-y-1.5 leading-relaxed">
-                  <p className="font-semibold text-slate-800">
+                <div className="text-xs text-text-muted space-y-1.5 leading-relaxed">
+                  <p className="font-semibold text-text">
                     Session-only access & confirmation controls
                   </p>
                   <p>
@@ -557,23 +557,23 @@ export function GmailWorkspace() {
       <Card padding="md">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 border border-brand-100">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary border border-primary-soft-border">
               <Mail className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-sm font-semibold text-slate-950 truncate">
+                <p className="text-sm font-semibold text-text truncate">
                   {profile?.emailAddress ?? user?.email ?? 'Connected Gmail'}
                 </p>
-                <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-800">
+                <span className="inline-flex items-center gap-1 rounded-md border border-success-border bg-success-soft px-2 py-0.5 text-[11px] font-medium text-success-text">
                   <span
-                    className="h-1.5 w-1.5 rounded-full bg-emerald-600"
+                    className="h-1.5 w-1.5 rounded-full bg-success"
                     aria-hidden="true"
                   />
                   Connected
                 </span>
               </div>
-              <p className="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
+              <p className="text-xs text-text-muted mt-0.5 font-mono tabular-nums">
                 {profile
                   ? `${formatIndianNumber(profile.messagesTotal)} messages · ${formatIndianNumber(profile.threadsTotal)} threads`
                   : 'Loading mailbox summary…'}
@@ -636,7 +636,7 @@ export function GmailWorkspace() {
         </div>
 
         {/* Search & Quick filters */}
-        <div className="flex flex-col gap-3 border-b border-slate-200 bg-surface-subtle px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+        <div className="flex flex-col gap-3 border-b border-border bg-surface-subtle px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
           <form
             onSubmit={handleSearchSubmit}
             className="flex flex-1 items-center gap-2 max-w-xl"
@@ -644,7 +644,7 @@ export function GmailWorkspace() {
           >
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-text-muted"
                 aria-hidden="true"
               />
               <input
@@ -653,14 +653,14 @@ export function GmailWorkspace() {
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder={t('common:table.searchPlaceholder')}
                 aria-label={t('common:actions.search')}
-                className="w-full rounded-xl border border-slate-300 bg-white ps-9 pe-9 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-700/20"
+                className="w-full rounded-xl border border-border-strong bg-surface ps-9 pe-9 py-2 text-sm text-text placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-focus-ring/25"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={handleClearSearch}
                   aria-label={t('common:actions.clear')}
-                  className="absolute end-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                  className="absolute end-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-text-muted hover:text-text cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -678,8 +678,8 @@ export function GmailWorkspace() {
               className={[
                 'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer',
                 activeQuery === 'ApnaChit'
-                  ? 'border-brand-700 bg-brand-50 text-brand-700'
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
+                  ? 'border-brand-700 bg-primary-soft text-primary'
+                  : 'border-border-strong bg-surface text-text hover:bg-surface-muted',
               ].join(' ')}
             >
               ApnaChit emails
@@ -690,8 +690,8 @@ export function GmailWorkspace() {
               className={[
                 'rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors cursor-pointer',
                 activeQuery === 'is:unread'
-                  ? 'border-brand-700 bg-brand-50 text-brand-700'
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50',
+                  ? 'border-brand-700 bg-primary-soft text-primary'
+                  : 'border-border-strong bg-surface text-text hover:bg-surface-muted',
               ].join(' ')}
             >
               Unread
@@ -700,7 +700,7 @@ export function GmailWorkspace() {
               <button
                 type="button"
                 onClick={handleClearSearch}
-                className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                className="rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-text-muted hover:bg-surface-muted cursor-pointer"
               >
                 Reset
               </button>
@@ -719,7 +719,7 @@ export function GmailWorkspace() {
             />
           </div>
         ) : loadingList ? (
-          <div className="divide-y divide-slate-200">
+          <div className="divide-y divide-border">
             {Array.from({ length: 6 }).map((_, idx) => (
               <div key={idx} className="flex items-start justify-between gap-4 px-5 py-4">
                 <div className="flex-1 space-y-2">
@@ -761,7 +761,7 @@ export function GmailWorkspace() {
           </EmptyState>
         ) : (
           <>
-            <ul className="divide-y divide-slate-200" aria-label="Gmail message list">
+            <ul className="divide-y divide-border" aria-label="Gmail message list">
               {messages.map((msg) => (
                 <li key={msg.id}>
                   <button
@@ -769,8 +769,8 @@ export function GmailWorkspace() {
                     onClick={() => void handleOpenMessage(msg)}
                     className={[
                       'w-full text-start px-4 py-3.5 sm:px-5 transition-colors cursor-pointer',
-                      'hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-700',
-                      msg.isUnread ? 'bg-brand-50/35' : 'bg-white',
+                      'hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-focus-ring',
+                      msg.isUnread ? 'bg-primary-soft' : 'bg-surface',
                     ].join(' ')}
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -778,7 +778,7 @@ export function GmailWorkspace() {
                         <span
                           className={[
                             'mt-1.5 h-2 w-2 shrink-0 rounded-full',
-                            msg.isUnread ? 'bg-brand-700' : 'bg-transparent',
+                            msg.isUnread ? 'bg-primary' : 'bg-transparent',
                           ].join(' ')}
                           aria-label={msg.isUnread ? 'Unread' : undefined}
                         />
@@ -788,8 +788,8 @@ export function GmailWorkspace() {
                               className={[
                                 'text-sm truncate max-w-[240px]',
                                 msg.isUnread
-                                  ? 'font-semibold text-slate-950'
-                                  : 'font-medium text-slate-800',
+                                  ? 'font-semibold text-text'
+                                  : 'font-medium text-text',
                               ].join(' ')}
                             >
                               {activeFolder === 'SENT' || activeFolder === 'DRAFT'
@@ -800,22 +800,22 @@ export function GmailWorkspace() {
                               className={[
                                 'text-sm truncate',
                                 msg.isUnread
-                                  ? 'font-semibold text-slate-900'
-                                  : 'font-normal text-slate-700',
+                                  ? 'font-semibold text-text'
+                                  : 'font-normal text-text',
                               ].join(' ')}
                             >
                               {msg.subject}
                             </span>
                           </div>
                           {msg.snippet && (
-                            <p className="mt-1 text-xs text-slate-500 truncate">
+                            <p className="mt-1 text-xs text-text-muted truncate">
                               {msg.snippet}
                             </p>
                           )}
                         </div>
                       </div>
 
-                      <span className="shrink-0 font-mono tabular-nums text-xs text-slate-500 whitespace-nowrap pt-0.5">
+                      <span className="shrink-0 font-mono tabular-nums text-xs text-text-muted whitespace-nowrap pt-0.5">
                         {formatSessionDate(msg.internalDate)}
                       </span>
                     </div>
@@ -825,7 +825,7 @@ export function GmailWorkspace() {
             </ul>
 
             {nextPageToken && (
-              <div className="flex justify-center border-t border-slate-200 bg-surface-subtle px-5 py-3.5">
+              <div className="flex justify-center border-t border-border bg-surface-subtle px-5 py-3.5">
                 <Button
                   variant="secondary"
                   size="sm"
@@ -895,8 +895,8 @@ export function GmailWorkspace() {
                   <Button
                     variant="ghost"
                     size="sm"
-                    leftIcon={<Trash2 className="h-3.5 w-3.5 text-red-700" />}
-                    className="text-red-700 hover:bg-red-50 hover:text-red-800"
+                    leftIcon={<Trash2 className="h-3.5 w-3.5 text-danger-text" />}
+                    className="text-danger-text hover:bg-danger-soft hover:text-danger-text"
                     onClick={() =>
                       setPendingAction({
                         type: 'trash',
@@ -942,38 +942,38 @@ export function GmailWorkspace() {
           />
         ) : selectedDetail ? (
           <div className="space-y-4">
-            <dl className="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 bg-surface-subtle p-3.5 text-xs sm:grid-cols-[72px_1fr]">
-              <dt className="font-semibold text-slate-500">From</dt>
-              <dd className="text-slate-900 break-words">{selectedDetail.from}</dd>
+            <dl className="grid grid-cols-1 gap-2 rounded-xl border border-border bg-surface-subtle p-3.5 text-xs sm:grid-cols-[72px_1fr]">
+              <dt className="font-semibold text-text-muted">From</dt>
+              <dd className="text-text break-words">{selectedDetail.from}</dd>
 
               {selectedDetail.to && (
                 <>
-                  <dt className="font-semibold text-slate-500">To</dt>
-                  <dd className="text-slate-800 break-words">{selectedDetail.to}</dd>
+                  <dt className="font-semibold text-text-muted">To</dt>
+                  <dd className="text-text break-words">{selectedDetail.to}</dd>
                 </>
               )}
 
               {selectedDetail.cc && (
                 <>
-                  <dt className="font-semibold text-slate-500">Cc</dt>
-                  <dd className="text-slate-800 break-words">{selectedDetail.cc}</dd>
+                  <dt className="font-semibold text-text-muted">Cc</dt>
+                  <dd className="text-text break-words">{selectedDetail.cc}</dd>
                 </>
               )}
 
-              <dt className="font-semibold text-slate-500">Date</dt>
-              <dd className="font-mono tabular-nums text-slate-700">
+              <dt className="font-semibold text-text-muted">Date</dt>
+              <dd className="font-mono tabular-nums text-text">
                 {formatDateTime(selectedDetail.internalDate)}
               </dd>
             </dl>
 
             {selectedDetail.attachmentNames.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-700">
-                <Paperclip className="h-3.5 w-3.5 text-slate-500 shrink-0" aria-hidden="true" />
-                <span className="font-medium text-slate-600">Attachments:</span>
+              <div className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface px-3.5 py-2.5 text-xs text-text">
+                <Paperclip className="h-3.5 w-3.5 text-text-muted shrink-0" aria-hidden="true" />
+                <span className="font-medium text-text-muted">Attachments:</span>
                 {selectedDetail.attachmentNames.map((name, i) => (
                   <span
                     key={`${name}-${i}`}
-                    className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[11px] text-slate-800"
+                    className="rounded-md bg-surface-muted px-2 py-0.5 font-mono text-[11px] text-text"
                   >
                     {name}
                   </span>
@@ -981,7 +981,7 @@ export function GmailWorkspace() {
               </div>
             )}
 
-            <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-800 leading-relaxed whitespace-pre-wrap break-words">
+            <div className="rounded-xl border border-border bg-surface p-4 text-sm text-text leading-relaxed whitespace-pre-wrap break-words">
               {selectedDetail.bodyText}
             </div>
           </div>

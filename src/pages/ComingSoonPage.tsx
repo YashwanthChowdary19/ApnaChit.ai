@@ -31,7 +31,7 @@ export function ComingSoonPage({
     >
       <Card padding="lg" className="text-center">
         <div
-          className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 border border-brand-100"
+          className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-soft text-primary border border-primary-soft-border"
           aria-hidden="true"
         >
           <Clock className="h-5 w-5" />
@@ -39,11 +39,11 @@ export function ComingSoonPage({
 
         <h1
           id="coming-soon-heading"
-          className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950"
+          className="mt-2 font-display text-2xl sm:text-3xl font-bold tracking-tight text-text"
         >
           {title}
         </h1>
-        <p className="mt-3 mx-auto max-w-md text-sm sm:text-base text-slate-600 leading-relaxed">
+        <p className="mt-3 mx-auto max-w-md text-sm sm:text-base text-text-muted leading-relaxed">
           {description}
         </p>
 

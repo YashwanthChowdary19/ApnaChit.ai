@@ -54,18 +54,18 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-surface-subtle px-4 py-12">
+        <div className="min-h-screen flex items-center justify-center bg-background px-4 py-12">
           <div
             role="alert"
-            className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8 text-center shadow-card"
+            className="w-full max-w-md rounded-2xl border border-border bg-surface p-8 text-center shadow-card"
           >
-            <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-700 border border-red-100">
+            <div className="mx-auto mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-danger-soft text-danger-text border border-danger-border">
               <AlertCircle className="h-5 w-5" aria-hidden="true" />
             </div>
-            <h1 className="font-display text-xl font-bold text-slate-950">
+            <h1 className="font-display text-xl font-bold text-text">
               {i18n.t('errors:boundaryTitle')}
             </h1>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            <p className="mt-2 text-sm text-text-muted leading-relaxed">
               {this.state.errorMessage}
             </p>
             <div className="mt-6">

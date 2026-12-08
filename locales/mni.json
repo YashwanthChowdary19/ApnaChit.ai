@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit ꯁꯤꯖꯤꯟꯅꯔꯤꯕ",
     "foremanFallback": "ꯐꯣꯔꯃꯦꯟ",
     "notAvailable": "—",
-    "detailsPrefix": "ꯑꯀꯨꯞꯄ:"
+    "detailsPrefix": "ꯑꯀꯨꯞꯄ:",
+    "theme": {
+      "changeTheme": "থীম হোংদোকউ",
+      "appearanceHeading": "শক্তম",
+      "appearanceSubtitle": "ApnaChit গী মচু থীম খনবিয়ু। নহাক্কী খনবা অসি দিভাইস খুদিংদা সিঙ্ক তৌগনি।",
+      "livePreview": "লাইভ প্রিভিউ",
+      "activeLabel": "অ্যাক্টিভ: {{name}}",
+      "modernBlue": {
+        "name": "মোদর্ন ব্লু",
+        "tagline": "থাজবা অমসুং প্রোফেসনেলিজম"
+      },
+      "darkGold": {
+        "name": "দার্ক গোল্দ",
+        "tagline": "ফজবা অমসুং প্রিমিয়ম"
+      },
+      "minimalWhite": {
+        "name": "এমেরেল্দ বেঙ্কিং",
+        "tagline": "শেল, ময়েক শেংবা অমসুং অশেংবা"
+      },
+      "auto": {
+        "name": "ওতো (দিভাইস মতুং ইন্না)",
+        "tagline": "লাইতকী মোদর্ন ব্লু, দার্ককী দার্ক গোল্দ"
+      }
+    },
+    "greeting": {
+      "sectionAria": "একাউন্ত খুরুমজবা",
+      "hello": "খুরুমজরি, {{name}}",
+      "welcomeLine": "মীৎকুপ অমদা নহাক্কী চিত ফন্দগী শম্লপ্পা ৱারোল মসিদা লৈরে।",
+      "notificationsAria": "পাউদমশিং",
+      "notificationsHeading": "পাউদমশিং",
+      "noNotifications": "অনৌবা পাউদম অমত্তা লৈতে।"
+    },
+    "heroCard": {
+      "sectionAria": "চিত তুংশিনবগী শম্লপ্পা",
+      "title": "চিত তুংশিনবগী শম্লপ্পা",
+      "groupsJoined": "য়াওরবা গ্রুপশিং",
+      "nextDue": "মথংগী পিগদবা"
+    },
+    "quickActions": {
+      "sectionAria": "থুনা তৌগদবা থবকশিং",
+      "chatAssistant": "মতেং পাংবগা ৱারি শানবা",
+      "myGroups": "ঐগী গ্রুপশিং",
+      "payInstallments": "কিস্তি থিবা",
+      "more": "হেন্না"
+    },
+    "activity": {
+      "heading": "হন্দক্কী থবকশিং",
+      "seeAll": "পুম্নমক য়েংউ",
+      "emptyTitle": "হৌজিকফাওবা থবক অমত্তা লৈত্রি",
+      "emptyDesc": "ইশিনখ্রবা মতুংদা নহাক্কী কিস্তি অমসুং চিত পেআউতশিং মসিদা উগনি।",
+      "payoutMonth": "থা {{month}} পেআউত",
+      "installmentMonth": "থা {{month}} কিস্তি"
+    },
+    "mobileNav": {
+      "home": "হোম",
+      "groups": "গ্রুপশিং",
+      "assistant": "মতেং পাংবা",
+      "profile": "প্রোফাইল"
+    }
   },
   "home": {
     "eyebrow": "ꯔꯣꯇꯦꯇꯤꯡ ꯁꯦꯚꯤꯡꯁ ꯒ꯭ꯔꯨꯞꯁꯤꯡꯒꯤ ꯃꯌꯦꯛ ꯁꯦꯡꯕ",

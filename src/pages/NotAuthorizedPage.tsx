@@ -23,15 +23,15 @@ export function NotAuthorizedPage({ requiredLabel }: NotAuthorizedPageProps) {
     <div className="min-h-screen flex items-center justify-center bg-surface-subtle px-4 py-12">
       <Card padding="lg" className="w-full max-w-md text-center">
         <div
-          className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-700 border border-red-200"
+          className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-danger-soft text-danger-text border border-danger-border"
           aria-hidden="true"
         >
           <ShieldAlert className="h-6 w-6" />
         </div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-950">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-text">
           {t('notAuthorized.title')}
         </h1>
-        <p className="mt-2.5 text-sm text-slate-600 leading-relaxed">
+        <p className="mt-2.5 text-sm text-text-muted leading-relaxed">
           {requiredLabel
             ? t('notAuthorized.descriptionWithLabel', { label: requiredLabel })
             : t('notAuthorized.descriptionGeneric')}

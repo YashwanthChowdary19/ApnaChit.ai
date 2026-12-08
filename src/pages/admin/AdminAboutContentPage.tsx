@@ -100,13 +100,13 @@ function AssetImageUploader({
 
   return (
     <div>
-      <span className="block text-sm font-medium text-slate-800 mb-1.5">
+      <span className="block text-sm font-medium text-text mb-1.5">
         {label}
       </span>
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-muted overflow-hidden">
           {previewLoading ? (
-            <Loader2 className="h-4 w-4 animate-spin text-slate-400" aria-hidden="true" />
+            <Loader2 className="h-4 w-4 animate-spin text-text-muted" aria-hidden="true" />
           ) : previewUrl ? (
             <img
               src={previewUrl}
@@ -115,7 +115,7 @@ function AssetImageUploader({
               className="h-full w-full object-cover"
             />
           ) : (
-            <ImageIcon className="h-5 w-5 text-slate-400" aria-hidden="true" />
+            <ImageIcon className="h-5 w-5 text-text-muted" aria-hidden="true" />
           )}
         </div>
 
@@ -152,13 +152,13 @@ function AssetImageUploader({
                 size="sm"
                 disabled={isUploading}
                 onClick={() => onChange('')}
-                className="text-red-700 hover:bg-red-50 hover:text-red-800"
+                className="text-danger-text hover:bg-danger-soft hover:text-danger-text"
               >
                 {t('dashboard:admin.aboutContent.actions.removeImage')}
               </Button>
             )}
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-text-muted">
             {t('dashboard:admin.aboutContent.imageHint')}
           </p>
         </div>
@@ -307,13 +307,13 @@ export function AdminAboutContentPage() {
       {/* Header & Top Action Bar */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="text-start">
-          <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-950">
+          <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-text">
             {t('dashboard:admin.aboutContent.heading')}
           </h2>
-          <p className="mt-1 text-sm text-slate-600 max-w-2xl">
+          <p className="mt-1 text-sm text-text-muted max-w-2xl">
             {t('dashboard:admin.aboutContent.subtitle')}
           </p>
-          <p className="mt-1.5 text-xs text-slate-500">
+          <p className="mt-1.5 text-xs text-text-muted">
             {updatedAt
               ? t('dashboard:admin.aboutContent.lastUpdated', {
                   date: formatDateTime(updatedAt),
@@ -347,21 +347,21 @@ export function AdminAboutContentPage() {
       {/* Explicit Non-Auto-Translation Notice */}
       <div
         role="note"
-        className="flex items-start gap-3 rounded-xl border border-brand-200 bg-brand-50/70 px-4 py-3 text-sm text-brand-900 text-start"
+        className="flex items-start gap-3 rounded-xl border border-primary-soft-border bg-primary-soft px-4 py-3 text-sm text-primary text-start"
       >
-        <Info className="h-4 w-4 mt-0.5 shrink-0 text-brand-700" aria-hidden="true" />
+        <Info className="h-4 w-4 mt-0.5 shrink-0 text-primary" aria-hidden="true" />
         <p>{t('dashboard:admin.aboutContent.translationNotice')}</p>
       </div>
 
       {validationErrors.length > 0 && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50/80 p-4 text-sm text-red-900 text-start"
+          className="rounded-xl border border-danger-border bg-danger-soft p-4 text-sm text-danger-text text-start"
         >
           <p className="font-semibold">
             {t('dashboard:admin.aboutContent.validationErrorTitle')}
           </p>
-          <ul className="mt-1.5 list-disc ps-5 space-y-1 text-xs text-red-800">
+          <ul className="mt-1.5 list-disc ps-5 space-y-1 text-xs text-danger-text">
             {validationErrors.map((err, idx) => (
               <li key={idx}>{err}</li>
             ))}
@@ -371,7 +371,7 @@ export function AdminAboutContentPage() {
 
       {/* 1. Our Story */}
       <Card padding="lg" className="space-y-4">
-        <h3 className="font-display text-lg font-semibold text-slate-900 text-start">
+        <h3 className="font-display text-lg font-semibold text-text text-start">
           {t('dashboard:admin.aboutContent.sections.story')}
         </h3>
         <FormField
@@ -389,7 +389,7 @@ export function AdminAboutContentPage() {
             onChange={(e) => setForm((prev) => ({ ...prev, story: e.target.value }))}
             className={TEXTAREA_CLASS}
           />
-          <div className="mt-1 text-end text-xs text-slate-400 font-mono tabular-nums">
+          <div className="mt-1 text-end text-xs text-text-muted font-mono tabular-nums">
             {form.story.length} / {ABOUT_CONTENT_LIMITS.storyMax}
           </div>
         </FormField>
@@ -397,7 +397,7 @@ export function AdminAboutContentPage() {
 
       {/* 2. Mission & Vision */}
       <Card padding="lg" className="space-y-5">
-        <h3 className="font-display text-lg font-semibold text-slate-900 text-start">
+        <h3 className="font-display text-lg font-semibold text-text text-start">
           {t('dashboard:admin.aboutContent.sections.missionVision')}
         </h3>
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -436,7 +436,7 @@ export function AdminAboutContentPage() {
       {/* 3. Our Values */}
       <Card padding="lg" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-display text-lg font-semibold text-slate-900">
+          <h3 className="font-display text-lg font-semibold text-text">
             {t('dashboard:admin.aboutContent.sections.values')}
           </h3>
           <Button
@@ -460,7 +460,7 @@ export function AdminAboutContentPage() {
         </div>
 
         {form.values.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-600 text-start">
+          <p className="rounded-xl border border-dashed border-border bg-surface-muted p-4 text-sm text-text-muted text-start">
             {t('dashboard:admin.aboutContent.emptyList.values')}
           </p>
         ) : (
@@ -470,11 +470,11 @@ export function AdminAboutContentPage() {
               return (
                 <div
                   key={`value-${idx}`}
-                  className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 space-y-4"
+                  className="rounded-xl border border-border bg-surface-muted p-4 space-y-4"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-slate-600">
-                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-50 text-brand-700 border border-brand-100">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-text-muted">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary-soft text-primary border border-primary-soft-border">
                         <PreviewIcon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <span>#{idx + 1}</span>
@@ -490,7 +490,7 @@ export function AdminAboutContentPage() {
                             values: moveItem(prev.values, idx, -1),
                           }))
                         }
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -504,7 +504,7 @@ export function AdminAboutContentPage() {
                             values: moveItem(prev.values, idx, 1),
                           }))
                         }
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -517,7 +517,7 @@ export function AdminAboutContentPage() {
                             values: prev.values.filter((_, i) => i !== idx),
                           }))
                         }
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-white text-red-700 hover:bg-red-50 cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-danger-border bg-surface text-danger-text hover:bg-danger-soft cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -606,7 +606,7 @@ export function AdminAboutContentPage() {
 
       {/* 4. Trust & Compliance (Registration, Address, Certifications, Partners) */}
       <Card padding="lg" className="space-y-6">
-        <h3 className="font-display text-lg font-semibold text-slate-900 text-start">
+        <h3 className="font-display text-lg font-semibold text-text text-start">
           {t('dashboard:admin.aboutContent.sections.trust')}
         </h3>
 
@@ -651,9 +651,9 @@ export function AdminAboutContentPage() {
         </div>
 
         {/* Certifications */}
-        <div className="pt-4 border-t border-slate-200 space-y-4">
+        <div className="pt-4 border-t border-border space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h4 className="font-display text-base font-semibold text-slate-900">
+            <h4 className="font-display text-base font-semibold text-text">
               {t('dashboard:admin.aboutContent.sections.certifications')}
             </h4>
             <Button
@@ -682,7 +682,7 @@ export function AdminAboutContentPage() {
           </div>
 
           {form.trust.certifications.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-600 text-start">
+            <p className="rounded-xl border border-dashed border-border bg-surface-muted p-4 text-sm text-text-muted text-start">
               {t('dashboard:admin.aboutContent.emptyList.certifications')}
             </p>
           ) : (
@@ -690,10 +690,10 @@ export function AdminAboutContentPage() {
               {form.trust.certifications.map((cert, idx) => (
                 <div
                   key={`cert-${idx}`}
-                  className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 space-y-4"
+                  className="rounded-xl border border-border bg-surface-muted p-4 space-y-4"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-slate-600">#{idx + 1}</span>
+                    <span className="text-xs font-semibold text-text-muted">#{idx + 1}</span>
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
@@ -708,7 +708,7 @@ export function AdminAboutContentPage() {
                             },
                           }))
                         }
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -725,7 +725,7 @@ export function AdminAboutContentPage() {
                             },
                           }))
                         }
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -743,7 +743,7 @@ export function AdminAboutContentPage() {
                             },
                           }))
                         }
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-white text-red-700 hover:bg-red-50 cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-danger-border bg-surface text-danger-text hover:bg-danger-soft cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -827,9 +827,9 @@ export function AdminAboutContentPage() {
         </div>
 
         {/* Partners */}
-        <div className="pt-4 border-t border-slate-200 space-y-4">
+        <div className="pt-4 border-t border-border space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h4 className="font-display text-base font-semibold text-slate-900">
+            <h4 className="font-display text-base font-semibold text-text">
               {t('dashboard:admin.aboutContent.sections.partners')}
             </h4>
             <Button
@@ -856,7 +856,7 @@ export function AdminAboutContentPage() {
           </div>
 
           {form.trust.partners.length === 0 ? (
-            <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-600 text-start">
+            <p className="rounded-xl border border-dashed border-border bg-surface-muted p-4 text-sm text-text-muted text-start">
               {t('dashboard:admin.aboutContent.emptyList.partners')}
             </p>
           ) : (
@@ -864,10 +864,10 @@ export function AdminAboutContentPage() {
               {form.trust.partners.map((partner, idx) => (
                 <div
                   key={`partner-${idx}`}
-                  className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 space-y-4"
+                  className="rounded-xl border border-border bg-surface-muted p-4 space-y-4"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold text-slate-600">#{idx + 1}</span>
+                    <span className="text-xs font-semibold text-text-muted">#{idx + 1}</span>
                     <div className="flex items-center gap-1">
                       <button
                         type="button"
@@ -882,7 +882,7 @@ export function AdminAboutContentPage() {
                             },
                           }))
                         }
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -899,7 +899,7 @@ export function AdminAboutContentPage() {
                             },
                           }))
                         }
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                       >
                         <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -915,7 +915,7 @@ export function AdminAboutContentPage() {
                             },
                           }))
                         }
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-white text-red-700 hover:bg-red-50 cursor-pointer"
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-danger-border bg-surface text-danger-text hover:bg-danger-soft cursor-pointer"
                       >
                         <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       </button>
@@ -1003,7 +1003,7 @@ export function AdminAboutContentPage() {
       {/* 5. Meet the Team */}
       <Card padding="lg" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-display text-lg font-semibold text-slate-900">
+          <h3 className="font-display text-lg font-semibold text-text">
             {t('dashboard:admin.aboutContent.sections.team')}
           </h3>
           <Button
@@ -1027,7 +1027,7 @@ export function AdminAboutContentPage() {
         </div>
 
         {form.team.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-600 text-start">
+          <p className="rounded-xl border border-dashed border-border bg-surface-muted p-4 text-sm text-text-muted text-start">
             {t('dashboard:admin.aboutContent.emptyList.team')}
           </p>
         ) : (
@@ -1035,10 +1035,10 @@ export function AdminAboutContentPage() {
             {form.team.map((member, idx) => (
               <div
                 key={`team-${idx}`}
-                className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 space-y-4"
+                className="rounded-xl border border-border bg-surface-muted p-4 space-y-4"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-slate-600">#{idx + 1}</span>
+                  <span className="text-xs font-semibold text-text-muted">#{idx + 1}</span>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
@@ -1050,7 +1050,7 @@ export function AdminAboutContentPage() {
                           team: moveItem(prev.team, idx, -1),
                         }))
                       }
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                     >
                       <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -1064,7 +1064,7 @@ export function AdminAboutContentPage() {
                           team: moveItem(prev.team, idx, 1),
                         }))
                       }
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                     >
                       <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -1077,7 +1077,7 @@ export function AdminAboutContentPage() {
                           team: prev.team.filter((_, i) => i !== idx),
                         }))
                       }
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-white text-red-700 hover:bg-red-50 cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-danger-border bg-surface text-danger-text hover:bg-danger-soft cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -1195,7 +1195,7 @@ export function AdminAboutContentPage() {
       {/* 6. FAQs */}
       <Card padding="lg" className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="font-display text-lg font-semibold text-slate-900">
+          <h3 className="font-display text-lg font-semibold text-text">
             {t('dashboard:admin.aboutContent.sections.faqs')}
           </h3>
           <Button
@@ -1216,7 +1216,7 @@ export function AdminAboutContentPage() {
         </div>
 
         {form.faqs.length === 0 ? (
-          <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-4 text-sm text-slate-600 text-start">
+          <p className="rounded-xl border border-dashed border-border bg-surface-muted p-4 text-sm text-text-muted text-start">
             {t('dashboard:admin.aboutContent.emptyList.faqs')}
           </p>
         ) : (
@@ -1224,10 +1224,10 @@ export function AdminAboutContentPage() {
             {form.faqs.map((faq, idx) => (
               <div
                 key={`faq-${idx}`}
-                className="rounded-xl border border-slate-200 bg-slate-50/40 p-4 space-y-4"
+                className="rounded-xl border border-border bg-surface-muted p-4 space-y-4"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-slate-600">#{idx + 1}</span>
+                  <span className="text-xs font-semibold text-text-muted">#{idx + 1}</span>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
@@ -1239,7 +1239,7 @@ export function AdminAboutContentPage() {
                           faqs: moveItem(prev.faqs, idx, -1),
                         }))
                       }
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                     >
                       <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -1253,7 +1253,7 @@ export function AdminAboutContentPage() {
                           faqs: moveItem(prev.faqs, idx, 1),
                         }))
                       }
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface text-text-muted hover:bg-surface-muted disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
                     >
                       <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
@@ -1266,7 +1266,7 @@ export function AdminAboutContentPage() {
                           faqs: prev.faqs.filter((_, i) => i !== idx),
                         }))
                       }
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 bg-white text-red-700 hover:bg-red-50 cursor-pointer"
+                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-danger-border bg-surface text-danger-text hover:bg-danger-soft cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>

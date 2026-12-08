@@ -15,6 +15,57 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1D4ED8" />
+    <script>
+      (function () {
+        try {
+          var key = 'apnachit-theme';
+          var raw = localStorage.getItem(key) || 'auto';
+          var legacy = {
+            'trust-blue': 'modern-blue',
+            midnight: 'dark-gold',
+            emerald: 'minimal-white',
+          };
+          var pref = legacy[raw] || raw;
+          if (
+            pref !== 'modern-blue' &&
+            pref !== 'dark-gold' &&
+            pref !== 'minimal-white' &&
+            pref !== 'auto'
+          ) {
+            pref = 'auto';
+          }
+          if (legacy[raw]) {
+            localStorage.setItem(key, pref);
+          }
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved =
+            pref === 'auto' ? (prefersDark ? 'dark-gold' : 'modern-blue') : pref;
+          var root = document.documentElement;
+          root.setAttribute('data-theme', resolved);
+          root.style.colorScheme = resolved === 'dark-gold' ? 'dark' : 'light';
+          if (resolved === 'dark-gold') {
+            root.classList.add('dark');
+          } else {
+            root.classList.remove('dark');
+          }
+          var metaColors = {
+            'modern-blue': '#1D4ED8',
+            'dark-gold': '#0A0A0B',
+            'minimal-white': '#047857',
+          };
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta && metaColors[resolved]) {
+            meta.setAttribute('content', metaColors[resolved]);
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'modern-blue');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -22,7 +73,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-surface-canvas text-slate-900 antialiased selection:bg-brand-100 selection:text-brand-900">
+  <body class="bg-background text-text antialiased selection:bg-primary-soft selection:text-primary">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

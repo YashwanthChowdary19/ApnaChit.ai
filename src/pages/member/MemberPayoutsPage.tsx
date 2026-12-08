@@ -23,7 +23,7 @@ export function MemberPayoutsPage() {
       render: (row) => (
         <Link
           to={`/member/groups/${row.groupId}`}
-          className="font-medium text-slate-950 hover:text-brand-700 transition-colors"
+          className="font-medium text-text hover:text-primary transition-colors"
         >
           {row.groupName}
         </Link>
@@ -34,7 +34,7 @@ export function MemberPayoutsPage() {
       header: t('dashboard:nav.auctions'),
       sortValue: (row) => row.month,
       render: (row) => (
-        <span className="font-mono tabular-nums text-slate-700">
+        <span className="font-mono tabular-nums text-text">
           {t('common:units.monthNumber', { month: row.month })}
         </span>
       ),
@@ -45,7 +45,7 @@ export function MemberPayoutsPage() {
       align: 'right',
       sortValue: (row) => row.amount,
       render: (row) => (
-        <span className="font-mono tabular-nums font-semibold text-accent-700">
+        <span className="font-mono tabular-nums font-semibold text-success-text">
           {formatCurrency(row.amount)}
         </span>
       ),
@@ -61,7 +61,7 @@ export function MemberPayoutsPage() {
       header: t('dashboard:member.myGroups.startDate'),
       sortValue: (row) => row.paidAt ?? '',
       render: (row) => (
-        <span className="font-mono tabular-nums text-slate-600">
+        <span className="font-mono tabular-nums text-text-muted">
           {formatDate(row.paidAt)}
         </span>
       ),

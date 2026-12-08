@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit ବ୍ୟବହାରକାରୀ",
     "foremanFallback": "ଫୋରମ୍ୟାନ୍",
     "notAvailable": "—",
-    "detailsPrefix": "ବିବରଣୀ:"
+    "detailsPrefix": "ବିବରଣୀ:",
+    "theme": {
+      "changeTheme": "ଥିମ୍ ବଦଳାନ୍ତୁ",
+      "appearanceHeading": "ରୂପରେଖ",
+      "appearanceSubtitle": "ApnaChit ପାଇଁ ରଙ୍ଗ ଥିମ୍ ବାଛନ୍ତୁ। ଆପଣଙ୍କ ପସନ୍ଦ ସମସ୍ତ ଡିଭାଇସରେ ସିଙ୍କ୍ ହୁଏ।",
+      "livePreview": "ଲାଇଭ୍ ପୂର୍ବାବଲୋକନ",
+      "activeLabel": "ସକ୍ରିୟ: {{name}}",
+      "modernBlue": {
+        "name": "ମଡର୍ଣ୍ଣ ବ୍ଲୁ",
+        "tagline": "ବିଶ୍ୱାସ ଏବଂ ପେଶାଦାରିତା"
+      },
+      "darkGold": {
+        "name": "ଡାର୍କ ଗୋଲ୍ଡ",
+        "tagline": "ଆକର୍ଷଣୀୟ ଏବଂ ପ୍ରିମିୟମ୍"
+      },
+      "minimalWhite": {
+        "name": "ଏମେରାଲ୍ଡ ବ୍ୟାଙ୍କିଂ",
+        "tagline": "ଅର୍ଥ, ସ୍ପଷ୍ଟତା ଏବଂ ସ୍ୱଚ୍ଛତା"
+      },
+      "auto": {
+        "name": "ଅଟୋ (ଡିଭାଇସ୍ ଅନୁଯାୟୀ)",
+        "tagline": "ଲାଇଟ୍ ପାଇଁ ମଡର୍ଣ୍ଣ ବ୍ଲୁ, ଡାର୍କ ପାଇଁ ଡାର୍କ ଗୋଲ୍ଡ"
+      }
+    },
+    "greeting": {
+      "sectionAria": "ଆକାଉଣ୍ଟ ଅଭିବାଦନ",
+      "hello": "ନମସ୍କାର, {{name}}",
+      "welcomeLine": "ଏକ ନଜରରେ ଆପଣଙ୍କ ଚିଟ୍ ଫଣ୍ଡ ସାରାଂଶ ଏଠାରେ ଅଛି।",
+      "notificationsAria": "ସୂଚନା",
+      "notificationsHeading": "ସୂଚନା",
+      "noNotifications": "କୌଣସି ନୂଆ ସୂଚନା ନାହିଁ।"
+    },
+    "heroCard": {
+      "sectionAria": "ଚିଟ୍ ସଞ୍ଚୟ ସାରାଂଶ",
+      "title": "ଚିଟ୍ ସଞ୍ଚୟ ସାରାଂଶ",
+      "groupsJoined": "ଯୋଗଦେଇଥିବା ଗୋଷ୍ଠୀ",
+      "nextDue": "ପରବର୍ତ୍ତୀ ଦେୟ"
+    },
+    "quickActions": {
+      "sectionAria": "ଦ୍ରୁତ କାର୍ଯ୍ୟ",
+      "chatAssistant": "ସହାୟକଙ୍କ ସହ ଚାଟ୍",
+      "myGroups": "ମୋ ଗୋଷ୍ଠୀ",
+      "payInstallments": "କିସ୍ତି ପୈଠ",
+      "more": "ଅଧିକ"
+    },
+    "activity": {
+      "heading": "ସାମ୍ପ୍ରତିକ କାର୍ଯ୍ୟକଳାପ",
+      "seeAll": "ସବୁ ଦେଖନ୍ତୁ",
+      "emptyTitle": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି କାର୍ଯ୍ୟକଳାପ ନାହିଁ",
+      "emptyDesc": "ପଞ୍ଜୀକୃତ ହେବା ପରେ ଆପଣଙ୍କ କିସ୍ତି ଏବଂ ଚିଟ୍ ପେଆଉଟ୍ ଏଠାରେ ଦେଖାଯିବ।",
+      "payoutMonth": "ମାସ {{month}} ପେଆଉଟ୍",
+      "installmentMonth": "ମାସ {{month}} କିସ୍ତି"
+    },
+    "mobileNav": {
+      "home": "ହୋମ୍",
+      "groups": "ଗୋଷ୍ଠୀ",
+      "assistant": "ସହାୟକ",
+      "profile": "ପ୍ରୋଫାଇଲ୍"
+    }
   },
   "home": {
     "eyebrow": "ରୋଟେଟିଂ ସେଭିଂସ୍ ଗ୍ରୁପ୍ ପାଇଁ ସ୍ପଷ୍ଟତା",

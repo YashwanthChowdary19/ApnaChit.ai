@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit प्रयोगकर्ता",
     "foremanFallback": "फोरम्यान",
     "notAvailable": "—",
-    "detailsPrefix": "विवरण:"
+    "detailsPrefix": "विवरण:",
+    "theme": {
+      "changeTheme": "थिम परिवर्तन गर्नुहोस्",
+      "appearanceHeading": "स्वरूप",
+      "appearanceSubtitle": "ApnaChit को लागि रङ थिम छान्नुहोस्। तपाईंको छनोट सबै उपकरणमा सिंक हुन्छ।",
+      "livePreview": "लाइभ पूर्वावलोकन",
+      "activeLabel": "सक्रिय: {{name}}",
+      "modernBlue": {
+        "name": "मोडर्न ब्लु",
+        "tagline": "विश्वास र व्यावसायिकता"
+      },
+      "darkGold": {
+        "name": "डार्क गोल्ड",
+        "tagline": "आकर्षक र प्रिमियम"
+      },
+      "minimalWhite": {
+        "name": "एमराल्ड बैंकिङ",
+        "tagline": "पैसा, स्पष्टता र पारदर्शिता"
+      },
+      "auto": {
+        "name": "स्वचालित (उपकरण अनुसार)",
+        "tagline": "लाइटका लागि मोडर्न ब्लु, डार्कका लागि डार्क गोल्ड"
+      }
+    },
+    "greeting": {
+      "sectionAria": "खाता अभिवादन",
+      "hello": "नमस्ते, {{name}}",
+      "welcomeLine": "एकै नजरमा तपाईंको चिट फन्ड विवरण यहाँ छ।",
+      "notificationsAria": "सूचनाहरू",
+      "notificationsHeading": "सूचनाहरू",
+      "noNotifications": "सबै सूचनाहरू हेरिसकिएका छन्।"
+    },
+    "heroCard": {
+      "sectionAria": "चिट बचत सारांश",
+      "title": "चिट बचत सारांश",
+      "groupsJoined": "आबद्ध समूहहरू",
+      "nextDue": "अर्को देय"
+    },
+    "quickActions": {
+      "sectionAria": "छिटो कार्यहरू",
+      "chatAssistant": "सहायकसँग च्याट",
+      "myGroups": "मेरा समूहहरू",
+      "payInstallments": "किस्ता तिर्नुहोस्",
+      "more": "थप"
+    },
+    "activity": {
+      "heading": "हालैको गतिविधि",
+      "seeAll": "सबै हेर्नुहोस्",
+      "emptyTitle": "अहिलेसम्म कुनै गतिविधि छैन",
+      "emptyDesc": "दर्ता भएपछि तपाईंका किस्ता भुक्तानी र चिट पेआउट यहाँ देखिनेछन्।",
+      "payoutMonth": "महिना {{month}} भुक्तानी",
+      "installmentMonth": "महिना {{month}} किस्ता"
+    },
+    "mobileNav": {
+      "home": "गृहपृष्ठ",
+      "groups": "समूहहरू",
+      "assistant": "सहायक",
+      "profile": "प्रोफाइल"
+    }
   },
   "home": {
     "eyebrow": "आवर्ती बचत समूहका लागि स्पष्टता",

@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit વપરાશકર્તા",
     "foremanFallback": "ફોરમેન",
     "notAvailable": "—",
-    "detailsPrefix": "વિગતો:"
+    "detailsPrefix": "વિગતો:",
+    "theme": {
+      "changeTheme": "થીમ બદલો",
+      "appearanceHeading": "દેખાવ",
+      "appearanceSubtitle": "ApnaChit માટે રંગ થીમ પસંદ કરો. તમારી પસંદગી તમામ ઉપકરણોમાં સિંક થાય છે.",
+      "livePreview": "લાઇવ પૂર્વાવલોકન",
+      "activeLabel": "સક્રિય: {{name}}",
+      "modernBlue": {
+        "name": "મોડર્ન બ્લુ",
+        "tagline": "વિશ્વાસ અને વ્યાવસાયિકતા"
+      },
+      "darkGold": {
+        "name": "ડાર્ક ગોલ્ડ",
+        "tagline": "ભવ્ય અને પ્રીમિયમ"
+      },
+      "minimalWhite": {
+        "name": "એમરાલ્ડ બેંકિંગ",
+        "tagline": "નાણાં, સ્પષ્ટતા અને પારદર્શિતા"
+      },
+      "auto": {
+        "name": "ઓટો (ઉપકરણ મુજબ)",
+        "tagline": "લાઇટ માટે મોડર્ન બ્લુ, ડાર્ક માટે ડાર્ક ગોલ્ડ"
+      }
+    },
+    "greeting": {
+      "sectionAria": "ખાતાનું અભિવાદન",
+      "hello": "નમસ્તે, {{name}}",
+      "welcomeLine": "એક નજરમાં તમારા ચિટ ફંડની ઝાંખી અહીં છે.",
+      "notificationsAria": "સૂચનાઓ",
+      "notificationsHeading": "સૂચનાઓ",
+      "noNotifications": "કોઈ નવી સૂચના નથી."
+    },
+    "heroCard": {
+      "sectionAria": "ચિટ બચત સારાંશ",
+      "title": "ચિટ બચત સારાંશ",
+      "groupsJoined": "જોડાયેલા જૂથો",
+      "nextDue": "આગામી બાકી"
+    },
+    "quickActions": {
+      "sectionAria": "ઝડપી ક્રિયાઓ",
+      "chatAssistant": "સહાયક સાથે ચેટ",
+      "myGroups": "મારા જૂથો",
+      "payInstallments": "હપ્તા ચૂકવો",
+      "more": "વધુ"
+    },
+    "activity": {
+      "heading": "તાજેતરની પ્રવૃત્તિ",
+      "seeAll": "બધું જુઓ",
+      "emptyTitle": "હજી સુધી કોઈ પ્રવૃત્તિ નથી",
+      "emptyDesc": "નોંધાયા પછી તમારા હપ્તાની ચુકવણી અને ચિટ પેઆઉટ અહીં દેખાશે.",
+      "payoutMonth": "મહિનો {{month}} પેઆઉટ",
+      "installmentMonth": "મહિનો {{month}} હપ્તો"
+    },
+    "mobileNav": {
+      "home": "હોમ",
+      "groups": "જૂથો",
+      "assistant": "સહાયક",
+      "profile": "પ્રોફાઇલ"
+    }
   },
   "home": {
     "eyebrow": "ચિટ ફંડ જૂથો માટે સ્પષ્ટતા",

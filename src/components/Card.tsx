@@ -16,7 +16,7 @@ const PADDING_CLASSES = {
 };
 
 /**
- * Single-elevation container card with hairline border and rounded-xl corners.
+ * Single-elevation container card with rounded-2xl corners and theme-aware surface/border/shadow.
  */
 export function Card({
   padding = 'md',
@@ -28,9 +28,9 @@ export function Card({
   return (
     <div
       className={[
-        'rounded-xl bg-white border border-slate-200 shadow-card',
+        'rounded-2xl bg-surface border border-border shadow-card',
         interactive
-          ? 'transition-[border-color,box-shadow,transform] duration-200 ease-out hover:border-slate-300 hover:shadow-card-hover hover:-translate-y-0.5'
+          ? 'transition-[border-color,box-shadow,transform] duration-200 ease-out hover:border-border-strong hover:shadow-card-hover hover:-translate-y-0.5'
           : '',
         PADDING_CLASSES[padding],
         className,

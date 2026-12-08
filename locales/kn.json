@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit ಬಳಕೆದಾರ",
     "foremanFallback": "ಫೋರ್‌ಮ್ಯಾನ್",
     "notAvailable": "—",
-    "detailsPrefix": "ವಿವರಗಳು:"
+    "detailsPrefix": "ವಿವರಗಳು:",
+    "theme": {
+      "changeTheme": "ಥೀಮ್ ಬದಲಾಯಿಸಿ",
+      "appearanceHeading": "ನೋಟ",
+      "appearanceSubtitle": "ApnaChit ಗಾಗಿ ಬಣ್ಣದ ಥೀಮ್ ಆಯ್ಕೆಮಾಡಿ. ನಿಮ್ಮ ಆಯ್ಕೆ ಎಲ್ಲಾ ಸಾಧನಗಳಲ್ಲಿ ಸಿಂಕ್ ಆಗುತ್ತದೆ.",
+      "livePreview": "ಲೈವ್ ಮುನ್ನೋಟ",
+      "activeLabel": "ಸಕ್ರಿಯ: {{name}}",
+      "modernBlue": {
+        "name": "ಮಾಡರ್ನ್ ಬ್ಲೂ",
+        "tagline": "ನಂಬಿಕೆ ಮತ್ತು ವೃತ್ತಿಪರತೆ"
+      },
+      "darkGold": {
+        "name": "ಡಾರ್ಕ್ ಗೋಲ್ಡ್",
+        "tagline": "ಸೊಗಸಾದ ಮತ್ತು ಪ್ರೀಮಿಯಂ"
+      },
+      "minimalWhite": {
+        "name": "ಎಮರಾಲ್ಡ್ ಬ್ಯಾಂಕಿಂಗ್",
+        "tagline": "ಹಣ, ಸ್ಪಷ್ಟತೆ ಮತ್ತು ಪಾರದರ್ಶಕತೆ"
+      },
+      "auto": {
+        "name": "ಸ್ವಯಂ (ಸಾಧನಕ್ಕೆ ಅನುಗುಣವಾಗಿ)",
+        "tagline": "ಲೈಟ್‌ಗೆ ಮಾಡರ್ನ್ ಬ್ಲೂ, ಡಾರ್ಕ್‌ಗೆ ಡಾರ್ಕ್ ಗೋಲ್ಡ್"
+      }
+    },
+    "greeting": {
+      "sectionAria": "ಖಾತೆ ಶುಭಾಶಯ",
+      "hello": "ನಮಸ್ಕಾರ, {{name}}",
+      "welcomeLine": "ನಿಮ್ಮ ಚಿಟ್ ಫಂಡ್ ವಿವರಗಳು ಒಂದೇ ನೋಟದಲ್ಲಿ ಇಲ್ಲಿವೆ.",
+      "notificationsAria": "ಅಧಿಸೂಚನೆಗಳು",
+      "notificationsHeading": "ಅಧಿಸೂಚನೆಗಳು",
+      "noNotifications": "ಯಾವುದೇ ಹೊಸ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ."
+    },
+    "heroCard": {
+      "sectionAria": "ಚಿಟ್ ಉಳಿತಾಯ ಸಾರಾಂಶ",
+      "title": "ಚಿಟ್ ಉಳಿತಾಯ ಸಾರಾಂಶ",
+      "groupsJoined": "ಸೇರಿದ ಗುಂಪುಗಳು",
+      "nextDue": "ಮುಂದಿನ ಬಾಕಿ"
+    },
+    "quickActions": {
+      "sectionAria": "ತ್ವರಿತ ಕ್ರಿಯೆಗಳು",
+      "chatAssistant": "ಸಹಾಯಕರೊಂದಿಗೆ ಚಾಟ್",
+      "myGroups": "ನನ್ನ ಗುಂಪುಗಳು",
+      "payInstallments": "ಕಂತುಗಳನ್ನು ಪಾವತಿಸಿ",
+      "more": "ಇನ್ನಷ್ಟು"
+    },
+    "activity": {
+      "heading": "ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ",
+      "seeAll": "ಎಲ್ಲಾ ನೋಡಿ",
+      "emptyTitle": "ಇನ್ನೂ ಯಾವುದೇ ಚಟುವಟಿಕೆ ಇಲ್ಲ",
+      "emptyDesc": "ದಾಖಲಾದ ನಂತರ ನಿಮ್ಮ ಕಂತು ಪಾವತಿಗಳು ಮತ್ತು ಚಿಟ್ ಪೇಔಟ್‌ಗಳು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತವೆ.",
+      "payoutMonth": "ತಿಂಗಳು {{month}} ಪೇಔಟ್",
+      "installmentMonth": "ತಿಂಗಳು {{month}} ಕಂತು"
+    },
+    "mobileNav": {
+      "home": "ಮುಖಪುಟ",
+      "groups": "ಗುಂಪುಗಳು",
+      "assistant": "ಸಹಾಯಕ",
+      "profile": "ಪ್ರೊಫೈಲ್"
+    }
   },
   "home": {
     "eyebrow": "ಚಿಟ್ ಫಂಡ್ ಗುಂಪುಗಳಿಗೆ ಸ್ಪಷ್ಟತೆ",

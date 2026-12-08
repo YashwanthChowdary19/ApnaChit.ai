@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit वापरकर्ता",
     "foremanFallback": "फोरमॅन",
     "notAvailable": "—",
-    "detailsPrefix": "तपशील:"
+    "detailsPrefix": "तपशील:",
+    "theme": {
+      "changeTheme": "थीम बदला",
+      "appearanceHeading": "दिसणे",
+      "appearanceSubtitle": "ApnaChit साठी रंग थीम निवडा. तुमची पसंती सर्व उपकरणांवर सिंक होते.",
+      "livePreview": "थेट पूर्वावलोकन",
+      "activeLabel": "सक्रिय: {{name}}",
+      "modernBlue": {
+        "name": "मॉडर्न ब्लू",
+        "tagline": "विश्वास आणि व्यावसायिकता"
+      },
+      "darkGold": {
+        "name": "डार्क गोल्ड",
+        "tagline": "आकर्षक आणि प्रीमियम"
+      },
+      "minimalWhite": {
+        "name": "एमराल्ड बँकिंग",
+        "tagline": "पैसे, स्पष्टता आणि पारदर्शकता"
+      },
+      "auto": {
+        "name": "ऑटो (उपकरणानुसार)",
+        "tagline": "लाइटसाठी मॉडर्न ब्लू, डार्कसाठी डार्क गोल्ड"
+      }
+    },
+    "greeting": {
+      "sectionAria": "खाते अभिवादन",
+      "hello": "नमस्कार, {{name}}",
+      "welcomeLine": "तुमच्या चिट फंडाचा आढावा एका दृष्टिक्षेपात येथे आहे.",
+      "notificationsAria": "सूचना",
+      "notificationsHeading": "सूचना",
+      "noNotifications": "कोणत्याही नवीन सूचना नाहीत."
+    },
+    "heroCard": {
+      "sectionAria": "चिट बचत सारांश",
+      "title": "चिट बचत सारांश",
+      "groupsJoined": "सामील गट",
+      "nextDue": "पुढील देय"
+    },
+    "quickActions": {
+      "sectionAria": "त्वरित कृती",
+      "chatAssistant": "सहाय्यकाशी चॅट करा",
+      "myGroups": "माझे गट",
+      "payInstallments": "हप्ते भरा",
+      "more": "अधिक"
+    },
+    "activity": {
+      "heading": "अलीकडील हालचाली",
+      "seeAll": "सर्व पहा",
+      "emptyTitle": "अद्याप कोणतीही हालचाल नाही",
+      "emptyDesc": "नोंद झाल्यानंतर तुमचे हप्ते आणि चिट पेआउट येथे दिसतील.",
+      "payoutMonth": "महिना {{month}} पेआउट",
+      "installmentMonth": "महिना {{month}} हप्ता"
+    },
+    "mobileNav": {
+      "home": "मुख्यपृष्ठ",
+      "groups": "गट",
+      "assistant": "सहाय्यक",
+      "profile": "प्रोफाइल"
+    }
   },
   "home": {
     "eyebrow": "चिट फंड / भिशी गटांसाठी स्पष्टता",

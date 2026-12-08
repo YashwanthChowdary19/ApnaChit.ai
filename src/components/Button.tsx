@@ -21,11 +21,11 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_STYLES: Record<ButtonVariant, string> = {
   primary:
-    'bg-brand-700 text-white border border-brand-700 hover:bg-brand-800 hover:border-brand-800 active:bg-brand-900 shadow-xs',
+    'bg-primary text-primary-contrast border border-primary hover:bg-primary-hover hover:border-primary-hover shadow-xs',
   secondary:
-    'bg-white text-slate-900 border border-slate-300 hover:bg-slate-50 hover:border-slate-400 active:bg-slate-100',
+    'bg-surface text-text border border-border hover:bg-surface-muted hover:border-border-strong',
   ghost:
-    'bg-transparent text-slate-700 border border-transparent hover:bg-slate-100 hover:text-slate-950 active:bg-slate-200/70',
+    'bg-transparent text-text-muted border border-transparent hover:bg-surface-muted hover:text-text',
 };
 
 const SIZE_STYLES: Record<ButtonSize, string> = {
@@ -44,7 +44,7 @@ export function getButtonClassName({
     'inline-flex items-center justify-center font-medium rounded-xl text-center leading-snug',
     'transition-[background-color,border-color,color,transform,box-shadow] duration-150 ease-out',
     'active:scale-[0.98] disabled:opacity-55 disabled:pointer-events-none disabled:active:scale-100',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-offset-2 focus-visible:ring-offset-white',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
     'cursor-pointer select-none',
     VARIANT_STYLES[variant],
     SIZE_STYLES[size],

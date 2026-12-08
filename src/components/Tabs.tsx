@@ -44,7 +44,7 @@ export function Tabs<T extends string = string>({
       role="tablist"
       aria-label={ariaLabel}
       className={[
-        'flex items-center gap-1 overflow-x-auto border-b border-slate-200',
+        'flex items-center gap-1 overflow-x-auto border-b border-border',
         className,
       ]
         .filter(Boolean)
@@ -66,10 +66,10 @@ export function Tabs<T extends string = string>({
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={[
               'relative inline-flex items-center gap-2 px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-colors cursor-pointer',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700 focus-visible:ring-inset rounded-t-lg',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-inset rounded-t-lg',
               isActive
-                ? 'text-brand-700 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-brand-700'
-                : 'text-slate-600 hover:text-slate-950 hover:bg-slate-50',
+                ? 'text-primary after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary'
+                : 'text-text-muted hover:text-text hover:bg-surface-muted',
             ].join(' ')}
           >
             {item.icon && (
@@ -83,8 +83,8 @@ export function Tabs<T extends string = string>({
                 className={[
                   'font-mono tabular-nums text-xs px-1.5 py-0.5 rounded-md',
                   isActive
-                    ? 'bg-brand-50 text-brand-700'
-                    : 'bg-slate-100 text-slate-600',
+                    ? 'bg-primary-soft text-primary'
+                    : 'bg-surface-muted text-text-muted',
                 ].join(' ')}
               >
                 {item.count}

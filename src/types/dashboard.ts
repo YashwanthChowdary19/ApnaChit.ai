@@ -45,6 +45,7 @@ export interface UserProfile {
   disabled: boolean;
   emailNotifications: boolean;
   preferredLanguage: string;
+  preferredTheme?: string;
   useNativeNumerals: boolean;
   createdAt: string;
   lastLoginAt: string;

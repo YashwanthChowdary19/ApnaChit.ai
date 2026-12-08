@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit ব্যবহারকারী",
     "foremanFallback": "ফোরম্যান",
     "notAvailable": "—",
-    "detailsPrefix": "বিবরণ:"
+    "detailsPrefix": "বিবরণ:",
+    "theme": {
+      "changeTheme": "থিম পরিবর্তন করুন",
+      "appearanceHeading": "চেহারা",
+      "appearanceSubtitle": "ApnaChit-এর জন্য একটি রঙের থিম বেছে নিন। আপনার পছন্দ সব ডিভাইসে সিঙ্ক হয়।",
+      "livePreview": "লাইভ প্রিভিউ",
+      "activeLabel": "সক্রিয়: {{name}}",
+      "modernBlue": {
+        "name": "মডার্ন ব্লু",
+        "tagline": "বিশ্বাস এবং পেশাদারিত্ব"
+      },
+      "darkGold": {
+        "name": "ডার্ক গোল্ড",
+        "tagline": "মার্জিত এবং প্রিমিয়াম"
+      },
+      "minimalWhite": {
+        "name": "এমেরাল্ড ব্যাংকিং",
+        "tagline": "অর্থ, স্বচ্ছতা এবং স্পষ্টতা"
+      },
+      "auto": {
+        "name": "স্বয়ংক্রিয় (ডিভাইস অনুযায়ী)",
+        "tagline": "লাইটের জন্য মডার্ন ব্লু, ডার্কের জন্য ডার্ক গোল্ড"
+      }
+    },
+    "greeting": {
+      "sectionAria": "অ্যাকাউন্ট সম্ভাষণ",
+      "hello": "নমস্কার, {{name}}",
+      "welcomeLine": "এক নজরে আপনার চিট ফান্ডের সারসংক্ষেপ।",
+      "notificationsAria": "বিজ্ঞপ্তি",
+      "notificationsHeading": "বিজ্ঞপ্তি",
+      "noNotifications": "কোনো নতুন বিজ্ঞপ্তি নেই।"
+    },
+    "heroCard": {
+      "sectionAria": "চিট সঞ্চয় সারসংক্ষেপ",
+      "title": "চিট সঞ্চয় সারসংক্ষেপ",
+      "groupsJoined": "যুক্ত গ্রুপ",
+      "nextDue": "পরবর্তী বকেয়া"
+    },
+    "quickActions": {
+      "sectionAria": "দ্রুত কাজ",
+      "chatAssistant": "সহায়কের সাথে চ্যাট",
+      "myGroups": "আমার গ্রুপ",
+      "payInstallments": "কিস্তি পরিশোধ",
+      "more": "আরও"
+    },
+    "activity": {
+      "heading": "সাম্প্রতিক কার্যকলাপ",
+      "seeAll": "সব দেখুন",
+      "emptyTitle": "এখনও কোনো কার্যকলাপ নেই",
+      "emptyDesc": "নথিভুক্ত হওয়ার পর আপনার কিস্তি ও চিট পেআউট এখানে দেখা যাবে।",
+      "payoutMonth": "মাস {{month}} পেআউট",
+      "installmentMonth": "মাস {{month}} কিস্তি"
+    },
+    "mobileNav": {
+      "home": "হোম",
+      "groups": "গ্রুপ",
+      "assistant": "সহায়ক",
+      "profile": "প্রোফাইল"
+    }
   },
   "home": {
     "eyebrow": "চিট ফান্ড গ্রুপের জন্য স্বচ্ছতা",

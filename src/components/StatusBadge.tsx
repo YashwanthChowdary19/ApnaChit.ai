@@ -44,130 +44,137 @@ interface StatusStyle {
   icon: typeof CheckCircle2;
 }
 
+const PRIMARY_BADGE = 'bg-primary-soft text-primary border-primary-soft-border';
+const SUCCESS_BADGE = 'bg-success-soft text-success-text border-success-border';
+const WARNING_BADGE = 'bg-warning-soft text-warning-text border-warning-border';
+const DANGER_BADGE = 'bg-danger-soft text-danger-text border-danger-border';
+const INFO_BADGE = 'bg-info-soft text-info-text border-info-border';
+const NEUTRAL_BADGE = 'bg-surface-muted text-text-muted border-border';
+
 const STATUS_STYLES: Record<StatusValue, StatusStyle> = {
   admin: {
     i18nKey: 'status.admin',
-    classes: 'bg-brand-50 text-brand-800 border-brand-200',
+    classes: PRIMARY_BADGE,
     icon: Shield,
   },
   organizer: {
     i18nKey: 'status.organizer',
-    classes: 'bg-accent-50 text-accent-800 border-accent-200',
+    classes: SUCCESS_BADGE,
     icon: UserCheck,
   },
   member: {
     i18nKey: 'status.member',
-    classes: 'bg-slate-100 text-slate-700 border-slate-200',
+    classes: NEUTRAL_BADGE,
     icon: Users,
   },
   draft: {
     i18nKey: 'status.draft',
-    classes: 'bg-slate-100 text-slate-700 border-slate-200',
+    classes: NEUTRAL_BADGE,
     icon: Clock,
   },
   open: {
     i18nKey: 'status.open',
-    classes: 'bg-brand-50 text-brand-800 border-brand-200',
+    classes: INFO_BADGE,
     icon: CheckCircle2,
   },
   running: {
     i18nKey: 'status.running',
-    classes: 'bg-accent-50 text-accent-800 border-accent-200',
+    classes: SUCCESS_BADGE,
     icon: CheckCircle2,
   },
   completed: {
     i18nKey: 'status.completed',
-    classes: 'bg-slate-100 text-slate-700 border-slate-200',
+    classes: NEUTRAL_BADGE,
     icon: CheckCircle2,
   },
   suspended: {
     i18nKey: 'status.suspended',
-    classes: 'bg-red-50 text-red-800 border-red-200',
+    classes: DANGER_BADGE,
     icon: PauseCircle,
   },
   pending: {
     i18nKey: 'status.pending',
-    classes: 'bg-amber-50 text-amber-800 border-amber-200',
+    classes: WARNING_BADGE,
     icon: Clock,
   },
   active: {
     i18nKey: 'status.active',
-    classes: 'bg-accent-50 text-accent-800 border-accent-200',
+    classes: SUCCESS_BADGE,
     icon: CheckCircle2,
   },
   approved: {
     i18nKey: 'status.approved',
-    classes: 'bg-accent-50 text-accent-800 border-accent-200',
+    classes: SUCCESS_BADGE,
     icon: CheckCircle2,
   },
   rejected: {
     i18nKey: 'status.rejected',
-    classes: 'bg-red-50 text-red-800 border-red-200',
+    classes: DANGER_BADGE,
     icon: XCircle,
   },
   removed: {
     i18nKey: 'status.removed',
-    classes: 'bg-slate-100 text-slate-600 border-slate-200',
+    classes: NEUTRAL_BADGE,
     icon: Slash,
   },
   paid: {
     i18nKey: 'status.paid',
-    classes: 'bg-accent-50 text-accent-800 border-accent-200',
+    classes: SUCCESS_BADGE,
     icon: CheckCircle2,
   },
   partial: {
     i18nKey: 'status.partial',
-    classes: 'bg-amber-50 text-amber-800 border-amber-200',
+    classes: WARNING_BADGE,
     icon: Clock,
   },
   overdue: {
     i18nKey: 'status.overdue',
-    classes: 'bg-red-50 text-red-800 border-red-200',
+    classes: DANGER_BADGE,
     icon: AlertCircle,
   },
   processing: {
     i18nKey: 'status.processing',
-    classes: 'bg-brand-50 text-brand-800 border-brand-200',
+    classes: INFO_BADGE,
     icon: Clock,
   },
   new: {
     i18nKey: 'status.new',
-    classes: 'bg-brand-50 text-brand-800 border-brand-200',
+    classes: INFO_BADGE,
     icon: AlertCircle,
   },
   'in-progress': {
     i18nKey: 'status.inProgress',
-    classes: 'bg-amber-50 text-amber-800 border-amber-200',
+    classes: WARNING_BADGE,
     icon: Clock,
   },
   resolved: {
     i18nKey: 'status.resolved',
-    classes: 'bg-accent-50 text-accent-800 border-accent-200',
+    classes: SUCCESS_BADGE,
     icon: CheckCircle2,
   },
   not_submitted: {
     i18nKey: 'status.notSubmitted',
-    classes: 'bg-slate-100 text-slate-700 border-slate-200',
+    classes: NEUTRAL_BADGE,
     icon: AlertCircle,
   },
   needs_more_info: {
     i18nKey: 'status.needsMoreInfo',
-    classes: 'bg-amber-50 text-amber-800 border-amber-200',
+    classes: WARNING_BADGE,
     icon: AlertCircle,
   },
   disabled: {
     i18nKey: 'status.disabled',
-    classes: 'bg-red-50 text-red-800 border-red-200',
+    classes: DANGER_BADGE,
     icon: Slash,
   },
   sent: {
     i18nKey: 'status.sent',
-    classes: 'bg-accent-50 text-accent-800 border-accent-200',
+    classes: SUCCESS_BADGE,
     icon: CheckCircle2,
   },
   failed: {
     i18nKey: 'status.failed',
-    classes: 'bg-red-50 text-red-800 border-red-200',
+    classes: DANGER_BADGE,
     icon: XCircle,
   },
 };
@@ -180,7 +187,7 @@ export interface StatusBadgeProps {
 
 /**
  * Semantic status indicator pairing an icon and translated text label
- * while keeping underlying Firestore status values in English.
+ * with WCAG AA contrast across Modern Blue, Dark Gold, and Minimal White themes.
  */
 export function StatusBadge({ status, label, className = '' }: StatusBadgeProps) {
   const { t } = useTranslation('common');
@@ -194,7 +201,7 @@ export function StatusBadge({ status, label, className = '' }: StatusBadgeProps)
     <span
       className={[
         'inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-xs font-medium leading-snug',
-        config?.classes ?? 'bg-slate-100 text-slate-700 border-slate-200',
+        config?.classes ?? NEUTRAL_BADGE,
         className,
       ]
         .filter(Boolean)

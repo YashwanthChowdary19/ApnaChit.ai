@@ -135,7 +135,65 @@
     "userFallback": "ApnaChit उपयोक्ता",
     "foremanFallback": "प्रमुखः",
     "notAvailable": "—",
-    "detailsPrefix": "विवरणम्:"
+    "detailsPrefix": "विवरणम्:",
+    "theme": {
+      "changeTheme": "वर्णशैलीं परिवर्तयतु",
+      "appearanceHeading": "रूपविन्यासः",
+      "appearanceSubtitle": "ApnaChit कृते वर्णशैलीं चिनोतु। भवतः रुचिः सर्वेषु यन्त्रेषु समन्वितं भवति।",
+      "livePreview": "प्रत्यक्षपूर्वावलोकनम्",
+      "activeLabel": "सक्रियम्: {{name}}",
+      "modernBlue": {
+        "name": "आधुनिकनीलम्",
+        "tagline": "विश्वासः व्यावसायिकता च"
+      },
+      "darkGold": {
+        "name": "कृष्णसुवर्णम्",
+        "tagline": "रम्यं श्रेष्ठं च"
+      },
+      "minimalWhite": {
+        "name": "मरकत-अधिकोषः",
+        "tagline": "धनं स्पष्टता पारदर्शिता च"
+      },
+      "auto": {
+        "name": "स्वचालितम् (यन्त्रानुसारम्)",
+        "tagline": "प्रकाशाय आधुनिकनीलम्, तमसे कृष्णसुवर्णम्"
+      }
+    },
+    "greeting": {
+      "sectionAria": "लेखाभिवादनम्",
+      "hello": "नमस्ते, {{name}}",
+      "welcomeLine": "एकदृष्ट्या भवतः चिट्-निधि-सारांशः अत्र अस्ति।",
+      "notificationsAria": "सूचनाः",
+      "notificationsHeading": "सूचनाः",
+      "noNotifications": "नूतना सूचना नास्ति।"
+    },
+    "heroCard": {
+      "sectionAria": "चिट्-सञ्चय-सारांशः",
+      "title": "चिट्-सञ्चय-सारांशः",
+      "groupsJoined": "सम्मिलिताः समूहाः",
+      "nextDue": "अग्रिमदेयम्"
+    },
+    "quickActions": {
+      "sectionAria": "त्वरितकार्याणि",
+      "chatAssistant": "सहायकेन संवादः",
+      "myGroups": "मम समूहाः",
+      "payInstallments": "किस्तं ददातु",
+      "more": "अधिकम्"
+    },
+    "activity": {
+      "heading": "साम्प्रतिकक्रियाः",
+      "seeAll": "सर्वं पश्यतु",
+      "emptyTitle": "अद्यापि कापि क्रिया नास्ति",
+      "emptyDesc": "अभिलेखनानन्तरं भवतः किस्तानि चिट्-प्रदानानि च अत्र दृश्यन्ते।",
+      "payoutMonth": "मासः {{month}} प्रदानम्",
+      "installmentMonth": "मासः {{month}} किस्तम्"
+    },
+    "mobileNav": {
+      "home": "गृहम्",
+      "groups": "समूहाः",
+      "assistant": "सहायकः",
+      "profile": "विवरणम्"
+    }
   },
   "home": {
     "eyebrow": "आवर्ती-सञ्चय-समूहेभ्यः स्पष्टता",
