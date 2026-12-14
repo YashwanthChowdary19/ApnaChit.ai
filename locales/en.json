@@ -84,7 +84,8 @@
       "apply": "Apply",
       "create": "Create",
       "update": "Update",
-      "download": "Download"
+      "download": "Download",
+      "details": "Details"
     },
     "status": {
       "admin": "Admin",
@@ -1050,7 +1051,8 @@
           "legal": "Legal & Chit Funds Act",
           "platform_guide": "Platform Guide",
           "faq": "FAQ",
-          "other": "Other"
+          "other": "Other",
+          "app-help": "App Help"
         },
         "filters": {
           "allCategories": "All categories",
@@ -1079,7 +1081,8 @@
           "enable": "Enable",
           "disable": "Disable",
           "reindex": "Re-index",
-          "replaceFile": "Replace file"
+          "replaceFile": "Replace file",
+          "retryFileUpload": "Retry file upload"
         },
         "toasts": {
           "enabled": "Document enabled in Knowledge Base",
@@ -1088,7 +1091,10 @@
           "reindexed": "Document re-indexed",
           "reindexFailed": "Re-index failed",
           "deleted": "Document deleted",
-          "deleteFailed": "Delete failed"
+          "deleteFailed": "Delete failed",
+          "fileUploadRetried": "Original file stored",
+          "fileUploadRetryFailed": "File upload failed",
+          "indexedWithStorageWarning": "Indexed without storing original file"
         },
         "chunkViewer": {
           "title": "Chunks: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
           "savedToast": "Knowledge Base settings saved",
           "saveFailed": "Could not save settings"
-        }
+        },
+        "storageNotConfiguredBanner": "Cloud Storage is not set up for this project",
+        "originalFileNotStored": "Original file not stored"
       }
     },
     "sheets": {

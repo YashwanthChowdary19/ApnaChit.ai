@@ -84,7 +84,8 @@
       "apply": "பயன்படுத்து",
       "create": "உருவாக்கு",
       "update": "புதுப்பி",
-      "download": "பதிவிறக்கு"
+      "download": "பதிவிறக்கு",
+      "details": "விவரங்கள்"
     },
     "status": {
       "admin": "நிர்வாகி",
@@ -1050,7 +1051,8 @@
           "legal": "சட்டம் & சீட்டு நிதி சட்டம்",
           "platform_guide": "தள வழிகாட்டி",
           "faq": "FAQ",
-          "other": "மற்றவை"
+          "other": "மற்றவை",
+          "app-help": "செயலி உதவி"
         },
         "filters": {
           "allCategories": "அனைத்து வகைகள்",
@@ -1079,7 +1081,8 @@
           "enable": "இயக்கு",
           "disable": "முடக்கு",
           "reindex": "மீண்டும் அட்டவணையிடு",
-          "replaceFile": "கோப்பை மாற்று"
+          "replaceFile": "கோப்பை மாற்று",
+          "retryFileUpload": "கோப்பு பதிவேற்றத்தை மீண்டும் முயற்சிக்கவும்"
         },
         "toasts": {
           "enabled": "Document enabled in Knowledge Base",
@@ -1088,7 +1091,10 @@
           "reindexed": "Document re-indexed",
           "reindexFailed": "Re-index failed",
           "deleted": "Document deleted",
-          "deleteFailed": "Delete failed"
+          "deleteFailed": "Delete failed",
+          "fileUploadRetried": "அசல் கோப்பு சேமிக்கப்பட்டது",
+          "fileUploadRetryFailed": "கோப்பு பதிவேற்றம் தோல்வியடைந்தது",
+          "indexedWithStorageWarning": "அசல் கோப்பை சேமிக்காமல் அட்டவணைப்படுத்தப்பட்டது"
         },
         "chunkViewer": {
           "title": "Chunks: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
           "savedToast": "Knowledge Base settings saved",
           "saveFailed": "Could not save settings"
-        }
+        },
+        "storageNotConfiguredBanner": "இந்த திட்டத்திற்கு கிளவுட் சேமிப்பகம் அமைக்கப்படவில்லை",
+        "originalFileNotStored": "அசல் கோப்பு சேமிக்கப்படவில்லை"
       }
     },
     "sheets": {

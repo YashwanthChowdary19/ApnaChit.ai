@@ -411,11 +411,15 @@ async function startServer() {
       try {
         let lastError: unknown = null;
 
+        const contentItems: Content[] = texts.map((text) => ({
+          parts: [{ text }],
+        }));
+
         for (const model of EMBEDDING_MODELS) {
           try {
             const response = await ai.models.embedContent({
               model,
-              contents: texts,
+              contents: contentItems,
               config: {
                 taskType,
                 outputDimensionality: EMBEDDING_DIMENSIONS,

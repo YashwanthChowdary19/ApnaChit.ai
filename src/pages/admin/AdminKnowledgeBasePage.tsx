@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AlertCircle,
+  AlertTriangle,
   BookOpen,
   Eye,
   FilePlus2,
@@ -11,6 +12,7 @@ import {
   Replace,
   Settings2,
   Trash2,
+  UploadCloud,
 } from 'lucide-react';
 import { Button } from '../../components/Button';
 import { Card } from '../../components/Card';
@@ -27,10 +29,14 @@ import { Tabs, type TabItem } from '../../components/Tabs';
 import { useToast } from '../../components/Toast';
 import { useAuth } from '../../hooks/useAuth';
 import { useKnowledgeBase } from '../../hooks/useKnowledgeBase';
+import { isStorageConfigured } from '../../lib/firebase';
 import { formatDate, formatNumber, useFormatSettings } from '../../lib/format';
 import {
   deleteKnowledgeDocument,
+  getPendingRetryFile,
+  KbStorageUploadError,
   reindexKnowledgeDocument,
+  retryKnowledgeDocumentFileUpload,
   saveKbSettings,
   toggleKnowledgeDocumentEnabled,
   type AdminActor,
@@ -88,6 +94,8 @@ export function AdminKnowledgeBasePage() {
   const [isDeleting, setIsDeleting] = useState(false);
   const [busyDocId, setBusyDocId] = useState<string | null>(null);
   const [reindexMessage, setReindexMessage] = useState<string | null>(null);
+  const [retryUploadTarget, setRetryUploadTarget] = useState<KnowledgeDocument | null>(null);
+  const retryFileInputRef = useRef<HTMLInputElement | null>(null);
 
   // Cross-tab handoffs (Add answer from Gaps, Replace file from Documents)
   const [prefillFaqQuestion, setPrefillFaqQuestion] = useState<string | null>(null);
@@ -172,6 +180,65 @@ export function AdminKnowledgeBasePage() {
     }
   };
 
+  const runRetryFileUpload = async (docItem: KnowledgeDocument, file: File) => {
+    setBusyDocId(docItem.id);
+    setReindexMessage('Uploading original file (0%)…');
+    try {
+      await retryKnowledgeDocumentFileUpload({
+        document: docItem,
+        file,
+        actor,
+        onProgress: (percent) => {
+          setReindexMessage(`Uploading original file (${percent}%)…`);
+        },
+      });
+      showToast({
+        variant: 'success',
+        title: t('dashboard:admin.knowledgeBase.toasts.fileUploadRetried'),
+        description: docItem.title,
+      });
+    } catch (err: unknown) {
+      if (err instanceof KbStorageUploadError) {
+        showToast({
+          variant: 'warning',
+          title: t('dashboard:admin.knowledgeBase.toasts.fileUploadRetryFailed'),
+          description: err.message,
+          details: err.details,
+          durationMs: 9000,
+        });
+      } else {
+        showToast({
+          variant: 'error',
+          title: t('dashboard:admin.knowledgeBase.toasts.fileUploadRetryFailed'),
+          description: err instanceof Error ? err.message : undefined,
+        });
+      }
+    } finally {
+      setBusyDocId(null);
+      setReindexMessage(null);
+      setRetryUploadTarget(null);
+    }
+  };
+
+  const handleRetryFileUploadClick = (docItem: KnowledgeDocument) => {
+    if (!isStorageConfigured) {
+      showToast({
+        variant: 'warning',
+        title: t('dashboard:admin.knowledgeBase.storageNotConfiguredBanner'),
+      });
+      return;
+    }
+
+    const cachedFile = getPendingRetryFile(docItem.id);
+    if (cachedFile) {
+      void runRetryFileUpload(docItem, cachedFile);
+      return;
+    }
+
+    setRetryUploadTarget(docItem);
+    retryFileInputRef.current?.click();
+  };
+
   const handleConfirmDelete = async () => {
     if (!deletingDoc) return;
     setIsDeleting(true);
@@ -237,6 +304,18 @@ export function AdminKnowledgeBasePage() {
           {row.status === 'failed' && row.errorMessage && (
             <p className="mt-0.5 text-xs text-danger-text line-clamp-2">{row.errorMessage}</p>
           )}
+          {row.sourceType === 'file' &&
+            (row.storageWarning || (!row.storagePath && row.status === 'ready')) && (
+              <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-warning-text">
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{t('dashboard:admin.knowledgeBase.originalFileNotStored')}</span>
+                {row.storageErrorCode && (
+                  <span className="font-mono text-[11px] opacity-80">
+                    ({row.storageErrorCode})
+                  </span>
+                )}
+              </p>
+            )}
           {busyDocId === row.id && reindexMessage && (
             <p className="mt-0.5 text-xs text-primary">{reindexMessage}</p>
           )}
@@ -356,6 +435,19 @@ export function AdminKnowledgeBasePage() {
               />
             </button>
 
+            {row.sourceType === 'file' && !row.storagePath && row.status !== 'processing' && (
+              <button
+                type="button"
+                disabled={isBusy || !isStorageConfigured}
+                onClick={() => handleRetryFileUploadClick(row)}
+                title={t('dashboard:admin.knowledgeBase.actions.retryFileUpload')}
+                aria-label={t('dashboard:admin.knowledgeBase.actions.retryFileUpload')}
+                className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-warning-text hover:bg-warning-soft disabled:opacity-40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              >
+                <UploadCloud className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+
             {row.sourceType === 'file' && (
               <button
                 type="button"
@@ -444,6 +536,17 @@ export function AdminKnowledgeBasePage() {
           {t('dashboard:admin.knowledgeBase.tabs.addContent')}
         </Button>
       </div>
+
+      {/* Storage configuration warning banner */}
+      {!isStorageConfigured && (
+        <div
+          role="status"
+          className="flex items-center gap-2.5 rounded-xl border border-warning-border bg-warning-soft px-4 py-3 text-sm text-warning-text"
+        >
+          <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>{t('dashboard:admin.knowledgeBase.storageNotConfiguredBanner')}</span>
+        </div>
+      )}
 
       {/* Stat cards computed from kbMeta/state */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -757,6 +860,23 @@ export function AdminKnowledgeBasePage() {
             : ''
         }
         confirmLabel={t('common:actions.delete')}
+      />
+
+      {/* Hidden file input for retrying Cloud Storage upload without re-indexing */}
+      <input
+        ref={retryFileInputRef}
+        type="file"
+        accept=".pdf,.docx,.txt,.md,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,text/markdown"
+        className="sr-only"
+        onChange={(e) => {
+          const selected = e.target.files?.[0];
+          e.target.value = '';
+          if (selected && retryUploadTarget) {
+            void runRetryFileUpload(retryUploadTarget, selected);
+          } else {
+            setRetryUploadTarget(null);
+          }
+        }}
       />
     </div>
   );

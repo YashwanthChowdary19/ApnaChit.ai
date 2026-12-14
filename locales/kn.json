@@ -84,7 +84,8 @@
       "apply": "ಅನ್ವಯಿಸಿ",
       "create": "ರಚಿಸಿ",
       "update": "ನವೀಕರಿಸಿ",
-      "download": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
+      "download": "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+      "details": "ವಿವರಗಳು"
     },
     "status": {
       "admin": "ಅಡ್ಮಿನ್",
@@ -1050,7 +1051,8 @@
           "legal": "ಕಾನೂನು & ಚಿಟ್ ಫಂಡ್ ಕಾಯ್ದೆ",
           "platform_guide": "ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ಮಾರ್ಗದರ್ಶಿ",
           "faq": "FAQ",
-          "other": "ಇತರೆ"
+          "other": "ಇತರೆ",
+          "app-help": "ಆ್ಯಪ್ ಸಹಾಯ"
         },
         "filters": {
           "allCategories": "ಎಲ್ಲಾ ವರ್ಗಗಳು",
@@ -1079,7 +1081,8 @@
           "enable": "ಸಕ್ರಿಯಗೊಳಿಸಿ",
           "disable": "ನಿಷ್ಕ್ರಿಯಗೊಳಿಸಿ",
           "reindex": "ಮರು-ಇಂಡೆಕ್ಸ್ ಮಾಡಿ",
-          "replaceFile": "ಫೈಲ್ ಬದಲಾಯಿಸಿ"
+          "replaceFile": "ಫೈಲ್ ಬದಲಾಯಿಸಿ",
+          "retryFileUpload": "ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ಮರುಪ್ರಯತ್ನಿಸಿ"
         },
         "toasts": {
           "enabled": "Document enabled in Knowledge Base",
@@ -1088,7 +1091,10 @@
           "reindexed": "Document re-indexed",
           "reindexFailed": "Re-index failed",
           "deleted": "Document deleted",
-          "deleteFailed": "Delete failed"
+          "deleteFailed": "Delete failed",
+          "fileUploadRetried": "ಮೂಲ ಫೈಲ್ ಸಂಗ್ರಹಿಸಲಾಗಿದೆ",
+          "fileUploadRetryFailed": "ಫೈಲ್ ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ",
+          "indexedWithStorageWarning": "ಮೂಲ ಫೈಲ್ ಸಂಗ್ರಹಿಸದೆ ಇಂಡೆಕ್ಸ್ ಮಾಡಲಾಗಿದೆ"
         },
         "chunkViewer": {
           "title": "Chunks: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
           "savedToast": "Knowledge Base settings saved",
           "saveFailed": "Could not save settings"
-        }
+        },
+        "storageNotConfiguredBanner": "ಈ ಯೋಜನೆಗೆ ಕ್ಲೌಡ್ ಸ್ಟೋರೇಜ್ ಸೆಟ್ ಅಪ್ ಮಾಡಲಾಗಿಲ್ಲ",
+        "originalFileNotStored": "ಮೂಲ ಫೈಲ್ ಸಂಗ್ರಹಿಸಲಾಗಿಲ್ಲ"
       }
     },
     "sheets": {

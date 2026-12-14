@@ -49,6 +49,8 @@ export interface KnowledgeDocument {
   enabled: boolean;
   stage: string;
   errorMessage: string | null;
+  storageWarning: string | null;
+  storageErrorCode: string | null;
   chunkCount: number;
   charCount: number;
   version: number;

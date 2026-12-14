@@ -84,7 +84,8 @@
       "apply": "ਲਾਗੂ ਕਰੋ",
       "create": "ਬਣਾਓ",
       "update": "ਅੱਪਡੇਟ ਕਰੋ",
-      "download": "ਡਾਊਨਲੋਡ ਕਰੋ"
+      "download": "ਡਾਊਨਲੋਡ ਕਰੋ",
+      "details": "ਵੇਰਵੇ"
     },
     "status": {
       "admin": "ਐਡਮਿਨ",
@@ -1050,7 +1051,8 @@
           "legal": "ਕਾਨੂੰਨ ਅਤੇ ਚਿੱਟ ਫੰਡ ਐਕਟ",
           "platform_guide": "ਪਲੇਟਫਾਰਮ ਗਾਈਡ",
           "faq": "FAQ",
-          "other": "ਹੋਰ"
+          "other": "ਹੋਰ",
+          "app-help": "ਐਪ ਮਦਦ"
         },
         "filters": {
           "allCategories": "ਸਾਰੀਆਂ ਸ਼੍ਰੇਣੀਆਂ",
@@ -1079,7 +1081,8 @@
           "enable": "ਚਾਲੂ ਕਰੋ",
           "disable": "ਬੰਦ ਕਰੋ",
           "reindex": "ਮੁੜ-ਇੰਡੈਕਸ ਕਰੋ",
-          "replaceFile": "ਫ਼ਾਈਲ ਬਦਲੋ"
+          "replaceFile": "ਫ਼ਾਈਲ ਬਦਲੋ",
+          "retryFileUpload": "ਫ਼ਾਈਲ ਅੱਪਲੋਡ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ"
         },
         "toasts": {
           "enabled": "Document enabled in Knowledge Base",
@@ -1088,7 +1091,10 @@
           "reindexed": "Document re-indexed",
           "reindexFailed": "Re-index failed",
           "deleted": "Document deleted",
-          "deleteFailed": "Delete failed"
+          "deleteFailed": "Delete failed",
+          "fileUploadRetried": "ਅਸਲੀ ਫ਼ਾਈਲ ਸਟੋਰ ਹੋ ਗਈ",
+          "fileUploadRetryFailed": "ਫ਼ਾਈਲ ਅੱਪਲੋਡ ਅਸਫਲ ਰਿਹਾ",
+          "indexedWithStorageWarning": "ਅਸਲੀ ਫ਼ਾਈਲ ਸਟੋਰ ਕੀਤੇ ਬਿਨਾਂ ਇੰਡੈਕਸ ਕੀਤਾ ਗਿਆ"
         },
         "chunkViewer": {
           "title": "Chunks: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
           "savedToast": "Knowledge Base settings saved",
           "saveFailed": "Could not save settings"
-        }
+        },
+        "storageNotConfiguredBanner": "ਇਸ ਪ੍ਰੋਜੈਕਟ ਲਈ ਕਲਾਉਡ ਸਟੋਰੇਜ ਸੈੱਟਅੱਪ ਨਹੀਂ ਕੀਤੀ ਗਈ ਹੈ",
+        "originalFileNotStored": "ਅਸਲੀ ਫ਼ਾਈਲ ਸਟੋਰ ਨਹੀਂ ਹੋਈ"
       }
     },
     "sheets": {

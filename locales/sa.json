@@ -84,7 +84,8 @@
       "apply": "प्रयोजयतु",
       "create": "निर्मातु",
       "update": "अद्यतनीकरोतु",
-      "download": "अवतारयतु"
+      "download": "अवतारयतु",
+      "details": "विवरणम्"
     },
     "status": {
       "admin": "प्रशासकः",
@@ -1050,7 +1051,8 @@
           "legal": "कानूनी और चिट फंड अधिनियम",
           "platform_guide": "प्लेटफ़ॉर्म गाइड",
           "faq": "FAQ",
-          "other": "अन्य"
+          "other": "अन्य",
+          "app-help": "अनुप्रयोगसहायता"
         },
         "filters": {
           "allCategories": "सभी श्रेणियाँ",
@@ -1079,7 +1081,8 @@
           "enable": "सक्षम करें",
           "disable": "अक्षम करें",
           "reindex": "पुनः इंडेक्स करें",
-          "replaceFile": "फ़ाइल बदलें"
+          "replaceFile": "फ़ाइल बदलें",
+          "retryFileUpload": "सञ्चिकारोपणं पुनः प्रयतताम्"
         },
         "toasts": {
           "enabled": "दस्तावेज़ ज्ञानकोश में सक्षम किया गया",
@@ -1088,7 +1091,10 @@
           "reindexed": "दस्तावेज़ पुनः इंडेक्स किया गया",
           "reindexFailed": "पुनः इंडेक्स विफल रहा",
           "deleted": "दस्तावेज़ हटा दिया गया",
-          "deleteFailed": "हटाना विफल रहा"
+          "deleteFailed": "हटाना विफल रहा",
+          "fileUploadRetried": "मूलसञ्चिका संगृहीता",
+          "fileUploadRetryFailed": "सञ्चिकारोपणं विफलम् अभवत्",
+          "indexedWithStorageWarning": "मूलसञ्चिकां विना अनुक्रमितम्"
         },
         "chunkViewer": {
           "title": "खंड: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "खंड ओवरलैप, खंड आकार से छोटा होना चाहिए।",
           "savedToast": "ज्ञानकोश सेटिंग्स सहेजी गईं",
           "saveFailed": "सेटिंग्स सहेजी नहीं जा सकीं"
-        }
+        },
+        "storageNotConfiguredBanner": "अस्य प्रकल्पस्य कृते क्लाउड्-संग्रहणं न संस्थापितम्",
+        "originalFileNotStored": "मूलसञ्चिका न संगृहीता"
       }
     },
     "sheets": {

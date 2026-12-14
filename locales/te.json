@@ -84,7 +84,8 @@
       "apply": "వర్తింపజేయండి",
       "create": "సృష్టించండి",
       "update": "అప్‌డేట్ చేయండి",
-      "download": "డౌన్‌లోడ్ చేయండి"
+      "download": "డౌన్‌లోడ్ చేయండి",
+      "details": "వివరాలు"
     },
     "status": {
       "admin": "అడ్మిన్",
@@ -1050,7 +1051,8 @@
           "legal": "చట్టం & చిట్ ఫండ్స్ యాక్ట్",
           "platform_guide": "ప్లాట్‌ఫారమ్ గైడ్",
           "faq": "FAQ",
-          "other": "ఇతర"
+          "other": "ఇతర",
+          "app-help": "యాప్ సహాయం"
         },
         "filters": {
           "allCategories": "అన్ని వర్గాలు",
@@ -1079,7 +1081,8 @@
           "enable": "ప్రారంభించు",
           "disable": "నిలిపివేయి",
           "reindex": "మళ్లీ ఇండెక్స్ చేయి",
-          "replaceFile": "ఫైల్ మార్చు"
+          "replaceFile": "ఫైల్ మార్చు",
+          "retryFileUpload": "ఫైల్ అప్‌లోడ్ మళ్లీ ప్రయత్నించండి"
         },
         "toasts": {
           "enabled": "Document enabled in Knowledge Base",
@@ -1088,7 +1091,10 @@
           "reindexed": "Document re-indexed",
           "reindexFailed": "Re-index failed",
           "deleted": "Document deleted",
-          "deleteFailed": "Delete failed"
+          "deleteFailed": "Delete failed",
+          "fileUploadRetried": "అసలు ఫైల్ నిల్వ చేయబడింది",
+          "fileUploadRetryFailed": "ఫైల్ అప్‌లోడ్ విఫలమైంది",
+          "indexedWithStorageWarning": "అసలు ఫైల్ నిల్వ చేయకుండానే ఇండెక్స్ చేయబడింది"
         },
         "chunkViewer": {
           "title": "Chunks: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
           "savedToast": "Knowledge Base settings saved",
           "saveFailed": "Could not save settings"
-        }
+        },
+        "storageNotConfiguredBanner": "ఈ ప్రాజెక్ట్ కోసం క్లౌడ్ స్టోరేజ్ సెటప్ చేయబడలేదు",
+        "originalFileNotStored": "అసలు ఫైల్ నిల్వ చేయబడలేదు"
       }
     },
     "sheets": {

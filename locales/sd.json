@@ -84,7 +84,8 @@
       "apply": "لاڳو ڪريو",
       "create": "ٺاهيو",
       "update": "اپڊيٽ ڪريو",
-      "download": "ڊائون لوڊ ڪريو"
+      "download": "ڊائون لوڊ ڪريو",
+      "details": "تفصيل"
     },
     "status": {
       "admin": "ايڊمن",
@@ -1050,7 +1051,8 @@
           "legal": "قانون ۽ چٽ فنڊ ايڪٽ",
           "platform_guide": "پليٽ فارم گائيڊ",
           "faq": "FAQ",
-          "other": "ٻيا"
+          "other": "ٻيا",
+          "app-help": "ايپ مدد"
         },
         "filters": {
           "allCategories": "تمام زمرے",
@@ -1079,7 +1081,8 @@
           "enable": "فعال کریں",
           "disable": "غیر فعال کریں",
           "reindex": "دوبارہ انڈیکس کریں",
-          "replaceFile": "فائل تبدیل کریں"
+          "replaceFile": "فائل تبدیل کریں",
+          "retryFileUpload": "فائل اپلوڊ ٻيهر ڪوشش ڪريو"
         },
         "toasts": {
           "enabled": "Document enabled in Knowledge Base",
@@ -1088,7 +1091,10 @@
           "reindexed": "Document re-indexed",
           "reindexFailed": "Re-index failed",
           "deleted": "Document deleted",
-          "deleteFailed": "Delete failed"
+          "deleteFailed": "Delete failed",
+          "fileUploadRetried": "اصل فائل محفوظ ٿي وئي",
+          "fileUploadRetryFailed": "فائل اپلوڊ ناڪام ٿيو",
+          "indexedWithStorageWarning": "اصل فائل محفوظ ڪرڻ کان سواءِ انڊيڪس ٿي ويو"
         },
         "chunkViewer": {
           "title": "Chunks: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
           "savedToast": "Knowledge Base settings saved",
           "saveFailed": "Could not save settings"
-        }
+        },
+        "storageNotConfiguredBanner": "هن پروجيڪٽ لاءِ ڪلائوڊ اسٽوريج سيٽ اپ ٿيل ناهي",
+        "originalFileNotStored": "اصل فائل محفوظ نه ٿي"
       }
     },
     "sheets": {

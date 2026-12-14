@@ -7,13 +7,14 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { AlertCircle, CheckCircle2, Info, X } from 'lucide-react';
+import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from 'lucide-react';
 
-export type ToastVariant = 'success' | 'error' | 'info';
+export type ToastVariant = 'success' | 'error' | 'info' | 'warning';
 
 export interface ToastInput {
   title: string;
   description?: string;
+  details?: string;
   variant?: ToastVariant;
   durationMs?: number;
 }
@@ -21,6 +22,7 @@ export interface ToastInput {
 interface ToastItem extends Required<Pick<ToastInput, 'title' | 'variant'>> {
   id: string;
   description?: string;
+  details?: string;
   durationMs: number;
 }
 
@@ -54,6 +56,11 @@ const VARIANT_CONFIG: Record<
     icon: Info,
     container: 'border-info-border bg-surface-raised text-text',
     iconColor: 'text-info-text',
+  },
+  warning: {
+    icon: AlertTriangle,
+    container: 'border-warning-border bg-surface-raised text-text',
+    iconColor: 'text-warning-text',
   },
 };
 
@@ -205,19 +212,20 @@ function ToastCard({
     () => parseToastDescription(toast.description, toast.variant),
     [toast.description, toast.variant]
   );
+  const resolvedDetails = toast.details ?? parsed.details;
 
   useEffect(() => {
     if (toast.durationMs <= 0 || detailsOpen) {
       return;
     }
-    const effectiveDuration = parsed.details
+    const effectiveDuration = resolvedDetails
       ? Math.max(toast.durationMs, 8000)
       : toast.durationMs;
     const timer = window.setTimeout(() => {
       onDismiss(toast.id);
     }, effectiveDuration);
     return () => window.clearTimeout(timer);
-  }, [toast.id, toast.durationMs, parsed.details, detailsOpen, onDismiss]);
+  }, [toast.id, toast.durationMs, resolvedDetails, detailsOpen, onDismiss]);
 
   return (
     <div
@@ -238,7 +246,7 @@ function ToastCard({
             {parsed.message}
           </p>
         )}
-        {parsed.details && (
+        {resolvedDetails && (
           <details
             className="mt-1.5"
             onToggle={(event) => {
@@ -249,7 +257,7 @@ function ToastCard({
               Details
             </summary>
             <pre className="mt-1.5 max-h-36 overflow-auto rounded-lg border border-border bg-surface-muted p-2 text-[10px] leading-relaxed text-text whitespace-pre-wrap break-all font-mono">
-              {parsed.details}
+              {resolvedDetails}
             </pre>
           </details>
         )}
@@ -274,7 +282,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const showToast = useCallback(
-    ({ title, description, variant = 'info', durationMs = 4500 }: ToastInput) => {
+    ({ title, description, details, variant = 'info', durationMs = 4500 }: ToastInput) => {
       const id =
         typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
           ? crypto.randomUUID()
@@ -282,7 +290,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 
       setToasts((prev) => [
         ...prev.slice(-3),
-        { id, title, description, variant, durationMs },
+        { id, title, description, details, variant, durationMs },
       ]);
     },
     []

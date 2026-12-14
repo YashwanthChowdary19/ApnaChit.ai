@@ -16,7 +16,8 @@ import {
   deleteObject,
   getBytes,
   ref,
-  uploadBytes,
+  uploadBytesResumable,
+  type FirebaseStorage,
 } from 'firebase/storage';
 import type {
   FaqPairInput,
@@ -38,8 +39,12 @@ import {
   validateKbFile,
 } from './extract';
 import {
+  auth,
+  configuredStorageBucket,
   db,
+  getAlternateStorageInstance,
   handleFirestoreError,
+  isStorageConfigured,
   OperationType,
   sanitizeFirestoreId,
   storage,
@@ -47,6 +52,411 @@ import {
 import { clearKbIndexedDbCache, normalizeKbSettings } from './kbCache';
 
 const FIRESTORE_BATCH_LIMIT = 400;
+const FIRESTORE_FILE_STORAGE_PREFIX = 'firestore:knowledgeDocuments/';
+const FIRESTORE_FILE_PART_BYTES = 524288; // 512 KiB raw -> ~699 KB base64 (safely under 1 MiB doc limit)
+export const ORIGINAL_FILE_NOT_STORED_WARNING = 'Original file not stored';
+
+/**
+ * In-memory cache of File objects whose optional Storage upload failed during this session,
+ * allowing one-click "Retry file upload" without re-picking the file or re-indexing chunks.
+ */
+const pendingRetryFiles = new Map<string, File>();
+
+export function getPendingRetryFile(docId: string): File | null {
+  return pendingRetryFiles.get(sanitizeFirestoreId(docId)) ?? null;
+}
+
+export class KbStorageUploadError extends Error {
+  readonly code: string;
+  readonly details: string;
+
+  constructor(hint: string, code: string, details: string) {
+    super(hint);
+    this.name = 'KbStorageUploadError';
+    this.code = code;
+    this.details = details;
+  }
+}
+
+interface StorageUploadOutcome {
+  uploaded: boolean;
+  storagePath: string | null;
+  warning: string | null;
+  errorCode: string | null;
+  errorHint: string | null;
+  errorDetails: string | null;
+}
+
+function redactSensitiveText(input: string): string {
+  return input
+    .replace(/Bearer\s+[A-Za-z0-9\-._~+/]+=*/gi, 'Bearer [REDACTED]')
+    .replace(/(token|authorization|key)=[^&\s"']+/gi, '$1=[REDACTED]');
+}
+
+function getStorageErrorHint(code: string): string {
+  switch (code) {
+    case 'storage/unauthorized':
+      return 'Permission denied by Firebase Storage rules (storage/unauthorized). Verify your admin email is verified and Storage rules are published.';
+    case 'storage/bucket-not-found':
+      return 'Cloud Storage bucket was not found (storage/bucket-not-found). Enable Cloud Storage in the Firebase Console and confirm the bucket name.';
+    case 'storage/project-not-found':
+      return 'Firebase project was not found for Cloud Storage (storage/project-not-found). Verify your Firebase project configuration.';
+    case 'storage/retry-limit-exceeded':
+      return 'Storage upload timed out after retries (storage/retry-limit-exceeded). Check your network connection and try again.';
+    case 'storage/not-configured':
+      return 'Cloud Storage is not set up for this project.';
+    case 'storage/unauthenticated':
+      return 'You must be signed in as an admin to upload files to Cloud Storage.';
+    case 'storage/unknown':
+    default:
+      return `Firebase Storage returned an error (${code}). Cloud Storage may not be enabled for this project yet, or the bucket/CORS configuration may be blocking uploads.`;
+  }
+}
+
+function extractAndLogStorageError(
+  err: unknown,
+  context: { bucket: string; storagePath: string }
+): { code: string; hint: string; details: string } {
+  const errObj = (err && typeof err === 'object' ? err : {}) as {
+    code?: unknown;
+    message?: unknown;
+    serverResponse?: unknown;
+    customData?: { serverResponse?: unknown };
+  };
+
+  const code =
+    typeof errObj.code === 'string' && errObj.code.trim()
+      ? errObj.code.trim()
+      : 'storage/unknown';
+  const rawMessage =
+    typeof errObj.message === 'string' && errObj.message.trim()
+      ? redactSensitiveText(errObj.message.trim())
+      : 'An unknown Firebase Storage error occurred.';
+  const rawServerResponse =
+    typeof errObj.serverResponse === 'string' && errObj.serverResponse.trim()
+      ? redactSensitiveText(errObj.serverResponse.trim())
+      : typeof errObj.customData?.serverResponse === 'string' &&
+          errObj.customData.serverResponse.trim()
+        ? redactSensitiveText(errObj.customData.serverResponse.trim())
+        : null;
+
+  const isHttp404Payload =
+    rawServerResponse !== null &&
+    (rawServerResponse.includes('"code": 404') ||
+      rawServerResponse.includes('"code":404') ||
+      rawServerResponse.includes('Not Found'));
+  const effectiveCode = code === 'storage/unknown' && isHttp404Payload ? 'storage/bucket-not-found' : code;
+
+  // Log diagnostic fields (never any auth tokens)
+  console.warn('[ApnaChit KB Storage] Cloud Storage upload unavailable:', {
+    code: effectiveCode,
+    rawCode: code,
+    message: rawMessage,
+    serverResponse: rawServerResponse,
+    bucket: context.bucket,
+    storagePath: context.storagePath,
+  });
+
+  const hint = getStorageErrorHint(effectiveCode);
+  const detailLines = [
+    `Code: ${effectiveCode}`,
+    `Bucket: ${context.bucket || '(not configured)'}`,
+    `Path: ${context.storagePath}`,
+    `Message: ${rawMessage}`,
+  ];
+  if (rawServerResponse) {
+    detailLines.push(`Server response: ${rawServerResponse.slice(0, 400)}`);
+  }
+
+  return {
+    code: effectiveCode,
+    hint,
+    details: detailLines.join('\n'),
+  };
+}
+
+function uint8ArrayToBase64(bytes: Uint8Array): string {
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    const slice = bytes.subarray(i, Math.min(i + chunkSize, bytes.length));
+    binary += String.fromCharCode(...slice);
+  }
+  return btoa(binary);
+}
+
+function base64ToUint8Array(base64: string): Uint8Array {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i += 1) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+function isFirestoreStoredFilePath(storagePath: string | null | undefined): boolean {
+  return typeof storagePath === 'string' && storagePath.startsWith(FIRESTORE_FILE_STORAGE_PREFIX);
+}
+
+async function deleteFirestoreFileParts(docId: string): Promise<void> {
+  const safeDocId = sanitizeFirestoreId(docId);
+  const snap = await getDocs(collection(db, 'knowledgeDocuments', safeDocId, 'fileParts'));
+  if (snap.empty) return;
+  const batch = writeBatch(db);
+  for (const partDoc of snap.docs) {
+    batch.delete(partDoc.ref);
+  }
+  await batch.commit();
+}
+
+async function storeFilePartsInFirestore(
+  docId: string,
+  buffer: ArrayBuffer,
+  onProgress?: (ratio: number) => void
+): Promise<string> {
+  const safeDocId = sanitizeFirestoreId(docId);
+  const bytes = new Uint8Array(buffer);
+  if (bytes.byteLength === 0) {
+    throw new Error('Cannot store an empty file.');
+  }
+
+  const totalParts = Math.ceil(bytes.byteLength / FIRESTORE_FILE_PART_BYTES);
+  if (totalParts > 30) {
+    throw new Error('File exceeds maximum storage slice count.');
+  }
+
+  await deleteFirestoreFileParts(safeDocId).catch(() => {});
+
+  for (let partIndex = 0; partIndex < totalParts; partIndex += 1) {
+    const start = partIndex * FIRESTORE_FILE_PART_BYTES;
+    const end = Math.min(start + FIRESTORE_FILE_PART_BYTES, bytes.byteLength);
+    const slice = bytes.subarray(start, end);
+    const dataBase64 = uint8ArrayToBase64(slice);
+
+    await setDoc(doc(db, 'knowledgeDocuments', safeDocId, 'fileParts', `part_${partIndex}`), {
+      partIndex,
+      totalParts,
+      dataBase64,
+      byteLength: slice.byteLength,
+      createdAt: serverTimestamp(),
+    });
+    onProgress?.((partIndex + 1) / totalParts);
+  }
+
+  return `${FIRESTORE_FILE_STORAGE_PREFIX}${safeDocId}/fileParts`;
+}
+
+async function loadFilePartsFromFirestore(docId: string): Promise<ArrayBuffer> {
+  const safeDocId = sanitizeFirestoreId(docId);
+  const snap = await getDocs(collection(db, 'knowledgeDocuments', safeDocId, 'fileParts'));
+  if (snap.empty) {
+    throw new Error('Stored file parts not found in Firestore.');
+  }
+
+  const parts = snap.docs
+    .map((d) => {
+      const data = d.data();
+      return {
+        partIndex: typeof data.partIndex === 'number' ? data.partIndex : 0,
+        dataBase64: typeof data.dataBase64 === 'string' ? data.dataBase64 : '',
+      };
+    })
+    .sort((a, b) => a.partIndex - b.partIndex);
+
+  const decodedParts = parts.map((p) => base64ToUint8Array(p.dataBase64));
+  const totalBytes = decodedParts.reduce((sum, arr) => sum + arr.byteLength, 0);
+  const merged = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const arr of decodedParts) {
+    merged.set(arr, offset);
+    offset += arr.byteLength;
+  }
+  return merged.buffer;
+}
+
+function runResumableUpload(
+  storageInstance: FirebaseStorage,
+  storagePath: string,
+  file: File,
+  contentType: string,
+  onTransferProgress?: (ratio: number) => void
+): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const fileRef = ref(storageInstance, storagePath);
+    const task = uploadBytesResumable(fileRef, file, { contentType });
+
+    task.on(
+      'state_changed',
+      (snapshot) => {
+        if (snapshot.totalBytes > 0) {
+          onTransferProgress?.(snapshot.bytesTransferred / snapshot.totalBytes);
+        }
+      },
+      (error) => {
+        reject(error);
+      },
+      () => {
+        resolve();
+      }
+    );
+  });
+}
+
+/**
+ * Attempts a resilient resumable upload to Firebase Storage inside its own try/catch.
+ * Refreshes the user's ID token first, passes explicit contentType metadata,
+ * checks both .firebasestorage.app and .appspot.com bucket forms if needed,
+ * and never throws so RAG indexing is never blocked by Storage issues.
+ */
+async function uploadFileToStorageNonBlocking(params: {
+  docId: string;
+  file: File;
+  mimeType: string;
+  buffer?: ArrayBuffer;
+  onTransferProgress?: (ratio: number) => void;
+}): Promise<StorageUploadOutcome> {
+  const { docId, file, mimeType, buffer, onTransferProgress } = params;
+  const safeFileName = sanitizeStorageFileName(file.name);
+  const storagePath = `knowledgeBase/${docId}/${safeFileName}`;
+
+  const tryFirestoreFileFallback = async (): Promise<StorageUploadOutcome | null> => {
+    try {
+      const fileBuffer = buffer ?? (await file.arrayBuffer());
+      const firestorePath = await storeFilePartsInFirestore(
+        docId,
+        fileBuffer,
+        onTransferProgress
+      );
+      return {
+        uploaded: true,
+        storagePath: firestorePath,
+        warning: null,
+        errorCode: null,
+        errorHint: null,
+        errorDetails: null,
+      };
+    } catch (fallbackErr) {
+      console.warn('[ApnaChit KB Storage] Firestore fileParts fallback failed:', fallbackErr);
+      return null;
+    }
+  };
+
+  const currentUser = auth.currentUser;
+  if (!currentUser) {
+    return {
+      uploaded: false,
+      storagePath: null,
+      warning: ORIGINAL_FILE_NOT_STORED_WARNING,
+      errorCode: 'storage/unauthenticated',
+      errorHint: getStorageErrorHint('storage/unauthenticated'),
+      errorDetails: 'Code: storage/unauthenticated\nNo signed-in Firebase user.',
+    };
+  }
+
+  if (!isStorageConfigured) {
+    const fallbackOutcome = await tryFirestoreFileFallback();
+    if (fallbackOutcome) return fallbackOutcome;
+
+    return {
+      uploaded: false,
+      storagePath: null,
+      warning: ORIGINAL_FILE_NOT_STORED_WARNING,
+      errorCode: 'storage/not-configured',
+      errorHint: getStorageErrorHint('storage/not-configured'),
+      errorDetails: 'Code: storage/not-configured\nstorageBucket is empty in firebase-applet-config.json.',
+    };
+  }
+
+  const resolvedContentType = mimeType || file.type || 'application/pdf';
+
+  try {
+    // Ensure fresh ID token before uploading to Storage
+    await currentUser.getIdToken(true);
+  } catch (tokenErr) {
+    const info = extractAndLogStorageError(tokenErr, {
+      bucket: configuredStorageBucket,
+      storagePath,
+    });
+    return {
+      uploaded: false,
+      storagePath: null,
+      warning: ORIGINAL_FILE_NOT_STORED_WARNING,
+      errorCode: info.code,
+      errorHint: info.hint,
+      errorDetails: info.details,
+    };
+  }
+
+  try {
+    await runResumableUpload(
+      storage,
+      storagePath,
+      file,
+      resolvedContentType,
+      onTransferProgress
+    );
+    return {
+      uploaded: true,
+      storagePath,
+      warning: null,
+      errorCode: null,
+      errorHint: null,
+      errorDetails: null,
+    };
+  } catch (primaryErr) {
+    const primaryInfo = extractAndLogStorageError(primaryErr, {
+      bucket: configuredStorageBucket,
+      storagePath,
+    });
+
+    // If bucket-not-found or unknown, try the alternate bucket suffix (.appspot.com vs .firebasestorage.app) once
+    if (
+      primaryInfo.code === 'storage/bucket-not-found' ||
+      primaryInfo.code === 'storage/unknown'
+    ) {
+      const alternate = getAlternateStorageInstance();
+      if (alternate) {
+        try {
+          await runResumableUpload(
+            alternate.instance,
+            storagePath,
+            file,
+            resolvedContentType,
+            onTransferProgress
+          );
+          return {
+            uploaded: true,
+            storagePath,
+            warning: null,
+            errorCode: null,
+            errorHint: null,
+            errorDetails: null,
+          };
+        } catch (altErr) {
+          extractAndLogStorageError(altErr, {
+            bucket: alternate.bucket,
+            storagePath,
+          });
+        }
+      }
+
+      // If Cloud Storage is not provisioned on this Firebase project, persist original file slices in Firestore
+      const fallbackOutcome = await tryFirestoreFileFallback();
+      if (fallbackOutcome) {
+        return fallbackOutcome;
+      }
+    }
+
+    return {
+      uploaded: false,
+      storagePath: null,
+      warning: ORIGINAL_FILE_NOT_STORED_WARNING,
+      errorCode: primaryInfo.code,
+      errorHint: primaryInfo.hint,
+      errorDetails: primaryInfo.details,
+    };
+  }
+}
 
 export interface AdminActor {
   uid: string;
@@ -89,6 +499,8 @@ export function normalizeKnowledgeDocument(
     enabled: Boolean(data.enabled),
     stage: typeof data.stage === 'string' ? data.stage : '',
     errorMessage: typeof data.errorMessage === 'string' ? data.errorMessage : null,
+    storageWarning: typeof data.storageWarning === 'string' ? data.storageWarning : null,
+    storageErrorCode: typeof data.storageErrorCode === 'string' ? data.storageErrorCode : null,
     chunkCount: typeof data.chunkCount === 'number' ? data.chunkCount : 0,
     charCount: typeof data.charCount === 'number' ? data.charCount : 0,
     version: typeof data.version === 'number' ? data.version : 1,
@@ -257,6 +669,9 @@ async function commitEmbeddedChunksAndFinalize(params: {
   charCount: number;
   enabled: boolean;
   version: number;
+  storagePath?: string | null;
+  storageWarning?: string | null;
+  storageErrorCode?: string | null;
   oldChunkIdsToDelete?: string[];
   onProgress?: (progress: IngestionProgress) => void;
 }): Promise<string[]> {
@@ -270,6 +685,9 @@ async function commitEmbeddedChunksAndFinalize(params: {
     charCount,
     enabled,
     version,
+    storagePath,
+    storageWarning,
+    storageErrorCode,
     oldChunkIdsToDelete = [],
     onProgress,
   } = params;
@@ -293,7 +711,7 @@ async function commitEmbeddedChunksAndFinalize(params: {
         createdChunkIds.push(chunkId);
         batch.set(doc(db, 'knowledgeChunks', chunkId), {
           docId,
-          docTitle: docTitle.trim().slice(0, 200),
+          docTitle: docTitle.trim().slice(0, 200) || 'Untitled',
           category,
           chunkIndex: draft.chunkIndex,
           text: draft.text,
@@ -308,7 +726,7 @@ async function commitEmbeddedChunksAndFinalize(params: {
     }
 
     // Finalize document status
-    await updateDoc(doc(db, 'knowledgeDocuments', docId), {
+    const finalizePayload: Record<string, unknown> = {
       status: enabled ? 'ready' : 'disabled',
       enabled,
       stage: 'ready',
@@ -317,7 +735,17 @@ async function commitEmbeddedChunksAndFinalize(params: {
       charCount,
       version,
       updatedAt: serverTimestamp(),
-    });
+    };
+    if (storagePath !== undefined) {
+      finalizePayload.storagePath = storagePath;
+    }
+    if (storageWarning !== undefined) {
+      finalizePayload.storageWarning = storageWarning;
+    }
+    if (storageErrorCode !== undefined) {
+      finalizePayload.storageErrorCode = storageErrorCode;
+    }
+    await updateDoc(doc(db, 'knowledgeDocuments', docId), finalizePayload);
 
     // Delete old chunks ONLY AFTER new chunks and ready status are safely committed
     if (oldChunkIdsToDelete.length > 0) {
@@ -361,8 +789,10 @@ function sanitizeStorageFileName(fileName: string): string {
   const cleaned = fileName
     .trim()
     .replace(/[^a-zA-Z0-9._-]+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^_+|_+$/g, '')
     .slice(0, 140);
-  return cleaned || 'document.txt';
+  return cleaned || 'document.pdf';
 }
 
 export interface IngestFileOptions {
@@ -377,12 +807,23 @@ export interface IngestFileOptions {
   onProgress?: (progress: IngestionProgress) => void;
 }
 
+export interface IngestFileResult {
+  document: KnowledgeDocument;
+  storageWarning: string | null;
+  storageErrorCode: string | null;
+  storageErrorHint: string | null;
+  storageErrorDetails: string | null;
+}
+
 /**
  * Full browser-side ingestion pipeline for PDF, DOCX, TXT, and MD uploads.
+ * Storing the original file in Cloud Storage is optional and runs in its own try/catch:
+ * text extraction, chunking, embedding, and Firestore indexing always proceed and mark the
+ * document "ready" even if Storage is unavailable or fails.
  */
 export async function ingestFileDocument(
   options: IngestFileOptions
-): Promise<KnowledgeDocument> {
+): Promise<IngestFileResult> {
   const { file, title, description, category, language, settings, actor, replaceDoc, onProgress } =
     options;
 
@@ -393,14 +834,13 @@ export async function ingestFileDocument(
     throw new Error(validation.error ?? 'Invalid file.');
   }
 
+  const resolvedMimeType = validation.mimeType || file.type || 'application/pdf';
   const buffer = await file.arrayBuffer();
   const contentHash = await computeSha256Hex(buffer);
 
   const isReplace = Boolean(replaceDoc);
   const docId = replaceDoc ? sanitizeFirestoreId(replaceDoc.id) : createDocId('kbdoc');
   const nextVersion = replaceDoc ? replaceDoc.version + 1 : 1;
-  const safeFileName = sanitizeStorageFileName(file.name);
-  const storagePath = `knowledgeBase/${docId}/${safeFileName}`;
   const cleanTitle = (title.trim() || file.name.replace(/\.[^.]+$/, '')).slice(0, 200);
   const cleanDescription = description.trim().slice(0, 1000);
   const cleanLang = (language.trim() || 'en').slice(0, 16);
@@ -411,19 +851,7 @@ export async function ingestFileDocument(
     oldChunkIds = existingChunks.map((c) => c.id);
   }
 
-  // Step 1: Upload original file to Storage
-  onProgress?.({ stage: 'uploading', message: 'Uploading file…', percent: 15 });
-  const fileRef = ref(storage, storagePath);
-  await uploadBytes(fileRef, new Uint8Array(buffer), {
-    contentType: validation.mimeType,
-  });
-
-  // Delete previous Storage file if name changed during replace
-  if (replaceDoc?.storagePath && replaceDoc.storagePath !== storagePath) {
-    await deleteObject(ref(storage, replaceDoc.storagePath)).catch(() => {});
-  }
-
-  // Step 2: Create or update knowledgeDocuments/{docId} in processing state
+  // Step 1: Create or update knowledgeDocuments/{docId} in processing state
   if (replaceDoc) {
     await updateDoc(doc(db, 'knowledgeDocuments', docId), {
       title: cleanTitle,
@@ -432,13 +860,15 @@ export async function ingestFileDocument(
       language: cleanLang,
       sourceType: 'file',
       fileName: file.name.slice(0, 255),
-      storagePath,
-      mimeType: validation.mimeType,
+      storagePath: null,
+      mimeType: resolvedMimeType,
       fileSize: file.size,
       contentHash,
       status: 'processing',
-      stage: 'extracting',
+      stage: 'uploading',
       errorMessage: null,
+      storageWarning: null,
+      storageErrorCode: null,
       version: nextVersion,
       updatedAt: serverTimestamp(),
     });
@@ -450,30 +880,101 @@ export async function ingestFileDocument(
       language: cleanLang,
       sourceType: 'file',
       fileName: file.name.slice(0, 255),
-      storagePath,
-      mimeType: validation.mimeType,
+      storagePath: null,
+      mimeType: resolvedMimeType,
       fileSize: file.size,
       contentHash,
       status: 'processing',
       enabled: true,
-      stage: 'extracting',
+      stage: 'uploading',
       errorMessage: null,
+      storageWarning: null,
+      storageErrorCode: null,
       chunkCount: 0,
       charCount: 0,
       version: 1,
-      uploadedBy: sanitizeFirestoreId(actor.uid),
+      uploadedBy: sanitizeFirestoreId(auth.currentUser?.uid || actor.uid),
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     });
   }
 
+  // Step 2: Optional Cloud Storage upload in its own isolated try/catch.
+  // An upload error NEVER sets the document status to "failed" and NEVER blocks indexing.
+  let storageOutcome: StorageUploadOutcome = {
+    uploaded: false,
+    storagePath: null,
+    warning: ORIGINAL_FILE_NOT_STORED_WARNING,
+    errorCode: 'storage/unknown',
+    errorHint: getStorageErrorHint('storage/unknown'),
+    errorDetails: 'Code: storage/unknown',
+  };
+
   try {
-    // Step 3: Extract & clean text (with scanned PDF fallback)
+    onProgress?.({ stage: 'uploading', message: 'Uploading original file…', percent: 12 });
+    storageOutcome = await uploadFileToStorageNonBlocking({
+      docId,
+      file,
+      mimeType: resolvedMimeType,
+      buffer,
+      onTransferProgress: (ratio) => {
+        const pct = 12 + Math.round(Math.max(0, Math.min(1, ratio)) * 12);
+        onProgress?.({
+          stage: 'uploading',
+          message: `Uploading original file (${Math.round(ratio * 100)}%)…`,
+          percent: pct,
+        });
+      },
+    });
+
+    if (storageOutcome.uploaded && storageOutcome.storagePath) {
+      pendingRetryFiles.delete(docId);
+      // Clean up previous Cloud Storage object if replacing and the path changed
+      if (
+        replaceDoc?.storagePath &&
+        replaceDoc.storagePath !== storageOutcome.storagePath &&
+        !isFirestoreStoredFilePath(replaceDoc.storagePath)
+      ) {
+        await deleteObject(ref(storage, replaceDoc.storagePath)).catch(() => {});
+      }
+      // Clean up previous Firestore fileParts if the replacement succeeded in Cloud Storage
+      if (!isFirestoreStoredFilePath(storageOutcome.storagePath)) {
+        await deleteFirestoreFileParts(docId).catch(() => {});
+      }
+    } else {
+      pendingRetryFiles.set(docId, file);
+    }
+  } catch (unexpectedStorageErr) {
+    const info = extractAndLogStorageError(unexpectedStorageErr, {
+      bucket: configuredStorageBucket,
+      storagePath: `knowledgeBase/${docId}/${sanitizeStorageFileName(file.name)}`,
+    });
+    pendingRetryFiles.set(docId, file);
+    storageOutcome = {
+      uploaded: false,
+      storagePath: null,
+      warning: ORIGINAL_FILE_NOT_STORED_WARNING,
+      errorCode: info.code,
+      errorHint: info.hint,
+      errorDetails: info.details,
+    };
+  }
+
+  // Step 3..7: Extract text, chunk, embed, and save to Firestore (always runs regardless of Storage)
+  try {
     onProgress?.({ stage: 'extracting', message: 'Extracting text…', percent: 30 });
+    await updateDoc(doc(db, 'knowledgeDocuments', docId), {
+      stage: 'extracting',
+      storagePath: storageOutcome.storagePath,
+      storageWarning: storageOutcome.warning,
+      storageErrorCode: storageOutcome.errorCode,
+      updatedAt: serverTimestamp(),
+    });
+
     const extracted = await extractDocumentText({
       buffer,
       fileName: file.name,
-      mimeType: validation.mimeType,
+      mimeType: resolvedMimeType,
       onScannedPdfFallback: () => {
         onProgress?.({
           stage: 'transcribing',
@@ -538,6 +1039,9 @@ export async function ingestFileDocument(
       charCount: extracted.fullText.length,
       enabled: replaceDoc ? replaceDoc.enabled : true,
       version: nextVersion,
+      storagePath: storageOutcome.storagePath,
+      storageWarning: storageOutcome.warning,
+      storageErrorCode: storageOutcome.errorCode,
       oldChunkIdsToDelete: oldChunkIds,
       onProgress,
     });
@@ -547,17 +1051,25 @@ export async function ingestFileDocument(
       action: isReplace ? 'kb_document_replaced' : 'kb_document_uploaded',
       targetType: 'knowledgeDocument',
       targetId: docId,
-      summary: `${isReplace ? 'Replaced' : 'Uploaded'} "${cleanTitle}" (${drafts.length} chunks).`,
+      summary: `${isReplace ? 'Replaced' : 'Uploaded'} "${cleanTitle}" (${drafts.length} chunks${storageOutcome.uploaded ? '' : ', original file not stored'}).`,
       details: {
         fileName: file.name,
         category,
         chunkCount: drafts.length,
         usedOcrFallback: extracted.usedOcrFallback,
+        originalFileStored: storageOutcome.uploaded,
+        ...(storageOutcome.errorCode ? { storageErrorCode: storageOutcome.errorCode } : {}),
       },
     });
 
     const finalSnap = await getDoc(doc(db, 'knowledgeDocuments', docId));
-    return normalizeKnowledgeDocument(docId, finalSnap.data() as Record<string, unknown>);
+    return {
+      document: normalizeKnowledgeDocument(docId, finalSnap.data() as Record<string, unknown>),
+      storageWarning: storageOutcome.warning,
+      storageErrorCode: storageOutcome.errorCode,
+      storageErrorHint: storageOutcome.errorHint,
+      storageErrorDetails: storageOutcome.errorDetails,
+    };
   } catch (error) {
     await markDocumentFailed(docId, error);
     onProgress?.({
@@ -567,6 +1079,76 @@ export async function ingestFileDocument(
     });
     throw error;
   }
+}
+
+/**
+ * Retries uploading the original file to Cloud Storage for an already-indexed document
+ * WITHOUT re-extracting, re-chunking, or re-embedding any chunks.
+ */
+export async function retryKnowledgeDocumentFileUpload(params: {
+  document: KnowledgeDocument;
+  file: File;
+  actor: AdminActor;
+  onProgress?: (percent: number) => void;
+}): Promise<{ storagePath: string }> {
+  const { document: docItem, file, actor, onProgress } = params;
+  const docId = sanitizeFirestoreId(docItem.id);
+
+  const validation = validateKbFile(file);
+  if (!validation.valid || !validation.mimeType) {
+    throw new Error(validation.error ?? 'Invalid file.');
+  }
+
+  const resolvedMimeType = validation.mimeType || file.type || 'application/pdf';
+  const outcome = await uploadFileToStorageNonBlocking({
+    docId,
+    file,
+    mimeType: resolvedMimeType,
+    onTransferProgress: (ratio) => onProgress?.(Math.round(ratio * 100)),
+  });
+
+  if (!outcome.uploaded || !outcome.storagePath) {
+    // Keep document status "ready" untouched; only record latest Storage warning/code
+    pendingRetryFiles.set(docId, file);
+    await updateDoc(doc(db, 'knowledgeDocuments', docId), {
+      storagePath: null,
+      storageWarning: ORIGINAL_FILE_NOT_STORED_WARNING,
+      storageErrorCode: outcome.errorCode,
+      updatedAt: serverTimestamp(),
+    }).catch(() => {});
+
+    throw new KbStorageUploadError(
+      outcome.errorHint ?? getStorageErrorHint(outcome.errorCode ?? 'storage/unknown'),
+      outcome.errorCode ?? 'storage/unknown',
+      outcome.errorDetails ?? `Code: ${outcome.errorCode ?? 'storage/unknown'}`
+    );
+  }
+
+  pendingRetryFiles.delete(docId);
+
+  await updateDoc(doc(db, 'knowledgeDocuments', docId), {
+    storagePath: outcome.storagePath,
+    fileName: file.name.slice(0, 255),
+    mimeType: resolvedMimeType,
+    fileSize: file.size,
+    storageWarning: null,
+    storageErrorCode: null,
+    updatedAt: serverTimestamp(),
+  });
+
+  await recordKbAuditLog({
+    actor,
+    action: 'kb_document_file_uploaded',
+    targetType: 'knowledgeDocument',
+    targetId: docId,
+    summary: `Stored original file for "${docItem.title}" without re-indexing.`,
+    details: {
+      fileName: file.name,
+      storagePath: outcome.storagePath,
+    },
+  });
+
+  return { storagePath: outcome.storagePath };
 }
 
 export interface IngestTextOptions {
@@ -650,7 +1232,7 @@ export async function ingestTextDocument(
       chunkCount: 0,
       charCount: 0,
       version: 1,
-      uploadedBy: sanitizeFirestoreId(actor.uid),
+      uploadedBy: sanitizeFirestoreId(auth.currentUser?.uid || actor.uid),
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     });
@@ -779,7 +1361,7 @@ export async function ingestFaqDocument(
     chunkCount: 0,
     charCount: 0,
     version: 1,
-    uploadedBy: sanitizeFirestoreId(actor.uid),
+    uploadedBy: sanitizeFirestoreId(auth.currentUser?.uid || actor.uid),
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
@@ -870,27 +1452,51 @@ export async function reindexKnowledgeDocument(params: {
     let totalChars = 0;
 
     if (docItem.sourceType === 'file' && docItem.storagePath) {
-      onProgress?.({ stage: 'extracting', message: 'Downloading stored file…', percent: 20 });
-      const fileBytes = await getBytes(ref(storage, docItem.storagePath));
-      const extracted = await extractDocumentText({
-        buffer: fileBytes,
-        fileName: docItem.fileName ?? `${docItem.title}.txt`,
-        mimeType: docItem.mimeType ?? 'text/plain',
-        onScannedPdfFallback: () => {
-          onProgress?.({
-            stage: 'transcribing',
-            message: 'Transcribing scanned PDF…',
-            percent: 35,
-          });
-        },
-      });
-      totalChars = extracted.fullText.length;
+      let extractedFromStorage = false;
+      try {
+        onProgress?.({ stage: 'extracting', message: 'Downloading stored file…', percent: 20 });
+        const fileBytes = isFirestoreStoredFilePath(docItem.storagePath)
+          ? await loadFilePartsFromFirestore(docId)
+          : await getBytes(ref(storage, docItem.storagePath));
+        const extracted = await extractDocumentText({
+          buffer: fileBytes,
+          fileName: docItem.fileName ?? `${docItem.title}.txt`,
+          mimeType: docItem.mimeType ?? 'text/plain',
+          onScannedPdfFallback: () => {
+            onProgress?.({
+              stage: 'transcribing',
+              message: 'Transcribing scanned PDF…',
+              percent: 35,
+            });
+          },
+        });
+        totalChars = extracted.fullText.length;
 
-      onProgress?.({ stage: 'chunking', message: 'Re-chunking document…', percent: 48 });
-      drafts = chunkExtractedPages(extracted.pages, {
-        chunkSize: settings.chunkSize,
-        chunkOverlap: settings.chunkOverlap,
-      });
+        onProgress?.({ stage: 'chunking', message: 'Re-chunking document…', percent: 48 });
+        drafts = chunkExtractedPages(extracted.pages, {
+          chunkSize: settings.chunkSize,
+          chunkOverlap: settings.chunkOverlap,
+        });
+        extractedFromStorage = true;
+      } catch (downloadErr) {
+        if (existingChunks.length === 0) {
+          throw downloadErr;
+        }
+        extractAndLogStorageError(downloadErr, {
+          bucket: configuredStorageBucket,
+          storagePath: docItem.storagePath,
+        });
+      }
+
+      if (!extractedFromStorage && existingChunks.length > 0) {
+        const mergedText = existingChunks.map((c) => c.text).join('\n\n');
+        totalChars = mergedText.length;
+        onProgress?.({ stage: 'chunking', message: 'Re-chunking existing text…', percent: 45 });
+        drafts = chunkExtractedPages([{ page: null, text: mergedText }], {
+          chunkSize: settings.chunkSize,
+          chunkOverlap: settings.chunkOverlap,
+        });
+      }
     } else if (docItem.sourceType === 'faq' && existingChunks.length > 0) {
       // Keep 1 chunk per Q&A pair and re-embed
       drafts = existingChunks.map((c, idx) => ({
@@ -1022,7 +1628,13 @@ export async function deleteKnowledgeDocument(params: {
     }
 
     if (docItem.storagePath) {
-      await deleteObject(ref(storage, docItem.storagePath)).catch(() => {});
+      if (isFirestoreStoredFilePath(docItem.storagePath)) {
+        await deleteFirestoreFileParts(docId).catch(() => {});
+      } else {
+        await deleteObject(ref(storage, docItem.storagePath)).catch(() => {});
+      }
+    } else {
+      await deleteFirestoreFileParts(docId).catch(() => {});
     }
 
     await deleteDoc(doc(db, 'knowledgeDocuments', docId));

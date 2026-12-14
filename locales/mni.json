@@ -84,7 +84,8 @@
       "apply": "ꯁꯤꯖꯤꯟꯅꯧ",
       "create": "ꯁꯦꯝꯃꯨ",
       "update": "ꯑꯞꯗꯦꯠ ꯇꯧ",
-      "download": "ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧ"
+      "download": "ꯗꯥꯎꯟꯂꯣꯗ ꯇꯧ",
+      "details": "অকুপ্পা ৱারোল"
     },
     "status": {
       "admin": "ꯑꯦꯗꯃꯤꯟ",
@@ -1050,7 +1051,8 @@
           "legal": "Legal & Chit Funds Act",
           "platform_guide": "Platform Guide",
           "faq": "FAQ",
-          "other": "Other"
+          "other": "Other",
+          "app-help": "এপকী মতেং"
         },
         "filters": {
           "allCategories": "All categories",
@@ -1079,7 +1081,8 @@
           "enable": "Enable",
           "disable": "Disable",
           "reindex": "Re-index",
-          "replaceFile": "Replace file"
+          "replaceFile": "Replace file",
+          "retryFileUpload": "ফাইল অপলোদ অমুক হন্না হোৎনৌ"
         },
         "toasts": {
           "enabled": "Document enabled in Knowledge Base",
@@ -1088,7 +1091,10 @@
           "reindexed": "Document re-indexed",
           "reindexFailed": "Re-index failed",
           "deleted": "Document deleted",
-          "deleteFailed": "Delete failed"
+          "deleteFailed": "Delete failed",
+          "fileUploadRetried": "অশেংবা ফাইল থমজিনখ্রে",
+          "fileUploadRetryFailed": "ফাইল অপলোদ মায় পাকত্রে",
+          "indexedWithStorageWarning": "অশেংবা ফাইল থমজিন্দনা ইন্দেক্স তৌখ্রে"
         },
         "chunkViewer": {
           "title": "Chunks: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
           "savedToast": "Knowledge Base settings saved",
           "saveFailed": "Could not save settings"
-        }
+        },
+        "storageNotConfiguredBanner": "প্রোজেক্ত অসিগীদমক ক্লাউদ স্তোরেজ সেত অপ তৌদ্রি",
+        "originalFileNotStored": "অশেংবা ফাইল থমজিন্দ্রে"
       }
     },
     "sheets": {

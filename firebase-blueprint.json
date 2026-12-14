@@ -683,6 +683,8 @@
         "enabled": { "type": "boolean" },
         "stage": { "type": "string", "maxLength": 80 },
         "errorMessage": { "type": "string", "maxLength": 1000 },
+        "storageWarning": { "type": "string", "maxLength": 500 },
+        "storageErrorCode": { "type": "string", "maxLength": 100 },
         "chunkCount": { "type": "integer" },
         "charCount": { "type": "integer" },
         "version": { "type": "integer" },
@@ -696,6 +698,19 @@
         "status", "enabled", "stage", "errorMessage",
         "chunkCount", "charCount", "version", "uploadedBy", "createdAt", "updatedAt"
       ]
+    },
+    "KnowledgeFilePart": {
+      "title": "KnowledgeFilePart",
+      "description": "Base64-encoded slice of an uploaded knowledge base source file stored in Firestore when Cloud Storage is not enabled.",
+      "type": "object",
+      "properties": {
+        "partIndex": { "type": "integer" },
+        "totalParts": { "type": "integer" },
+        "dataBase64": { "type": "string", "minLength": 1, "maxLength": 750000 },
+        "byteLength": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["partIndex", "totalParts", "dataBase64", "byteLength", "createdAt"]
     },
     "KnowledgeChunk": {
       "title": "KnowledgeChunk",
@@ -832,6 +847,10 @@
     "/knowledgeDocuments/{docId}": {
       "schema": { "$ref": "#/entities/KnowledgeDocument" },
       "description": "Publicly readable knowledge base documents editable only by admins."
+    },
+    "/knowledgeDocuments/{docId}/fileParts/{partId}": {
+      "schema": { "$ref": "#/entities/KnowledgeFilePart" },
+      "description": "Admin-only original source file slices stored in Firestore when Cloud Storage is unavailable."
     },
     "/knowledgeChunks/{chunkId}": {
       "schema": { "$ref": "#/entities/KnowledgeChunk" },

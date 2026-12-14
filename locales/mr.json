@@ -84,7 +84,8 @@
       "apply": "लागू करा",
       "create": "तयार करा",
       "update": "अपडेट करा",
-      "download": "डाउनलोड करा"
+      "download": "डाउनलोड करा",
+      "details": "तपशील"
     },
     "status": {
       "admin": "अ‍ॅडमिन",
@@ -1050,7 +1051,8 @@
           "legal": "कायदा आणि चिट फंड अधिनियम",
           "platform_guide": "प्लॅटफॉर्म मार्गदर्शक",
           "faq": "FAQ",
-          "other": "इतर"
+          "other": "इतर",
+          "app-help": "अॅप मदत"
         },
         "filters": {
           "allCategories": "सर्व श्रेणी",
@@ -1079,7 +1081,8 @@
           "enable": "सक्षम करा",
           "disable": "अक्षम करा",
           "reindex": "पुन्हा अनुक्रमित करा",
-          "replaceFile": "फाइल बदला"
+          "replaceFile": "फाइल बदला",
+          "retryFileUpload": "फाइल अपलोड पुन्हा प्रयत्न करा"
         },
         "toasts": {
           "enabled": "दस्तावेज़ ज्ञानकोश में सक्षम किया गया",
@@ -1088,7 +1091,10 @@
           "reindexed": "दस्तावेज़ पुनः इंडेक्स किया गया",
           "reindexFailed": "पुनः इंडेक्स विफल रहा",
           "deleted": "दस्तावेज़ हटा दिया गया",
-          "deleteFailed": "हटाना विफल रहा"
+          "deleteFailed": "हटाना विफल रहा",
+          "fileUploadRetried": "मूळ फाइल साठवली गेली",
+          "fileUploadRetryFailed": "फाइल अपलोड अयशस्वी झाले",
+          "indexedWithStorageWarning": "मूळ फाइल न साठवता इंडेक्स केले गेले"
         },
         "chunkViewer": {
           "title": "खंड: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "खंड ओवरलैप, खंड आकार से छोटा होना चाहिए।",
           "savedToast": "ज्ञानकोश सेटिंग्स सहेजी गईं",
           "saveFailed": "सेटिंग्स सहेजी नहीं जा सकीं"
-        }
+        },
+        "storageNotConfiguredBanner": "या प्रकल्पासाठी क्लाउड स्टोरेज सेटअप केलेले नाही",
+        "originalFileNotStored": "मूळ फाइल साठवली गेली नाही"
       }
     },
     "sheets": {

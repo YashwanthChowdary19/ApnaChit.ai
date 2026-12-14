@@ -19,7 +19,7 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
-import { getStorage } from 'firebase/storage';
+import { getStorage, type FirebaseStorage } from 'firebase/storage';
 import firebaseConfig from '../../firebase-applet-config.json';
 import type { ChatMessage, ChatSession } from '../types/api';
 import type { Role } from '../types/dashboard';
@@ -32,7 +32,37 @@ const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
 export const functions = getFunctions(app, 'us-central1');
-export const storage = getStorage(app);
+
+export const configuredStorageBucket =
+  typeof firebaseConfig.storageBucket === 'string'
+    ? firebaseConfig.storageBucket.trim()
+    : '';
+export const isStorageConfigured = configuredStorageBucket.length > 0;
+export const storage: FirebaseStorage = isStorageConfigured
+  ? getStorage(app, `gs://${configuredStorageBucket}`)
+  : getStorage(app);
+
+/**
+ * Returns an alternate FirebaseStorage instance checking the other standard bucket suffix
+ * (.appspot.com vs .firebasestorage.app) when the primary bucket is unreachable.
+ */
+export function getAlternateStorageInstance(): {
+  instance: FirebaseStorage;
+  bucket: string;
+} | null {
+  if (!isStorageConfigured || !firebaseConfig.projectId) return null;
+  const projectId = firebaseConfig.projectId.trim();
+  const altBucket = configuredStorageBucket.endsWith('.firebasestorage.app')
+    ? `${projectId}.appspot.com`
+    : configuredStorageBucket.endsWith('.appspot.com')
+      ? `${projectId}.firebasestorage.app`
+      : null;
+  if (!altBucket || altBucket === configuredStorageBucket) return null;
+  return {
+    instance: getStorage(app, `gs://${altBucket}`),
+    bucket: altBucket,
+  };
+}
 
 export const GMAIL_SCOPES = [
   'https://mail.google.com/',

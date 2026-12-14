@@ -759,6 +759,7 @@ service cloud.firestore {
           'title', 'description', 'category', 'language', 'sourceType',
           'fileName', 'storagePath', 'mimeType', 'fileSize', 'contentHash',
           'status', 'enabled', 'stage', 'errorMessage',
+          'storageWarning', 'storageErrorCode',
           'chunkCount', 'charCount', 'version', 'uploadedBy', 'createdAt', 'updatedAt'
         ])
         && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
@@ -775,12 +776,25 @@ service cloud.firestore {
         && data.enabled is bool
         && data.stage is string && data.stage.size() <= 80
         && (data.errorMessage == null || (data.errorMessage is string && data.errorMessage.size() <= 1000))
+        && (!('storageWarning' in data) || data.storageWarning == null || (data.storageWarning is string && data.storageWarning.size() <= 500))
+        && (!('storageErrorCode' in data) || data.storageErrorCode == null || (data.storageErrorCode is string && data.storageErrorCode.size() <= 100))
         && data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 5000
         && data.charCount is int && data.charCount >= 0 && data.charCount <= 5000000
         && data.version is int && data.version >= 1 && data.version <= 10000
         && data.uploadedBy is string && isValidId(data.uploadedBy)
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
+    }
+
+    function isValidKnowledgeFilePart(data) {
+      return data.keys().hasAll(['partIndex', 'totalParts', 'dataBase64', 'byteLength', 'createdAt'])
+        && data.keys().hasOnly(['partIndex', 'totalParts', 'dataBase64', 'byteLength', 'createdAt'])
+        && data.partIndex is int && data.partIndex >= 0 && data.partIndex < 30
+        && data.totalParts is int && data.totalParts >= 1 && data.totalParts <= 30
+        && data.partIndex < data.totalParts
+        && data.dataBase64 is string && data.dataBase64.size() >= 1 && data.dataBase64.size() <= 750000
+        && data.byteLength is int && data.byteLength >= 1 && data.byteLength <= 550000
+        && data.createdAt is timestamp;
     }
 
     function isValidKnowledgeChunk(data) {
@@ -1501,11 +1515,35 @@ service cloud.firestore {
           'title', 'description', 'category', 'language', 'sourceType',
           'fileName', 'storagePath', 'mimeType', 'fileSize', 'contentHash',
           'status', 'enabled', 'stage', 'errorMessage',
+          'storageWarning', 'storageErrorCode',
           'chunkCount', 'charCount', 'version', 'updatedAt'
         ])
         && isAdmin();
 
       allow delete: if isValidId(docId) && isAdmin();
+
+      // --- Subcollection: /knowledgeDocuments/{docId}/fileParts/{partId} ---
+      // Admin-only original file slices stored in Firestore when Cloud Storage is not enabled.
+      match /fileParts/{partId} {
+        allow get: if isValidId(docId) && isValidId(partId) && isAdmin();
+        allow list: if isValidId(docId) && isAdmin();
+
+        allow create: if isValidId(docId)
+          && isValidId(partId)
+          && isAdmin()
+          && isValidKnowledgeFilePart(incoming())
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/knowledgeDocuments/$(docId));
+
+        allow update: if isValidId(docId)
+          && isValidId(partId)
+          && isAdmin()
+          && isValidKnowledgeFilePart(incoming())
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/knowledgeDocuments/$(docId));
+
+        allow delete: if isValidId(docId) && isValidId(partId) && isAdmin();
+      }
     }
 
     // --- Collection: /knowledgeChunks/{chunkId} ---

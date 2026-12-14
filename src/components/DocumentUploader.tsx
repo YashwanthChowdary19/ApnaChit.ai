@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { computeSha256Hex, validateKbFile } from '../lib/extract';
+import { isStorageConfigured } from '../lib/firebase';
 import {
   findDuplicateDocumentByHash,
   ingestFaqDocument,
@@ -47,6 +48,8 @@ interface QueuedFileItem {
   status: 'queued' | 'running' | 'done' | 'error';
   progress: IngestionProgress | null;
   error: string | null;
+  warning: string | null;
+  warningDetails: string | null;
   duplicateOf: KnowledgeDocument | null;
 }
 
@@ -171,6 +174,8 @@ export function DocumentUploader({
           status: 'queued',
           progress: null,
           error: null,
+          warning: null,
+          warningDetails: null,
           duplicateOf: null,
         });
       }
@@ -203,11 +208,13 @@ export function DocumentUploader({
         ...it,
         status: 'running',
         error: null,
+        warning: null,
+        warningDetails: null,
         progress: { stage: 'validating', message: 'Starting…', percent: 5 },
       }));
 
       try {
-        await ingestFileDocument({
+        const result = await ingestFileDocument({
           file: item.file,
           title: item.title,
           description: item.description,
@@ -225,7 +232,13 @@ export function DocumentUploader({
           ...it,
           status: 'done',
           error: null,
-          progress: { stage: 'ready', message: 'Ready', percent: 100 },
+          warning: result.storageWarning,
+          warningDetails: result.storageErrorDetails,
+          progress: {
+            stage: 'ready',
+            message: `${t('common:status.ready')} (${result.document.chunkCount})`,
+            percent: 100,
+          },
         }));
 
         showToast({
@@ -235,6 +248,19 @@ export function DocumentUploader({
             title: item.title,
           }),
         });
+
+        if (result.storageWarning) {
+          showToast({
+            variant: 'warning',
+            title: t('dashboard:admin.knowledgeBase.originalFileNotStored'),
+            description:
+              result.storageErrorHint ??
+              t('dashboard:admin.knowledgeBase.toasts.indexedWithStorageWarning'),
+            details: result.storageErrorDetails ?? undefined,
+            durationMs: 9000,
+          });
+        }
+
         onClearReplaceTarget?.();
         onIngestionComplete?.();
       } catch (err: unknown) {
@@ -461,6 +487,15 @@ export function DocumentUploader({
       {/* MODE 1: File drag-and-drop */}
       {mode === 'file' && (
         <div className="space-y-4">
+          {!isStorageConfigured && (
+            <div
+              role="status"
+              className="flex items-center gap-2.5 rounded-xl border border-warning-border bg-warning-soft px-4 py-3 text-sm text-warning-text"
+            >
+              <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{t('dashboard:admin.knowledgeBase.storageNotConfiguredBanner')}</span>
+            </div>
+          )}
           <Card padding="md">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div>
@@ -711,6 +746,25 @@ export function DocumentUploader({
                             style={{ width: `${item.progress.percent}%` }}
                           />
                         </div>
+                      </div>
+                    )}
+
+                    {item.warning && (
+                      <div className="rounded-lg border border-warning-border bg-warning-soft px-3 py-2 text-xs text-warning-text">
+                        <div className="flex items-center gap-1.5 font-medium">
+                          <AlertTriangle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                          <span>{t('dashboard:admin.knowledgeBase.originalFileNotStored')}</span>
+                        </div>
+                        {item.warningDetails && (
+                          <details className="mt-1">
+                            <summary className="cursor-pointer select-none font-medium opacity-80 hover:opacity-100">
+                              {t('common:actions.details')}
+                            </summary>
+                            <pre className="mt-1 whitespace-pre-wrap break-words rounded border border-warning-border bg-surface p-2 font-mono text-[11px] text-text-muted">
+                              {item.warningDetails}
+                            </pre>
+                          </details>
+                        )}
                       </div>
                     )}
 

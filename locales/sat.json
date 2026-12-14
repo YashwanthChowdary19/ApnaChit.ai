@@ -84,7 +84,8 @@
       "apply": "ᱞᱟᱜᱩᱭ ᱢᱮ",
       "create": "ᱛᱮᱭᱟᱨ ᱢᱮ",
       "update": "ᱟᱯᱰᱮᱴ ᱢᱮ",
-      "download": "ᱰᱟᱣᱩᱱᱞᱚᱰ ᱢᱮ"
+      "download": "ᱰᱟᱣᱩᱱᱞᱚᱰ ᱢᱮ",
+      "details": "ᱵᱤᱵᱚᱨᱚᱱ"
     },
     "status": {
       "admin": "ᱮᱰᱢᱤᱱ",
@@ -1050,7 +1051,8 @@
           "legal": "Legal & Chit Funds Act",
           "platform_guide": "Platform Guide",
           "faq": "FAQ",
-          "other": "Other"
+          "other": "Other",
+          "app-help": "ᱮᱯ ᱜᱚᱲᱚ"
         },
         "filters": {
           "allCategories": "All categories",
@@ -1079,7 +1081,8 @@
           "enable": "Enable",
           "disable": "Disable",
           "reindex": "Re-index",
-          "replaceFile": "Replace file"
+          "replaceFile": "Replace file",
+          "retryFileUpload": "ᱯᱷᱟᱭᱤᱞ ᱟᱯᱞᱚᱰ ᱫᱚᱦᱲᱟ ᱨᱤᱠᱟᱹᱭ ᱢᱮ"
         },
         "toasts": {
           "enabled": "Document enabled in Knowledge Base",
@@ -1088,7 +1091,10 @@
           "reindexed": "Document re-indexed",
           "reindexFailed": "Re-index failed",
           "deleted": "Document deleted",
-          "deleteFailed": "Delete failed"
+          "deleteFailed": "Delete failed",
+          "fileUploadRetried": "ᱢᱩᱲᱩᱛ ᱯᱷᱟᱭᱤᱞ ᱥᱟᱧᱪᱟᱣ ᱮᱱᱟ",
+          "fileUploadRetryFailed": "ᱯᱷᱟᱭᱤᱞ ᱟᱯᱞᱚᱰ ᱵᱟᱝ ᱦᱩᱭ ᱞᱮᱱᱟ",
+          "indexedWithStorageWarning": "ᱢᱩᱲᱩᱛ ᱯᱷᱟᱭᱤᱞ ᱵᱟᱝ ᱥᱟᱧᱪᱟᱣ ᱠᱟᱛᱮ ᱤᱱᱰᱮᱠᱥ ᱮᱱᱟ"
         },
         "chunkViewer": {
           "title": "Chunks: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
           "savedToast": "Knowledge Base settings saved",
           "saveFailed": "Could not save settings"
-        }
+        },
+        "storageNotConfiguredBanner": "ᱱᱚᱶᱟ ᱯᱨᱚᱡᱮᱠᱴ ᱞᱟᱹᱜᱤᱫ ᱠᱞᱟᱩᱰ ᱥᱴᱚᱨᱮᱡᱽ ᱥᱮᱴᱟᱯ ᱵᱟᱹᱱᱩᱜᱼᱟ",
+        "originalFileNotStored": "ᱢᱩᱲᱩᱛ ᱯᱷᱟᱭᱤᱞ ᱵᱟᱝ ᱥᱟᱧᱪᱟᱣ ᱟᱠᱟᱱᱟ"
       }
     },
     "sheets": {

@@ -84,7 +84,8 @@
       "apply": "പ്രയോഗിക്കുക",
       "create": "സൃഷ്ടിക്കുക",
       "update": "അപ്ഡേറ്റ് ചെയ്യുക",
-      "download": "ഡൗൺലോഡ്"
+      "download": "ഡൗൺലോഡ്",
+      "details": "വിശദാംശങ്ങൾ"
     },
     "status": {
       "admin": "അഡ്മിൻ",
@@ -1050,7 +1051,8 @@
           "legal": "നിയമവും ചിട്ടി ഫണ്ട് ആക്ടും",
           "platform_guide": "പ്ലാറ്റ്‌ഫോം ഗൈഡ്",
           "faq": "FAQ",
-          "other": "മറ്റുള്ളവ"
+          "other": "മറ്റുള്ളവ",
+          "app-help": "ആപ്പ് സഹായം"
         },
         "filters": {
           "allCategories": "എല്ലാ വിഭാഗങ്ങളും",
@@ -1079,7 +1081,8 @@
           "enable": "പ്രവർത്തനക്ഷമമാക്കുക",
           "disable": "പ്രവർത്തനരഹിതമാക്കുക",
           "reindex": "വീണ്ടും ഇൻഡെക്സ് ചെയ്യുക",
-          "replaceFile": "ഫയൽ മാറ്റുക"
+          "replaceFile": "ഫയൽ മാറ്റുക",
+          "retryFileUpload": "ഫയൽ അപ്‌ലോഡ് വീണ്ടും ശ്രമിക്കുക"
         },
         "toasts": {
           "enabled": "Document enabled in Knowledge Base",
@@ -1088,7 +1091,10 @@
           "reindexed": "Document re-indexed",
           "reindexFailed": "Re-index failed",
           "deleted": "Document deleted",
-          "deleteFailed": "Delete failed"
+          "deleteFailed": "Delete failed",
+          "fileUploadRetried": "യഥാർത്ഥ ഫയൽ സംഭരിച്ചു",
+          "fileUploadRetryFailed": "ഫയൽ അപ്‌ലോഡ് പരാജയപ്പെട്ടു",
+          "indexedWithStorageWarning": "യഥാർത്ഥ ഫയൽ സംഭരിക്കാതെ ഇൻഡെക്സ് ചെയ്തു"
         },
         "chunkViewer": {
           "title": "Chunks: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
           "savedToast": "Knowledge Base settings saved",
           "saveFailed": "Could not save settings"
-        }
+        },
+        "storageNotConfiguredBanner": "ഈ പ്രോജക്റ്റിനായി ക്ലൗഡ് സ്റ്റോറേജ് സജ്ജീകരിച്ചിട്ടില്ല",
+        "originalFileNotStored": "യഥാർത്ഥ ഫയൽ സംഭരിച്ചിട്ടില്ല"
       }
     },
     "sheets": {

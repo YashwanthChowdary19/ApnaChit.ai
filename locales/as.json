@@ -84,7 +84,8 @@
       "apply": "প্ৰয়োগ কৰক",
       "create": "সৃষ্টি কৰক",
       "update": "আপডেট কৰক",
-      "download": "ডাউনল’ড কৰক"
+      "download": "ডাউনল’ড কৰক",
+      "details": "বিৱৰণ"
     },
     "status": {
       "admin": "এডমিন",
@@ -1050,7 +1051,8 @@
           "legal": "আইন আৰু চিট ফাণ্ড আইন",
           "platform_guide": "প্লেটফৰ্ম নিৰ্দেশিকা",
           "faq": "FAQ",
-          "other": "অন্যান্য"
+          "other": "অন্যান্য",
+          "app-help": "এপ সহায়"
         },
         "filters": {
           "allCategories": "সকলো শ্ৰেণী",
@@ -1079,7 +1081,8 @@
           "enable": "সক্ৰিয় কৰক",
           "disable": "নিষ্ক্ৰিয় কৰক",
           "reindex": "পুনৰ সূচীভুক্ত কৰক",
-          "replaceFile": "ফাইল সলনি কৰক"
+          "replaceFile": "ফাইল সলনি কৰক",
+          "retryFileUpload": "ফাইল আপলোড পুনৰ চেষ্টা কৰক"
         },
         "toasts": {
           "enabled": "Document enabled in Knowledge Base",
@@ -1088,7 +1091,10 @@
           "reindexed": "Document re-indexed",
           "reindexFailed": "Re-index failed",
           "deleted": "Document deleted",
-          "deleteFailed": "Delete failed"
+          "deleteFailed": "Delete failed",
+          "fileUploadRetried": "মূল ফাইল সংৰক্ষিত হ’ল",
+          "fileUploadRetryFailed": "ফাইল আপলোড বিফল হ’ল",
+          "indexedWithStorageWarning": "মূল ফাইল সংৰক্ষণ নকৰাকৈ সূচীবদ্ধ কৰা হ’ল"
         },
         "chunkViewer": {
           "title": "Chunks: {{title}}",
@@ -1181,7 +1187,9 @@
           "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
           "savedToast": "Knowledge Base settings saved",
           "saveFailed": "Could not save settings"
-        }
+        },
+        "storageNotConfiguredBanner": "এই প্ৰকল্পৰ বাবে ক্লাউড ষ্টৰেজ ছেট আপ কৰা হোৱা নাই",
+        "originalFileNotStored": "মূল ফাইল সংৰক্ষণ কৰা হোৱা নাই"
       }
     },
     "sheets": {
