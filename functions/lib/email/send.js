@@ -74,27 +74,40 @@ function createSmtpTransport() {
     });
 }
 /**
- * Checks whether a user is eligible to receive an email:
+ * Checks whether a user is eligible to receive an email and reads their preferredLanguage:
  * - Never email users with disabled === true.
  * - Optional emails (receipts & reminders) also respect emailNotifications !== false.
+ * - Reads users/{uid}.preferredLanguage (defaults to 'en').
  */
 async function checkRecipientEligibility(userId, category) {
     if (!userId) {
-        return { allowed: true };
+        return { allowed: true, preferredLanguage: 'en' };
     }
     const db = (0, db_1.getDb)();
     const userSnap = await db.collection('users').doc(userId).get();
     if (!userSnap.exists) {
-        return { allowed: true };
+        return { allowed: true, preferredLanguage: 'en' };
     }
     const userData = userSnap.data() ?? {};
+    const preferredLanguage = typeof userData.preferredLanguage === 'string' &&
+        userData.preferredLanguage.trim().length > 0
+        ? userData.preferredLanguage.trim().toLowerCase()
+        : 'en';
     if (userData.disabled === true) {
-        return { allowed: false, reason: 'User account is disabled' };
+        return {
+            allowed: false,
+            reason: 'User account is disabled',
+            preferredLanguage,
+        };
     }
     if (category === 'optional' && userData.emailNotifications === false) {
-        return { allowed: false, reason: 'User opted out of optional email notifications' };
+        return {
+            allowed: false,
+            reason: 'User opted out of optional email notifications',
+            preferredLanguage,
+        };
     }
-    return { allowed: true };
+    return { allowed: true, preferredLanguage };
 }
 /**
  * Reusable idempotent transactional email sender with 3 retry attempts,
@@ -112,7 +125,7 @@ async function sendEmail(input) {
         return { eventKey, status: 'skipped', reason: 'Invalid recipient email address' };
     }
     try {
-        // Respect disabled users and optional notification preferences
+        // Respect disabled users, optional notification preferences, and preferredLanguage
         const eligibility = await checkRecipientEligibility(input.userId, category);
         if (!eligibility.allowed) {
             logger.info('Skipping email due to user preference or account status', {
@@ -123,7 +136,9 @@ async function sendEmail(input) {
             });
             return { eventKey, status: 'skipped', reason: eligibility.reason };
         }
-        const rendered = (0, templates_1.renderEmailTemplate)(input.templateId, input.data, input.subject);
+        const preferredLanguage = input.preferredLanguage?.trim().toLowerCase() || eligibility.preferredLanguage;
+        const { resolvedKey: resolvedTemplateKey, language: templateLanguage } = (0, templates_1.resolveEmailTemplateKey)(input.templateId, preferredLanguage);
+        const rendered = (0, templates_1.renderEmailTemplate)(input.templateId, input.data, input.subject, preferredLanguage);
         const db = (0, db_1.getDb)();
         const logRef = db.collection('emailLogs').doc(eventKey);
         // Atomic idempotency check & reservation
@@ -138,6 +153,9 @@ async function sendEmail(input) {
                     to,
                     subject: rendered.subject,
                     templateId: input.templateId,
+                    preferredLanguage,
+                    resolvedTemplateKey,
+                    templateLanguage,
                     userId: input.userId ?? null,
                     category,
                     payload: input.data,
@@ -151,6 +169,9 @@ async function sendEmail(input) {
                 to,
                 subject: rendered.subject,
                 templateId: input.templateId,
+                preferredLanguage,
+                resolvedTemplateKey,
+                templateLanguage,
                 userId: input.userId ?? null,
                 category,
                 payload: input.data,

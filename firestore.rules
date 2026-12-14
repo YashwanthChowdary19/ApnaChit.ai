@@ -284,6 +284,37 @@ service cloud.firestore {
       );
     }
 
+    function isValidDrawConfig(cfg) {
+      return cfg == null || (
+        cfg is map
+        && cfg.keys().hasAll(['mode', 'schedule', 'auction', 'lottery', 'noBidFallback', 'quorumWitnesses', 'commissionPercent', 'attendanceWindowMinutes', 'quorumGraceMinutes', 'autoConfirm'])
+        && cfg.keys().hasOnly([
+          'mode', 'schedule', 'auction', 'lottery', 'noBidFallback',
+          'quorumWitnesses', 'commissionPercent', 'attendanceWindowMinutes',
+          'quorumGraceMinutes', 'autoConfirm', 'fixedOrderMemberIds', 'lockedAfterFirstDraw'
+        ])
+        && cfg.mode is string && cfg.mode in ['auction', 'lottery', 'fixed_order']
+        && cfg.schedule is map
+        && cfg.auction is map
+        && cfg.auction.type is string && cfg.auction.type in ['open', 'sealed']
+        && cfg.auction.durationMinutes is int && cfg.auction.durationMinutes >= 5 && cfg.auction.durationMinutes <= 1440
+        && cfg.auction.minBidStepRupees is int && cfg.auction.minBidStepRupees >= 1 && cfg.auction.minBidStepRupees <= 10000000
+        && cfg.auction.maxDiscountPercent is number && cfg.auction.maxDiscountPercent >= 1 && cfg.auction.maxDiscountPercent <= 100
+        && cfg.auction.startingDiscountRupees is int && cfg.auction.startingDiscountRupees >= 0 && cfg.auction.startingDiscountRupees <= 100000000
+        && cfg.auction.antiSnipeExtensionMinutes is int && cfg.auction.antiSnipeExtensionMinutes >= 0 && cfg.auction.antiSnipeExtensionMinutes <= 30
+        && cfg.auction.tieBreak is string && cfg.auction.tieBreak in ['earliest_bid', 'lottery']
+        && cfg.lottery is map
+        && cfg.noBidFallback is string && cfg.noBidFallback in ['lottery', 'reschedule_24h', 'foreman_decides']
+        && cfg.quorumWitnesses is int && cfg.quorumWitnesses >= 1 && cfg.quorumWitnesses <= 20
+        && cfg.commissionPercent is number && cfg.commissionPercent >= 0 && cfg.commissionPercent <= 7
+        && cfg.attendanceWindowMinutes is int && cfg.attendanceWindowMinutes >= 1 && cfg.attendanceWindowMinutes <= 180
+        && cfg.quorumGraceMinutes is int && cfg.quorumGraceMinutes >= 1 && cfg.quorumGraceMinutes <= 120
+        && cfg.autoConfirm is bool
+        && (!('fixedOrderMemberIds' in cfg) || (cfg.fixedOrderMemberIds is list && cfg.fixedOrderMemberIds.size() <= 500))
+        && (!('lockedAfterFirstDraw' in cfg) || cfg.lockedAfterFirstDraw is bool)
+      );
+    }
+
     function isValidGroup(data) {
       return data.keys().hasAll([
           'organizerId', 'organizerName', 'name', 'chitValue', 'totalMembers',
@@ -293,7 +324,7 @@ service cloud.firestore {
         && data.keys().hasOnly([
           'organizerId', 'organizerName', 'name', 'chitValue', 'totalMembers',
           'durationMonths', 'monthlySubscription', 'commissionPercent',
-          'startDate', 'status', 'createdAt'
+          'startDate', 'status', 'createdAt', 'drawConfig', 'firstDrawCompleted'
         ])
         && data.organizerId is string
         && isValidId(data.organizerId)
@@ -321,6 +352,8 @@ service cloud.firestore {
         && data.startDate.size() >= 4
         && data.startDate.size() <= 32
         && isValidGroupStatus(data.status)
+        && (!('drawConfig' in data) || isValidDrawConfig(data.drawConfig))
+        && (!('firstDrawCompleted' in data) || data.firstDrawCompleted is bool)
         && data.createdAt is timestamp;
     }
 
@@ -335,7 +368,7 @@ service cloud.firestore {
 
     function isValidMembership(data, memberId) {
       return data.keys().hasAll(['userId', 'name', 'status', 'joinedAt'])
-        && data.keys().hasOnly(['userId', 'name', 'status', 'joinedAt'])
+        && data.keys().hasOnly(['userId', 'name', 'status', 'joinedAt', 'prized', 'prizedMonth', 'seatNumber'])
         && data.userId is string
         && isValidId(data.userId)
         && data.userId == memberId
@@ -343,7 +376,31 @@ service cloud.firestore {
         && data.name.size() >= 1
         && data.name.size() <= 120
         && isValidMembershipStatus(data.status)
+        && (!('prized' in data) || data.prized is bool)
+        && (!('prizedMonth' in data) || data.prizedMonth == null || (data.prizedMonth is int && data.prizedMonth >= 1 && data.prizedMonth <= 240))
+        && (!('seatNumber' in data) || data.seatNumber == null || (data.seatNumber is int && data.seatNumber >= 1 && data.seatNumber <= 500))
         && data.joinedAt is timestamp;
+    }
+
+    function isDrawClosed(groupId, month) {
+      return exists(/databases/$(database)/documents/groups/$(groupId)/draws/$(month))
+        && get(/databases/$(database)/documents/groups/$(groupId)/draws/$(month)).data.status in ['closed', 'drawn', 'settled', 'voided'];
+    }
+
+    function isDrawAttendanceOpen(groupId, month) {
+      return exists(/databases/$(database)/documents/groups/$(groupId)/draws/$(month))
+        && get(/databases/$(database)/documents/groups/$(groupId)/draws/$(month)).data.status in ['scheduled', 'attendance_open', 'bidding_open'];
+    }
+
+    function isValidDrawAttendance(data, memberId) {
+      return data.keys().hasAll(['memberId', 'memberName', 'isWitness', 'confirmedAt'])
+        && data.keys().hasOnly(['memberId', 'memberName', 'isWitness', 'confirmedAt'])
+        && data.memberId is string
+        && isValidId(data.memberId)
+        && data.memberId == memberId
+        && data.memberName is string && data.memberName.size() >= 1 && data.memberName.size() <= 120
+        && data.isWitness is bool
+        && data.confirmedAt is timestamp;
     }
 
     function isValidInstallmentStatus(status) {
@@ -1113,15 +1170,19 @@ service cloud.firestore {
             && incoming().diff(existing()).affectedKeys().hasOnly([
               'organizerName', 'name', 'chitValue', 'totalMembers',
               'durationMonths', 'monthlySubscription', 'commissionPercent',
-              'startDate', 'status'
+              'startDate', 'status', 'drawConfig', 'firstDrawCompleted'
             ])
+            && (
+              !incoming().diff(existing()).affectedKeys().hasAny(['drawConfig'])
+              || existing().get('firstDrawCompleted', false) != true
+            )
           )
           || (
             isAdmin()
             && incoming().diff(existing()).affectedKeys().hasOnly([
               'organizerName', 'name', 'chitValue', 'totalMembers',
               'durationMonths', 'monthlySubscription', 'commissionPercent',
-              'startDate', 'status'
+              'startDate', 'status', 'drawConfig', 'firstDrawCompleted'
             ])
           )
         );
@@ -1167,7 +1228,7 @@ service cloud.firestore {
           && incoming().userId == existing().userId
           && incoming().joinedAt == existing().joinedAt
           && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin())
-          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'status']);
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'status', 'prized', 'prizedMonth', 'seatNumber']);
 
         allow delete: if isValidId(groupId)
           && isValidId(memberId)
@@ -1271,6 +1332,88 @@ service cloud.firestore {
         allow delete: if isValidId(groupId)
           && isValidId(payoutId)
           && ((isGroupOrganizer(groupId) && isKycApproved()) || isAdmin());
+      }
+
+      // --- Subcollection: /groups/{groupId}/draws/{month} ---
+      // Clients NEVER write winnerId, discount results, hashes, or status. Only Cloud Functions write draws.
+      match /draws/{month} {
+        allow get: if isValidId(groupId)
+          && isValidId(month)
+          && (isAdmin() || isGroupOrganizer(groupId) || isActiveGroupMember(groupId));
+
+        allow list: if isAdmin() || isGroupOrganizer(groupId) || isActiveGroupMember(groupId);
+
+        allow create, update, delete: if false;
+
+        // Public anonymised leaderboard for open auctions (and bidder count for sealed auctions)
+        match /leaderboard/{docId} {
+          allow get, list: if isAdmin() || isGroupOrganizer(groupId) || isActiveGroupMember(groupId);
+          allow create, update, delete: if false;
+        }
+
+        // Individual auction bids:
+        // - Member reads ONLY their own bid while auction is open (never others' sealed bids).
+        // - Organizer & admin read all bids ONLY after draw is closed/drawn/settled/voided.
+        // - All bid writes go strictly through server-authoritative placeBid/withdrawBid Cloud Functions.
+        match /bids/{memberId} {
+          allow get: if isValidId(groupId)
+            && isValidId(month)
+            && isValidId(memberId)
+            && (
+              (isVerifiedOwner(memberId) && isActiveGroupMember(groupId))
+              || (isGroupOrganizer(groupId) && isDrawClosed(groupId, month))
+              || (isAdmin() && isDrawClosed(groupId, month))
+            );
+
+          allow list: if isValidId(groupId)
+            && isValidId(month)
+            && (
+              (isGroupOrganizer(groupId) && isDrawClosed(groupId, month))
+              || (isAdmin() && isDrawClosed(groupId, month))
+            );
+
+          allow create, update, delete: if false;
+        }
+
+        // Immutable bid audit trail readable by organizer & admin after close
+        match /bidHistory/{entryId} {
+          allow get, list: if isValidId(groupId)
+            && isValidId(month)
+            && (
+              (isGroupOrganizer(groupId) && isDrawClosed(groupId, month))
+              || (isAdmin() && isDrawClosed(groupId, month))
+            );
+          allow create, update, delete: if false;
+        }
+
+        // Witness & member attendance check-in records
+        match /attendance/{memberId} {
+          allow get, list: if isAdmin() || isGroupOrganizer(groupId) || isActiveGroupMember(groupId);
+
+          allow create: if isValidId(groupId)
+            && isValidId(month)
+            && isValidId(memberId)
+            && isVerifiedOwner(memberId)
+            && isActiveGroupMember(groupId)
+            && isDrawAttendanceOpen(groupId, month)
+            && isValidDrawAttendance(incoming(), memberId)
+            && incoming().confirmedAt == request.time;
+
+          allow update, delete: if false;
+        }
+
+        // Official draw minutes stored in Firestore (guaranteed fallback when Cloud Storage is unavailable)
+        match /minutes/{docId} {
+          allow get, list: if isAdmin() || isGroupOrganizer(groupId) || isActiveGroupMember(groupId);
+          allow create, update, delete: if false;
+        }
+      }
+
+      // --- Subcollection: /groups/{groupId}/drawLogs/{logId} ---
+      // Append-only server-written draw logs readable by group organizer and admins.
+      match /drawLogs/{logId} {
+        allow get, list: if isAdmin() || isGroupOrganizer(groupId);
+        allow create, update, delete: if false;
       }
     }
 
@@ -1638,6 +1781,29 @@ service cloud.firestore {
         && isAdmin();
 
       allow delete: if isValidId(logId) && isAdmin();
+    }
+
+    // --- Server-Only Draw Infrastructure Collections ---
+    // Commit-reveal seeds, transaction locks, and bid rate limits are Admin SDK ONLY (zero client access).
+    match /drawSecrets/{secretId} {
+      allow read, write: if false;
+    }
+
+    match /drawLocks/{lockId} {
+      allow read, write: if false;
+    }
+
+    match /drawRateLimits/{limitId} {
+      allow read, write: if false;
+    }
+
+    // --- Admin CollectionGroup Read Rules for Cross-Group Draws Monitoring ---
+    match /{path=**}/draws/{month} {
+      allow read: if isAdmin();
+    }
+
+    match /{path=**}/drawLogs/{logId} {
+      allow read: if isAdmin();
     }
   }
 }

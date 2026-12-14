@@ -2,6 +2,8 @@
  * Role-based dashboard and mandatory KYC domain types for ApnaChit.
  */
 
+import type { DrawConfig } from './draws';
+
 export type Role = 'admin' | 'organizer' | 'member';
 
 export type KycStatus =
@@ -129,6 +131,8 @@ export interface Group {
   startDate: string;
   status: GroupStatus;
   createdAt: string;
+  drawConfig?: DrawConfig | null;
+  firstDrawCompleted?: boolean;
 }
 
 export type MembershipStatus = 'pending' | 'active' | 'rejected' | 'removed';
@@ -140,6 +144,9 @@ export interface Membership {
   name: string;
   status: MembershipStatus;
   joinedAt: string;
+  prized?: boolean;
+  prizedMonth?: number | null;
+  seatNumber?: number | null;
 }
 
 export type InstallmentStatus = 'pending' | 'paid' | 'partial' | 'overdue';

@@ -738,7 +738,8 @@
       "siteStats": "தளப் புள்ளிவிவரங்கள்",
       "becomeOrganizer": "அமைப்பாளராக மாறுக",
       "aboutContent": "About உள்ளடக்கம்",
-      "knowledgeBase": "அறிவுத் தளம்"
+      "knowledgeBase": "அறிவுத் தளம்",
+      "draws": "குலுக்கல் & ஏலம்"
     },
     "member": {
       "overview": {
@@ -1211,6 +1212,278 @@
       "composeButton": "மின்னஞ்சல் எழுது",
       "inbox": "இன்பாக்ஸ்",
       "sent": "அனுப்பியவை"
+    },
+    "draws": {
+      "automationNotDeployedBanner": "தானியங்கி அமைப்பு இன்னும் நிறுவப்படவில்லை. குலுக்கல்களை கைமுறையாக நடத்த வேண்டும்.",
+      "automationManualFallbackHint": "Cloud Functions are not reachable yet. You can still record monthly cycles using the manual organizer flow.",
+      "cycleHeading": "மாதம் #{{month}} குலுக்கல்",
+      "scheduledFor": "{{time}} அன்று திட்டமிடப்பட்டது",
+      "eligibleCount": "{{count}} தகுதியுள்ள உறுப்பினர்கள்",
+      "selectGroup": "Select chit group",
+      "status": {
+        "scheduled": "திட்டமிடப்பட்டது",
+        "attendance_open": "வருகை திறந்துள்ளது",
+        "bidding_open": "ஏலம் திறந்துள்ளது",
+        "closed": "மூடப்பட்டது",
+        "drawn": "குலுக்கல் முடிந்தது",
+        "settled": "தீர்வு முடிந்தது",
+        "postponed_no_quorum": "ஒத்திவைப்பு (குறைந்த வருகை)",
+        "postponed_no_bids": "ஒத்திவைப்பு (ஏலம் இல்லை)",
+        "voided": "ரத்து செய்யப்பட்டது"
+      },
+      "mode": {
+        "auction": "ஏலம்",
+        "lottery": "குலுக்கல்",
+        "fixed_order": "நிலையான வரிசை"
+      },
+      "auctionType": {
+        "open": "Open Bidding",
+        "sealed": "Sealed Bid"
+      },
+      "method": {
+        "auction": "Auction",
+        "lottery": "Verifiable Lottery",
+        "tie_lottery": "Tie-Breaker Lottery",
+        "no_bid_lottery": "No-Bid Fallback Lottery",
+        "last_member": "Final Remaining Member (Auto-Win)",
+        "fixed_order": "Fixed Order",
+        "manual": "Manual"
+      },
+      "tieBreak": {
+        "earliest_bid": "Earliest Bid Wins",
+        "lottery": "Verifiable Tie-Breaker Lottery"
+      },
+      "noBidFallback": {
+        "lottery": "Run Verifiable Lottery (Discount ₹0)",
+        "reschedule_24h": "Reschedule by 24 Hours",
+        "foreman_decides": "Hold for Foreman Decision"
+      },
+      "countdown": {
+        "startsIn": "Starts in",
+        "biddingClosesIn": "Bidding closes in",
+        "timeRemaining": "Time remaining",
+        "elapsed": "Time elapsed"
+      },
+      "eligibility": {
+        "eligible": "Eligible for this draw",
+        "notEligible": "Not eligible for this cycle",
+        "alreadyPrized": "Already prized in Month #{{month}}"
+      },
+      "quorum": {
+        "title": "Subscriber Quorum & Witnesses",
+        "progress": "{{present}} of {{required}} witness subscribers present",
+        "met": "Quorum met",
+        "waiting": "Waiting for witnesses",
+        "confirmButton": "Confirm Attendance / Witness",
+        "checkedIn": "Attendance confirmed",
+        "legalNote": "Under the Chit Funds Act, at least two subscribers must witness the draw before proceedings are settled."
+      },
+      "auction": {
+        "openTitle": "Live Open Auction — Month #{{month}}",
+        "sealedTitle": "Sealed-Bid Auction — Month #{{month}}",
+        "openSubtitle": "Place a discount bid in whole rupees. Highest eligible discount wins the prize.",
+        "sealedSubtitle": "Submit your confidential discount bid. All bids remain hidden until the auction closes.",
+        "grossChitAmount": "Gross Chit Amount",
+        "highestDiscount": "Current Highest Discount",
+        "leadingBidder": "Leading: {{label}}",
+        "sealedBidCount": "Sealed Bids Submitted",
+        "myCurrentBid": "Your Current Bid",
+        "antiSnipeNotice": "Anti-sniping active: closing time extended ({{count}}/{{max}} extensions used).",
+        "enterDiscountLabel": "Enter Discount Amount (₹)",
+        "stepHint": "Minimum {{min}} · Step {{step}}",
+        "maxDiscountCap": "Max discount cap {{percent}}% ({{amount}})",
+        "placeBidButton": "Place Bid",
+        "raiseBidButton": "Raise Bid",
+        "withdrawButton": "Withdraw Bid",
+        "notEligibleNotice": "Only eligible non-prized subscribers who are up to date on installments can bid in this cycle.",
+        "recentBidsTitle": "Recent Anonymised Bids",
+        "anonymisedNote": "Bidder identities remain anonymised until the auction closes.",
+        "bidPlacedAnnouncement": "Your bid of {{amount}} has been recorded.",
+        "bidWithdrawnAnnouncement": "Your bid has been withdrawn.",
+        "outbidAnnouncement": "You have been outbid. Current highest discount is {{amount}}.",
+        "extendedAnnouncement": "Auction closing time extended (extension #{{count}}).",
+        "invalidBidRange": "Enter a whole-rupee bid between {{min}} and {{max}}.",
+        "bidFailed": "Could not place bid",
+        "withdrawFailed": "Could not withdraw bid",
+        "bidStatus": {
+          "active": "Active",
+          "withdrawn": "Withdrawn",
+          "won": "Winner",
+          "lost": "Outbid"
+        }
+      },
+      "lottery": {
+        "revealAriaLabel": "Verifiable lottery draw reveal",
+        "drawingInProgress": "Drawing winner using server-committed seed…",
+        "winnerSelected": "Lottery Winner Selected",
+        "candidateSummary": "{{count}} eligible candidates · Method: {{method}}"
+      },
+      "result": {
+        "title": "Month #{{month}} Settlement Summary",
+        "winnerLine": "Winner: {{winner}} · Method: {{method}}",
+        "shortfallWarning": "Winning discount is below the foreman commission by {{shortfall}}. Share of discount is ₹0 and shortfall is recorded in the ledger."
+      },
+      "terms": {
+        "grossChitAmount": "மொத்த சீட்டுத் தொகை",
+        "winningDiscount": "வெற்றித் தள்ளுபடி",
+        "netChitAmount": "நிகர சீட்டுத் தொகை",
+        "netChitTooltip": "Also known as Prize Amount — Gross Chit Amount minus Winning Discount payable to the prized subscriber.",
+        "foremanCommission": "ஃபோர்மேன் கமிஷன்",
+        "shareOfDiscount": "தள்ளுபடிப் பங்கு",
+        "shareOfDiscountTooltip": "Also known as Dividend — Winning Discount minus Foreman Commission, divided equally across all subscribers.",
+        "netInstallment": "நிகர தவணை / உறுப்பினர்",
+        "ledgerRemainder": "Includes {{amount}} rounding remainder tracked in group ledger"
+      },
+      "verify": {
+        "title": "Verify Draw Fairness — Month #{{month}}",
+        "button": "நியாயத்தை சரிபார்க்கவும்",
+        "shortButton": "சரிபார்",
+        "intro": "Independently recompute the SHA-256 commitment hash, unbiased HMAC-SHA256 winner selection, and canonical result hash right in your browser.",
+        "checking": "Verifying cryptographic proof in browser…",
+        "passed": "All cryptographic checks passed. Draw outcome matches the committed seed.",
+        "failed": "Verification mismatch detected. Inspect the hashes below or contact support.",
+        "commitCheck": "SHA-256(seed) matches pre-draw Commit Hash",
+        "winnerCheck": "HMAC-SHA256 unbiased selection matches Winner",
+        "resultHashCheck": "Canonical Result Hash matches settlement figures",
+        "commitHashLabel": "Pre-Draw Commit Hash",
+        "revealedSeedLabel": "Revealed Server Seed",
+        "resultHashLabel": "Settlement Result Hash",
+        "copy": "Copy",
+        "copied": "Copied"
+      },
+      "minutes": {
+        "downloadPdf": "நடவடிக்கைக் குறிப்பு (PDF)"
+      },
+      "history": {
+        "title": "Draw History"
+      },
+      "table": {
+        "group": "Group",
+        "month": "Month",
+        "scheduled": "Scheduled",
+        "mode": "Mode",
+        "status": "Status",
+        "winner": "Winner",
+        "actions": "Actions"
+      },
+      "actions": {
+        "view": "View",
+        "manage": "Manage",
+        "close": "Close",
+        "cancel": "Cancel",
+        "browseGroups": "Browse Chit Groups",
+        "manageGroups": "Manage Groups",
+        "openManualFlow": "Open Manual Flow"
+      },
+      "memberPage": {
+        "title": "நேரடி குலுக்கல் & ஏலங்கள்",
+        "subtitle": "நேரடி ஏலங்களில் பங்கேற்கவும், குலுக்கல்களுக்கு சாட்சியாக இருக்கவும், நியாயத்தை சரிபார்க்கவும்."
+      },
+      "organizerPage": {
+        "title": "குலுக்கல் தானியங்கி கட்டுப்பாடு",
+        "subtitle": "குழு விதிகளை அமைத்து மாதாந்திர ஏலம் மற்றும் குலுக்கல்களை நிர்வகிக்கவும்."
+      },
+      "organizer": {
+        "tabs": {
+          "console": "Live Console",
+          "settings": "Draw Settings",
+          "logs": "Audit Logs"
+        },
+        "scheduleButton": "Schedule Draw",
+        "scheduleModalTitle": "Schedule Monthly Draw",
+        "scheduleDateTime": "Scheduled Date & Time",
+        "scheduleConfirm": "Create Schedule",
+        "scheduledToast": "Month #{{month}} draw scheduled.",
+        "runNowButton": "Run Draw Now",
+        "runNowToast": "Month #{{month}} draw executed.",
+        "extend10m": "Extend +10m",
+        "extendedToast": "Bidding window extended by 10 minutes.",
+        "postponeButton": "Postpone",
+        "postponeModalTitle": "Postpone Draw",
+        "postponeReasonLabel": "Reason for postponement",
+        "newScheduleOptional": "New Scheduled Date & Time (optional)",
+        "postponedToast": "Draw postponed and members notified.",
+        "confirmSettleButton": "Confirm & Settle",
+        "settledToast": "Month #{{month}} settled and minutes published.",
+        "liveBids": "Active Bids",
+        "sealedHidden": "Hidden (Sealed)",
+        "closedBidsTitle": "Post-Close Bid Register",
+        "calendarTitle": "Group Draw Schedule & Results"
+      },
+      "settings": {
+        "title": "Group Draw Rules",
+        "subtitle": "Applies to scheduled draws ({{activeCount}} active members).",
+        "lockedBadge": "Locked after first draw",
+        "mode": "Draw Mode",
+        "auctionType": "Auction Format",
+        "dayOfMonth": "Scheduled Day of Month (1–28)",
+        "timeIst": "Scheduled Time (IST)",
+        "durationMinutes": "Bidding Duration (minutes)",
+        "minBidStep": "Minimum Bid Step (₹)",
+        "maxDiscountPercent": "Max Discount Cap (%)",
+        "startingDiscount": "Starting Discount (₹)",
+        "antiSnipeMinutes": "Anti-Snipe Extension (minutes)",
+        "tieBreak": "Tie-Break Rule",
+        "noBidFallback": "No-Bid Fallback Rule",
+        "commissionPercent": "Foreman Commission (% · statutory cap 7%)",
+        "commissionCapError": "Foreman commission cannot exceed {{max}}% under the Chit Funds (Amendment) Act, 2019.",
+        "quorumWitnesses": "Minimum Witness Quorum",
+        "attendanceWindow": "Attendance Window Before Start (minutes)",
+        "autoConfirm": "Auto-settle immediately after draw completes",
+        "legalComplianceNote": "Draw rules lock automatically once the first cycle settles so subscribers have predictable terms throughout the chit duration. Foreman commission is capped at 7% under the Chit Funds (Amendment) Act, 2019.",
+        "saveButton": "Save Draw Rules",
+        "savedToast": "Group draw settings saved."
+      },
+      "admin": {
+        "title": "தள குலுக்கல் கண்காணிப்பு",
+        "subtitle": "அனைத்து குழுக்களின் ஏலங்கள், குலுக்கல்கள் மற்றும் தீர்வு ஆதாரங்களின் தணிக்கை.",
+        "deployInstructionsHint": "Deploy the Cloud Functions package in /functions (firebase deploy --only functions) to activate scheduled draw automation.",
+        "stuckAlertBanner": "{{count}} draw(s) require attention (overdue or settlement balance error).",
+        "viewStuckButton": "Review Stuck Draws",
+        "tabs": {
+          "overview": "All Draws",
+          "stuck": "Needs Attention",
+          "logs": "Audit Logs"
+        },
+        "searchPlaceholder": "Search by group ID, group name, or winner…",
+        "allStatuses": "All statuses",
+        "allModes": "All modes",
+        "balanceErrorBadge": "Balance check failed",
+        "voidButton": "Void Draw",
+        "voidModalTitle": "Void Draw (Admin Only)",
+        "voidModalDesc": "Voiding Month #{{month}} for {{group}} marks the draw as voided and reverts unsettled winner status. A permanent audit reason is required.",
+        "voidReasonLabel": "Audit Reason (required)",
+        "voidReasonPlaceholder": "Explain why this draw is being voided…",
+        "confirmVoidButton": "Confirm Void",
+        "voidedToast": "Month #{{month}} draw has been voided.",
+        "noStuckTitle": "No stuck draws",
+        "noStuckDesc": "All scheduled auctions and lotteries are progressing normally with balanced ledgers."
+      },
+      "logs": {
+        "time": "Time",
+        "event": "Event",
+        "actor": "Actor",
+        "details": "Details",
+        "emptyTitle": "No draw audit events yet",
+        "emptyDesc": "Every schedule, bid, quorum check, draw reveal, and settlement is logged here automatically."
+      },
+      "empty": {
+        "memberTitle": "No draws scheduled yet",
+        "memberDesc": "When your organizer schedules a monthly auction or lottery for this group, it will appear here.",
+        "historyTitle": "No draw records yet",
+        "historyDesc": "Completed and scheduled monthly draws will be listed here.",
+        "noGroupsTitle": "No active chit groups",
+        "noGroupsDesc": "Join an active chit group to participate in live auctions and verifiable lotteries.",
+        "organizerTitle": "No draws scheduled for this group",
+        "organizerDesc": "Configure your group draw rules and click Schedule Draw to open your first monthly cycle.",
+        "organizerNoGroupsTitle": "No groups created yet",
+        "organizerNoGroupsDesc": "Create a chit group first to configure automated auctions and lotteries.",
+        "adminTitle": "No draws recorded across the platform",
+        "adminDesc": "Scheduled and settled draws from all chit groups will appear here in real time."
+      },
+      "errors": {
+        "actionFailed": "Action failed"
+      }
     }
   },
   "errors": {

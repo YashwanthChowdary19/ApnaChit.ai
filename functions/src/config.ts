@@ -67,3 +67,13 @@ export function getSupportEmail(): string {
   if (reply) return reply;
   return 'support@yourdomain.com';
 }
+
+export function getAdminEmails(): string[] {
+  const candidates = [
+    ADMIN_NOTIFY_EMAIL.value().trim(),
+    BOOTSTRAP_ADMIN_EMAIL.value().trim(),
+    'kothapalliyashwanth2005@gmail.com',
+    'yashkothapalli19@gmail.com',
+  ].filter((email) => email.length >= 3 && email.includes('@'));
+  return Array.from(new Set(candidates.map((e) => e.toLowerCase())));
+}

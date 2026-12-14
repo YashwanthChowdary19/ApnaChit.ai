@@ -269,6 +269,14 @@
           "type": "string",
           "enum": ["draft", "open", "running", "completed", "suspended"]
         },
+        "drawConfig": {
+          "type": "object",
+          "description": "Automated auction & lottery configuration (mode, schedule, auction bounds, quorum, commission <= 7%)."
+        },
+        "firstDrawCompleted": {
+          "type": "boolean",
+          "description": "True once the first draw settles; locks drawConfig from organizer edits unless modified by an admin."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time"
@@ -299,6 +307,18 @@
         "joinedAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "prized": {
+          "type": "boolean",
+          "description": "Whether the member has already won a cycle in this group."
+        },
+        "prizedMonth": {
+          "type": ["integer", "null"],
+          "description": "The cycle month in which this member became a prized subscriber."
+        },
+        "seatNumber": {
+          "type": ["integer", "null"],
+          "description": "Deterministic seat index used for anonymised open-auction labels."
         }
       },
       "required": ["userId", "name", "status", "joinedAt"]
@@ -769,6 +789,89 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["question", "answerType", "topScore", "userId", "resolved", "createdAt"]
+    },
+    "Draw": {
+      "title": "Draw",
+      "description": "Server-managed monthly chit auction or lottery draw with commit-reveal hashes and integer-rupee settlement.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "month": { "type": "integer" },
+        "mode": { "type": "string", "enum": ["auction", "lottery", "fixed_order"] },
+        "auctionType": { "type": "string", "enum": ["open", "sealed"] },
+        "status": {
+          "type": "string",
+          "enum": [
+            "scheduled", "attendance_open", "bidding_open", "closed",
+            "drawn", "settled", "postponed_no_quorum", "postponed_no_bids", "voided"
+          ]
+        },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "attendanceOpensAt": { "type": "string", "format": "date-time" },
+        "opensAt": { "type": "string", "format": "date-time" },
+        "closesAt": { "type": "string", "format": "date-time" },
+        "extendedCount": { "type": "integer" },
+        "quorumRequired": { "type": "integer" },
+        "quorumMet": { "type": "boolean" },
+        "witnessIds": { "type": "array" },
+        "eligibleMemberIds": { "type": "array" },
+        "commitHash": { "type": "string" },
+        "revealedSeed": { "type": ["string", "null"] },
+        "resultHash": { "type": ["string", "null"] },
+        "winnerId": { "type": ["string", "null"] },
+        "winnerName": { "type": ["string", "null"] },
+        "winningDiscount": { "type": ["integer", "null"] },
+        "netChitAmount": { "type": ["integer", "null"] },
+        "foremanCommission": { "type": ["integer", "null"] },
+        "shareOfDiscountPerMember": { "type": ["integer", "null"] },
+        "remainderRupees": { "type": ["integer", "null"] },
+        "netPaymentPerMember": { "type": ["integer", "null"] },
+        "methodUsed": { "type": ["string", "null"] },
+        "settledAt": { "type": ["string", "null"], "format": "date-time" },
+        "minutesPdfUrl": { "type": ["string", "null"] },
+        "voidReason": { "type": ["string", "null"] }
+      },
+      "required": ["groupId", "month", "mode", "status", "scheduledAt", "commitHash"]
+    },
+    "DrawBid": {
+      "title": "DrawBid",
+      "description": "Member auction bid written exclusively via server-authoritative Cloud Functions.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string" },
+        "memberLabel": { "type": "string" },
+        "discountRupees": { "type": "integer" },
+        "placedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "outbid", "won", "withdrawn"] }
+      },
+      "required": ["memberId", "discountRupees", "placedAt", "status"]
+    },
+    "DrawAttendance": {
+      "title": "DrawAttendance",
+      "description": "Member witness check-in and attendance record for a scheduled chit draw.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "memberName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "isWitness": { "type": "boolean" },
+        "confirmedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberId", "memberName", "isWitness", "confirmedAt"]
+    },
+    "DrawLog": {
+      "title": "DrawLog",
+      "description": "Append-only server-written audit log for chit draw lifecycle events.",
+      "type": "object",
+      "properties": {
+        "groupId": { "type": "string" },
+        "month": { "type": "integer" },
+        "event": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["system", "organizer", "admin", "member"] },
+        "details": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "month", "event", "actorId", "actorRole", "details", "createdAt"]
     }
   },
   "firestore": {
@@ -807,6 +910,22 @@
     "/groups/{groupId}/payouts/{id}": {
       "schema": { "$ref": "#/entities/Payout" },
       "description": "Member payout disbursements (writes require approved KYC)."
+    },
+    "/groups/{groupId}/draws/{month}": {
+      "schema": { "$ref": "#/entities/Draw" },
+      "description": "Server-managed automated monthly chit draws (readable by members/organizer/admin; Cloud Functions write only)."
+    },
+    "/groups/{groupId}/draws/{month}/bids/{memberId}": {
+      "schema": { "$ref": "#/entities/DrawBid" },
+      "description": "Auction bids (owner reads own bid; sealed bids hidden until closed; Cloud Functions write only)."
+    },
+    "/groups/{groupId}/draws/{month}/attendance/{memberId}": {
+      "schema": { "$ref": "#/entities/DrawAttendance" },
+      "description": "Witness & member attendance records for a draw."
+    },
+    "/groups/{groupId}/drawLogs/{logId}": {
+      "schema": { "$ref": "#/entities/DrawLog" },
+      "description": "Append-only draw audit trail readable by organizer and admins; Cloud Functions write only."
     },
     "/organizerRequests/{uid}": {
       "schema": { "$ref": "#/entities/OrganizerRequest" },

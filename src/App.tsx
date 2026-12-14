@@ -15,6 +15,7 @@ import { useFormatSettings } from './lib/format';
 import { AdminAboutContentPage } from './pages/admin/AdminAboutContentPage';
 import { AdminAssistantActivityPage } from './pages/admin/AdminAssistantActivityPage';
 import { AdminContactMessagesPage } from './pages/admin/AdminContactMessagesPage';
+import { AdminDrawsPage } from './pages/admin/AdminDrawsPage';
 import { AdminEmailsPage } from './pages/admin/AdminEmailsPage';
 import { AdminGroupsPage } from './pages/admin/AdminGroupsPage';
 import { AdminKnowledgeBasePage } from './pages/admin/AdminKnowledgeBasePage';
@@ -34,6 +35,7 @@ import { GmailPage } from './pages/GmailPage';
 import { HomePage } from './pages/HomePage';
 import { KycPage } from './pages/KycPage';
 import { MemberBrowseGroupsPage } from './pages/member/MemberBrowseGroupsPage';
+import { MemberDrawsPage } from './pages/member/MemberDrawsPage';
 import { MemberGroupDetailPage } from './pages/member/MemberGroupDetailPage';
 import { MemberLayout } from './pages/member/MemberLayout';
 import { MemberMyGroupsPage } from './pages/member/MemberMyGroupsPage';
@@ -43,6 +45,7 @@ import { MemberPayoutsPage } from './pages/member/MemberPayoutsPage';
 import { MemberProfilePage } from './pages/member/MemberProfilePage';
 import { OrganizerAuctionsPage } from './pages/organizer/OrganizerAuctionsPage';
 import { OrganizerCollectionsPage } from './pages/organizer/OrganizerCollectionsPage';
+import { OrganizerDrawConsolePage } from './pages/organizer/OrganizerDrawConsolePage';
 import { OrganizerGroupDetailPage } from './pages/organizer/OrganizerGroupDetailPage';
 import { OrganizerGroupsPage } from './pages/organizer/OrganizerGroupsPage';
 import { OrganizerJoinRequestsPage } from './pages/organizer/OrganizerJoinRequestsPage';
@@ -112,6 +115,7 @@ function AppShell() {
             <Route path="groups" element={<MemberMyGroupsPage />} />
             <Route path="groups/:groupId" element={<MemberGroupDetailPage />} />
             <Route path="browse" element={<MemberBrowseGroupsPage />} />
+            <Route path="draws" element={<MemberDrawsPage />} />
             <Route path="payments" element={<MemberPaymentsPage />} />
             <Route path="payouts" element={<MemberPayoutsPage />} />
             <Route path="gmail" element={<GmailPage />} />
@@ -143,6 +147,7 @@ function AppShell() {
             <Route path="groups/:groupId" element={<OrganizerGroupDetailPage />} />
             <Route path="requests" element={<OrganizerJoinRequestsPage />} />
             <Route path="collections" element={<OrganizerCollectionsPage />} />
+            <Route path="draws" element={<OrganizerDrawConsolePage />} />
             <Route path="auctions" element={<OrganizerAuctionsPage />} />
             <Route path="payouts" element={<OrganizerPayoutsPage />} />
             <Route path="gmail" element={<GmailPage />} />
@@ -198,6 +203,7 @@ function AppShell() {
             <Route path="organizer-requests" element={<AdminOrganizerRequestsPage />} />
             <Route path="requests" element={<AdminOrganizerRequestsPage />} />
             <Route path="groups" element={<AdminGroupsPage />} />
+            <Route path="draws" element={<AdminDrawsPage />} />
             <Route path="contact" element={<AdminContactMessagesPage />} />
             <Route path="emails" element={<AdminEmailsPage />} />
             <Route path="gmail" element={<GmailPage />} />

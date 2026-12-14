@@ -1,5 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.LOCALIZED_EMAIL_TEMPLATES = void 0;
+exports.resolveEmailTemplateKey = resolveEmailTemplateKey;
 exports.renderEmailTemplate = renderEmailTemplate;
 const config_1 = require("../config");
 const format_1 = require("./format");
@@ -124,9 +126,37 @@ function p(content) {
     return `<p style="margin:0 0 14px 0;font-size:15px;line-height:24px;color:#334155;">${content}</p>`;
 }
 /**
- * Renders subject, responsive inline-CSS HTML, and plain text for any supported ApnaChit email template.
+ * Registry for localized email templates keyed by `${templateId}_${lang}` (e.g. `welcome_hi`, `kyc_approved_te`).
+ * Populated as localized email templates are authored; when a key is not registered, rendering automatically
+ * falls back to the English template below.
  */
-function renderEmailTemplate(templateId, rawData, overrideSubject) {
+exports.LOCALIZED_EMAIL_TEMPLATES = {};
+/**
+ * Normalizes a preferred language code and resolves the effective template key:
+ * checks `${templateId}_${lang}` in LOCALIZED_EMAIL_TEMPLATES first, then falls back to `${templateId}` (English).
+ */
+function resolveEmailTemplateKey(templateId, preferredLanguage) {
+    const normalized = typeof preferredLanguage === 'string'
+        ? preferredLanguage.trim().toLowerCase().split(/[-_]/)[0]
+        : '';
+    if (normalized && normalized !== 'en') {
+        const localizedKey = `${templateId}_${normalized}`;
+        if (typeof exports.LOCALIZED_EMAIL_TEMPLATES[localizedKey] === 'function') {
+            return { resolvedKey: localizedKey, language: normalized };
+        }
+    }
+    return { resolvedKey: templateId, language: 'en' };
+}
+/**
+ * Renders subject, responsive inline-CSS HTML, and plain text for any supported ApnaChit email template.
+ * Checks for a localized `${templateId}_${lang}` renderer first and falls back to English when unavailable.
+ */
+function renderEmailTemplate(templateId, rawData, overrideSubject, preferredLanguage) {
+    const { resolvedKey } = resolveEmailTemplateKey(templateId, preferredLanguage);
+    const localizedRenderer = exports.LOCALIZED_EMAIL_TEMPLATES[resolvedKey];
+    if (localizedRenderer) {
+        return localizedRenderer(rawData, overrideSubject);
+    }
     const appUrl = (0, config_1.getAppBaseUrl)();
     switch (templateId) {
         case 'welcome': {
@@ -585,6 +615,244 @@ function renderEmailTemplate(templateId, rawData, overrideSubject) {
                 cta: {
                     label: 'View my payouts',
                     url: `${appUrl}/member/payouts`,
+                },
+            });
+            return { subject, html, text };
+        }
+        case 'draw_scheduled': {
+            const data = rawData;
+            const name = (0, format_1.extractFirstName)(data.firstName);
+            const subject = overrideSubject || `Draw scheduled: ${data.groupName} (Month ${data.month})`;
+            const rows = [
+                { label: 'Chit group', value: data.groupName },
+                { label: 'Cycle month', value: `Month ${data.month}` },
+                { label: 'Draw mode', value: data.mode },
+                { label: 'Scheduled time (IST)', value: data.scheduledTimeIst },
+            ];
+            const { html, text } = renderSharedLayout({
+                preheader: `Month ${data.month} draw for ${data.groupName} is scheduled for ${data.scheduledTimeIst}.`,
+                heading: `Month ${data.month} draw scheduled`,
+                bodyHtml: p(`Hi ${(0, format_1.escapeHtml)(name)},`) +
+                    p(`The Month ${data.month} draw for <strong>${(0, format_1.escapeHtml)(data.groupName)}</strong> has been scheduled. Please confirm your attendance once the witness check-in window opens.`) +
+                    renderSummaryRowsHtml(rows),
+                bodyText: `Hi ${name},\n\n` +
+                    `The Month ${data.month} draw for ${data.groupName} has been scheduled.\n\n` +
+                    rows.map((r) => `${r.label}: ${r.value}`).join('\n'),
+                cta: {
+                    label: 'Open draw room',
+                    url: `${appUrl}/member/groups/${encodeURIComponent(data.groupId)}`,
+                },
+            });
+            return { subject, html, text };
+        }
+        case 'attendance_open': {
+            const data = rawData;
+            const name = (0, format_1.extractFirstName)(data.firstName);
+            const subject = overrideSubject || `Attendance & witness check-in open: ${data.groupName} (Month ${data.month})`;
+            const { html, text } = renderSharedLayout({
+                preheader: `Check in now as a witness for ${data.groupName} Month ${data.month} draw.`,
+                heading: 'Witness check-in is now open',
+                bodyHtml: p(`Hi ${(0, format_1.escapeHtml)(name)},`) +
+                    p(`Attendance check-in is open for the Month ${data.month} draw of <strong>${(0, format_1.escapeHtml)(data.groupName)}</strong>. At least ${data.quorumRequired} witnesses are required to proceed.`),
+                bodyText: `Hi ${name},\n\n` +
+                    `Attendance check-in is open for the Month ${data.month} draw of ${data.groupName}. At least ${data.quorumRequired} witnesses are required to proceed.`,
+                cta: {
+                    label: 'Confirm attendance',
+                    url: `${appUrl}/member/groups/${encodeURIComponent(data.groupId)}`,
+                },
+            });
+            return { subject, html, text };
+        }
+        case 'bidding_open': {
+            const data = rawData;
+            const name = (0, format_1.extractFirstName)(data.firstName);
+            const subject = overrideSubject || `Auction bidding is open: ${data.groupName} (Month ${data.month})`;
+            const rows = [
+                { label: 'Chit group', value: data.groupName },
+                { label: 'Cycle month', value: `Month ${data.month}` },
+                { label: 'Auction format', value: data.auctionType === 'sealed' ? 'Sealed bid' : 'Open auction' },
+                { label: 'Closes at (IST)', value: data.closesAtIst },
+            ];
+            const { html, text } = renderSharedLayout({
+                preheader: `Bidding is live for ${data.groupName} Month ${data.month}.`,
+                heading: 'Auction bidding is now open',
+                bodyHtml: p(`Hi ${(0, format_1.escapeHtml)(name)},`) +
+                    p(`Bidding is now open for the Month ${data.month} auction of <strong>${(0, format_1.escapeHtml)(data.groupName)}</strong>.`) +
+                    renderSummaryRowsHtml(rows),
+                bodyText: `Hi ${name},\n\n` +
+                    `Bidding is now open for the Month ${data.month} auction of ${data.groupName}.\n\n` +
+                    rows.map((r) => `${r.label}: ${r.value}`).join('\n'),
+                cta: {
+                    label: 'Enter auction room',
+                    url: `${appUrl}/member/groups/${encodeURIComponent(data.groupId)}`,
+                },
+            });
+            return { subject, html, text };
+        }
+        case 'outbid': {
+            const data = rawData;
+            const name = (0, format_1.extractFirstName)(data.firstName);
+            const formattedHighest = (0, format_1.formatINR)(data.newHighestDiscount);
+            const subject = overrideSubject || `You have been outbid: ${data.groupName} (Month ${data.month})`;
+            const { html, text } = renderSharedLayout({
+                preheader: `A higher discount bid of ${formattedHighest} was placed in ${data.groupName}.`,
+                heading: 'You have been outbid',
+                bodyHtml: p(`Hi ${(0, format_1.escapeHtml)(name)},`) +
+                    p(`Another eligible member has placed a higher discount bid of <strong>${(0, format_1.escapeHtml)(formattedHighest)}</strong> in the Month ${data.month} auction of <strong>${(0, format_1.escapeHtml)(data.groupName)}</strong>.`) +
+                    p('Return to the auction room before bidding closes if you wish to place a higher bid.'),
+                bodyText: `Hi ${name},\n\n` +
+                    `Another eligible member has placed a higher discount bid of ${formattedHighest} in the Month ${data.month} auction of ${data.groupName}.`,
+                cta: {
+                    label: 'Return to auction room',
+                    url: `${appUrl}/member/groups/${encodeURIComponent(data.groupId)}`,
+                },
+                footerNote: 'You can manage optional draw alerts anytime in your Member Profile settings.',
+            });
+            return { subject, html, text };
+        }
+        case 'bidding_closing_soon': {
+            const data = rawData;
+            const name = (0, format_1.extractFirstName)(data.firstName);
+            const subject = overrideSubject || `10 minutes left to bid: ${data.groupName} (Month ${data.month})`;
+            const { html, text } = renderSharedLayout({
+                preheader: `Bidding closes at ${data.closesAtIst} for ${data.groupName} Month ${data.month}.`,
+                heading: 'Bidding closes in 10 minutes',
+                bodyHtml: p(`Hi ${(0, format_1.escapeHtml)(name)},`) +
+                    p(`The Month ${data.month} auction for <strong>${(0, format_1.escapeHtml)(data.groupName)}</strong> closes at <strong>${(0, format_1.escapeHtml)(data.closesAtIst)}</strong>.`),
+                bodyText: `Hi ${name},\n\n` +
+                    `The Month ${data.month} auction for ${data.groupName} closes at ${data.closesAtIst}.`,
+                cta: {
+                    label: 'View auction room',
+                    url: `${appUrl}/member/groups/${encodeURIComponent(data.groupId)}`,
+                },
+            });
+            return { subject, html, text };
+        }
+        case 'draw_result': {
+            const data = rawData;
+            const name = (0, format_1.extractFirstName)(data.firstName);
+            const subject = overrideSubject || `Draw result: ${data.groupName} (Month ${data.month})`;
+            const rows = [
+                { label: 'Chit group', value: data.groupName },
+                { label: 'Cycle month', value: `Month ${data.month}` },
+                { label: 'Prized subscriber', value: data.winnerName },
+                { label: 'Winning discount', value: (0, format_1.formatINR)(data.winningDiscount) },
+                { label: 'Net chit amount', value: (0, format_1.formatINR)(data.netChitAmount) },
+                { label: 'Share of discount per member', value: (0, format_1.formatINR)(data.shareOfDiscountPerMember) },
+                { label: 'Net installment payable', value: (0, format_1.formatINR)(data.netPaymentPerMember) },
+                { label: 'Commit hash', value: data.commitHashShort },
+            ];
+            const { html, text } = renderSharedLayout({
+                preheader: `Month ${data.month} draw settled for ${data.groupName}. Net payment: ${(0, format_1.formatINR)(data.netPaymentPerMember)}.`,
+                heading: `Month ${data.month} draw result`,
+                bodyHtml: p(`Hi ${(0, format_1.escapeHtml)(name)},`) +
+                    p(`The Month ${data.month} draw for <strong>${(0, format_1.escapeHtml)(data.groupName)}</strong> has been settled. You can verify the draw fairness hash and download the minutes from your group page.`) +
+                    renderSummaryRowsHtml(rows),
+                bodyText: `Hi ${name},\n\n` +
+                    `The Month ${data.month} draw for ${data.groupName} has been settled.\n\n` +
+                    rows.map((r) => `${r.label}: ${r.value}`).join('\n'),
+                cta: {
+                    label: 'View & verify draw result',
+                    url: `${appUrl}/member/groups/${encodeURIComponent(data.groupId)}`,
+                },
+            });
+            return { subject, html, text };
+        }
+        case 'quorum_missing': {
+            const data = rawData;
+            const name = (0, format_1.extractFirstName)(data.firstName);
+            const subject = overrideSubject || `Quorum needed for draw: ${data.groupName} (Month ${data.month})`;
+            const { html, text } = renderSharedLayout({
+                preheader: `${data.presentCount}/${data.quorumRequired} witnesses present for ${data.groupName} Month ${data.month}.`,
+                heading: 'Witness quorum not yet reached',
+                bodyHtml: p(`Hi ${(0, format_1.escapeHtml)(name)},`) +
+                    p(`The Month ${data.month} draw for <strong>${(0, format_1.escapeHtml)(data.groupName)}</strong> currently has ${data.presentCount} of ${data.quorumRequired} required witnesses checked in. Please confirm attendance so the draw can proceed.`),
+                bodyText: `Hi ${name},\n\n` +
+                    `The Month ${data.month} draw for ${data.groupName} currently has ${data.presentCount} of ${data.quorumRequired} required witnesses checked in.`,
+                cta: {
+                    label: 'Confirm witness attendance',
+                    url: `${appUrl}/member/groups/${encodeURIComponent(data.groupId)}`,
+                },
+            });
+            return { subject, html, text };
+        }
+        case 'draw_postponed': {
+            const data = rawData;
+            const name = (0, format_1.extractFirstName)(data.firstName);
+            const subject = overrideSubject || `Draw postponed: ${data.groupName} (Month ${data.month})`;
+            const rows = [
+                { label: 'Chit group', value: data.groupName },
+                { label: 'Cycle month', value: `Month ${data.month}` },
+                { label: 'Reason', value: data.reason },
+                ...(data.rescheduledTimeIst
+                    ? [{ label: 'New scheduled time (IST)', value: data.rescheduledTimeIst }]
+                    : []),
+            ];
+            const { html, text } = renderSharedLayout({
+                preheader: `Month ${data.month} draw for ${data.groupName} has been postponed.`,
+                heading: `Month ${data.month} draw postponed`,
+                bodyHtml: p(`Hi ${(0, format_1.escapeHtml)(name)},`) +
+                    p(`The Month ${data.month} draw for <strong>${(0, format_1.escapeHtml)(data.groupName)}</strong> has been postponed.`) +
+                    renderSummaryRowsHtml(rows),
+                bodyText: `Hi ${name},\n\n` +
+                    `The Month ${data.month} draw for ${data.groupName} has been postponed.\n\n` +
+                    rows.map((r) => `${r.label}: ${r.value}`).join('\n'),
+                cta: {
+                    label: 'View group schedule',
+                    url: `${appUrl}/member/groups/${encodeURIComponent(data.groupId)}`,
+                },
+            });
+            return { subject, html, text };
+        }
+        case 'draw_voided': {
+            const data = rawData;
+            const name = (0, format_1.extractFirstName)(data.firstName);
+            const subject = overrideSubject || `Draw voided by admin: ${data.groupName} (Month ${data.month})`;
+            const { html, text } = renderSharedLayout({
+                preheader: `The Month ${data.month} draw for ${data.groupName} was voided.`,
+                heading: `Month ${data.month} draw voided`,
+                bodyHtml: p(`Hi ${(0, format_1.escapeHtml)(name)},`) +
+                    p(`An ApnaChit administrator has voided the Month ${data.month} draw for <strong>${(0, format_1.escapeHtml)(data.groupName)}</strong>.`) +
+                    `<div style="margin:16px 0;padding:14px 16px;background-color:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:14px;line-height:22px;color:#7f1d1d;"><strong style="display:block;margin-bottom:4px;color:#991b1b;">Reason</strong>${(0, format_1.escapeHtmlMultiline)(data.reason)}</div>` +
+                    p('Your organizer will schedule a fresh draw shortly.'),
+                bodyText: `Hi ${name},\n\n` +
+                    `An ApnaChit administrator has voided the Month ${data.month} draw for ${data.groupName}.\n\n` +
+                    `Reason: ${data.reason}`,
+                cta: {
+                    label: 'View group draws',
+                    url: `${appUrl}/member/groups/${encodeURIComponent(data.groupId)}`,
+                },
+            });
+            return { subject, html, text };
+        }
+        case 'admin_draw_alert': {
+            const data = rawData;
+            const subject = overrideSubject ||
+                `[Admin Alert] Draw issue in ${data.groupName} (Month ${data.month})`;
+            const rows = [
+                { label: 'Chit group', value: `${data.groupName} (${data.groupId})` },
+                { label: 'Cycle month', value: `Month ${data.month}` },
+                {
+                    label: 'Alert type',
+                    value: data.alertType === 'balance_check_failed'
+                        ? 'Settlement balance invariant failed'
+                        : 'Draw stuck open > 15 minutes past close',
+                },
+            ];
+            const { html, text } = renderSharedLayout({
+                preheader: `Admin attention required for ${data.groupName} Month ${data.month} draw.`,
+                heading: 'Admin draw alert',
+                bodyHtml: p('Hello Admin,') +
+                    p('An automated draw check requires your immediate attention:') +
+                    renderSummaryRowsHtml(rows) +
+                    `<div style="margin:16px 0;padding:14px 16px;background-color:#fffbeb;border:1px solid #fde68a;border-radius:8px;font-size:14px;line-height:22px;color:#78350f;">${(0, format_1.escapeHtmlMultiline)(data.details)}</div>`,
+                bodyText: 'Hello Admin,\n\n' +
+                    'An automated draw check requires your immediate attention:\n\n' +
+                    rows.map((r) => `${r.label}: ${r.value}`).join('\n') +
+                    `\n\nDetails:\n${data.details}`,
+                cta: {
+                    label: 'Open Admin Draws Monitor',
+                    url: `${appUrl}/admin/draws`,
                 },
             });
             return { subject, html, text };

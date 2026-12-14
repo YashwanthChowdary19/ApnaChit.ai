@@ -5,6 +5,7 @@ import {
   Briefcase,
   Compass,
   CreditCard,
+  Gavel,
   LayoutDashboard,
   Mail,
   MessageSquareText,
@@ -60,6 +61,15 @@ function getMemberRouteMeta(
       breadcrumbs: [
         { label: memberLabel, to: '/member' },
         { label: t('dashboard:nav.browseGroups') },
+      ],
+    };
+  }
+  if (pathname.startsWith('/member/draws')) {
+    return {
+      title: t('dashboard:nav.draws'),
+      breadcrumbs: [
+        { label: memberLabel, to: '/member' },
+        { label: t('dashboard:nav.draws') },
       ],
     };
   }
@@ -128,6 +138,11 @@ export function MemberLayout() {
       to: '/member/browse',
       label: t('dashboard:nav.browseGroups'),
       icon: <Compass className="h-4 w-4" />,
+    },
+    {
+      to: '/member/draws',
+      label: t('dashboard:nav.draws'),
+      icon: <Gavel className="h-4 w-4" />,
     },
     {
       to: '/member/payments',

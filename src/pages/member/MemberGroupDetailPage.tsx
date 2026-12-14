@@ -20,8 +20,9 @@ import {
 } from '../../lib/dashboardApi';
 import { formatDate, formatIndianCurrency, formatNumber, useFormatSettings } from '../../lib/format';
 import type { Auction, Group, Installment, Membership } from '../../types/dashboard';
+import { GroupDrawsMemberTab } from './MemberDrawsPage';
 
-type DetailTab = 'schedule' | 'payments' | 'auctions' | 'members';
+type DetailTab = 'schedule' | 'draws' | 'payments' | 'auctions' | 'members';
 
 interface ScheduleRow {
   month: number;
@@ -37,7 +38,7 @@ export function MemberGroupDetailPage() {
   const { t } = useTranslation(['dashboard', 'common', 'errors']);
   useFormatSettings();
   const { groupId } = useParams<{ groupId: string }>();
-  const { user, role } = useAuth();
+  const { user, role, userProfile } = useAuth();
 
   const [group, setGroup] = useState<Group | null>(null);
   const [myMembership, setMyMembership] = useState<Membership | null>(null);
@@ -392,6 +393,7 @@ export function MemberGroupDetailPage() {
         ariaLabel="Group detail sections"
         items={[
           { id: 'schedule', label: 'Month-wise Schedule', count: scheduleRows.length },
+          { id: 'draws', label: t('dashboard:nav.draws') },
           { id: 'payments', label: 'My Payments', count: installments.length },
           { id: 'auctions', label: 'Auction Results', count: auctions.length },
           {
@@ -411,6 +413,15 @@ export function MemberGroupDetailPage() {
           emptyTitle="No schedule available"
           emptyDescription="This group does not have duration months configured."
           caption="Month-wise chit schedule"
+        />
+      )}
+
+      {activeTab === 'draws' && user && (
+        <GroupDrawsMemberTab
+          group={group}
+          myMembership={myMembership}
+          currentUserId={user.uid}
+          currentUserName={userProfile?.displayName || user.displayName || 'Member'}
         />
       )}
 

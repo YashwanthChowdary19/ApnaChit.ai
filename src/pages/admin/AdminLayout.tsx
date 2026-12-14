@@ -7,6 +7,7 @@ import {
   Briefcase,
   FileText,
   FolderKanban,
+  Gavel,
   Inbox,
   LayoutDashboard,
   Mail,
@@ -75,6 +76,15 @@ function getAdminRouteMeta(
       breadcrumbs: [
         { label: adminLabel, to: '/admin' },
         { label: t('dashboard:nav.groups') },
+      ],
+    };
+  }
+  if (pathname.startsWith('/admin/draws')) {
+    return {
+      title: t('dashboard:nav.draws'),
+      breadcrumbs: [
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.draws') },
       ],
     };
   }
@@ -178,6 +188,11 @@ export function AdminLayout() {
       to: '/admin/groups',
       label: t('dashboard:nav.groups'),
       icon: <FolderKanban className="h-4 w-4" />,
+    },
+    {
+      to: '/admin/draws',
+      label: t('dashboard:nav.draws'),
+      icon: <Gavel className="h-4 w-4" />,
     },
     {
       to: '/admin/contact',

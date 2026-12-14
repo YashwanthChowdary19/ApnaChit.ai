@@ -11,6 +11,7 @@ import { Skeleton } from '../../components/Skeleton';
 import { StatusBadge } from '../../components/StatusBadge';
 import { Tabs } from '../../components/Tabs';
 import { useToast } from '../../components/Toast';
+import { useAuth } from '../../hooks/useAuth';
 import { downloadCsv } from '../../lib/csv';
 import {
   computeCurrentMonth,
@@ -30,13 +31,15 @@ import type {
   Membership,
   Payout,
 } from '../../types/dashboard';
+import { GroupDrawsOrganizerTab } from './OrganizerDrawConsolePage';
 
-type GroupTab = 'members' | 'installments' | 'auctions' | 'payouts';
+type GroupTab = 'members' | 'draws' | 'installments' | 'auctions' | 'payouts';
 
 export function OrganizerGroupDetailPage() {
   const { t } = useTranslation(['dashboard', 'common', 'errors']);
   useFormatSettings();
   const { groupId } = useParams<{ groupId: string }>();
+  const { role } = useAuth();
   const { showToast } = useToast();
 
   const [group, setGroup] = useState<Group | null>(null);
@@ -485,6 +488,7 @@ export function OrganizerGroupDetailPage() {
         ariaLabel={t('dashboard:nav.manageGroup')}
         items={[
           { id: 'members', label: t('dashboard:organizer.groups.totalMembers'), count: members.length },
+          { id: 'draws', label: t('dashboard:nav.draws') },
           { id: 'installments', label: t('dashboard:nav.collections'), count: installments.length },
           { id: 'auctions', label: t('dashboard:nav.auctions'), count: auctions.length },
           { id: 'payouts', label: t('dashboard:nav.payouts'), count: payouts.length },
@@ -513,6 +517,18 @@ export function OrganizerGroupDetailPage() {
           emptyTitle="No members in this group yet"
           emptyDescription="When subscribers request to join this group, they will appear here."
           caption="Group members"
+        />
+      )}
+
+      {activeTab === 'draws' && (
+        <GroupDrawsOrganizerTab
+          group={group}
+          members={members}
+          isAdmin={role === 'admin'}
+          onGroupConfigSaved={(next) =>
+            setGroup((prev) => (prev ? { ...prev, drawConfig: next } : prev))
+          }
+          onOpenManualFlow={() => setActiveTab('auctions')}
         />
       )}
 

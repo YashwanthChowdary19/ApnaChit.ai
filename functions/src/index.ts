@@ -35,3 +35,18 @@ export { resendFailedEmail } from './triggers/callable';
 
 // Scheduled daily jobs
 export { sendPaymentDueReminders } from './scheduled/reminders';
+
+// Automated Auction & Lottery (Draw) system — 2nd gen Cloud Functions
+export { placeBid, withdrawBid } from './draws/placeBid';
+export {
+  confirmAttendance,
+  confirmDrawSettlement,
+  extendDraw,
+  getServerTime,
+  joinWitnessList,
+  postponeDraw,
+  processScheduledDraws,
+  runDrawNow,
+  scheduleDraw,
+  voidDraw,
+} from './draws/scheduler';

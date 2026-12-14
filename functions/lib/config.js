@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.FIRESTORE_DATABASE_ID = exports.BOOTSTRAP_ADMIN_EMAIL = exports.APP_URL = exports.ADMIN_NOTIFY_EMAIL = exports.SUPPORT_EMAIL = exports.REPLY_TO = exports.EMAIL_FROM = exports.SMTP_SECRETS = exports.SMTP_PASS = exports.SMTP_USER = exports.SMTP_PORT = exports.SMTP_HOST = void 0;
 exports.getAppBaseUrl = getAppBaseUrl;
 exports.getSupportEmail = getSupportEmail;
+exports.getAdminEmails = getAdminEmails;
 const params_1 = require("firebase-functions/params");
 // SMTP credentials stored strictly in Google Cloud Secret Manager (never hardcoded).
 exports.SMTP_HOST = (0, params_1.defineSecret)('SMTP_HOST');
@@ -62,5 +63,14 @@ function getSupportEmail() {
     if (reply)
         return reply;
     return 'support@yourdomain.com';
+}
+function getAdminEmails() {
+    const candidates = [
+        exports.ADMIN_NOTIFY_EMAIL.value().trim(),
+        exports.BOOTSTRAP_ADMIN_EMAIL.value().trim(),
+        'kothapalliyashwanth2005@gmail.com',
+        'yashkothapalli19@gmail.com',
+    ].filter((email) => email.length >= 3 && email.includes('@'));
+    return Array.from(new Set(candidates.map((e) => e.toLowerCase())));
 }
 //# sourceMappingURL=config.js.map

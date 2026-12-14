@@ -163,6 +163,11 @@ function mapGroupDoc(id: string, data: Record<string, unknown>): Group {
     startDate: typeof data.startDate === 'string' ? data.startDate : '',
     status,
     createdAt: toIsoString(data.createdAt),
+    drawConfig:
+      data.drawConfig && typeof data.drawConfig === 'object'
+        ? (data.drawConfig as Group['drawConfig'])
+        : null,
+    firstDrawCompleted: data.firstDrawCompleted === true,
   };
 }
 
@@ -186,6 +191,9 @@ function mapMembershipDoc(
     name: typeof data.name === 'string' ? data.name : 'Member',
     status,
     joinedAt: toIsoString(data.joinedAt),
+    prized: data.prized === true,
+    prizedMonth: typeof data.prizedMonth === 'number' ? data.prizedMonth : null,
+    seatNumber: typeof data.seatNumber === 'number' ? data.seatNumber : null,
   };
 }
 

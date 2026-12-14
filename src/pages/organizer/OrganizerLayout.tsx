@@ -2,6 +2,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import {
+  Calendar,
   Gavel,
   IndianRupee,
   LayoutDashboard,
@@ -66,6 +67,12 @@ function getOrganizerRouteMeta(
       ],
     };
   }
+  if (pathname.startsWith('/organizer/draws')) {
+    return {
+      title: t('dashboard:nav.draws'),
+      breadcrumbs: [{ label: orgLabel, to: '/organizer' }, { label: t('dashboard:nav.draws') }],
+    };
+  }
   if (pathname.startsWith('/organizer/auctions')) {
     return {
       title: t('dashboard:nav.auctions'),
@@ -116,6 +123,11 @@ export function OrganizerLayout() {
       to: '/organizer/collections',
       label: t('dashboard:nav.collections'),
       icon: <IndianRupee className="h-4 w-4" />,
+    },
+    {
+      to: '/organizer/draws',
+      label: t('dashboard:nav.draws'),
+      icon: <Calendar className="h-4 w-4" />,
     },
     {
       to: '/organizer/auctions',
