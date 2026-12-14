@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import {
   BarChart3,
+  BookOpen,
   Briefcase,
   FileText,
   FolderKanban,
@@ -113,6 +114,15 @@ function getAdminRouteMeta(
       ],
     };
   }
+  if (pathname.startsWith('/admin/knowledge-base')) {
+    return {
+      title: t('dashboard:nav.knowledgeBase'),
+      breadcrumbs: [
+        { label: adminLabel, to: '/admin' },
+        { label: t('dashboard:nav.knowledgeBase') },
+      ],
+    };
+  }
   if (pathname.startsWith('/admin/stats')) {
     return {
       title: t('dashboard:nav.siteStats'),
@@ -188,6 +198,11 @@ export function AdminLayout() {
       to: '/admin/assistant',
       label: t('dashboard:nav.assistantActivity'),
       icon: <MessageSquareText className="h-4 w-4" />,
+    },
+    {
+      to: '/admin/knowledge-base',
+      label: t('dashboard:nav.knowledgeBase'),
+      icon: <BookOpen className="h-4 w-4" />,
     },
     {
       to: '/admin/stats',

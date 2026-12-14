@@ -17,6 +17,7 @@ import { AdminAssistantActivityPage } from './pages/admin/AdminAssistantActivity
 import { AdminContactMessagesPage } from './pages/admin/AdminContactMessagesPage';
 import { AdminEmailsPage } from './pages/admin/AdminEmailsPage';
 import { AdminGroupsPage } from './pages/admin/AdminGroupsPage';
+import { AdminKnowledgeBasePage } from './pages/admin/AdminKnowledgeBasePage';
 import { AdminKycPage } from './pages/admin/AdminKycPage';
 import { AdminLayout } from './pages/admin/AdminLayout';
 import { AdminOrganizerRequestsPage } from './pages/admin/AdminOrganizerRequestsPage';
@@ -201,6 +202,7 @@ function AppShell() {
             <Route path="emails" element={<AdminEmailsPage />} />
             <Route path="gmail" element={<GmailPage />} />
             <Route path="assistant" element={<AdminAssistantActivityPage />} />
+            <Route path="knowledge-base" element={<AdminKnowledgeBasePage />} />
             <Route path="stats" element={<AdminSiteStatsPage />} />
             <Route path="about-content" element={<AdminAboutContentPage />} />
             <Route

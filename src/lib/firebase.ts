@@ -582,6 +582,54 @@ export async function loadUserChatsFromFirestore(userId: string): Promise<ChatSe
   }
 }
 
+function sanitizeMessageSources(raw: unknown): ChatMessage['sources'] {
+  if (!Array.isArray(raw) || raw.length === 0) return undefined;
+  const cleaned = raw
+    .slice(0, 10)
+    .map((item) => {
+      if (!item || typeof item !== 'object') return null;
+      const rec = item as Record<string, unknown>;
+      const docId = typeof rec.docId === 'string' ? rec.docId.slice(0, 128) : '';
+      const docTitle = typeof rec.docTitle === 'string' ? rec.docTitle.slice(0, 200) : '';
+      const chunkId = typeof rec.chunkId === 'string' ? rec.chunkId.slice(0, 128) : '';
+      const score =
+        typeof rec.score === 'number' && Number.isFinite(rec.score)
+          ? Math.max(-1, Math.min(1, Number(rec.score.toFixed(4))))
+          : 0;
+      if (!docId || !docTitle || !chunkId) return null;
+      return {
+        docId,
+        docTitle,
+        chunkId,
+        score,
+        ...(typeof rec.category === 'string' && rec.category.length <= 32
+          ? { category: rec.category as NonNullable<ChatMessage['sources']>[number]['category'] }
+          : {}),
+        ...(typeof rec.snippet === 'string' && rec.snippet.length > 0
+          ? { snippet: rec.snippet.slice(0, 320) }
+          : {}),
+        ...(typeof rec.page === 'number' && Number.isInteger(rec.page)
+          ? { page: rec.page }
+          : {}),
+      };
+    })
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+
+  return cleaned.length > 0 ? cleaned : undefined;
+}
+
+function sanitizeAnswerType(raw: unknown): ChatMessage['answerType'] {
+  if (
+    raw === 'answered' ||
+    raw === 'off_topic' ||
+    raw === 'no_kb_match' ||
+    raw === 'greeting'
+  ) {
+    return raw;
+  }
+  return undefined;
+}
+
 /**
  * Loads ordered messages from chats/{chatId}/messages.
  */
@@ -599,12 +647,16 @@ export async function loadChatMessagesFromFirestore(
     const snapshot = await getDocs(messagesQuery);
     return snapshot.docs.map((docSnap) => {
       const data = docSnap.data();
+      const sources = sanitizeMessageSources(data.sources);
+      const answerType = sanitizeAnswerType(data.answerType);
       return {
         id: docSnap.id,
         role: data.role === 'assistant' ? 'assistant' : 'user',
         content: typeof data.content === 'string' ? data.content : '',
         timestamp: toIsoString(data.createdAt),
         status: 'sent' as const,
+        ...(sources ? { sources } : {}),
+        ...(answerType ? { answerType } : {}),
       };
     });
   } catch (error) {
@@ -620,7 +672,7 @@ export async function saveMessageToFirestore(params: {
   chatId: string;
   title: string;
   isNewChat: boolean;
-  message: Pick<ChatMessage, 'id' | 'role' | 'content'>;
+  message: Pick<ChatMessage, 'id' | 'role' | 'content' | 'sources' | 'answerType'>;
 }): Promise<void> {
   const safeChatId = sanitizeFirestoreId(params.chatId);
   const safeMessageId = sanitizeFirestoreId(params.message.id);
@@ -631,6 +683,31 @@ export async function saveMessageToFirestore(params: {
   const chatRef = doc(db, 'chats', safeChatId);
   const messageRef = doc(db, 'chats', safeChatId, 'messages', safeMessageId);
   const path = `chats/${safeChatId}/messages/${safeMessageId}`;
+
+  const cleanSources = sanitizeMessageSources(params.message.sources);
+  const cleanAnswerType = sanitizeAnswerType(params.message.answerType);
+
+  const messagePayload: Record<string, unknown> = {
+    role: params.message.role,
+    content: safeContent,
+    createdAt: serverTimestamp(),
+  };
+
+  if (cleanSources) {
+    messagePayload.sources = cleanSources.map((src) => ({
+      docId: src.docId,
+      docTitle: src.docTitle,
+      chunkId: src.chunkId,
+      score: src.score,
+      ...(src.category ? { category: src.category } : {}),
+      ...(src.snippet ? { snippet: src.snippet } : {}),
+      ...(typeof src.page === 'number' ? { page: src.page } : {}),
+    }));
+  }
+
+  if (cleanAnswerType) {
+    messagePayload.answerType = cleanAnswerType;
+  }
 
   try {
     const batch = writeBatch(db);
@@ -647,11 +724,7 @@ export async function saveMessageToFirestore(params: {
       });
     }
 
-    batch.set(messageRef, {
-      role: params.message.role,
-      content: safeContent,
-      createdAt: serverTimestamp(),
-    });
+    batch.set(messageRef, messagePayload);
 
     await batch.commit();
   } catch (error) {
@@ -746,18 +819,38 @@ export async function importGuestChatsToFirestore(
         const safeContent = truncateText(msg.content, MAX_MESSAGE_CONTENT_LEN);
         if (!safeContent) continue;
 
-        const msgRef = doc(db, 'chats', safeChatId, 'messages', safeMsgId);
-        batch.set(msgRef, {
+        const cleanSources = sanitizeMessageSources(msg.sources);
+        const cleanAnswerType = sanitizeAnswerType(msg.answerType);
+        const msgPayload: Record<string, unknown> = {
           role: msg.role,
           content: safeContent,
           createdAt: serverTimestamp(),
-        });
+        };
+        if (cleanSources) {
+          msgPayload.sources = cleanSources.map((src) => ({
+            docId: src.docId,
+            docTitle: src.docTitle,
+            chunkId: src.chunkId,
+            score: src.score,
+            ...(src.category ? { category: src.category } : {}),
+            ...(src.snippet ? { snippet: src.snippet } : {}),
+            ...(typeof src.page === 'number' ? { page: src.page } : {}),
+          }));
+        }
+        if (cleanAnswerType) {
+          msgPayload.answerType = cleanAnswerType;
+        }
+
+        const msgRef = doc(db, 'chats', safeChatId, 'messages', safeMsgId);
+        batch.set(msgRef, msgPayload);
 
         persistedMessages.push({
           ...msg,
           id: safeMsgId,
           content: safeContent,
           status: 'sent',
+          ...(cleanSources ? { sources: cleanSources } : {}),
+          ...(cleanAnswerType ? { answerType: cleanAnswerType } : {}),
         });
       }
 

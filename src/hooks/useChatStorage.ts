@@ -93,7 +93,7 @@ export interface UseChatStorageResult {
     chatId: string;
     title: string;
     isNewChat: boolean;
-    message: Pick<ChatMessage, 'id' | 'role' | 'content'>;
+    message: Pick<ChatMessage, 'id' | 'role' | 'content' | 'sources' | 'answerType'>;
   }) => Promise<void>;
   renameSession: (sessionId: string, newTitle: string) => Promise<void>;
   deleteSession: (sessionId: string) => void;
@@ -243,7 +243,7 @@ export function useChatStorage(): UseChatStorageResult {
       chatId: string;
       title: string;
       isNewChat: boolean;
-      message: Pick<ChatMessage, 'id' | 'role' | 'content'>;
+      message: Pick<ChatMessage, 'id' | 'role' | 'content' | 'sources' | 'answerType'>;
     }): Promise<void> => {
       if (!uid) return;
       await saveMessageToFirestore({

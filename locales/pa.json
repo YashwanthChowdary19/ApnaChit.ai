@@ -112,7 +112,8 @@
       "disabled": "ਅਸਮਰੱਥ",
       "sent": "ਭੇਜਿਆ ਗਿਆ",
       "failed": "ਅਸਫਲ",
-      "unknown": "ਅਣਜਾਣ"
+      "unknown": "ਅਣਜਾਣ",
+      "ready": "ਤਿਆਰ"
     },
     "table": {
       "searchPlaceholder": "ਰਿਕਾਰਡ ਖੋਜੋ…",
@@ -321,7 +322,18 @@
       "stopped": "ਜਵਾਬ ਤਿਆਰ ਕਰਨਾ ਰੋਕਿਆ ਗਿਆ।",
       "replied": "ApnaChit ਸਹਾਇਕ ਨੇ ਜਵਾਬ ਦਿੱਤਾ।",
       "errorPrefix": "ਗਲਤੀ: {{message}}"
-    }
+    },
+    "offTopic": "ਮੇਰੇ ਕੋਲ ਇਸ ਦਾ ਜਵਾਬ ਨਹੀਂ ਹੈ, ਪਰ ਮੈਂ ਚਿੱਟ ਫੰਡ ਬਾਰੇ ਤੁਹਾਡੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ।",
+    "noKbMatch": "ਮੈਨੂੰ ਇਹ ਅਜੇ ApnaChit ਗਿਆਨ ਕੋਸ਼ ਵਿੱਚ ਨਹੀਂ ਮਿਲਿਆ। ਮੈਂ ਹੋਰ ਚਿੱਟ ਫੰਡ ਸਵਾਲਾਂ ਵਿੱਚ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ, ਜਾਂ ਤੁਸੀਂ ਸਾਡੀ ਟੀਮ ਨਾਲ ਸੰਪਰਕ ਕਰ ਸਕਦੇ ਹੋ।",
+    "contactTeamLink": "ਸਾਡੀ ਟੀਮ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
+    "kbUnavailable": "ਗਿਆਨ ਕੋਸ਼ ਇਸ ਵੇਲੇ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+    "searchingKb": "ਗਿਆਨ ਕੋਸ਼ ਵਿੱਚ ਖੋਜ ਕੀਤੀ ਜਾ ਰਹੀ ਹੈ…",
+    "greetingReply": "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਮੈਂ ApnaChit ਸਹਾਇਕ ਹਾਂ। ਮੈਂ ਚਿੱਟ ਫੰਡ, ਨਿਲਾਮੀ, ਲਾਭ-ਅੰਸ਼, ਨਿਯਮਾਂ ਅਤੇ ApnaChit ਦੀ ਵਰਤੋਂ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ। ਹੇਠਾਂ ਕੋਈ ਸਵਾਲ ਚੁਣੋ ਜਾਂ ਆਪਣਾ ਸਵਾਲ ਪੁੱਛੋ।",
+    "sourcesToggle": "ਸਰੋਤ ({{formattedCount}})",
+    "sourcesHeading": "ਗਿਆਨ ਕੋਸ਼ ਦੇ ਸਰੋਤ",
+    "sourcePage": "ਪੰਨਾ {{page}}",
+    "emptyKbAdminBanner": "ਗਿਆਨ ਕੋਸ਼ ਵਿੱਚ ਅਜੇ ਕੋਈ ਸਮੱਗਰੀ ਨਹੀਂ ਹੈ। ਐਡਮਿਨ ਖੇਤਰ ਵਿੱਚ ਦਸਤਾਵੇਜ਼ ਸ਼ਾਮਲ ਕਰੋ।",
+    "openKnowledgeBaseCta": "ਗਿਆਨ ਕੋਸ਼ ਪ੍ਰਬੰਧਿਤ ਕਰੋ"
   },
   "auth": {
     "signInTitle": "ApnaChit ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ",
@@ -724,7 +736,8 @@
       "assistantActivity": "ਸਹਾਇਕ ਗਤੀਵਿਧੀ",
       "siteStats": "ਸਾਈਟ ਅੰਕੜੇ",
       "becomeOrganizer": "ਆਰਗੇਨਾਈਜ਼ਰ ਬਣੋ",
-      "aboutContent": "About ਸਮੱਗਰੀ"
+      "aboutContent": "About ਸਮੱਗਰੀ",
+      "knowledgeBase": "ਗਿਆਨ ਕੋਸ਼"
     },
     "member": {
       "overview": {
@@ -1004,6 +1017,170 @@
           "certifications": "ਕੋਈ ਸਰਟੀਫਿਕੇਟ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ। ਖ਼ਾਲੀ ਹੋਣ ’ਤੇ /about ’ਤੇ ਲੁਕਿਆ ਰਹਿੰਦਾ ਹੈ।",
           "partners": "ਕੋਈ ਭਾਈਵਾਲ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ। ਖ਼ਾਲੀ ਹੋਣ ’ਤੇ /about ’ਤੇ ਲੁਕਿਆ ਰਹਿੰਦਾ ਹੈ।",
           "faqs": "ਕੋਈ FAQ ਨਹੀਂ ਜੋੜਿਆ ਗਿਆ। ਘੱਟੋ-ਘੱਟ ਇੱਕ ਸਵਾਲ ਜੋੜਨ ਤੱਕ /about ’ਤੇ FAQ ਭਾਗ ਲੁਕਿਆ ਰਹੇਗਾ।"
+        }
+      },
+      "knowledgeBase": {
+        "heading": "ਗਿਆਨ ਕੋਸ਼",
+        "subtitle": "ApnaChit AI ਸਹਾਇਕ ਨੂੰ ਸਹੀ ਆਧਾਰ ਦੇਣ ਲਈ ਚਿੱਟ ਫੰਡ ਦਸਤਾਵੇਜ਼, ਟੈਕਸਟ ਨੋਟਸ ਅਤੇ FAQ ਅੱਪਲੋਡ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ।",
+        "loadErrorTitle": "ਗਿਆਨ ਕੋਸ਼ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕਿਆ",
+        "searchPlaceholder": "ਸਿਰਲੇਖ, ਫ਼ਾਈਲ ਨਾਮ ਜਾਂ ਸ਼੍ਰੇਣੀ ਰਾਹੀਂ ਦਸਤਾਵੇਜ਼ ਖੋਜੋ…",
+        "emptyTitle": "ਅਜੇ ਕੋਈ ਗਿਆਨ ਕੋਸ਼ ਦਸਤਾਵੇਜ਼ ਨਹੀਂ ਹੈ",
+        "emptyDesc": "PDF, DOCX, TXT ਜਾਂ Markdown ਗਾਈਡ ਅੱਪਲੋਡ ਕਰੋ, ਟੈਕਸਟ ਪੇਸਟ ਕਰੋ ਜਾਂ FAQ ਜੋੜੋ।",
+        "deleteConfirmTitle": "ਦਸਤਾਵੇਜ਼ ਮਿਟਾਉਣਾ ਹੈ?",
+        "deleteConfirmDesc": "ਇਹ \"{{title}}\", ਇਸਦੇ {{chunks}} ਇੰਡੈਕਸ ਕੀਤੇ ਭਾਗ ਅਤੇ ਸੁਰੱਖਿਅਤ ਫ਼ਾਈਲ ਨੂੰ ਪੱਕੇ ਤੌਰ ’ਤੇ ਮਿਟਾ ਦੇਵੇਗਾ।",
+        "tabs": {
+          "documents": "ਦਸਤਾਵੇਜ਼",
+          "addContent": "ਸਮੱਗਰੀ ਜੋੜੋ",
+          "testRetrieval": "ਖੋਜ ਜਾਂਚ",
+          "gaps": "ਗਿਆਨ ਅੰਤਰ",
+          "settings": "ਸੈਟਿੰਗਾਂ"
+        },
+        "stats": {
+          "activeDocuments": "ਸਰਗਰਮ ਦਸਤਾਵੇਜ਼",
+          "readyForSearch": "ਚਾਲੂ ਅਤੇ ਤਿਆਰ",
+          "indexedChunks": "ਇੰਡੈਕਸ ਭਾਗ",
+          "indexVersion": "ਇੰਡੈਕਸ v{{version}}",
+          "unresolvedGaps": "{{count}} ਅਣ-ਉੱਤਰਿਤ ਸਵਾਲ",
+          "lastUpdated": "ਆਖਰੀ ਅੱਪਡੇਟ"
+        },
+        "categories": {
+          "basics": "ਮੁੱਢਲੀ ਜਾਣਕਾਰੀ",
+          "auctions": "ਨਿਲਾਮੀ",
+          "dividends": "ਲਾਭ-ਅੰਸ਼",
+          "legal": "ਕਾਨੂੰਨ ਅਤੇ ਚਿੱਟ ਫੰਡ ਐਕਟ",
+          "platform_guide": "ਪਲੇਟਫਾਰਮ ਗਾਈਡ",
+          "faq": "FAQ",
+          "other": "ਹੋਰ"
+        },
+        "filters": {
+          "allCategories": "ਸਾਰੀਆਂ ਸ਼੍ਰੇਣੀਆਂ",
+          "allStatuses": "ਸਾਰੀਆਂ ਸਥਿਤੀਆਂ"
+        },
+        "columns": {
+          "title": "ਸਿਰਲੇਖ",
+          "category": "ਸ਼੍ਰੇਣੀ",
+          "language": "ਭਾਸ਼ਾ",
+          "chunks": "ਭਾਗ",
+          "size": "ਆਕਾਰ",
+          "status": "ਸਥਿਤੀ",
+          "date": "ਅੱਪਡੇਟ",
+          "actions": "ਕਾਰਵਾਈਆਂ"
+        },
+        "fields": {
+          "title": "Title",
+          "description": "Description (optional)",
+          "descriptionPlaceholder": "Short note about what this document covers…",
+          "category": "Category",
+          "defaultCategory": "Default category",
+          "language": "Language"
+        },
+        "actions": {
+          "viewChunks": "ਭਾਗ ਵੇਖੋ",
+          "enable": "ਚਾਲੂ ਕਰੋ",
+          "disable": "ਬੰਦ ਕਰੋ",
+          "reindex": "ਮੁੜ-ਇੰਡੈਕਸ ਕਰੋ",
+          "replaceFile": "ਫ਼ਾਈਲ ਬਦਲੋ"
+        },
+        "toasts": {
+          "enabled": "Document enabled in Knowledge Base",
+          "disabled": "Document disabled from search",
+          "actionFailed": "Action failed",
+          "reindexed": "Document re-indexed",
+          "reindexFailed": "Re-index failed",
+          "deleted": "Document deleted",
+          "deleteFailed": "Delete failed"
+        },
+        "chunkViewer": {
+          "title": "Chunks: {{title}}",
+          "summary": "{{chunks}} chunks · {{chars}} characters",
+          "searchPlaceholder": "Filter chunks by keyword…",
+          "loadError": "Could not load document chunks.",
+          "empty": "No chunks match this filter.",
+          "pageLabel": "Page {{page}}",
+          "charCount": "{{count}} chars"
+        },
+        "uploader": {
+          "modes": {
+            "file": "Upload Files",
+            "text": "Paste Text",
+            "faq": "Add FAQ Pairs"
+          },
+          "dropTitle": "Drag & drop files here or browse",
+          "dropSubtitle": "PDF, DOCX, TXT, or Markdown (.md) up to 10 MB each. Scanned PDFs are transcribed automatically.",
+          "browseFiles": "Choose files",
+          "replacingBanner": "Replacing file for \"{{title}}\". Upload a new file to update and re-index it.",
+          "queueHeading": "Upload queue ({{count}})",
+          "indexAll": "Index all files",
+          "uploadSuccessTitle": "Document indexed",
+          "uploadSuccessDesc": "\"{{title}}\" is ready for Knowledge Base search.",
+          "uploadFailedTitle": "Indexing failed",
+          "duplicateTitle": "Duplicate file detected",
+          "duplicateDesc": "A file with the same content already exists under \"{{title}}\". Do you want to replace and re-index it?",
+          "replaceExisting": "Replace existing",
+          "validationError": "Validation error",
+          "textMinError": "Please enter a title and at least 20 characters of content.",
+          "textTitlePlaceholder": "e.g., Reverse Auction Rules Summary",
+          "pasteContentLabel": "Document content",
+          "pasteContentPlaceholder": "Paste chit fund rules, formulas, guides, or policy notes here…",
+          "saveAndIndex": "Save & index text",
+          "textSavedTitle": "Text note indexed",
+          "faqMinError": "Please add a title and at least one complete question and answer pair.",
+          "faqTitlePlaceholder": "e.g., ApnaChit Member FAQs",
+          "faqPairsHint": "Each Q&A pair is stored as one dedicated search chunk.",
+          "addFaqPair": "Add Q&A pair",
+          "questionLabel": "Question",
+          "questionPlaceholder": "e.g., What is the maximum foreman commission under the Chit Funds Act?",
+          "answerLabel": "Answer",
+          "answerPlaceholder": "Write a clear, accurate answer…",
+          "saveFaqSet": "Save & index FAQs",
+          "faqSavedTitle": "FAQ set indexed",
+          "gapFaqDefaultTitle": "Knowledge Gap FAQ"
+        },
+        "playground": {
+          "inputLabel": "Test question",
+          "inputPlaceholder": "Ask a chit fund question to inspect intent, retrieved chunks, and similarity scores…",
+          "runButton": "Test retrieval",
+          "activeThresholds": "Active settings: topK={{topK}}, minScore={{minScore}}, maxPerDoc={{maxPerDoc}}",
+          "noChunksInKb": "No enabled chunks in the Knowledge Base yet. Add documents first to test retrieval.",
+          "errorTitle": "Retrieval test failed",
+          "detectedIntent": "Detected intent",
+          "rewrittenQuery": "Standalone query",
+          "retrievedChunksHeading": "Retrieved chunks ({{passed}} passed threshold / {{total}} shown)",
+          "passBadge": "Passed",
+          "failBadge": "Below threshold",
+          "answerPreview": "Grounded answer preview",
+          "generatingPreview": "Generating grounded answer preview…"
+        },
+        "gaps": {
+          "searchPlaceholder": "Search unanswered questions…",
+          "showResolved": "Show resolved",
+          "emptyTitle": "No unanswered knowledge gaps",
+          "emptyDesc": "Chit fund questions that had no matching Knowledge Base content will appear here so you can add answers.",
+          "addAnswer": "Add answer",
+          "markResolved": "Mark resolved",
+          "resolvedToast": "Marked as resolved",
+          "resolveFailed": "Could not update status",
+          "columns": {
+            "question": "Question",
+            "count": "Times asked",
+            "bestScore": "Best score",
+            "lastAsked": "Last asked",
+            "status": "Status",
+            "actions": "Actions"
+          }
+        },
+        "settings": {
+          "heading": "Retrieval & chunking settings",
+          "chunkingNote": "Changes to chunk size or overlap apply to new uploads and when you re-index existing documents.",
+          "topK": "Top K chunks (1–10)",
+          "minScore": "Minimum similarity score (0.30–0.85)",
+          "chunkSize": "Chunk size in characters (400–2000)",
+          "chunkOverlap": "Chunk overlap in characters (0–400)",
+          "maxChunksPerDoc": "Max chunks per document (1–5)",
+          "overlapErrorTitle": "Invalid chunk overlap",
+          "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
+          "savedToast": "Knowledge Base settings saved",
+          "saveFailed": "Could not save settings"
         }
       }
     },

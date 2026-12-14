@@ -476,14 +476,42 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidRagAnswerType(answerType) {
+      return answerType is string && (
+        answerType == 'answered'
+        || answerType == 'off_topic'
+        || answerType == 'no_kb_match'
+        || answerType == 'greeting'
+      );
+    }
+
+    function isValidMessageSource(src) {
+      return src is map
+        && src.keys().hasAll(['docId', 'docTitle', 'chunkId', 'score'])
+        && src.keys().hasOnly(['docId', 'docTitle', 'chunkId', 'score', 'category', 'snippet', 'page'])
+        && src.docId is string && isValidId(src.docId)
+        && src.docTitle is string && src.docTitle.size() >= 1 && src.docTitle.size() <= 200
+        && src.chunkId is string && isValidId(src.chunkId)
+        && src.score is number && src.score >= -1 && src.score <= 1
+        && (!('category' in src) || (src.category is string && src.category.size() <= 32))
+        && (!('snippet' in src) || (src.snippet is string && src.snippet.size() <= 320))
+        && (!('page' in src) || src.page == null || (src.page is int && src.page >= 1 && src.page <= 10000));
+    }
+
     function isValidChatMessage(data) {
       return data.keys().hasAll(['role', 'content', 'createdAt'])
-        && data.keys().hasOnly(['role', 'content', 'createdAt'])
+        && data.keys().hasOnly(['role', 'content', 'createdAt', 'sources', 'answerType'])
         && data.role is string
         && (data.role == 'user' || data.role == 'assistant')
         && data.content is string
         && data.content.size() >= 1
         && data.content.size() <= 20000
+        && (!('sources' in data) || (
+          data.sources is list
+          && data.sources.size() <= 10
+          && (data.sources.size() == 0 || isValidMessageSource(data.sources[0]))
+        ))
+        && (!('answerType' in data) || isValidRagAnswerType(data.answerType))
         && data.createdAt is timestamp;
     }
 
@@ -689,6 +717,134 @@ service cloud.firestore {
         && (!('html' in data) || (data.html is string && data.html.size() <= 50000))
         && (!('createdBy' in data) || (data.createdBy is string && data.createdBy.size() <= 128))
         && (!('createdAt' in data) || data.createdAt is timestamp);
+    }
+
+    function isValidKnowledgeCategory(category) {
+      return category is string && (
+        category == 'basics'
+        || category == 'auctions'
+        || category == 'dividends'
+        || category == 'legal'
+        || category == 'faq'
+        || category == 'app-help'
+        || category == 'other'
+      );
+    }
+
+    function isValidKnowledgeSourceType(sourceType) {
+      return sourceType is string && (
+        sourceType == 'file'
+        || sourceType == 'text'
+        || sourceType == 'faq'
+      );
+    }
+
+    function isValidKnowledgeDocStatus(status) {
+      return status is string && (
+        status == 'processing'
+        || status == 'ready'
+        || status == 'failed'
+        || status == 'disabled'
+      );
+    }
+
+    function isValidKnowledgeDocument(data) {
+      return data.keys().hasAll([
+          'title', 'description', 'category', 'language', 'sourceType',
+          'fileName', 'storagePath', 'mimeType', 'fileSize', 'contentHash',
+          'status', 'enabled', 'stage', 'errorMessage',
+          'chunkCount', 'charCount', 'version', 'uploadedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'description', 'category', 'language', 'sourceType',
+          'fileName', 'storagePath', 'mimeType', 'fileSize', 'contentHash',
+          'status', 'enabled', 'stage', 'errorMessage',
+          'chunkCount', 'charCount', 'version', 'uploadedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 200
+        && data.description is string && data.description.size() <= 1000
+        && isValidKnowledgeCategory(data.category)
+        && data.language is string && data.language.size() >= 2 && data.language.size() <= 16
+        && isValidKnowledgeSourceType(data.sourceType)
+        && (data.fileName == null || (data.fileName is string && data.fileName.size() <= 255))
+        && (data.storagePath == null || (data.storagePath is string && data.storagePath.size() <= 500))
+        && (data.mimeType == null || (data.mimeType is string && data.mimeType.size() <= 150))
+        && (data.fileSize == null || (data.fileSize is number && data.fileSize >= 0 && data.fileSize <= 10485760))
+        && data.contentHash is string && data.contentHash.size() <= 128
+        && isValidKnowledgeDocStatus(data.status)
+        && data.enabled is bool
+        && data.stage is string && data.stage.size() <= 80
+        && (data.errorMessage == null || (data.errorMessage is string && data.errorMessage.size() <= 1000))
+        && data.chunkCount is int && data.chunkCount >= 0 && data.chunkCount <= 5000
+        && data.charCount is int && data.charCount >= 0 && data.charCount <= 5000000
+        && data.version is int && data.version >= 1 && data.version <= 10000
+        && data.uploadedBy is string && isValidId(data.uploadedBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidKnowledgeChunk(data) {
+      return data.keys().hasAll([
+          'docId', 'docTitle', 'category', 'chunkIndex', 'text',
+          'charCount', 'page', 'embedding', 'embeddingModel', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'docId', 'docTitle', 'category', 'chunkIndex', 'text',
+          'charCount', 'page', 'embedding', 'embeddingModel', 'createdAt'
+        ])
+        && data.docId is string && isValidId(data.docId)
+        && data.docTitle is string && data.docTitle.size() >= 1 && data.docTitle.size() <= 200
+        && isValidKnowledgeCategory(data.category)
+        && data.chunkIndex is int && data.chunkIndex >= 0 && data.chunkIndex <= 5000
+        && data.text is string && data.text.size() >= 1 && data.text.size() <= 4000
+        && data.charCount is int && data.charCount >= 1 && data.charCount <= 4000
+        && (data.page == null || (data.page is int && data.page >= 1 && data.page <= 10000))
+        && data.embedding is list && data.embedding.size() == 768 && data.embedding[0] is number
+        && data.embeddingModel is string && data.embeddingModel.size() >= 1 && data.embeddingModel.size() <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidKbMetaState(data) {
+      return data.keys().hasAll(['version', 'totalDocs', 'totalChunks', 'updatedAt'])
+        && data.keys().hasOnly(['version', 'totalDocs', 'totalChunks', 'updatedAt'])
+        && data.version is int && data.version >= 0
+        && data.totalDocs is int && data.totalDocs >= 0
+        && data.totalChunks is int && data.totalChunks >= 0
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidKbSettings(data) {
+      return data.keys().hasAll(['topK', 'minScore', 'chunkSize', 'chunkOverlap', 'maxChunksPerDoc'])
+        && data.keys().hasOnly(['topK', 'minScore', 'chunkSize', 'chunkOverlap', 'maxChunksPerDoc', 'updatedAt'])
+        && data.topK is int && data.topK >= 1 && data.topK <= 20
+        && data.minScore is number && data.minScore >= 0 && data.minScore <= 1
+        && data.chunkSize is int && data.chunkSize >= 200 && data.chunkSize <= 3000
+        && data.chunkOverlap is int && data.chunkOverlap >= 0 && data.chunkOverlap <= 1000 && data.chunkOverlap < data.chunkSize
+        && data.maxChunksPerDoc is int && data.maxChunksPerDoc >= 1 && data.maxChunksPerDoc <= 10
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidKbQueryLogBase(data) {
+      return data.keys().hasAll(['question', 'answerType', 'topScore', 'userId', 'resolved', 'createdAt'])
+        && data.keys().hasOnly(['question', 'answerType', 'topScore', 'userId', 'resolved', 'createdAt'])
+        && data.question is string && data.question.size() >= 1 && data.question.size() <= 300
+        && isValidRagAnswerType(data.answerType)
+        && (data.topScore == null || (data.topScore is number && data.topScore >= -1 && data.topScore <= 1))
+        && (data.userId == null || (data.userId is string && isValidId(data.userId)))
+        && data.resolved is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidKbQueryLogCreate(data) {
+      return isValidKbQueryLogBase(data)
+        && data.resolved == false
+        && (
+          (request.auth == null && data.userId == null)
+          || (
+            request.auth != null
+            && (data.userId == null || data.userId == request.auth.uid)
+          )
+        );
     }
 
     // --- Collection: /users/{uid} ---
@@ -1321,6 +1477,129 @@ service cloud.firestore {
       allow list: if isAdmin();
       allow create: if isValidId(mailId) && isAdmin() && isValidMailDoc(incoming());
       allow update, delete: if false;
+    }
+
+    // --- Collection: /knowledgeDocuments/{docId} ---
+    // Publicly readable knowledge base documents (guests use assistant); admin-only writes.
+    match /knowledgeDocuments/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if true;
+
+      allow create: if isValidId(docId)
+        && isValidKnowledgeDocument(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && incoming().uploadedBy == request.auth.uid
+        && isAdmin();
+
+      allow update: if isValidId(docId)
+        && isValidKnowledgeDocument(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().uploadedBy == existing().uploadedBy
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'category', 'language', 'sourceType',
+          'fileName', 'storagePath', 'mimeType', 'fileSize', 'contentHash',
+          'status', 'enabled', 'stage', 'errorMessage',
+          'chunkCount', 'charCount', 'version', 'updatedAt'
+        ])
+        && isAdmin();
+
+      allow delete: if isValidId(docId) && isAdmin();
+    }
+
+    // --- Collection: /knowledgeChunks/{chunkId} ---
+    // Publicly readable embedded knowledge base chunks for client-side retrieval; admin-only writes.
+    match /knowledgeChunks/{chunkId} {
+      allow get: if isValidId(chunkId);
+      allow list: if true;
+
+      allow create: if isValidId(chunkId)
+        && isValidKnowledgeChunk(incoming())
+        && incoming().createdAt == request.time
+        && isAdmin();
+
+      allow update: if isValidId(chunkId)
+        && isValidKnowledgeChunk(incoming())
+        && incoming().docId == existing().docId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'docTitle', 'category', 'chunkIndex', 'text',
+          'charCount', 'page', 'embedding', 'embeddingModel'
+        ])
+        && isAdmin();
+
+      allow delete: if isValidId(chunkId) && isAdmin();
+    }
+
+    // --- Collection: /kbMeta/{metaId} ---
+    // Publicly readable KB version/counts state document (kbMeta/state); admin-only writes.
+    match /kbMeta/{metaId} {
+      allow get: if isValidId(metaId) && metaId == 'state';
+      allow list: if false;
+
+      allow create: if isValidId(metaId)
+        && metaId == 'state'
+        && isValidKbMetaState(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+
+      allow update: if isValidId(metaId)
+        && metaId == 'state'
+        && isValidKbMetaState(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'version', 'totalDocs', 'totalChunks', 'updatedAt'
+        ])
+        && isAdmin();
+
+      allow delete: if false;
+    }
+
+    // --- Collection: /kbSettings/{settingId} ---
+    // Publicly readable RAG retrieval & chunking settings (kbSettings/config); admin-only writes.
+    match /kbSettings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'config';
+      allow list: if false;
+
+      allow create: if isValidId(settingId)
+        && settingId == 'config'
+        && isValidKbSettings(incoming())
+        && isAdmin();
+
+      allow update: if isValidId(settingId)
+        && settingId == 'config'
+        && isValidKbSettings(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'topK', 'minScore', 'chunkSize', 'chunkOverlap', 'maxChunksPerDoc', 'updatedAt'
+        ])
+        && isAdmin();
+
+      allow delete: if false;
+    }
+
+    // --- Collection: /kbQueryLogs/{logId} ---
+    // Anyone (including guests) may log assistant queries with strict field/size checks;
+    // only admins may read, resolve, or delete query logs.
+    match /kbQueryLogs/{logId} {
+      allow get: if isValidId(logId) && isAdmin();
+      allow list: if isAdmin();
+
+      allow create: if isValidId(logId)
+        && isValidKbQueryLogCreate(incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if isValidId(logId)
+        && isValidKbQueryLogBase(incoming())
+        && incoming().question == existing().question
+        && incoming().answerType == existing().answerType
+        && incoming().topScore == existing().topScore
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['resolved'])
+        && isAdmin();
+
+      allow delete: if isValidId(logId) && isAdmin();
     }
   }
 }

@@ -112,7 +112,8 @@
       "disabled": "निष्क्रिय",
       "sent": "पाठवले",
       "failed": "अयशस्वी",
-      "unknown": "अज्ञात"
+      "unknown": "अज्ञात",
+      "ready": "तयार"
     },
     "table": {
       "searchPlaceholder": "नोंदी शोधा…",
@@ -321,7 +322,18 @@
       "stopped": "उत्तर थांबवले गेले.",
       "replied": "ApnaChit सहाय्यकाने उत्तर दिले.",
       "errorPrefix": "त्रुटी: {{message}}"
-    }
+    },
+    "offTopic": "माझ्याकडे याचे उत्तर नाही, पण मी चिट फंडांबद्दल तुमची मदत करू शकतो.",
+    "noKbMatch": "हे मला अजून ApnaChit ज्ञानकोशात सापडले नाही. मी इतर चिट फंड प्रश्नांमध्ये मदत करू शकतो, किंवा तुम्ही आमच्या टीमशी संपर्क साधू शकता.",
+    "contactTeamLink": "आमच्या टीमशी संपर्क साधा",
+    "kbUnavailable": "ज्ञानकोश सध्या उपलब्ध नाही. कृपया पुन्हा प्रयत्न करा.",
+    "searchingKb": "ज्ञानकोशात शोधत आहे…",
+    "greetingReply": "नमस्कार! मी ApnaChit सहाय्यक आहे. मी चिट फंड, लिलाव, लाभांश, नियम आणि ApnaChit वापरण्याबाबत तुमची मदत करू शकतो. खालील एखादा प्रश्न निवडा किंवा तुमचा प्रश्न विचारा.",
+    "sourcesToggle": "स्रोत ({{formattedCount}})",
+    "sourcesHeading": "ज्ञानकोश स्रोत",
+    "sourcePage": "पृष्ठ {{page}}",
+    "emptyKbAdminBanner": "ज्ञानकोशात अद्याप कोणतीही सामग्री नाही. अ‍ॅडमिन विभागात कागदपत्रे जोडा.",
+    "openKnowledgeBaseCta": "ज्ञानकोश व्यवस्थापित करा"
   },
   "auth": {
     "signInTitle": "ApnaChit मध्ये साइन इन करा",
@@ -724,7 +736,8 @@
       "assistantActivity": "सहाय्यक क्रियाकलाप",
       "siteStats": "साइट आकडेवारी",
       "becomeOrganizer": "आयोजक व्हा",
-      "aboutContent": "About मजकूर"
+      "aboutContent": "About मजकूर",
+      "knowledgeBase": "ज्ञानकोश"
     },
     "member": {
       "overview": {
@@ -1004,6 +1017,170 @@
           "certifications": "कोणतेही प्रमाणपत्र जोडलेले नाही. रिकामे असताना /about वर लपवलेले राहते.",
           "partners": "कोणताही भागीदार जोडलेला नाही. रिकामे असताना /about वर लपवलेले राहते.",
           "faqs": "कोणतेही FAQ जोडलेले नाहीत. किमान एक प्रश्न जोडेपर्यंत /about वर FAQ विभाग लपवलेला राहील."
+        }
+      },
+      "knowledgeBase": {
+        "heading": "ज्ञानकोश",
+        "subtitle": "ApnaChit AI सहाय्यकाला अचूक आधार देण्यासाठी चिट फंड दस्तऐवज, मजकूर नोंदी आणि FAQ अपलोड व व्यवस्थापित करा.",
+        "loadErrorTitle": "ज्ञानकोश लोड करता आला नाही",
+        "searchPlaceholder": "शीर्षक, फाइल नाव किंवा श्रेणीनुसार दस्तऐवज शोधा…",
+        "emptyTitle": "अद्याप कोणतेही ज्ञानकोश दस्तऐवज नाहीत",
+        "emptyDesc": "PDF, DOCX, TXT किंवा Markdown मार्गदर्शक अपलोड करा, मजकूर पेस्ट करा किंवा FAQ जोडा.",
+        "deleteConfirmTitle": "दस्तऐवज हटवायचा का?",
+        "deleteConfirmDesc": "हे \"{{title}}\", त्याचे {{chunks}} अनुक्रमित भाग आणि संचयित फाइल कायमचे हटवेल.",
+        "tabs": {
+          "documents": "दस्तऐवज",
+          "addContent": "सामग्री जोडा",
+          "testRetrieval": "शोध चाचणी",
+          "gaps": "ज्ञान तफावत",
+          "settings": "सेटिंग्ज"
+        },
+        "stats": {
+          "activeDocuments": "सक्रिय दस्तऐवज",
+          "readyForSearch": "सक्षम आणि तयार",
+          "indexedChunks": "अनुक्रमित भाग",
+          "indexVersion": "अनुक्रमणिका v{{version}}",
+          "unresolvedGaps": "{{count}} अनुत्तरित प्रश्न",
+          "lastUpdated": "शेवटचे अद्यतन"
+        },
+        "categories": {
+          "basics": "मूलभूत माहिती",
+          "auctions": "लिलाव",
+          "dividends": "लाभांश",
+          "legal": "कायदा आणि चिट फंड अधिनियम",
+          "platform_guide": "प्लॅटफॉर्म मार्गदर्शक",
+          "faq": "FAQ",
+          "other": "इतर"
+        },
+        "filters": {
+          "allCategories": "सर्व श्रेणी",
+          "allStatuses": "सर्व स्थिती"
+        },
+        "columns": {
+          "title": "शीर्षक",
+          "category": "श्रेणी",
+          "language": "भाषा",
+          "chunks": "भाग",
+          "size": "आकार",
+          "status": "स्थिती",
+          "date": "अद्यतन",
+          "actions": "कृती"
+        },
+        "fields": {
+          "title": "शीर्षक",
+          "description": "विवरण (वैकल्पिक)",
+          "descriptionPlaceholder": "इस दस्तावेज़ में क्या शामिल है, इस पर संक्षिप्त नोट…",
+          "category": "श्रेणी",
+          "defaultCategory": "डिफ़ॉल्ट श्रेणी",
+          "language": "भाषा"
+        },
+        "actions": {
+          "viewChunks": "भाग पहा",
+          "enable": "सक्षम करा",
+          "disable": "अक्षम करा",
+          "reindex": "पुन्हा अनुक्रमित करा",
+          "replaceFile": "फाइल बदला"
+        },
+        "toasts": {
+          "enabled": "दस्तावेज़ ज्ञानकोश में सक्षम किया गया",
+          "disabled": "दस्तावेज़ खोज से अक्षम किया गया",
+          "actionFailed": "कार्रवाई विफल रही",
+          "reindexed": "दस्तावेज़ पुनः इंडेक्स किया गया",
+          "reindexFailed": "पुनः इंडेक्स विफल रहा",
+          "deleted": "दस्तावेज़ हटा दिया गया",
+          "deleteFailed": "हटाना विफल रहा"
+        },
+        "chunkViewer": {
+          "title": "खंड: {{title}}",
+          "summary": "{{chunks}} खंड · {{chars}} अक्षर",
+          "searchPlaceholder": "कीवर्ड से खंड फ़िल्टर करें…",
+          "loadError": "दस्तावेज़ के खंड लोड नहीं हो सके।",
+          "empty": "इस फ़िल्टर से कोई खंड मेल नहीं खाता।",
+          "pageLabel": "पृष्ठ {{page}}",
+          "charCount": "{{count}} अक्षर"
+        },
+        "uploader": {
+          "modes": {
+            "file": "फ़ाइलें अपलोड करें",
+            "text": "टेक्स्ट पेस्ट करें",
+            "faq": "FAQ जोड़ें"
+          },
+          "dropTitle": "फ़ाइलें यहाँ खींचें और छोड़ें या चुनें",
+          "dropSubtitle": "PDF, DOCX, TXT या Markdown (.md), प्रत्येक अधिकतम 10 MB। स्कैन किए गए PDF स्वचालित रूप से पढ़े जाते हैं।",
+          "browseFiles": "फ़ाइलें चुनें",
+          "replacingBanner": "\"{{title}}\" के लिए फ़ाइल बदली जा रही है। अपडेट और पुनः इंडेक्स करने के लिए नई फ़ाइल अपलोड करें।",
+          "queueHeading": "अपलोड कतार ({{count}})",
+          "indexAll": "सभी फ़ाइलें इंडेक्स करें",
+          "uploadSuccessTitle": "दस्तावेज़ इंडेक्स हो गया",
+          "uploadSuccessDesc": "\"{{title}}\" अब ज्ञानकोश खोज के लिए तैयार है।",
+          "uploadFailedTitle": "इंडेक्सिंग विफल रही",
+          "duplicateTitle": "डुप्लिकेट फ़ाइल मिली",
+          "duplicateDesc": "इसी सामग्री वाली फ़ाइल पहले से \"{{title}}\" के अंतर्गत मौजूद है। क्या आप इसे बदलकर पुनः इंडेक्स करना चाहते हैं?",
+          "replaceExisting": "मौजूदा बदलें",
+          "validationError": "सत्यापन त्रुटि",
+          "textMinError": "कृपया एक शीर्षक और कम से कम 20 अक्षरों की सामग्री दर्ज करें।",
+          "textTitlePlaceholder": "जैसे, रिवर्स नीलामी नियम सारांश",
+          "pasteContentLabel": "दस्तावेज़ सामग्री",
+          "pasteContentPlaceholder": "चिट फंड नियम, सूत्र, गाइड या नीति नोट्स यहाँ पेस्ट करें…",
+          "saveAndIndex": "सहेजें और इंडेक्स करें",
+          "textSavedTitle": "टेक्स्ट नोट इंडेक्स हो गया",
+          "faqMinError": "कृपया एक शीर्षक और कम से कम एक पूर्ण प्रश्न-उत्तर जोड़ा जोड़ें।",
+          "faqTitlePlaceholder": "जैसे, ApnaChit सदस्य FAQ",
+          "faqPairsHint": "प्रत्येक प्रश्न-उत्तर जोड़ा एक समर्पित खोज खंड के रूप में सहेजा जाता है।",
+          "addFaqPair": "प्रश्न-उत्तर जोड़ें",
+          "questionLabel": "प्रश्न",
+          "questionPlaceholder": "जैसे, चिट फंड अधिनियम के अंतर्गत अधिकतम फोरमैन कमीशन कितना है?",
+          "answerLabel": "उत्तर",
+          "answerPlaceholder": "स्पष्ट और सटीक उत्तर लिखें…",
+          "saveFaqSet": "FAQ सहेजें और इंडेक्स करें",
+          "faqSavedTitle": "FAQ सेट इंडेक्स हो गया",
+          "gapFaqDefaultTitle": "ज्ञान अंतराल FAQ"
+        },
+        "playground": {
+          "inputLabel": "परीक्षण प्रश्न",
+          "inputPlaceholder": "आशय, प्राप्त खंड और समानता स्कोर जाँचने के लिए चिट फंड प्रश्न पूछें…",
+          "runButton": "खोज परीक्षण करें",
+          "activeThresholds": "सक्रिय सेटिंग्स: topK={{topK}}, minScore={{minScore}}, maxPerDoc={{maxPerDoc}}",
+          "noChunksInKb": "ज्ञानकोश में अभी कोई सक्रिय खंड नहीं है। परीक्षण के लिए पहले दस्तावेज़ जोड़ें।",
+          "errorTitle": "खोज परीक्षण विफल रहा",
+          "detectedIntent": "पहचाना गया आशय",
+          "rewrittenQuery": "स्वतंत्र प्रश्न",
+          "retrievedChunksHeading": "प्राप्त खंड ({{passed}} सीमा से ऊपर / {{total}} दिखाए गए)",
+          "passBadge": "उत्तीर्ण",
+          "failBadge": "सीमा से नीचे",
+          "answerPreview": "आधारित उत्तर पूर्वावलोकन",
+          "generatingPreview": "आधारित उत्तर पूर्वावलोकन तैयार हो रहा है…"
+        },
+        "gaps": {
+          "searchPlaceholder": "अनुत्तरित प्रश्न खोजें…",
+          "showResolved": "हल किए गए दिखाएँ",
+          "emptyTitle": "कोई अनुत्तरित ज्ञान अंतराल नहीं है",
+          "emptyDesc": "जिन चिट फंड प्रश्नों का ज्ञानकोश में उत्तर नहीं मिला, वे यहाँ दिखाई देंगे ताकि आप उत्तर जोड़ सकें।",
+          "addAnswer": "उत्तर जोड़ें",
+          "markResolved": "हल चिह्नित करें",
+          "resolvedToast": "हल के रूप में चिह्नित किया गया",
+          "resolveFailed": "स्थिति अपडेट नहीं हो सकी",
+          "columns": {
+            "question": "प्रश्न",
+            "count": "पूछे जाने की संख्या",
+            "bestScore": "सर्वोत्तम स्कोर",
+            "lastAsked": "अंतिम बार पूछा गया",
+            "status": "स्थिति",
+            "actions": "कार्रवाइयाँ"
+          }
+        },
+        "settings": {
+          "heading": "खोज और खंडीकरण सेटिंग्स",
+          "chunkingNote": "खंड आकार या ओवरलैप में बदलाव नए अपलोड और मौजूदा दस्तावेज़ों को पुनः इंडेक्स करने पर लागू होते हैं।",
+          "topK": "शीर्ष K खंड (1–10)",
+          "minScore": "न्यूनतम समानता स्कोर (0.30–0.85)",
+          "chunkSize": "अक्षरों में खंड आकार (400–2000)",
+          "chunkOverlap": "अक्षरों में खंड ओवरलैप (0–400)",
+          "maxChunksPerDoc": "प्रति दस्तावेज़ अधिकतम खंड (1–5)",
+          "overlapErrorTitle": "अमान्य खंड ओवरलैप",
+          "overlapErrorDesc": "खंड ओवरलैप, खंड आकार से छोटा होना चाहिए।",
+          "savedToast": "ज्ञानकोश सेटिंग्स सहेजी गईं",
+          "saveFailed": "सेटिंग्स सहेजी नहीं जा सकीं"
         }
       }
     },

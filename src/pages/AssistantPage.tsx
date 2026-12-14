@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   ArrowUpRight,
+  BookOpen,
   Check,
   CloudUpload,
   MessageSquare,
@@ -20,12 +22,22 @@ import { EmptyState } from '../components/EmptyState';
 import { ErrorState } from '../components/ErrorState';
 import { useToast } from '../components/Toast';
 import { TypingIndicator } from '../components/TypingIndicator';
+import { useAuth } from '../hooks/useAuth';
 import { deriveSessionTitle, useChatStorage } from '../hooks/useChatStorage';
+import { useKbIndex } from '../hooks/useKbIndex';
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { sanitizeFirestoreId } from '../lib/firebase';
 import { formatNumber, formatSessionDate, useFormatSettings } from '../lib/format';
-import { GeminiChatError, streamGeminiChat } from '../lib/gemini';
+import { GeminiChatError } from '../lib/gemini';
+import { KbUnavailableError } from '../lib/kbCache';
 import { getLanguageConfig } from '../lib/languages';
+import {
+  buildMessageSources,
+  logKbQuery,
+  retrieveFromIndex,
+  streamGroundedAnswer,
+  understandQuery,
+} from '../lib/rag';
 import type { ChatMessage, ChatSession } from '../types/api';
 
 function createId(): string {
@@ -36,16 +48,31 @@ function createId(): string {
   return sanitizeFirestoreId(raw);
 }
 
+function isAbortError(err: unknown, signal?: AbortSignal): boolean {
+  if (signal?.aborted) return true;
+  if (err instanceof GeminiChatError && err.aborted) return true;
+  if (err instanceof DOMException && err.name === 'AbortError') return true;
+  if (err instanceof Error && err.name === 'AbortError') return true;
+  return false;
+}
+
 /**
  * Full-height Chit Fund Assistant chat interface (/assistant).
- * Streams responses from Gemini via the server-side /api/chat endpoint in the active language,
- * persists signed-in chats in Firestore (open, rename, delete + empty state),
- * and offers guest-to-account migration after sign-in.
+ * Grounds every answer strictly in the admin-managed Knowledge Base via RAG,
+ * refuses off-topic queries without outside knowledge, cites retrieved sources,
+ * logs unanswered chit fund queries as knowledge gaps, and persists signed-in chats.
  */
 export function AssistantPage() {
   const { t, i18n } = useTranslation(['assistant', 'common']);
   useFormatSettings();
   const { showToast } = useToast();
+  const { user, role } = useAuth();
+  const {
+    error: kbError,
+    isEmpty: isKbEmpty,
+    reload: reloadKb,
+    ensureLoaded: ensureKbLoaded,
+  } = useKbIndex();
   const {
     sessions,
     activeSessionId,
@@ -69,6 +96,7 @@ export function AssistantPage() {
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isAwaitingFirstToken, setIsAwaitingFirstToken] = useState(false);
+  const [typingPhase, setTypingPhase] = useState<'idle' | 'searching' | 'generating'>('idle');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [liveAnnouncement, setLiveAnnouncement] = useState('');
@@ -100,6 +128,7 @@ export function AssistantPage() {
     messages.length,
     messages[messages.length - 1]?.content,
     isAwaitingFirstToken,
+    typingPhase,
     prefersReducedMotion,
   ]);
 
@@ -135,75 +164,220 @@ export function AssistantPage() {
       const controller = new AbortController();
       abortControllerRef.current = controller;
 
+      const latestUserMessage = [...baseSession.messages]
+        .reverse()
+        .find((m) => m.role === 'user');
+      const latestUserText = latestUserMessage?.content.trim() ?? '';
+      if (!latestUserText) return;
+
+      const latestUserIdx = baseSession.messages.lastIndexOf(latestUserMessage!);
+      const priorHistory =
+        latestUserIdx > 0 ? baseSession.messages.slice(0, latestUserIdx) : [];
+
       setIsLoading(true);
       setIsAwaitingFirstToken(true);
-      setLiveAnnouncement(t('assistant:live.waiting'));
+      setTypingPhase('searching');
+      setLiveAnnouncement(t('assistant:searchingKb'));
 
       const assistantMessageId = createId();
       const assistantTimestamp = new Date().toISOString();
       const activeLanguageName = getLanguageConfig(i18n.language).englishName;
+      const currentUserId = user?.uid ?? null;
 
       let completedAssistantMsg: ChatMessage | null = null;
       let stopped = false;
 
       try {
-        const result = await streamGeminiChat(baseSession.messages, {
-          signal: controller.signal,
-          languageName: activeLanguageName,
-          onChunk: (accumulatedText) => {
-            if (!accumulatedText) return;
-            setIsAwaitingFirstToken(false);
+        // 1. Ensure the Knowledge Base index is loaded. Never fall back to outside knowledge if unavailable.
+        const loadedIndex = await ensureKbLoaded();
+        if (controller.signal.aborted) {
+          upsertSession(baseSession);
+          setLiveAnnouncement(t('assistant:live.stopped'));
+          return;
+        }
 
-            const streamingAssistantMsg: ChatMessage = {
+        // 2. Classify intent & rewrite follow-up into a standalone question using last 4 turns.
+        const understood = await understandQuery({
+          question: latestUserText,
+          history: priorHistory,
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted) {
+          upsertSession(baseSession);
+          setLiveAnnouncement(t('assistant:live.stopped'));
+          return;
+        }
+
+        // 3a. Off-topic refusal: exact translated refusal sentence, no retrieval, no generation.
+        if (understood.intent === 'off_topic') {
+          completedAssistantMsg = {
+            id: assistantMessageId,
+            role: 'assistant',
+            content: t('assistant:offTopic'),
+            timestamp: assistantTimestamp,
+            status: 'sent',
+            answerType: 'off_topic',
+          };
+
+          upsertSession({
+            ...baseSession,
+            updatedAt: new Date().toISOString(),
+            messages: [...baseSession.messages, completedAssistantMsg],
+          });
+          setLiveAnnouncement(t('assistant:live.replied'));
+
+          void logKbQuery({
+            question: latestUserText,
+            answerType: 'off_topic',
+            topScore: null,
+            userId: currentUserId,
+          });
+        } else if (understood.intent === 'greeting') {
+          // 3b. Friendly greeting / thanks / "who are you" with inline starter prompts.
+          completedAssistantMsg = {
+            id: assistantMessageId,
+            role: 'assistant',
+            content: t('assistant:greetingReply'),
+            timestamp: assistantTimestamp,
+            status: 'sent',
+            answerType: 'greeting',
+          };
+
+          upsertSession({
+            ...baseSession,
+            updatedAt: new Date().toISOString(),
+            messages: [...baseSession.messages, completedAssistantMsg],
+          });
+          setLiveAnnouncement(t('assistant:live.replied'));
+
+          void logKbQuery({
+            question: latestUserText,
+            answerType: 'greeting',
+            topScore: null,
+            userId: currentUserId,
+          });
+        } else {
+          // 3c. Chit fund query: retrieve relevant chunks from the Knowledge Base.
+          const retrieval = await retrieveFromIndex({
+            standaloneQuestion: understood.standaloneQuestion,
+            chunks: loadedIndex.chunks,
+            settings: loadedIndex.settings,
+            signal: controller.signal,
+          });
+
+          if (controller.signal.aborted) {
+            upsertSession(baseSession);
+            setLiveAnnouncement(t('assistant:live.stopped'));
+            return;
+          }
+
+          if (retrieval.matches.length === 0) {
+            // No relevant KB match — show knowledge gap reply with /contact link & log gap.
+            completedAssistantMsg = {
               id: assistantMessageId,
               role: 'assistant',
-              content: accumulatedText,
+              content: t('assistant:noKbMatch'),
               timestamp: assistantTimestamp,
-              status: 'streaming',
+              status: 'sent',
+              answerType: 'no_kb_match',
             };
 
             upsertSession({
               ...baseSession,
               updatedAt: new Date().toISOString(),
-              messages: [...baseSession.messages, streamingAssistantMsg],
+              messages: [...baseSession.messages, completedAssistantMsg],
             });
-          },
-        });
+            setLiveAnnouncement(t('assistant:live.replied'));
 
-        stopped = result.stopped;
+            void logKbQuery({
+              question: latestUserText,
+              answerType: 'no_kb_match',
+              topScore: retrieval.topScore,
+              userId: currentUserId,
+            });
+          } else {
+            // Relevant context found — stream strictly grounded answer with source citations.
+            const sources = buildMessageSources(retrieval.matches);
+            setTypingPhase('generating');
+            setLiveAnnouncement(t('assistant:live.waiting'));
 
-        if (result.stopped && !result.text.trim()) {
-          upsertSession(baseSession);
-          setLiveAnnouncement(t('assistant:live.stopped'));
-          return;
+            const result = await streamGroundedAnswer({
+              history: priorHistory,
+              originalQuestion: latestUserText,
+              matches: retrieval.matches,
+              languageName: activeLanguageName,
+              signal: controller.signal,
+              onChunk: (accumulatedText) => {
+                if (!accumulatedText) return;
+                setIsAwaitingFirstToken(false);
+
+                const streamingAssistantMsg: ChatMessage = {
+                  id: assistantMessageId,
+                  role: 'assistant',
+                  content: accumulatedText,
+                  timestamp: assistantTimestamp,
+                  status: 'streaming',
+                  sources,
+                  answerType: 'answered',
+                };
+
+                upsertSession({
+                  ...baseSession,
+                  updatedAt: new Date().toISOString(),
+                  messages: [...baseSession.messages, streamingAssistantMsg],
+                });
+              },
+            });
+
+            stopped = result.stopped;
+
+            if (result.stopped && !result.text.trim()) {
+              upsertSession(baseSession);
+              setLiveAnnouncement(t('assistant:live.stopped'));
+              return;
+            }
+
+            completedAssistantMsg = {
+              id: assistantMessageId,
+              role: 'assistant',
+              content: result.text,
+              timestamp: assistantTimestamp,
+              status: 'sent',
+              sources,
+              answerType: 'answered',
+            };
+
+            upsertSession({
+              ...baseSession,
+              updatedAt: new Date().toISOString(),
+              messages: [...baseSession.messages, completedAssistantMsg],
+            });
+
+            setLiveAnnouncement(
+              stopped ? t('assistant:live.stopped') : t('assistant:live.replied')
+            );
+
+            void logKbQuery({
+              question: latestUserText,
+              answerType: 'answered',
+              topScore: retrieval.topScore,
+              userId: currentUserId,
+            });
+          }
         }
-
-        completedAssistantMsg = {
-          id: assistantMessageId,
-          role: 'assistant',
-          content: result.text,
-          timestamp: assistantTimestamp,
-          status: 'sent',
-        };
-
-        upsertSession({
-          ...baseSession,
-          updatedAt: new Date().toISOString(),
-          messages: [...baseSession.messages, completedAssistantMsg],
-        });
-
-        setLiveAnnouncement(
-          stopped ? t('assistant:live.stopped') : t('assistant:live.replied')
-        );
       } catch (err: unknown) {
-        if (err instanceof GeminiChatError && err.aborted) {
+        if (isAbortError(err, controller.signal)) {
           upsertSession(baseSession);
           setLiveAnnouncement(t('assistant:live.stopped'));
           return;
         }
 
-        const errorMessage =
-          err instanceof Error ? err.message : t('assistant:fallbackError');
+        const isKbFailure = err instanceof KbUnavailableError;
+        const errorMessage = isKbFailure
+          ? t('assistant:kbUnavailable')
+          : err instanceof Error
+            ? err.message
+            : t('assistant:fallbackError');
         const errorDetails = err instanceof GeminiChatError ? err.details : undefined;
 
         const failedAssistantMsg: ChatMessage = {
@@ -230,6 +404,7 @@ export function AssistantPage() {
         }
         setIsLoading(false);
         setIsAwaitingFirstToken(false);
+        setTypingPhase('idle');
       }
 
       // Save to Firestore strictly in its own try/catch after the reply completes.
@@ -262,7 +437,7 @@ export function AssistantPage() {
         }
       }
     },
-    [i18n.language, upsertSession, persistMessageToCloud, showToast, t]
+    [i18n.language, user?.uid, ensureKbLoaded, upsertSession, persistMessageToCloud, showToast, t]
   );
 
   const handleSendText = useCallback(
@@ -347,6 +522,7 @@ export function AssistantPage() {
     abortControllerRef.current?.abort();
     setIsLoading(false);
     setIsAwaitingFirstToken(false);
+    setTypingPhase('idle');
     setInputValue('');
     setRenamingSessionId(null);
     startNewChat();
@@ -358,6 +534,7 @@ export function AssistantPage() {
       abortControllerRef.current?.abort();
       setIsLoading(false);
       setIsAwaitingFirstToken(false);
+      setTypingPhase('idle');
       setRenamingSessionId(null);
       selectSession(sessionId);
       setMobileDrawerOpen(false);
@@ -408,6 +585,7 @@ export function AssistantPage() {
         abortControllerRef.current?.abort();
         setIsLoading(false);
         setIsAwaitingFirstToken(false);
+        setTypingPhase('idle');
       }
       if (renamingSessionId === sessionId) {
         setRenamingSessionId(null);
@@ -642,6 +820,42 @@ export function AssistantPage() {
           </Button>
         </div>
 
+        {/* Admin-only banner when Knowledge Base has no active documents yet */}
+        {role === 'admin' && isKbEmpty && (
+          <div className="border-b border-primary-soft-border bg-primary-soft px-3 sm:px-6 py-2.5 shrink-0">
+            <div className="mx-auto max-w-3xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+              <div className="flex items-start sm:items-center gap-2.5 text-sm text-text">
+                <BookOpen
+                  className="h-4 w-4 text-primary shrink-0 mt-0.5 sm:mt-0"
+                  aria-hidden="true"
+                />
+                <span>{t('assistant:emptyKbAdminBanner')}</span>
+              </div>
+              <Link
+                to="/admin/knowledge-base"
+                className="inline-flex items-center gap-1.5 self-start sm:self-auto shrink-0 rounded-lg bg-primary px-3 py-1.5 text-xs font-medium text-primary-contrast hover:bg-primary-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring"
+              >
+                <span>{t('assistant:openKnowledgeBaseCta')}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        )}
+
+        {/* Knowledge Base unavailable banner with Retry (never falls back to outside knowledge) */}
+        {kbError && (
+          <div className="border-b border-danger-border bg-surface px-3 sm:px-6 py-2.5 shrink-0">
+            <div className="mx-auto max-w-3xl">
+              <ErrorState
+                compact
+                message={t('assistant:kbUnavailable')}
+                onRetry={() => void reloadKb(true)}
+                retryLabel={t('common:actions.retry')}
+              />
+            </div>
+          </div>
+        )}
+
         {/* Offer to save guest localStorage chats into the user's account after signing in */}
         {isSignedIn && guestChatsPendingImport.length > 0 && (
           <div className="border-b border-primary-soft-border bg-primary-soft px-3 sm:px-6 py-3 shrink-0">
@@ -752,6 +966,15 @@ export function AssistantPage() {
                   <ChatMessageBubble
                     key={message.id}
                     message={message}
+                    starterPrompts={
+                      message.answerType === 'greeting' ? starterPrompts : undefined
+                    }
+                    onSelectPrompt={
+                      message.answerType === 'greeting'
+                        ? (prompt) => void handleSendText(prompt)
+                        : undefined
+                    }
+                    isAssistantBusy={isLoading}
                     onRetry={
                       message.status === 'error'
                         ? () => void handleRetryMessage(message.id)
@@ -760,7 +983,13 @@ export function AssistantPage() {
                   />
                 ))}
 
-                {isAwaitingFirstToken && <TypingIndicator />}
+                {isAwaitingFirstToken && (
+                  <TypingIndicator
+                    visibleLabel={
+                      typingPhase === 'searching' ? t('assistant:searchingKb') : undefined
+                    }
+                  />
+                )}
 
                 <div ref={messagesEndRef} />
               </div>

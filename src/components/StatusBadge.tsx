@@ -36,7 +36,8 @@ export type StatusValue =
   | 'needs_more_info'
   | 'disabled'
   | 'sent'
-  | 'failed';
+  | 'failed'
+  | 'ready';
 
 interface StatusStyle {
   i18nKey: string;
@@ -176,6 +177,11 @@ const STATUS_STYLES: Record<StatusValue, StatusStyle> = {
     i18nKey: 'status.failed',
     classes: DANGER_BADGE,
     icon: XCircle,
+  },
+  ready: {
+    i18nKey: 'status.ready',
+    classes: SUCCESS_BADGE,
+    icon: CheckCircle2,
   },
 };
 

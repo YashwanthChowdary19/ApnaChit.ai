@@ -32,6 +32,18 @@ service firebase.storage {
         && request.resource.contentType.matches('image/(jpeg|png|webp)');
     }
 
+    function isValidKnowledgeBaseFile() {
+      return request.resource != null
+        && request.resource.size <= 10 * 1024 * 1024
+        && (
+          request.resource.contentType == 'application/pdf'
+          || request.resource.contentType == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+          || request.resource.contentType == 'text/plain'
+          || request.resource.contentType == 'text/markdown'
+          || request.resource.contentType == 'text/x-markdown'
+        );
+    }
+
     // Public read for siteContent/* assets (team photos, certification badges, partner logos).
     // Admin-only write restricted to JPG, PNG, or WebP images up to 2 MB (or deletion).
     match /siteContent/{assetType}/{fileName} {
@@ -39,6 +51,15 @@ service firebase.storage {
       allow write: if isAdmin()
         && (assetType == 'team' || assetType == 'certifications' || assetType == 'partners')
         && (request.resource == null || isValidSiteContentImage());
+    }
+
+    // Knowledge Base source documents: admin read and write ONLY (no public access).
+    // Restricted to PDF, DOCX, TXT, and MD files up to 10 MB (or deletion).
+    match /knowledgeBase/{docId}/{fileName} {
+      allow read: if isAdmin();
+      allow write: if isAdmin()
+        && docId.matches('^[a-zA-Z0-9_\\-]{1,128}$')
+        && (request.resource == null || isValidKnowledgeBaseFile());
     }
   }
 }

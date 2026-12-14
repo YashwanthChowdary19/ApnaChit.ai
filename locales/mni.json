@@ -112,7 +112,8 @@
       "disabled": "ꯊꯤꯡꯖꯤꯟꯂꯕ",
       "sent": "ꯊꯥꯈ꯭ꯔꯦ",
       "failed": "ꯃꯥꯏꯄꯥꯛꯈꯤꯗꯦ",
-      "unknown": "ꯈꯪꯗꯕ"
+      "unknown": "ꯈꯪꯗꯕ",
+      "ready": "শেম শারে"
     },
     "table": {
       "searchPlaceholder": "ꯔꯦꯀꯣꯔꯗ ꯊꯤꯌꯨ…",
@@ -321,7 +322,18 @@
       "stopped": "ꯄꯥꯎꯈꯨꯝ ꯁꯦꯝꯕ ꯂꯦꯞꯂꯦ।",
       "replied": "ApnaChit ꯃꯇꯦꯡ ꯄꯥꯡꯕꯅ ꯄꯥꯎꯈꯨꯝ ꯄꯤꯔꯦ।",
       "errorPrefix": "ꯑꯁꯣꯏꯕ: {{message}}"
-    }
+    },
+    "offTopic": "ঐঙোন্দা মসিগী পাউখুম লৈতে, অদুবু ঐনা চিট ফন্দগী মতাংদা নহাকপু মতেং পাংবা ঙমগনি।",
+    "noKbMatch": "মসি হৌজিক ফাওবা ApnaChit লৌশিং কোশতা ফংদ্রি। ঐনা অতৈ চিট ফন্দগী ৱাহংশিংদা মতেং পাংবা ঙমগনি, নত্ত্রগা নহাক্না ঐখোয়গী কাংবুগা পাউ ফাওনবা য়াই।",
+    "contactTeamLink": "ঐখোয়গী কাংবুগা পাউ ফাওনবিয়ু",
+    "kbUnavailable": "লৌশিং কোশ হৌজিক ফংদ্রি। চানবিদুনা অমুক হন্না হোৎনবিয়ু।",
+    "searchingKb": "লৌশিং কোশতা থিরি…",
+    "greetingReply": "খুরুমজরি! ঐ ApnaChit মতেং পাংবনি। ঐনা চিট ফন্দ, নিলাম, লাভাংশ, চৎন-কাংলোন অমসুং ApnaChit শিজিন্নবদা নহাকপু মতেং পাংবা ঙমগনি। মখাগী ৱাহং অমা খল্লু নত্ত্রগা নশাগী ৱাহং হংবিয়ু।",
+    "sourcesToggle": "হৌরকফম ({{formattedCount}})",
+    "sourcesHeading": "লৌশিং কোশকী হৌরকফমশিং",
+    "sourcePage": "লমায় {{page}}",
+    "emptyKbAdminBanner": "লৌশিং কোশতা হৌজিক ফাওবা করিগুম্বা অমত্তা লৈত্রি। এদমিন শৰুক্তা চে-চাং হাপচিনবিয়ু।",
+    "openKnowledgeBaseCta": "লৌশিং কোশ শেন্নবিয়ু"
   },
   "auth": {
     "signInTitle": "ApnaChit ꯇ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧ",
@@ -724,7 +736,8 @@
       "assistantActivity": "ꯃꯇꯦꯡ ꯄꯥꯡꯕ ꯊꯕꯛ",
       "siteStats": "ꯁꯥꯏꯠ ꯃꯁꯤꯡ",
       "becomeOrganizer": "ꯁꯤꯜ-ꯂꯥꯡꯕ ꯑꯣꯏꯌꯨ",
-      "aboutContent": "About কন্টেন্ট"
+      "aboutContent": "About কন্টেন্ট",
+      "knowledgeBase": "লৌশিং কোশ"
     },
     "member": {
       "overview": {
@@ -1004,6 +1017,170 @@
           "certifications": "সার্টিফিকেট অমত্তা হাপচিনদ্রি। হাংনা লৈরবদি /about দা লুপ্তুনা লৈ।",
           "partners": "মরূপ অমত্তা হাপচিনদ্রি। হাংনা লৈরবদি /about দা লুপ্তুনা লৈ।",
           "faqs": "FAQ অমত্তা হাপচিনদ্রি। য়ামদ্রবদা অমা হাপচিন্দ্রিবা ফাওবা /about দা FAQ সেক্সন লুপ্তুনা লৈগনি।"
+        }
+      },
+      "knowledgeBase": {
+        "heading": "লৌশিং কোশ",
+        "subtitle": "Upload and manage chit fund documents, text notes, and FAQs used to ground the ApnaChit AI Assistant.",
+        "loadErrorTitle": "Could not load Knowledge Base",
+        "searchPlaceholder": "Search documents by title, file name, or category…",
+        "emptyTitle": "No knowledge base documents yet",
+        "emptyDesc": "Upload PDF, DOCX, TXT, or Markdown guides, paste text, or add FAQ pairs so the AI assistant can answer member questions from verified sources.",
+        "deleteConfirmTitle": "Delete document?",
+        "deleteConfirmDesc": "This will permanently delete \"{{title}}\", its {{chunks}} indexed chunks, and any stored source file.",
+        "tabs": {
+          "documents": "Documents",
+          "addContent": "Add Content",
+          "testRetrieval": "Test Retrieval",
+          "gaps": "Knowledge Gaps",
+          "settings": "Settings"
+        },
+        "stats": {
+          "activeDocuments": "Active documents",
+          "readyForSearch": "Enabled and ready",
+          "indexedChunks": "Indexed chunks",
+          "indexVersion": "Index v{{version}}",
+          "unresolvedGaps": "{{count}} unanswered gaps",
+          "lastUpdated": "Last updated"
+        },
+        "categories": {
+          "basics": "Basics",
+          "auctions": "Auctions",
+          "dividends": "Dividends",
+          "legal": "Legal & Chit Funds Act",
+          "platform_guide": "Platform Guide",
+          "faq": "FAQ",
+          "other": "Other"
+        },
+        "filters": {
+          "allCategories": "All categories",
+          "allStatuses": "All statuses"
+        },
+        "columns": {
+          "title": "Title",
+          "category": "Category",
+          "language": "Language",
+          "chunks": "Chunks",
+          "size": "Size",
+          "status": "Status",
+          "date": "Updated",
+          "actions": "Actions"
+        },
+        "fields": {
+          "title": "Title",
+          "description": "Description (optional)",
+          "descriptionPlaceholder": "Short note about what this document covers…",
+          "category": "Category",
+          "defaultCategory": "Default category",
+          "language": "Language"
+        },
+        "actions": {
+          "viewChunks": "View chunks",
+          "enable": "Enable",
+          "disable": "Disable",
+          "reindex": "Re-index",
+          "replaceFile": "Replace file"
+        },
+        "toasts": {
+          "enabled": "Document enabled in Knowledge Base",
+          "disabled": "Document disabled from search",
+          "actionFailed": "Action failed",
+          "reindexed": "Document re-indexed",
+          "reindexFailed": "Re-index failed",
+          "deleted": "Document deleted",
+          "deleteFailed": "Delete failed"
+        },
+        "chunkViewer": {
+          "title": "Chunks: {{title}}",
+          "summary": "{{chunks}} chunks · {{chars}} characters",
+          "searchPlaceholder": "Filter chunks by keyword…",
+          "loadError": "Could not load document chunks.",
+          "empty": "No chunks match this filter.",
+          "pageLabel": "Page {{page}}",
+          "charCount": "{{count}} chars"
+        },
+        "uploader": {
+          "modes": {
+            "file": "Upload Files",
+            "text": "Paste Text",
+            "faq": "Add FAQ Pairs"
+          },
+          "dropTitle": "Drag & drop files here or browse",
+          "dropSubtitle": "PDF, DOCX, TXT, or Markdown (.md) up to 10 MB each. Scanned PDFs are transcribed automatically.",
+          "browseFiles": "Choose files",
+          "replacingBanner": "Replacing file for \"{{title}}\". Upload a new file to update and re-index it.",
+          "queueHeading": "Upload queue ({{count}})",
+          "indexAll": "Index all files",
+          "uploadSuccessTitle": "Document indexed",
+          "uploadSuccessDesc": "\"{{title}}\" is ready for Knowledge Base search.",
+          "uploadFailedTitle": "Indexing failed",
+          "duplicateTitle": "Duplicate file detected",
+          "duplicateDesc": "A file with the same content already exists under \"{{title}}\". Do you want to replace and re-index it?",
+          "replaceExisting": "Replace existing",
+          "validationError": "Validation error",
+          "textMinError": "Please enter a title and at least 20 characters of content.",
+          "textTitlePlaceholder": "e.g., Reverse Auction Rules Summary",
+          "pasteContentLabel": "Document content",
+          "pasteContentPlaceholder": "Paste chit fund rules, formulas, guides, or policy notes here…",
+          "saveAndIndex": "Save & index text",
+          "textSavedTitle": "Text note indexed",
+          "faqMinError": "Please add a title and at least one complete question and answer pair.",
+          "faqTitlePlaceholder": "e.g., ApnaChit Member FAQs",
+          "faqPairsHint": "Each Q&A pair is stored as one dedicated search chunk.",
+          "addFaqPair": "Add Q&A pair",
+          "questionLabel": "Question",
+          "questionPlaceholder": "e.g., What is the maximum foreman commission under the Chit Funds Act?",
+          "answerLabel": "Answer",
+          "answerPlaceholder": "Write a clear, accurate answer…",
+          "saveFaqSet": "Save & index FAQs",
+          "faqSavedTitle": "FAQ set indexed",
+          "gapFaqDefaultTitle": "Knowledge Gap FAQ"
+        },
+        "playground": {
+          "inputLabel": "Test question",
+          "inputPlaceholder": "Ask a chit fund question to inspect intent, retrieved chunks, and similarity scores…",
+          "runButton": "Test retrieval",
+          "activeThresholds": "Active settings: topK={{topK}}, minScore={{minScore}}, maxPerDoc={{maxPerDoc}}",
+          "noChunksInKb": "No enabled chunks in the Knowledge Base yet. Add documents first to test retrieval.",
+          "errorTitle": "Retrieval test failed",
+          "detectedIntent": "Detected intent",
+          "rewrittenQuery": "Standalone query",
+          "retrievedChunksHeading": "Retrieved chunks ({{passed}} passed threshold / {{total}} shown)",
+          "passBadge": "Passed",
+          "failBadge": "Below threshold",
+          "answerPreview": "Grounded answer preview",
+          "generatingPreview": "Generating grounded answer preview…"
+        },
+        "gaps": {
+          "searchPlaceholder": "Search unanswered questions…",
+          "showResolved": "Show resolved",
+          "emptyTitle": "No unanswered knowledge gaps",
+          "emptyDesc": "Chit fund questions that had no matching Knowledge Base content will appear here so you can add answers.",
+          "addAnswer": "Add answer",
+          "markResolved": "Mark resolved",
+          "resolvedToast": "Marked as resolved",
+          "resolveFailed": "Could not update status",
+          "columns": {
+            "question": "Question",
+            "count": "Times asked",
+            "bestScore": "Best score",
+            "lastAsked": "Last asked",
+            "status": "Status",
+            "actions": "Actions"
+          }
+        },
+        "settings": {
+          "heading": "Retrieval & chunking settings",
+          "chunkingNote": "Changes to chunk size or overlap apply to new uploads and when you re-index existing documents.",
+          "topK": "Top K chunks (1–10)",
+          "minScore": "Minimum similarity score (0.30–0.85)",
+          "chunkSize": "Chunk size in characters (400–2000)",
+          "chunkOverlap": "Chunk overlap in characters (0–400)",
+          "maxChunksPerDoc": "Max chunks per document (1–5)",
+          "overlapErrorTitle": "Invalid chunk overlap",
+          "overlapErrorDesc": "Chunk overlap must be smaller than the chunk size.",
+          "savedToast": "Knowledge Base settings saved",
+          "saveFailed": "Could not save settings"
         }
       }
     },

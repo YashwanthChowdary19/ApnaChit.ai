@@ -519,6 +519,14 @@
         "createdAt": {
           "type": "string",
           "format": "date-time"
+        },
+        "sources": {
+          "type": "array",
+          "description": "Up to 10 retrieved knowledge base source citations."
+        },
+        "answerType": {
+          "type": "string",
+          "enum": ["answered", "off_topic", "no_kb_match", "greeting"]
         }
       },
       "required": ["role", "content", "createdAt"]
@@ -655,6 +663,97 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["to"]
+    },
+    "KnowledgeDocument": {
+      "title": "KnowledgeDocument",
+      "description": "Uploaded or authored knowledge base document metadata and indexing state.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 0, "maxLength": 1000 },
+        "category": { "type": "string", "enum": ["basics", "auctions", "dividends", "legal", "faq", "app-help", "other"] },
+        "language": { "type": "string", "minLength": 2, "maxLength": 16 },
+        "sourceType": { "type": "string", "enum": ["file", "text", "faq"] },
+        "fileName": { "type": "string", "maxLength": 255 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "mimeType": { "type": "string", "maxLength": 150 },
+        "fileSize": { "type": "number" },
+        "contentHash": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["processing", "ready", "failed", "disabled"] },
+        "enabled": { "type": "boolean" },
+        "stage": { "type": "string", "maxLength": 80 },
+        "errorMessage": { "type": "string", "maxLength": 1000 },
+        "chunkCount": { "type": "integer" },
+        "charCount": { "type": "integer" },
+        "version": { "type": "integer" },
+        "uploadedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title", "description", "category", "language", "sourceType",
+        "fileName", "storagePath", "mimeType", "fileSize", "contentHash",
+        "status", "enabled", "stage", "errorMessage",
+        "chunkCount", "charCount", "version", "uploadedBy", "createdAt", "updatedAt"
+      ]
+    },
+    "KnowledgeChunk": {
+      "title": "KnowledgeChunk",
+      "description": "Text chunk with 768-dimensional L2-normalized embedding for RAG retrieval.",
+      "type": "object",
+      "properties": {
+        "docId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "docTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "enum": ["basics", "auctions", "dividends", "legal", "faq", "app-help", "other"] },
+        "chunkIndex": { "type": "integer" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "charCount": { "type": "integer" },
+        "page": { "type": "integer" },
+        "embedding": { "type": "array", "description": "768-dimensional normalized vector." },
+        "embeddingModel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["docId", "docTitle", "category", "chunkIndex", "text", "charCount", "page", "embedding", "embeddingModel", "createdAt"]
+    },
+    "KbMetaState": {
+      "title": "KbMetaState",
+      "description": "Knowledge base version and aggregate counts used for client IndexedDB cache invalidation.",
+      "type": "object",
+      "properties": {
+        "version": { "type": "integer" },
+        "totalDocs": { "type": "integer" },
+        "totalChunks": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["version", "totalDocs", "totalChunks", "updatedAt"]
+    },
+    "KbSettings": {
+      "title": "KbSettings",
+      "description": "Retrieval and chunking configuration for the RAG pipeline.",
+      "type": "object",
+      "properties": {
+        "topK": { "type": "integer" },
+        "minScore": { "type": "number" },
+        "chunkSize": { "type": "integer" },
+        "chunkOverlap": { "type": "integer" },
+        "maxChunksPerDoc": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["topK", "minScore", "chunkSize", "chunkOverlap", "maxChunksPerDoc"]
+    },
+    "KbQueryLog": {
+      "title": "KbQueryLog",
+      "description": "Assistant query outcome log for tracking knowledge gaps and off-topic refusals.",
+      "type": "object",
+      "properties": {
+        "question": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "answerType": { "type": "string", "enum": ["answered", "off_topic", "no_kb_match", "greeting"] },
+        "topScore": { "type": "number" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["question", "answerType", "topScore", "userId", "resolved", "createdAt"]
     }
   },
   "firestore": {
@@ -729,6 +828,26 @@
     "/mail/{mailId}": {
       "schema": { "$ref": "#/entities/MailDocument" },
       "description": "Outgoing mail queue documents readable and creatable only by admins."
+    },
+    "/knowledgeDocuments/{docId}": {
+      "schema": { "$ref": "#/entities/KnowledgeDocument" },
+      "description": "Publicly readable knowledge base documents editable only by admins."
+    },
+    "/knowledgeChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/KnowledgeChunk" },
+      "description": "Publicly readable embedded knowledge base chunks editable only by admins."
+    },
+    "/kbMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/KbMetaState" },
+      "description": "Publicly readable knowledge base version and counts (kbMeta/state) editable only by admins."
+    },
+    "/kbSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/KbSettings" },
+      "description": "Publicly readable retrieval and chunking configuration (kbSettings/config) editable only by admins."
+    },
+    "/kbQueryLogs/{logId}": {
+      "schema": { "$ref": "#/entities/KbQueryLog" },
+      "description": "Assistant query logs creatable by anyone and readable/updatable/deletable only by admins."
     }
   }
 }

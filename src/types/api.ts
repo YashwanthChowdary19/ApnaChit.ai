@@ -1,3 +1,5 @@
+import type { MessageSource, RagAnswerType } from './rag';
+
 /**
  * Strongly typed API & domain contracts for ApnaChit.
  */
@@ -45,6 +47,8 @@ export interface ChatMessage {
   status?: 'sending' | 'streaming' | 'sent' | 'error';
   errorMessage?: string;
   errorDetails?: string;
+  sources?: MessageSource[];
+  answerType?: RagAnswerType;
 }
 
 export interface ChatSession {

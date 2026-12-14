@@ -1,10 +1,13 @@
 import type { ChatMessage, ChatRequestMessage } from '../types/api';
+import type { RagContextItem } from '../types/rag';
 import i18n from './i18n';
 
 export interface StreamGeminiChatOptions {
   signal?: AbortSignal;
   onChunk?: (accumulatedText: string) => void;
   languageName?: string;
+  ragContext: RagContextItem[];
+  originalQuestion: string;
 }
 
 export interface StreamGeminiChatResult {
@@ -104,16 +107,16 @@ function isAbortError(error: unknown, signal?: AbortSignal): boolean {
  */
 export async function streamGeminiChat(
   messages: Array<Pick<ChatMessage, 'role' | 'content' | 'status'> & { id?: string }>,
-  options: StreamGeminiChatOptions = {}
+  options: StreamGeminiChatOptions
 ): Promise<StreamGeminiChatResult> {
   if (options.signal?.aborted) {
     return { text: '', stopped: true };
   }
 
   const requestMessages = buildRequestMessages(messages);
-  if (requestMessages.length === 0) {
+  if (!options.ragContext || options.ragContext.length === 0) {
     throw new GeminiChatError(i18n.t('errors:gemini.badRequest'), {
-      details: '400 — No valid user messages to send',
+      details: '400 — Knowledge base context is required.',
       status: 400,
     });
   }
@@ -129,6 +132,8 @@ export async function streamGeminiChat(
         body: JSON.stringify({
           messages: requestMessages,
           languageName: options.languageName ?? 'English',
+          ragContext: options.ragContext,
+          originalQuestion: options.originalQuestion,
         }),
         signal: options.signal,
       });
